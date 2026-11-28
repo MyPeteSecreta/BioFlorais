@@ -36,6 +36,8 @@ export type OfferPdfPromotion = {
 export type OfferPdfLine = {
   /** Item 56: versões da linha incluídas nesta oferta. */
   versions?: OfferPdfVersions;
+  /** false = linha não oferecida: fica fora da tabela (loja de um link com promoção). */
+  inTable?: boolean;
   name: string;
   slug: string;
   /** Caminho público da foto (a mesma do card da oferta). */
@@ -126,9 +128,12 @@ function versionsHtml(versions: OfferPdfVersions): string {
     .join(" ");
 }
 
+/** Itens embaixo da linha na tabela: só quando a linha não tem cartão de promoção (lá eles já aparecem). */
+const tableVersions = (line: OfferPdfLine) => (!line.promotion && line.versions?.length ? line.versions : null);
+
 /** Altura aproximada (mm) de uma linha da tabela com a lista embaixo: ~165 caracteres por linha de texto. */
 function tableRowMm(line: OfferPdfLine): number {
-  const text = (line.versions ?? []).reduce((sum, group) => sum + (group.type || "Versões").length + 2 + group.names.join(", ").length + 2, 0);
+  const text = (tableVersions(line) ?? []).reduce((sum, group) => sum + (group.type || "Versões").length + 2 + group.names.join(", ").length + 2, 0);
 
   return 12.5 + (text ? Math.ceil(text / 165) * 4 + 2 : 0);
 }
@@ -192,24 +197,27 @@ export function buildOfferPdfHtml(data: OfferPdfData, options: { autoPrint?: boo
   const perPage = promos.some((line) => line.promotion?.versions?.length) ? cols : Math.max(1, promos.length);
   const promoPages = Array.from({ length: Math.ceil(promoCards.length / perPage) }, (_, index) => promoCards.slice(index * perPage, (index + 1) * perPage).join(""));
 
+  const tableLines = data.lines.filter((line) => line.inTable !== false);
+  const withItems = tableLines.some((line) => tableVersions(line));
   const row = (line: OfferPdfLine, index: number) => {
     const promo = line.promotion && line.b2bMinCents !== null ? `${brl(promotionUnitCents(line.promotion, line.promotion.b2bMinCents))} · ${esc(promotionRule(line.promotion))}` : "—";
-    const list = line.versions?.length ? line.versions : null;
+    const list = tableVersions(line);
     const zebra = index % 2 ? " z" : "";
-    const main = `<tr class="${list ? "m" : ""}${zebra}"><td><b>${esc(line.name)}</b><br><span>${line.productCount} ${line.productCount === 1 ? "produto" : "produtos"}</span></td><td class="n">${range(line.b2bMinCents, line.b2bMaxCents)}</td><td class="n ${line.promotion ? "pr" : ""}">${promo}</td><td class="n">${range(line.consumerMinCents, line.consumerMaxCents)}</td></tr>`;
+    // Sem nenhum item na tabela, ela sai exatamente como antes.
+    const main = `<tr${withItems ? ` class="${list ? "m" : ""}${zebra}"` : ""}><td><b>${esc(line.name)}</b><br><span>${line.productCount} ${line.productCount === 1 ? "produto" : "produtos"}</span></td><td class="n">${range(line.b2bMinCents, line.b2bMaxCents)}</td><td class="n ${line.promotion ? "pr" : ""}">${promo}</td><td class="n">${range(line.consumerMinCents, line.consumerMaxCents)}</td></tr>`;
 
     return list ? `${main}<tr class="v${zebra}"><td colspan="4">${versionsHtml(list)}</td></tr>` : main;
   };
   const tablePages = () => {
     let index = 0;
 
-    return paginateTable(data.lines)
+    return paginateTable(tableLines)
       .map(
         (lines, number) => `
 <section class="pg">
   <div class="kick">Tabela de preços</div>
   <h2>Todas as linhas da sua oferta${number ? " (continuação)" : ""}</h2>
-  <table class="lv"><thead><tr><th>Linha</th><th>Preço lojista</th><th>Com a promoção<br><small>preço médio por unidade</small></th><th>Sugerido ao consumidor</th></tr></thead><tbody>
+  <table${withItems ? ' class="lv"' : ""}><thead><tr><th>Linha</th><th>Preço lojista</th><th>Com a promoção<br><small>preço médio por unidade</small></th><th>Sugerido ao consumidor</th></tr></thead><tbody>
   ${lines.map((line) => row(line, index++)).join("")}
   </tbody></table>
   <p class="nota">Preços por unidade. Nas faixas, o menor e o maior preço da linha.</p>

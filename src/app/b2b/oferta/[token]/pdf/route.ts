@@ -94,6 +94,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ toke
     // linhas com promoção primeiro (como no PDF modelo)
     .sort((a, b) => Number(Boolean(b.promotion)) - Number(Boolean(a.promotion)));
 
+  // Item 56: na loja de um link com promoção (que traz todas as linhas), a tabela fica só com as linhas oferecidas,
+  // as da promoção. Na oferta montada pelo vendedor, todas as linhas são as que ele marcou.
+  if (context.isStorefront && lines.some((line) => line.promotion)) {
+    for (const line of lines) line.inTable = Boolean(line.promotion);
+  }
+
   const displayLine = lines.find((line) => line.hasDisplay && DISPLAY_BY_LINE[line.slug]);
   const html = buildOfferPdfHtml(
     {

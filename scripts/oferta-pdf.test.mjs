@@ -112,26 +112,38 @@ test("item 56: versões saem dos produtos da própria oferta, na ordem do catál
   assert.deepEqual(offerVersions([{ slug: "novo-no-banco", name: "Produto Novo", category: null }]), [{ type: "", names: ["Produto Novo"] }]);
 });
 
-test("item 56: lista em letra menor embaixo da promoção e de cada linha; produto único sem lista; frases antigas fora do PDF", () => {
+test("item 56: itens abaixo dos preços de cada oferta, uma vez (cartão da promoção ou linha da tabela); frases antigas fora", () => {
   const versions = [{ type: "", names: ["Ansiedade", "Rescue", "S.O.S."] }];
-  const html = buildOfferPdfHtml(data([{ ...popularPet[0], versions, promotion: { ...popularPet[0].promotion, versions } }, popularPet[1], popularPet[2]]));
+  const promoted = { ...popularPet[0], versions, promotion: { ...popularPet[0].promotion, versions } };
+  const html = buildOfferPdfHtml(data([promoted, popularPet[1], { ...popularPet[2], versions }]));
   assert.ok(html.includes('<div class="vers"><b>Versões:</b> Ansiedade, Rescue, S.O.S.</div>'), "no cartão da promoção");
-  assert.ok(html.includes('<td colspan="4"><b>Versões:</b> Ansiedade, Rescue, S.O.S.</td>'), "na tabela");
-  assert.equal((html.match(/<div class="vers">/g) ?? []).length, 1, "promoção sem versões (produto único) não ganha lista");
-  assert.ok(html.includes("<b>R$ 9,95</b>") && html.includes(".vers{font-size:7.8pt"));
+  assert.equal((html.match(/<td colspan="4">/g) ?? []).length, 1, "na tabela, só a linha sem promoção");
+  assert.ok(html.indexOf('<td colspan="4">') > html.indexOf("<b>Floral Adulto</b>"));
+  assert.equal((html.match(/<div class="vers">/g) ?? []).length, 1, "promoção de um produto só não ganha lista");
+  assert.ok(html.includes(".vers{font-size:7.8pt"));
   assert.ok(!read("src/lib/b2b/offer-pdf.ts").includes("offer-line-phrases") && !read("src/app/b2b/oferta/[token]/pdf/route.ts").includes("offer-line-phrases"));
-  assert.ok(read("src/app/b2b/oferta/[token]/pdf/route.ts").includes("versions: offerVersions(covered)"));
 });
 
-test("item 56: oferta com todas as linhas continua a tabela em outra página, sem perder nem repetir linha; páginas numeradas", () => {
+test("item 56: nada novo além dos itens: mesmas páginas de antes, sem miniaturas; tabela igual quando não há item nela", () => {
+  const html = buildOfferPdfHtml(data(popularPet));
+  assert.equal((html.match(/<section class="pg/g) ?? []).length, 6);
+  assert.ok(html.includes("<table><thead>") && html.includes("<tr><td><b>Florais Pet</b>"));
+  assert.ok(!html.includes('class="outras"') && !html.includes("Conheça também"));
+});
+
+test("item 56: linha não oferecida fica fora da tabela; várias linhas com itens continuam em outra página", () => {
+  const out = buildOfferPdfHtml(data([popularPet[0], { ...popularPet[2], inTable: false }]));
+  assert.ok(!out.includes("<b>Floral Adulto</b>"));
+  const route = read("src/app/b2b/oferta/[token]/pdf/route.ts");
+  assert.ok(route.includes("context.isStorefront && lines.some((line) => line.promotion)") && route.includes("line.inTable = Boolean(line.promotion)"));
+
   const lines = bioLines.map((item) => line({ name: item.name, slug: item.slug, versions: offerVersions(lineProducts(item.slug)) }));
   const pages = paginateTable(lines);
   assert.equal(pages.length, 2);
   assert.deepEqual(pages.flat().map((item) => item.slug), lines.map((item) => item.slug));
-
-  const html = buildOfferPdfHtml(data(lines));
-  assert.ok(html.includes("Todas as linhas da sua oferta (continuação)"));
-  const numbers = [...html.matchAll(/<div class="rodape"><span>[^<]*<\/span><span>(\d+)<\/span><\/div>/g)].map((match) => Number(match[1]));
+  const all = buildOfferPdfHtml(data(lines));
+  assert.ok(all.includes("Todas as linhas da sua oferta (continuação)"));
+  const numbers = [...all.matchAll(/<div class="rodape"><span>[^<]*<\/span><span>(\d+)<\/span><\/div>/g)].map((match) => Number(match[1]));
   assert.deepEqual(numbers, numbers.map((_, index) => index + 1));
 
   // três promoções com lista comprida: duas por página
