@@ -81,7 +81,16 @@ export function ordersFilterHref(input: { payment: PaymentFilter; stage?: string
 export const BATCH_LIMIT = 500;
 
 /** Conferência do lote (src/lib/admin/order-batch.ts): o que muda, o que fica e quantos e-mails saem. */
-export type BatchPlan = { move: string[]; skipped: Array<{ id: string; reason: string }>; emails: number; mailConfigured: boolean };
+export type BatchPlan = {
+  move: string[];
+  skipped: Array<{ id: string; reason: string }>;
+  emails: number;
+  /** Quais avisos saem ("pedido em separação", "pagamento confirmado", "pedido recebido"). */
+  notices: string[];
+  /** Dos que mudam, quantos são boleto a prazo ainda não pago. */
+  boletos: number;
+  mailConfigured: boolean;
+};
 
 const orders = (count: number) => (count === 1 ? "1 pedido" : `${count} pedidos`);
 
@@ -95,13 +104,18 @@ export function skippedSummary(skipped: BatchPlan["skipped"]): string {
 
 /** Pergunta de confirmação: quantos pedidos mudam, e-mail ao cliente, Omie e o que fica de fora. */
 export function batchConfirmText(stage: { key: string; label: string }, plan: BatchPlan): string {
-  const notice = stage.key === "paid_to_prepare" ? "pagamento confirmado" : "pedido em separação";
+  const notice = plan.notices.map((item) => `"${item}"`).join(" e ");
   const email = !plan.mailConfigured
     ? "nenhum (o envio de e-mail não está configurado)."
     : plan.emails === 0
       ? "nenhum."
-      : `SIM, ${plan.emails === 1 ? "1 cliente vai receber" : `${plan.emails} e-mails vão sair, com`} o aviso "${notice}".`;
+      : `SIM, ${plan.emails === 1 ? "1 cliente vai receber" : `${plan.emails} e-mails vão sair, com`} o aviso ${notice}.`;
   const lines = [`Mover ${orders(plan.move.length)} para ${stage.label}?`, "", `E-mail ao cliente: ${email}`, "Omie: nada é enviado por esta troca."];
+
+  if (plan.boletos) {
+    const count = plan.boletos === 1 ? "1 boleto a prazo ainda não pago" : `${plan.boletos} boletos a prazo ainda não pagos`;
+    lines.push(`Inclui ${count}: segue para a Omie normalmente, é faturado e pago no vencimento.`);
+  }
 
   if (plan.skipped.length) lines.push("", `Ficam como estão (${plan.skipped.length}): ${skippedSummary(plan.skipped)}.`);
 

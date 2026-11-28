@@ -28,8 +28,13 @@ export function stageChangeError(order: StageOrder, target: string): string | nu
   return null;
 }
 
+/** Boleto a prazo B2B liberado para separação e ainda a receber. */
+export function isUnpaidReleasedBoleto(order: StageOrder): boolean {
+  return !PAID.includes(String(order.status ?? "")) && isB2BBoleto(order) && canFulfillOrder(order);
+}
+
 /**
- * Travas A MAIS do lote: só pedido pago de verdade, nunca cancelado, nunca quem já saiu e nada de repetir a etapa
+ * Travas A MAIS do lote: só pedido pago ou boleto liberado, nunca cancelado, nunca quem já saiu e nada de repetir a etapa
  * (repetir poderia disparar um e-mail que ninguém pediu). Texto curto, agrupado na confirmação e no relatório.
  */
 export function batchSkipReason(order: StageOrder, target: string): string | null {
@@ -39,9 +44,8 @@ export function batchSkipReason(order: StageOrder, target: string): string | nul
   if (!BATCH_STAGES.some((item) => item.key === target)) return "etapa não permitida em lote";
   if (CANCELLED.includes(status) || stage === "cancelled") return "cancelado";
 
-  if (!PAID.includes(status)) {
-    return isB2BBoleto(order) && canFulfillOrder(order) ? "boleto a prazo ainda não pago (mude na tela do pedido)" : "não pago";
-  }
+  // Boleto a prazo B2B já liberado entra mesmo sem pagamento (Luis, 28/11): é faturado e pago no vencimento.
+  if (!PAID.includes(status) && !isUnpaidReleasedBoleto(order)) return "não pago";
 
   if (stage === "shipped" || stage === "completed" || stage === "delivered") return "já enviado ou concluído";
   if (stage === target) return "já nesta etapa";
