@@ -802,18 +802,25 @@ export default async function ProductPage({
           lg:py-10
         "
       >
-        <ProductGallery
-          images={
-            gallery.length > 0
-              ? gallery
-              : hasImage && mainImage
-                ? [mainImage]
-                : []
-          }
-          productName={
-            altName
-          }
-        />
+        <div className="min-w-0">
+          <ProductGallery
+            images={
+              gallery.length > 0
+                ? gallery
+                : hasImage && mainImage
+                  ? [mainImage]
+                  : []
+            }
+            productName={
+              altName
+            }
+          />
+          {Boolean(shampoo5l || conditioner5l) && (
+            <p className="mt-2 text-center text-xs font-bold text-[#746471]" data-testid="aviso-foto-500ml">
+              Foto do frasco de 500 ml. O tamanho de 5 L é vendido em galão.
+            </p>
+          )}
+        </div>
 
         <div
           className="

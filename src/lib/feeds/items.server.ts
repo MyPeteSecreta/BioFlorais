@@ -38,7 +38,19 @@ function petCosmeticImage(product: BioProduct): string | null {
   return file ? `/products/cosmeticos-pet/${folder}/${name}/${file}` : null;
 }
 
+/**
+ * Galão de 5 L (28/11): as fotos do site mostram o frasco de 500 ml, então o 5 L só entra nos feeds com foto REAL do
+ * galão, conferida, em public/feeds/5l/<slug>.jpg (mínimo 500×500 para a Meta). Sem esse arquivo, o item fica fora.
+ */
+function gallonPhoto(product: BioProduct): string | null {
+  const publicPath = `/feeds/5l/${product.slug}.jpg`;
+
+  return fs.existsSync(path.join(process.cwd(), "public", publicPath)) ? publicPath : null;
+}
+
 export function feedImageFor(product: BioProduct): string | null {
+  if (product.slug.endsWith("-5l")) return gallonPhoto(product);
+
   if (product.lineSlug === "cosmeticos-pet") {
     const image = petCosmeticImage(product);
     if (image) return image;
@@ -61,6 +73,8 @@ export function feedImageFor(product: BioProduct): string | null {
  * só para o feed (public/feeds/meta/<slug>.jpg, scripts/gerar-fotos-feed-meta.mjs), o meta.csv usa ela. O feed do Google não muda.
  */
 export function metaFeedImageFor(product: BioProduct): string | null {
+  if (product.slug.endsWith("-5l")) return gallonPhoto(product);
+
   const publicPath = `/feeds/meta/${product.slug}.jpg`;
 
   if (fs.existsSync(path.join(process.cwd(), "public", publicPath))) return publicPath;

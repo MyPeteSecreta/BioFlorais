@@ -208,9 +208,7 @@ test("feeds: etiqueta custom_label_0 marca as categorias sensíveis nos dois fee
     "adulto-floral-em-gotas-reducao-de-peso",
     "adulto-floral-em-gotas-vicios-e-dependencias",
     "cosmeticos-pet-condicionador-lambedura",
-    "cosmeticos-pet-condicionador-lambedura-5l",
     "cosmeticos-pet-shampoo-lambedura",
-    "cosmeticos-pet-shampoo-lambedura-5l",
     "dose-unica-floral-dose-unica-perda-de-peso",
     "kids-floral-momento-reequilibrio-alimentar",
     "pet-floral-em-gotas-lambedura-e-automutilacao",
@@ -246,7 +244,7 @@ test("feeds: cada item de Cosméticos Pet usa a foto do próprio tipo (shampoo, 
     assert.ok(file.startsWith(`/products/cosmeticos-pet/${folder}/${name}/`), `${product.slug}: ${file}`);
   }
 
-  assert.ok(checked >= 30, `itens conferidos: ${checked}`);
+  assert.ok(checked >= 20, `itens conferidos: ${checked}`); // sem os 5 L, que só entram com foto do galão
   // o caso que estava trocado: shampoo com foto de condicionador
   const shampoo = items.find((item) => item.id === "cosmeticos-pet-shampoo-agressividade");
   assert.ok(decodeURI(shampoo.imageLink).includes("/cosmeticos-pet/shampoo/agressividade/"), shampoo.imageLink);
@@ -268,8 +266,10 @@ test("feeds: id com até 50 caracteres (limite do Google); só os 10 longos muda
   }
   for (const product of bioProducts) if (product.slug.length <= FEED_ID_MAX_LENGTH) assert.equal(feedItemId(product.slug), product.slug);
 
-  // o link do produto continua pelo slug
-  const short = items.find((item) => item.id === "cosmeticos-pet-cond-ansiedade-pelos-escuros-5l");
+  // o link do produto continua pelo slug (os 5 L estão fora do feed sem foto do galão: o item é montado aqui)
+  const gallon = bioProducts.find((product) => product.slug === "cosmeticos-pet-condicionador-ansiedade-pelos-escuros-5l");
+  const short = buildFeedItem(gallon, "https://x.com", () => "/p.jpg");
+  assert.equal(short.id, "cosmeticos-pet-cond-ansiedade-pelos-escuros-5l");
   assert.ok(short.link.endsWith("/produto/cosmeticos-pet-condicionador-ansiedade-pelos-escuros-5l"), short.link);
 
   // eventos de anúncio usam o mesmo id do feed: Google = id do Merchant; Meta = código neutro do catálogo da Meta (meta.csv)
@@ -281,7 +281,7 @@ test("feeds: id com até 50 caracteres (limite do Google); só os 10 longos muda
   assert.deepEqual(metaAddToCartEvent(long).params.content_ids, [metaId]);
   assert.deepEqual(metaViewContentEvent({ slug: long, priceCents: null }).params.content_ids, [metaId]);
   assert.deepEqual(metaInitiateCheckoutEvent({ valueCents: 1000, items: [{ slug: long, qty: 1 }] }).params.content_ids, [metaId]);
-  assert.equal(items.find((item) => item.id === FEED_SHORT_IDS[long]).metaId, metaId);
+  assert.equal(short.metaId, metaId);
 });
 
 test("políticas de cookies e de privacidade citam Google e Meta, o consentimento e o que é enviado", () => {
