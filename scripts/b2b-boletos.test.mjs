@@ -258,7 +258,9 @@ test("fiação: solicitação do boleto libera; Central, avanço e admin aceitam
   assert.ok(src("src/app/api/b2b/payments/boleto/route.ts").includes("releaseBoletoForFulfillment(getAppSqlRunner(), order.id, \"sistema\""));
   assert.ok(src("src/lib/central/brand-api.ts").includes('WHERE ${FULFILLABLE_ORDER_SQL("o")}'));
   assert.ok(src("src/lib/central/order-progress.ts").includes("canFulfillOrder({"));
-  assert.ok(src("src/app/api/admin/orders/[id]/fulfillment/route.ts").includes("const paymentApproved = canFulfillOrder(order);"));
+  // a rota de etapa usa a regra única (order-stage-rules.ts), que aceita o boleto liberado
+  assert.ok(src("src/app/api/admin/orders/[id]/fulfillment/route.ts").includes("stageChangeError(order, status)"));
+  assert.ok(src("src/lib/admin/order-stage-rules.ts").includes('if (!canFulfillOrder(order) && target !== "cancelled")'));
   assert.ok(src("src/app/api/admin/orders/[id]/events/route.ts").includes("const paid = canFulfillOrder(order);"));
   const page = src("src/app/admin/(protected)/pedidos/[id]/page.tsx");
   assert.ok(page.includes("{boletoWaiting && <ReleaseBoletoButton orderId={order.id} />}"));

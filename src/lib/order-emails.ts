@@ -38,7 +38,7 @@ export const EMAIL_EVENT_PREFIX = "email_";
 
 const RANK: Record<OrderEmailStage, number> = { received: 0, paid: 1, separating: 2, shipped: 3, delivered: 4, cancelled: 9 };
 const CANCELLED_STATUSES = ["cancelled", "canceled", "failed", "expired", "refunded", "rejected"];
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type StageInput = Pick<TrackingView, "status" | "fulfillmentStatus" | "paymentMethod" | "isB2B" | "boleto">;
 

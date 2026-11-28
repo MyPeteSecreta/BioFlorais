@@ -1,6 +1,6 @@
 import { enqueuePartnerCancelled } from "@/lib/partners/confirm-paid";
 import { scheduleOrderEmail } from "@/lib/order-emails-server";
-import { canFulfillOrder } from "@/lib/b2b/boleto-release";
+import { batchSkipReason, stageChangeError } from "@/lib/admin/order-stage-rules";
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
@@ -58,24 +58,13 @@ export async function PATCH(
       );
     }
 
-    if (
-      order.fulfillmentStatus === "shipped" ||
-      order.fulfillmentStatus === "completed"
-    ) {
-      return NextResponse.json(
-        { error: "Pedido enviado ou concluído não pode voltar de etapa." },
-        { status: 409 }
-      );
-    }
+    // Lote (item 40): a mesma rota, com as travas a mais (só pago de verdade, nunca cancelado nem etapa repetida).
+    const refusal =
+      (body?.batch === true ? batchSkipReason(order, status) : null) ??
+      stageChangeError(order, status);
 
-    // Pago, ou boleto a prazo B2B liberado para separação (boleto-release.ts).
-    const paymentApproved = canFulfillOrder(order);
-
-    if (!paymentApproved && status !== "cancelled") {
-      return NextResponse.json(
-        { error: "Pedido ainda não está pago." },
-        { status: 409 }
-      );
+    if (refusal) {
+      return NextResponse.json({ error: refusal }, { status: 409 });
     }
 
     await db

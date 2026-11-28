@@ -51,7 +51,8 @@ test("lote: só as etapas que a rota individual muda (sem Enviado, que pede rast
   // as etapas do lote são aceitas pela rota individual (mesmas travas: pago/liberado, não volta de enviado)
   const route = read("src/app/api/admin/orders/[id]/fulfillment/route.ts");
   for (const stage of lib.BATCH_STAGES) assert.ok(route.includes(`"${stage.key}"`), stage.key);
-  assert.ok(route.includes("scheduleOrderEmail(id)") && route.includes("canFulfillOrder(order)"));
+  assert.ok(route.includes("scheduleOrderEmail(id)") && route.includes("stageChangeError(order, status)"));
+  assert.ok(route.includes("body?.batch === true ? batchSkipReason(order, status) : null"), "lote: travas a mais na mesma rota");
 });
 
 test("tela: filtros na /admin/pedidos; lote chama a rota individual um por vez, com confirmação; selecionar todos da página", () => {
@@ -59,8 +60,9 @@ test("tela: filtros na /admin/pedidos; lote chama a rota individual um por vez, 
   assert.ok(page.includes("filterOrders(allOrderRows, paymentFilter, stageFilter)") && page.includes('data-testid="filtros-pedidos"'));
   const batch = read("src/components/admin/OrderBatchSelection.tsx");
   assert.ok(batch.includes("/api/admin/orders/${encodeURIComponent(id)}/fulfillment") && batch.includes('method: "PATCH"'));
-  assert.ok(batch.includes("window.confirm(`Mover ${noun} para ${stage.label}?`)"), "confirmação");
-  assert.ok(batch.includes("for (const id of ids)"), "um por vez");
+  assert.ok(batch.indexOf("/api/admin/orders/batch-preview") < batch.indexOf("window.confirm(batchConfirmText(stage, plan))"), "confere antes de perguntar");
+  assert.ok(batch.indexOf("window.confirm(batchConfirmText(stage, plan))") < batch.indexOf('method: "PATCH"'), "pergunta antes de mudar");
+  assert.ok(batch.includes("for (const id of plan.move)") && batch.includes("batch: true"), "um por vez, só os que podem");
   assert.ok(batch.includes("Selecionar todos da página"));
   assert.ok(read("src/app/admin/(protected)/layout.tsx").includes('href="/admin/recuperacao"'), "menu do admin com Recuperação");
 });

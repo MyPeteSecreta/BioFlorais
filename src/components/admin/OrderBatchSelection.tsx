@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 
-import { BATCH_STAGES, batchReport } from "@/lib/admin/order-filters";
+import { BATCH_STAGES, batchConfirmText, batchReport, skippedSummary, type BatchPlan } from "@/lib/admin/order-filters";
 
 import { archiveOrdersAsTest } from "./archive-orders";
 
@@ -91,22 +91,41 @@ export default function OrderBatchSelection({
 
     if (!stage || ids.length === 0) return;
 
-    const noun = ids.length === 1 ? "1 pedido" : `${ids.length} pedidos`;
-    if (!window.confirm(`Mover ${noun} para ${stage.label}?`)) return;
-
     setMoving(true);
     setArchiveMessage("");
 
     const failures: Array<{ number: string; error: string }> = [];
 
     try {
-      // Um por vez, pela rota individual: cada pedido passa pelas mesmas travas (pago/liberado, não volta de enviado).
-      for (const id of ids) {
+      // Primeiro confere no servidor (nada muda aqui): quem pode mudar e quantos e-mails saem.
+      const preview = await fetch("/api/admin/orders/batch-preview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids, status: stage.key }),
+      }).catch(() => null);
+      const plan = (await preview?.json().catch(() => null)) as (BatchPlan & { error?: string }) | null;
+
+      if (!preview?.ok || !plan) {
+        setArchiveMessage(plan?.error ?? "Não foi possível conferir os pedidos. Nada foi mudado.");
+        return;
+      }
+
+      const kept = plan.skipped.length ? ` Ficaram como estão: ${skippedSummary(plan.skipped)}.` : "";
+
+      if (plan.move.length === 0) {
+        setArchiveMessage(`Nenhum pedido selecionado pode ir para ${stage.label}.${kept}`);
+        return;
+      }
+
+      if (!window.confirm(batchConfirmText(stage, plan))) return;
+
+      // Um por vez, pela rota individual: cada pedido passa de novo pelas mesmas travas, no momento da troca.
+      for (const id of plan.move) {
         try {
           const response = await fetch(`/api/admin/orders/${encodeURIComponent(id)}/fulfillment`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ status: stage.key }),
+            body: JSON.stringify({ status: stage.key, batch: true }),
           });
 
           if (!response.ok) {
@@ -118,9 +137,9 @@ export default function OrderBatchSelection({
         }
       }
 
-      setArchiveMessage(batchReport(stage.label, ids.length, failures));
+      setArchiveMessage(batchReport(stage.label, plan.move.length, failures) + kept);
 
-      if (failures.length < ids.length) {
+      if (failures.length < plan.move.length) {
         clearAll();
         router.refresh();
       }

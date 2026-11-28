@@ -77,6 +77,37 @@ export function ordersFilterHref(input: { payment: PaymentFilter; stage?: string
   return query ? `/admin/pedidos?${query}` : "/admin/pedidos";
 }
 
+/** Máximo de pedidos por troca em lote. */
+export const BATCH_LIMIT = 500;
+
+/** Conferência do lote (src/lib/admin/order-batch.ts): o que muda, o que fica e quantos e-mails saem. */
+export type BatchPlan = { move: string[]; skipped: Array<{ id: string; reason: string }>; emails: number; mailConfigured: boolean };
+
+const orders = (count: number) => (count === 1 ? "1 pedido" : `${count} pedidos`);
+
+/** "2: não pago; 1: já nesta etapa" → motivos agrupados dos pedidos que ficam como estão. */
+export function skippedSummary(skipped: BatchPlan["skipped"]): string {
+  const counts = new Map<string, number>();
+  for (const item of skipped) counts.set(item.reason, (counts.get(item.reason) ?? 0) + 1);
+
+  return Array.from(counts, ([reason, count]) => `${count}: ${reason}`).join("; ");
+}
+
+/** Pergunta de confirmação: quantos pedidos mudam, e-mail ao cliente, Omie e o que fica de fora. */
+export function batchConfirmText(stage: { key: string; label: string }, plan: BatchPlan): string {
+  const notice = stage.key === "paid_to_prepare" ? "pagamento confirmado" : "pedido em separação";
+  const email = !plan.mailConfigured
+    ? "nenhum (o envio de e-mail não está configurado)."
+    : plan.emails === 0
+      ? "nenhum."
+      : `SIM, ${plan.emails === 1 ? "1 cliente vai receber" : `${plan.emails} e-mails vão sair, com`} o aviso "${notice}".`;
+  const lines = [`Mover ${orders(plan.move.length)} para ${stage.label}?`, "", `E-mail ao cliente: ${email}`, "Omie: nada é enviado por esta troca."];
+
+  if (plan.skipped.length) lines.push("", `Ficam como estão (${plan.skipped.length}): ${skippedSummary(plan.skipped)}.`);
+
+  return lines.join("\n");
+}
+
 /** Texto do relatório do lote. */
 export function batchReport(label: string, total: number, failures: Array<{ number: string; error: string }>): string {
   const ok = total - failures.length;
