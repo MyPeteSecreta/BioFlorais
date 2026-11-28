@@ -93,6 +93,7 @@ function optionOf(display: DisplayDef, bySlug: ReadonlyMap<string, LineProduct>)
     totalCents: items.reduce((sum, item) => sum + item.priceCents * item.qty, 0),
     items,
     photo: displayPhotoUrl(display.key),
+    photo2: displayPhotoUrl(`${display.key}-2`),
     summary: kitSummary(display, units),
   };
 }

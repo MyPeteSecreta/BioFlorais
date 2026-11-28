@@ -22,6 +22,8 @@ export type KitOption = {
   items: KitCartItem[];
   /** Foto própria do display (null = usa a imagem da linha + selo "Display"). */
   photo: string | null;
+  /** Segunda foto opcional (public/b2b/displays/<chave>-2.<ext>), ex.: comparação de tamanho. */
+  photo2: string | null;
   summary: string;
 };
 
