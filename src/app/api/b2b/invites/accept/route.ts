@@ -23,6 +23,7 @@ import { db } from "@/lib/db/client";
 import { b2bResponsibleInvites, b2bResponsibles } from "@/lib/db/schema";
 import { hashPassword } from "@/lib/b2b/password";
 import { loadInviteByToken } from "@/lib/b2b/invites";
+import { INVITE_LINK_MESSAGES } from "@/lib/b2b/invite-messages";
 import {
   B2B_SESSION_COOKIE,
   B2B_SESSION_MAX_AGE,
@@ -67,13 +68,6 @@ type AcceptBody = {
 const LOGIN_PATTERN = /^[a-z0-9._-]{3,40}$/;
 const MIN_PASSWORD_LENGTH = 8;
 
-const INVITE_ERRORS = {
-  invalid: "Este link de convite não existe.",
-  expired: "Este link de convite expirou. Peça um novo ao administrador.",
-  revoked: "Este link de convite foi substituído ou revogado. Peça um novo ao administrador.",
-  used: "Este link de convite já foi usado.",
-} as const;
-
 function text(value: unknown) {
   return String(value ?? "").trim();
 }
@@ -116,7 +110,7 @@ export async function POST(request: NextRequest) {
     const lookup = await loadInviteByToken(body.token ?? "");
 
     if (!lookup.ok) {
-      return fail(INVITE_ERRORS[lookup.reason], 410);
+      return fail(INVITE_LINK_MESSAGES[lookup.reason], 410);
     }
 
     const { invite } = lookup;
@@ -141,7 +135,7 @@ export async function POST(request: NextRequest) {
       }
 
       if (!(await claimInvite(invite.id))) {
-        return fail(INVITE_ERRORS.used, 409);
+        return fail(INVITE_LINK_MESSAGES.used, 409);
       }
 
       const [updated] = await db
@@ -179,7 +173,7 @@ export async function POST(request: NextRequest) {
       }
 
       if (!(await claimInvite(invite.id))) {
-        return fail(INVITE_ERRORS.used, 409);
+        return fail(INVITE_LINK_MESSAGES.used, 409);
       }
 
       const now = new Date();
@@ -311,7 +305,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (!(await claimInvite(invite.id))) {
-      return fail(INVITE_ERRORS.used, 409);
+      return fail(INVITE_LINK_MESSAGES.used, 409);
     }
 
     const now = new Date();

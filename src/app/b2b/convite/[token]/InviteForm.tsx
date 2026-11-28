@@ -8,6 +8,7 @@
  */
 
 import Link from "next/link";
+import { B2B_LOGIN_LABEL } from "@/lib/b2b/invite-messages";
 import { useState, type FormEvent } from "react";
 
 type Props = {
@@ -151,6 +152,11 @@ export default function InviteForm({ token, purpose, name: invitedName, email: i
       {error && (
         <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-900">
           {error}
+          {error.includes(B2B_LOGIN_LABEL) && (
+            <Link href="/b2b/login" className="mt-2 block font-extrabold underline underline-offset-4">
+              Ir para o login
+            </Link>
+          )}
         </p>
       )}
 

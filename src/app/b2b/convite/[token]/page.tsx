@@ -10,17 +10,11 @@ import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { b2bResponsibles } from "@/lib/db/schema";
 import { B2B_RESPONSIBLE_TYPES, loadInviteByToken } from "@/lib/b2b/invites";
+import { INVITE_LINK_MESSAGES, INVITE_LINK_TITLES } from "@/lib/b2b/invite-messages";
 import InviteForm from "./InviteForm";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-
-const REASONS = {
-  invalid: "Este link de convite não existe.",
-  expired: "Este link de convite expirou. Peça um novo ao administrador da Bio Florais.",
-  revoked: "Este link foi substituído por um mais novo ou revogado. Use o link mais recente que você recebeu.",
-  used: "Este link já foi usado. Se você já tem cadastro, entre pela página de login.",
-} as const;
 
 export default async function B2BInvitePage({
   params,
@@ -33,11 +27,11 @@ export default async function B2BInvitePage({
   if (!lookup.ok) {
     return (
       <main className="min-h-screen bg-[#fffaf6] px-5 py-20 text-center text-[#422347]">
-        <h1 className="font-serif text-3xl font-semibold text-[#55245f]">Link indisponível</h1>
-        <p className="mx-auto mt-3 max-w-md text-[#746471]">{REASONS[lookup.reason]}</p>
+        <h1 className="font-serif text-3xl font-semibold text-[#55245f]">{INVITE_LINK_TITLES[lookup.reason]}</h1>
+        <p className="mx-auto mt-3 max-w-md break-words text-[#746471]">{INVITE_LINK_MESSAGES[lookup.reason]}</p>
         <Link
           href="/b2b/login"
-          className="mt-6 inline-block text-sm font-bold text-[#63326d] underline underline-offset-4"
+          className="mt-6 inline-block rounded-full bg-[#55245f] px-6 py-3 text-sm font-extrabold text-white"
         >
           Ir para o login
         </Link>
