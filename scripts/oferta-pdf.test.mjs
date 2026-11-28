@@ -8,6 +8,9 @@ import { readFileSync } from "node:fs";
 
 import { OFFER_SHARE_TEXT, buildOfferPdfHtml, promotionRule, promotionUnitCents } from "../src/lib/b2b/offer-pdf.ts";
 import { OFFER_PDF_CSS } from "../src/lib/b2b/offer-pdf-css.ts";
+import { paginateTable } from "../src/lib/b2b/offer-pdf.ts";
+import { offerVersions } from "../src/lib/b2b/offer-versions.ts";
+import { bioProducts, bioLines } from "../src/lib/catalog/bio-products.ts";
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const OFFER = "https://www.bioflorais.com.br/b2b/oferta/TOKEN-DE-TESTE";
@@ -95,4 +98,43 @@ test("numeração das páginas na ordem; promoção de um produto usa o nome e a
   assert.deepEqual(numbers, [1, 2, 3, 4, 5], "capa, promoções, display, tabela, condições");
   assert.ok(html.includes("<h3>Spray para Hálito – Menta</h3>") && html.includes("/products/cosmeticos-pet/spray/halito.png"));
   assert.ok(html.includes("<div class=\"obs\">Cosméticos Pet · vale nas suas próximas 3 compras</div>"));
+});
+
+const lineProducts = (slug) => bioProducts.filter((product) => product.lineSlug === slug);
+
+test("item 56: versões saem dos produtos da própria oferta, na ordem do catálogo, por tipo e sem repetir tamanho", () => {
+  const some = lineProducts("adulto").slice(0, 3).reverse();
+  assert.deepEqual(offerVersions(some), [{ type: "", names: ["Sensação de Ansiedade", "Rescue", "Sono"] }]);
+
+  const pet = offerVersions(lineProducts("cosmeticos-pet"));
+  assert.ok(pet.length > 3 && pet.every((group) => group.type && new Set(group.names).size === group.names.length));
+  assert.ok(lineProducts("cosmeticos-pet").length > pet.reduce((sum, group) => sum + group.names.length, 0), "500 ml e 5 L viram um nome");
+  assert.deepEqual(offerVersions([{ slug: "novo-no-banco", name: "Produto Novo", category: null }]), [{ type: "", names: ["Produto Novo"] }]);
+});
+
+test("item 56: lista em letra menor embaixo da promoção e de cada linha; produto único sem lista; frases antigas fora do PDF", () => {
+  const versions = [{ type: "", names: ["Ansiedade", "Rescue", "S.O.S."] }];
+  const html = buildOfferPdfHtml(data([{ ...popularPet[0], versions, promotion: { ...popularPet[0].promotion, versions } }, popularPet[1], popularPet[2]]));
+  assert.ok(html.includes('<div class="vers"><b>Versões:</b> Ansiedade, Rescue, S.O.S.</div>'), "no cartão da promoção");
+  assert.ok(html.includes('<td colspan="4"><b>Versões:</b> Ansiedade, Rescue, S.O.S.</td>'), "na tabela");
+  assert.equal((html.match(/<div class="vers">/g) ?? []).length, 1, "promoção sem versões (produto único) não ganha lista");
+  assert.ok(html.includes("<b>R$ 9,95</b>") && html.includes(".vers{font-size:7.8pt"));
+  assert.ok(!read("src/lib/b2b/offer-pdf.ts").includes("offer-line-phrases") && !read("src/app/b2b/oferta/[token]/pdf/route.ts").includes("offer-line-phrases"));
+  assert.ok(read("src/app/b2b/oferta/[token]/pdf/route.ts").includes("versions: offerVersions(covered)"));
+});
+
+test("item 56: oferta com todas as linhas continua a tabela em outra página, sem perder nem repetir linha; páginas numeradas", () => {
+  const lines = bioLines.map((item) => line({ name: item.name, slug: item.slug, versions: offerVersions(lineProducts(item.slug)) }));
+  const pages = paginateTable(lines);
+  assert.equal(pages.length, 2);
+  assert.deepEqual(pages.flat().map((item) => item.slug), lines.map((item) => item.slug));
+
+  const html = buildOfferPdfHtml(data(lines));
+  assert.ok(html.includes("Todas as linhas da sua oferta (continuação)"));
+  const numbers = [...html.matchAll(/<div class="rodape"><span>[^<]*<\/span><span>(\d+)<\/span><\/div>/g)].map((match) => Number(match[1]));
+  assert.deepEqual(numbers, numbers.map((_, index) => index + 1));
+
+  // três promoções com lista comprida: duas por página
+  const promos = lines.slice(-3).map((item) => ({ ...item, promotion: { ...popularPet[0].promotion, versions: [{ type: "", names: Array(60).fill("Versão") }] } }));
+  assert.equal((buildOfferPdfHtml(data(promos)).match(/O que preparamos para você/g) ?? []).length, 2);
 });

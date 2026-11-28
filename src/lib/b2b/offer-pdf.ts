@@ -10,7 +10,12 @@
 
 import { OFFER_PDF_CSS } from "@/lib/b2b/offer-pdf-css";
 
+/** Versões incluídas, por tipo (tipo vazio quando há um só). */
+export type OfferPdfVersions = Array<{ type: string; names: string[] }>;
+
 export type OfferPdfPromotion = {
+  /** Item 56: versões cobertas pela promoção (sem lista na promoção de um produto só). */
+  versions?: OfferPdfVersions;
   /** "Compre 2 e leve +2 grátis" / "10% de desconto". */
   buyQuantity: number;
   freeQuantity: number;
@@ -29,6 +34,8 @@ export type OfferPdfPromotion = {
 };
 
 export type OfferPdfLine = {
+  /** Item 56: versões da linha incluídas nesta oferta. */
+  versions?: OfferPdfVersions;
   name: string;
   slug: string;
   /** Caminho público da foto (a mesma do card da oferta). */
@@ -108,10 +115,53 @@ function promotionNote(line: OfferPdfLine): string {
 
 const image = (data: OfferPdfData, path: string | null) => (path ? (path.startsWith("http") ? path : `${data.siteUrl.replace(/\/+$/, "")}${path}`) : null);
 
+function versionsHtml(versions: OfferPdfVersions): string {
+  return versions
+    .map((group) => {
+      const names = group.names.map(esc).join(", ");
+
+      // "S.O.S." no fim da lista já traz o ponto.
+      return `<b>${group.type ? esc(group.type) : "Versões"}:</b> ${names}${names.endsWith(".") ? "" : "."}`;
+    })
+    .join(" ");
+}
+
+/** Altura aproximada (mm) de uma linha da tabela com a lista embaixo: ~165 caracteres por linha de texto. */
+function tableRowMm(line: OfferPdfLine): number {
+  const text = (line.versions ?? []).reduce((sum, group) => sum + (group.type || "Versões").length + 2 + group.names.join(", ").length + 2, 0);
+
+  return 12.5 + (text ? Math.ceil(text / 165) * 4 + 2 : 0);
+}
+
+/** Espaço da tabela em cada página (mm). */
+const TABLE_ROOM_MM = 158;
+
+/** Divide as linhas em páginas, sem cortar nenhuma. */
+export function paginateTable(lines: OfferPdfLine[]): OfferPdfLine[][] {
+  const pages: OfferPdfLine[][] = [[]];
+  let used = 0;
+
+  for (const line of lines) {
+    const height = tableRowMm(line);
+
+    if (used + height > TABLE_ROOM_MM && pages[pages.length - 1].length) {
+      pages.push([]);
+      used = 0;
+    }
+
+    pages[pages.length - 1].push(line);
+    used += height;
+  }
+
+  return pages;
+}
+
 export function buildOfferPdfHtml(data: OfferPdfData, options: { autoPrint?: boolean } = {}): string {
   const promos = data.lines.filter((line) => line.promotion);
   const displays = data.lines.filter((line) => line.hasDisplay);
-  const cols = promos.length > 3 ? 3 : Math.max(1, promos.length);
+  // Três cartões com lista comprida não cabem lado a lado em uma página: vão dois por página (foto e preços iguais).
+  const longList = promos.some((line) => (line.promotion?.versions ?? []).flatMap((group) => group.names).join(", ").length > 450);
+  const cols = promos.length > 3 ? 3 : promos.length === 3 && longList ? 2 : Math.max(1, promos.length);
   const button = (text = "Fazer meu pedido agora", href = data.offerUrl) => `<a class="btn" href="${esc(href)}">${esc(text)} →</a>`;
   let page = 1;
   const footer = () => `<div class="rodape"><span>Oferta ${esc(data.brand)} · ${esc(data.clientName)}</span><span>${page++}</span></div>`;
@@ -134,17 +184,40 @@ export function buildOfferPdfHtml(data: OfferPdfData, options: { autoPrint?: boo
     <div class="pp"><div><small>Preço lojista</small><b>${brl(promotion.b2bMinCents)}</b><small>por unidade</small></div>
     <div class="pr"><small>Com a promoção</small><b>${brl(unit)}</b><small>por unidade</small></div>
     <div><small>Sugerido ao consumidor</small><b>${consumer ? brl(consumer) : "—"}</b><small>por unidade</small></div></div>
-    <div class="ex">Exemplo: ${esc(promotionExample(promotion))}.${consumer ? ` Vendendo a ${brl(consumer)}, cada unidade rende ${brl(consumer - unit)} de margem.` : ""}</div>
+    <div class="ex">Exemplo: ${esc(promotionExample(promotion))}.${consumer ? ` Vendendo a ${brl(consumer)}, cada unidade rende ${brl(consumer - unit)} de margem.` : ""}</div>${promotion.versions?.length ? `
+    <div class="vers">${versionsHtml(promotion.versions)}</div>` : ""}
   </div></div>`;
-    })
-    .join("");
+    });
+  // Com a lista de versões, cada página leva uma fileira de cartões (mesmo cartão de antes); sem lista, tudo como antes.
+  const perPage = promos.some((line) => line.promotion?.versions?.length) ? cols : Math.max(1, promos.length);
+  const promoPages = Array.from({ length: Math.ceil(promoCards.length / perPage) }, (_, index) => promoCards.slice(index * perPage, (index + 1) * perPage).join(""));
 
-  const rows = data.lines
-    .map((line) => {
-      const promo = line.promotion && line.b2bMinCents !== null ? `${brl(promotionUnitCents(line.promotion, line.promotion.b2bMinCents))} · ${esc(promotionRule(line.promotion))}` : "—";
-      return `<tr><td><b>${esc(line.name)}</b><br><span>${line.productCount} ${line.productCount === 1 ? "produto" : "produtos"}</span></td><td class="n">${range(line.b2bMinCents, line.b2bMaxCents)}</td><td class="n ${line.promotion ? "pr" : ""}">${promo}</td><td class="n">${range(line.consumerMinCents, line.consumerMaxCents)}</td></tr>`;
-    })
-    .join("");
+  const row = (line: OfferPdfLine, index: number) => {
+    const promo = line.promotion && line.b2bMinCents !== null ? `${brl(promotionUnitCents(line.promotion, line.promotion.b2bMinCents))} · ${esc(promotionRule(line.promotion))}` : "—";
+    const list = line.versions?.length ? line.versions : null;
+    const zebra = index % 2 ? " z" : "";
+    const main = `<tr class="${list ? "m" : ""}${zebra}"><td><b>${esc(line.name)}</b><br><span>${line.productCount} ${line.productCount === 1 ? "produto" : "produtos"}</span></td><td class="n">${range(line.b2bMinCents, line.b2bMaxCents)}</td><td class="n ${line.promotion ? "pr" : ""}">${promo}</td><td class="n">${range(line.consumerMinCents, line.consumerMaxCents)}</td></tr>`;
+
+    return list ? `${main}<tr class="v${zebra}"><td colspan="4">${versionsHtml(list)}</td></tr>` : main;
+  };
+  const tablePages = () => {
+    let index = 0;
+
+    return paginateTable(data.lines)
+      .map(
+        (lines, number) => `
+<section class="pg">
+  <div class="kick">Tabela de preços</div>
+  <h2>Todas as linhas da sua oferta${number ? " (continuação)" : ""}</h2>
+  <table class="lv"><thead><tr><th>Linha</th><th>Preço lojista</th><th>Com a promoção<br><small>preço médio por unidade</small></th><th>Sugerido ao consumidor</th></tr></thead><tbody>
+  ${lines.map((line) => row(line, index++)).join("")}
+  </tbody></table>
+  <p class="nota">Preços por unidade. Nas faixas, o menor e o maior preço da linha.</p>
+  ${footer()}
+</section>`
+      )
+      .join("\n");
+  };
 
   const displayPage = () =>
     displays.length
@@ -171,6 +244,9 @@ export function buildOfferPdfHtml(data: OfferPdfData, options: { autoPrint?: boo
 .promo .in{padding:${promos.length > 3 ? "2.5mm 4mm" : "4mm 5mm"}!important}.promo h3{font-size:${promos.length > 3 ? 13 : 17}pt!important}
 .pp div{min-height:${promos.length > 3 ? 14 : 19}mm!important}.pp b{font-size:11pt!important}.pp .pr b{font-size:12pt!important}
 .ex{font-size:7.6pt!important;margin-top:1.5mm!important}.pp{margin-top:2mm!important}.mos img{aspect-ratio:16/9;object-fit:contain;background:#fff}td{padding:1.6mm 3mm}
+.vers{font-size:7.8pt;line-height:1.35;margin-top:2mm;color:var(--tx)}
+.lv{table-layout:fixed}.lv th:nth-child(1),.lv th:nth-child(2),.lv th:nth-child(4){width:22%}.lv th:nth-child(3){width:34%}
+.lv tr td{background:#fff}.lv tr.z td{background:#faf8fc}.lv tr.m td{border-bottom:0}.lv tr.v td{padding-top:0;font-size:7.8pt;line-height:1.35;color:var(--tx)}
 @media screen{body{background:#ddd}.pg{margin:6mm auto;box-shadow:0 1mm 4mm #0003}}</style></head><body>
 
 <section class="pg capa">
@@ -184,28 +260,19 @@ export function buildOfferPdfHtml(data: OfferPdfData, options: { autoPrint?: boo
   <div class="mos">${mosaic.map((src) => `<img src="${esc(src)}" alt="">`).join("")}</div>
   <div class="rodape"><span>${esc(data.brand)} · atendimento: ${esc(data.sellerName)}</span><span>${page++}</span></div>
 </section>
-${
-  promos.length
-    ? `
+${promoPages
+  .map(
+    (cards) => `
 <section class="pg">
   <div class="kick">Suas promoções</div>
   <h2>O que preparamos para você</h2>
-  <div class="promos">${promoCards}</div>
+  <div class="promos">${cards}</div>
   <p class="nota">A promoção vale por produto. "Com a promoção" é o preço médio por unidade, já contando as grátis.</p>
   ${footer()}
 </section>`
-    : ""
-}${displayPage()}
-
-<section class="pg">
-  <div class="kick">Tabela de preços</div>
-  <h2>Todas as linhas da sua oferta</h2>
-  <table><thead><tr><th>Linha</th><th>Preço lojista</th><th>Com a promoção<br><small>preço médio por unidade</small></th><th>Sugerido ao consumidor</th></tr></thead><tbody>
-  ${rows}
-  </tbody></table>
-  <p class="nota">Preços por unidade. Nas faixas, o menor e o maior preço da linha.</p>
-  ${footer()}
-</section>
+  )
+  .join("")}${displayPage()}
+${tablePages()}
 
 <section class="pg">
   <div class="kick">Condições do pedido</div>
