@@ -111,7 +111,7 @@ export const productEditorialContent:
 
   "adulto-floral-em-gotas-sensacao-de-ansiedade": {
     about:
-      "Descrição Composto Floral que visa o auxilio e a transformação das sensações e reflexos emocionais que geram a ansiedade. Para aqueles que se sentem tensos, que não se permitem os prazeres da vida, que não conseguem se desvincular dos afazeres, que se sentem ansiosos, aflitos, temerosos sem saber o porque. As flores deste buquê buscam fortalecer na alma as energias de tolerância, serenidade, paciência, e tranqüilidade e reequilibrando o bem estar.Quando falamos em “Sensação de Ansiedade”, estamos falando de um estado de espírito, de um sentimento e não da doença ansiedade, o buquê “Sensação de Ansiedade” não é um ansiolítico.",
+      "Descrição Composto Floral pensado para os momentos de sensação de ansiedade no dia a dia. Para aqueles que se sentem tensos, que não se permitem os prazeres da vida, que não conseguem se desvincular dos afazeres, que se sentem ansiosos, aflitos, temerosos sem saber o porquê. As flores deste buquê buscam fortalecer na alma as energias de tolerância, serenidade, paciência e tranquilidade, em busca do bem-estar. Quando falamos em “Sensação de Ansiedade”, estamos falando de um estado de espírito, de um sentimento e não da doença ansiedade; o buquê “Sensação de Ansiedade” não é um ansiolítico. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -124,7 +124,7 @@ export const productEditorialContent:
   },
   "adulto-floral-em-gotas-rescue": {
     about:
-      "Descrição Composto floral de emergência serve como um primeiro socorro para momentos difíceis, quando se está na iminência ou passando por uma situação de forte impacto físico, psíquico, ou emocional. Também Utilizado para ajudar em situações imediatas do dia-a-dia, tais como, um doloroso tratamento dentário, antes de uma prova qualificatória, ou uma entrevista de emprego, etc. Pode ajudar também em traumas como a perda de um ente querido, fim de relacionamentos ou perda de emprego. O composto atua trazendo harmonia e tranquilidade interior, ajudando a pessoa a superar os problemas que enfrenta.",
+      "Descrição Composto floral para ter por perto em momentos difíceis ou marcantes, quando se está diante de uma situação de forte impacto emocional. Também lembrado em situações do dia a dia, como uma ida ao dentista, antes de uma prova qualificatória ou de uma entrevista de emprego, e em fases como a perda de um ente querido, o fim de um relacionamento ou a perda do emprego. A proposta do composto é acompanhar esses momentos, buscando as energias de harmonia e tranquilidade interior. Floral não é medicamento, não é socorro de emergência e não substitui atendimento médico ou psicológico.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -137,7 +137,7 @@ export const productEditorialContent:
   },
   "adulto-floral-em-gotas-tristeza-estado-depressivo": {
     about:
-      "Descrição Este composto floral é indicado para aqueles que se sentem tristes, desesperados, com melancolia, que tem sensações de aperto no peito e tensões no plexo solar, e que precisam despertar a alegria interior. Atua ajudando o indivíduo neste momento tão difícil a perceber sua fragilidade interna, e faz despertar o interesse pela vida, a iniciativa, a coragem, o ânimo, a motivação, a fé e a alegria.Quando falamos em momentos de “tristeza e sensação de depressão”, estamos falando de um estado de espírito, de um sentimento e não da doença depressão, o buquê “Momento de Tristeza e Estado Depressivo” não é um anti-depressivo.",
+      "Descrição Este composto floral é pensado para aqueles que se sentem tristes ou melancólicos e que desejam cultivar a alegria interior. Convida a olhar para dentro em um momento delicado, buscando as energias de interesse pela vida, iniciativa, coragem, ânimo, motivação, fé e alegria. Quando falamos em momentos de “tristeza e sensação de depressão”, estamos falando de um estado de espírito, de um sentimento e não da doença depressão; o buquê “Momento de Tristeza e Estado Depressivo” não é um antidepressivo. Floral não é medicamento. Se a tristeza persistir, procure um médico ou psicólogo.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -163,7 +163,7 @@ export const productEditorialContent:
   },
   "adulto-floral-em-gotas-stress": {
     about:
-      "Descrição Este composto atua de forma revitalizadora nas energias emocionais e espirituais trazendo leveza e coragem. O composto dinamiza a conexão com os sentimentos de segurança e proteção natural de cada ser.Quando falamos em momentos de “Tensão e Sensação de Stress”, estamos falando de um estado de espírito, de um sentimento e não da doença stress, o buquê “Momento de Tensão e Sensação de Stress” não é um ansiolítico.",
+      "Descrição Este composto busca revitalizar as energias emocionais e espirituais, com a proposta de leveza e coragem, e a conexão com os sentimentos de segurança e proteção natural de cada ser. Quando falamos em momentos de “Tensão e Sensação de Stress”, estamos falando de um estado de espírito, de um sentimento e não da doença stress; o buquê “Momento de Tensão e Sensação de Stress” não é um ansiolítico. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -176,7 +176,7 @@ export const productEditorialContent:
   },
   "adulto-floral-em-gotas-sono": {
     about:
-      "Descrição Este composto foi cuidadosamente elaborado para sublimar as sensações de preocupação, medo e insegurança que prejudicam a chegada do sono, buscando dinamizar no mais intimo do ser as energias de paz e serenidade emocional. Através do equilíbrio emocional distúrbios como pesadelos, fobias, medo, agitações e sonambulismo serão dissipados. Este composto não é um calmante e nem possui composição que atuem diretamente na bioquímica do usuário.",
+      "Descrição Este composto foi cuidadosamente elaborado pensando nas noites em que preocupação, medo e insegurança dificultam o descanso, buscando dinamizar no mais íntimo do ser as energias de paz e serenidade emocional. Este composto não é um calmante e nem possui composição que atue diretamente na bioquímica do usuário. Floral não é medicamento. Se o sono mudar de forma persistente, procure um médico.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -189,7 +189,7 @@ export const productEditorialContent:
   },
   "adulto-floral-em-gotas-fase-da-menopausa": {
     about:
-      "Descrição Visando o autoconhecimento para uma melhor postura perante uma fase especial da vida, a fase da Menopausa. Esta fórmula é desenvolvida para o auxílio nas fases de transições biológicas da mulher, estimulando a integração e a aceitação dos aspectos femininos da mulher. O buquê “ Fase da Menopausa” foi desenvolvido para que a mulher desenvolva o seu autoconhecimento e tome uma melhor postura nesta especial fase da vida. O floral não tem o intuito de “curar a menopausa” e sim estimular a integração e a aceitação dos aspectos femininos na mulher.",
+      "Descrição Visando o autoconhecimento para uma melhor postura perante uma fase especial da vida, a fase da Menopausa. Esta fórmula acompanha as fases de transições biológicas da mulher, buscando a integração e a aceitação dos aspectos femininos. O buquê “Fase da Menopausa” foi desenvolvido para que a mulher cultive o autoconhecimento e viva esta fase especial com mais consciência. O floral não tem o intuito de “curar a menopausa” e sim estimular a integração e a aceitação dos aspectos femininos na mulher. Floral não é medicamento e não substitui o acompanhamento do seu médico.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -202,7 +202,7 @@ export const productEditorialContent:
   },
   "adulto-floral-em-gotas-vicios-e-dependencias": {
     about:
-      "Descrição Visando a quebra das correntes energéticas que prendem o ser a atitudes de busca continua de estimulo novo, que necessitam de subterfúgios para obter êxtase e sensação de bem estar, pessoas que acabaram entrando, ou estão em vias de entrar no círculo vicioso da obtenção de prazer, ou fuga da realidade, através do consumo de drogas ou bebidas alcoólicas. Favorece o autodomínio, a tranqüilidade e a ponderação, busca o reequilíbrio das energias da verdadeira alegria e à coragem para enfrentar a vida.",
+      "Descrição Pensado para quem está revendo atitudes de busca contínua por estímulos novos e por subterfúgios para obter bem-estar, ou formas de fuga da realidade. Busca as energias de autodomínio, tranquilidade e ponderação, o reequilíbrio das energias da verdadeira alegria e a coragem para viver. Floral não é medicamento e não interrompe o consumo de nenhuma substância. Se há uso de álcool ou outras drogas, procure ajuda profissional.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -215,7 +215,7 @@ export const productEditorialContent:
   },
   "adulto-floral-em-gotas-medo": {
     about:
-      "Descrição Este composto floral é cuidadosamente desenvolvido para auxiliar no autoconhecimento em seu nível mais profundo, resgatando do EU interior as energias de confiança, de coragem, de fé, de equilíbrio.Este composto ajuda a controlar as situações em que o individuo é acometido de pânico, terror, e medo, favorecendo a sublimação dessas energias negativas.Amarila, Pérola Azul, Granatta.",
+      "Descrição Este composto floral é cuidadosamente desenvolvido para o autoconhecimento em seu nível mais profundo, buscando no EU interior as energias de confiança, de coragem, de fé e de equilíbrio. É pensado para os momentos em que o indivíduo se vê tomado por medo e insegurança. Essências: Amarila, Pérola Azul e Granatta. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -254,7 +254,7 @@ export const productEditorialContent:
   },
   "adulto-floral-em-gotas-reequilibrio-dos-chakras": {
     about:
-      "Descrição Visando a autocura de problemas e o Reequilíbrio dos Chakras. Essência composta por buquê floral cuidadosamente selecionado para auxilio da alma na busca interior do equilíbrio dos centros de energia existentes em nosso corpo; “os chakras”.  “ESTE PRODUTO NÃƒO Ã‰ UM MEDICAMENTO E NÃƒO SUBSTITUI OSÂ MEDICAMENTOS ALOPÃTICOS. CONSULTE SEMPRE SEU MÃ‰DICO.”",
+      "Descrição Essência composta por buquê floral cuidadosamente selecionado para acompanhar a alma na busca interior do equilíbrio dos centros de energia existentes em nosso corpo, “os chakras”. Este produto não é um medicamento e não substitui os medicamentos alopáticos. Consulte sempre seu médico.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -306,7 +306,7 @@ export const productEditorialContent:
   },
   "adulto-floral-em-gotas-momento-tpm": {
     about:
-      "Descrição Visando estimular os mecanismos vibracionais, emocionais e energéticos tipicamente femininos. Atende as necessidades das mulheres nessa fase. Os desequilíbrios emocionais podem refletir no físico causando grande desconforto como, oscilação de humor, tendência a depressão, choro fácil, sensação de ser incompreendida, irritabilidade, impaciência, cólicas menstruais, dores no corpo, dores de cabeça, desânimo , etc.O uso deste composto floral busca no mais intimo do ser feminino dinamizar as energias vibracionais visando uma melhor harmonização para que a mulher passe de forma mais suave por essa fase tão peculiar da alma feminina.",
+      "Descrição Visando os mecanismos vibracionais, emocionais e energéticos tipicamente femininos, pensado para as necessidades das mulheres nessa fase, quando podem aparecer oscilação de humor, choro fácil, sensação de ser incompreendida, irritabilidade e impaciência. Este composto floral busca no mais íntimo do ser feminino as energias vibracionais de harmonização, para que a mulher viva com mais suavidade essa fase tão peculiar da alma feminina. Floral não é medicamento e não age sobre cólicas ou dores; em caso de desconforto, procure o seu médico.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia . O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -319,7 +319,7 @@ export const productEditorialContent:
   },
   "adulto-floral-em-gotas-panico": {
     about:
-      "Descrição Este composto floral fortalece na alma as energias de fé e de esperança, alivia as angústias e a sensação de morte iminente; estimulando a coragem, o ânimo e a motivação. Favorece a sublimação das energias negativas do Pânico, transformando-as em vibrações positivas de bem-estar, clareza, coragem e fé.",
+      "Descrição Este composto floral busca fortalecer na alma as energias de fé e de esperança, estimulando a coragem, o ânimo e a motivação, em sintonia com vibrações de bem-estar, clareza, coragem e fé. Floral não é medicamento e não age sobre crises. Se as crises se repetirem, procure um médico ou psicólogo.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -387,7 +387,7 @@ importantNote:
   },
   "adulto-floral-em-gotas-fase-da-adolescencia": {
     about:
-      "Descrição Visando o autoconhecimento para uma melhor postura perante a vida na Adolescência, favorece a autoestima, o descobrimento sexual de forma suave, a harmonização da convivência em grupo. Composto floral que tem a função de atuar como mecanismo de sublimação de distúrbios como desobediência, ilusão com falsa autoimagem, egocentrismo, desleixo, tendências ao desrespeito às regras e ao vício.",
+      "Descrição Visando o autoconhecimento para uma melhor postura perante a vida na adolescência, com foco em autoestima, descobertas vividas de forma suave e harmonia na convivência em grupo. Composto floral que acompanha desafios dessa fase, como desobediência, falsa autoimagem, egocentrismo, desleixo e resistência às regras. Floral não é medicamento e não substitui acompanhamento profissional.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -538,7 +538,7 @@ importantNote:
   },
   "adulto-floral-em-gotas-mudancas-na-vida": {
     about:
-      "Descrição Mudanças na Vida, esta fórmula é especial para situações na vida em que há a necessidade de dinamização das forças espirituais, psíquicas, ou físicas para superações de momentos de transição ou um novo recomeço. Contribui para a harmonia pessoal sempre que existem rompimentos, perdas afetivas, mudanças sociais, mudanças na vida, como após nascimento, após casamentos ou mudanças no trabalho. Para indivíduos que passaram por transições traumáticas, trata-se de uma essência consoladora, pois atenua as dificuldades das despedidas de alguns e das chegadas de outros. O composto é indicado para fases de readaptação a novas situações.",
+      "Descrição Mudanças na Vida: esta fórmula é especial para situações na vida em que se busca dinamizar as forças espirituais, psíquicas ou físicas em momentos de transição ou de um novo recomeço. Pensada para a harmonia pessoal em rompimentos, perdas afetivas, mudanças sociais e mudanças na vida, como após o nascimento de um filho, após o casamento ou em mudanças no trabalho. Para quem passa por despedidas de alguns e chegadas de outros, e em fases de readaptação a novas situações. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
@@ -578,7 +578,7 @@ importantNote:
   },
   "pet-floral-em-gotas-stress": {
     about:
-      "Descrição O stress em animais pode causar queda do sistema imunológico e levar a patologias, em geral é causado por dificuldades de adaptação a situações novas. Pode gerar agressividade, apatia e tristeza. O composto busca fortalecer as energias emocionais e espirituais, equilibrando o estado mental e com isso fortalecendo a disposição física e sensação de bem estar. Dinamiza a conexão com os sentimentos de segurança e proteção, condições necessárias para obtenção da autocura dos sintomas de stress.",
+      "Descrição Dificuldades de adaptação a situações novas podem mexer com o comportamento do animal, que pode ficar agressivo, apático ou triste. O composto busca as energias emocionais e espirituais de equilíbrio, disposição e bem-estar, e a conexão com os sentimentos de segurança e proteção. Floral não é medicamento. Mudanças de comportamento, apatia ou falta de apetite pedem avaliação do veterinário.",
 
     howToUse:
       "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
@@ -605,7 +605,7 @@ importantNote:
 
   "pet-floral-em-gotas-carencia-e-sindrome-do-abandono": {
     about:
-      "Descrição Síndrome do Abandono é um estado de euforia em que o animal fica quando seu proprietário chega em casa induz em alguns casos a tremores pelo corpo, descontrole de urina e fezes, chegando ao desmaio nos casos graves. Este composto é indicado para animais carentes, que necessitam de atenção. Animais que parecem mostrar rancor, urinando em lugares impróprios, destruindo coisas que pertencem ao dono por sentirem solidão. O composto busca tratar o apego, a possessividade, tratar o excesso de entusiasmo e a impulsividade.",
+      "Descrição “Síndrome do Abandono” é o nome dado à euforia em que alguns animais ficam quando o tutor chega em casa. Este composto é pensado para animais carentes, que necessitam de atenção; animais que parecem mostrar rancor, urinando em lugares impróprios ou destruindo coisas que pertencem ao dono por sentirem solidão. O composto busca energias de desapego, calma e equilíbrio no entusiasmo e na impulsividade. Floral não é medicamento; em casos de tremores, desmaio ou perda de controle, procure o veterinário.",
 
     howToUse:
       "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte : 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
@@ -714,7 +714,7 @@ importantNote:
   },
   "pet-floral-em-gotas-medo": {
     about:
-      "Descrição Este composto eleva o padrão vibratório, induzindo a coragem, autoconfiança, e sensação de capacidade. Para animais assustadiços, com medo de barulhos altos, tais como rojões e trovões. Com pânico de contato social, que tem medo de conviver em grupo.",
+      "Descrição Este composto busca elevar o padrão vibratório, com as energias de coragem, autoconfiança e sensação de capacidade. Para animais assustadiços, com medo de barulhos altos, tais como rojões e trovões, ou receosos do convívio em grupo. Floral não é medicamento; em casos intensos, procure o veterinário.",
 
     howToUse:
       "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
@@ -1148,7 +1148,7 @@ importantNote:
   },
   "kids-floral-em-gotas-ansiedade": {
     about:
-      "Descrição Este composto busca atenuar as sensações e reflexos emocionais que geram ansiedade, quando falamos de sensação de ansiedade estamos falando de um estado de espirito, de um sentimento e não da doença ansiedade, o buquê Sensação de Ansiedade Kids não é um ansiolítico. As flores destes buquês foram selecionadas para fortalecer na alma as energias de tolerância, serenidade, paciência, e tranquilidade e bem estar. NÃO CONTEM ÁLCOOL. FK Sensação de Ansiedade 31 ml",
+      "Descrição Este composto acompanha as sensações e reflexos emocionais ligados à ansiedade. Quando falamos de sensação de ansiedade, estamos falando de um estado de espírito, de um sentimento e não da doença ansiedade; o buquê Sensação de Ansiedade Kids não é um ansiolítico. As flores destes buquês foram selecionadas para fortalecer na alma as energias de tolerância, serenidade, paciência, tranquilidade e bem-estar. NÃO CONTÉM ÁLCOOL. FK Sensação de Ansiedade 31 ml. Floral não é medicamento; fale com o pediatra sempre que algo preocupar.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Kids – 3 aos 9 anos da criança.",
@@ -1338,7 +1338,7 @@ importantNote:
   },
   "dose-unica-floral-dose-unica-ansiedade": {
     about:
-      "Descrição O DOSE ÚNICA foi criado para potencializar sua terapia floral, em momentos que passamos por situações extremas e necessitamos de um auxílio rápido. Em 7 ml é um floral que chamamos de “DOSE de ATAQUE”, mais potente quando comparado ao Bio Florais Linha Adulta uso contínuo. O Dose Única ANSIEDADE potencializa o tratamento com o auxilio e a transformação das sensações e reflexos emocionais que geram a ansiedade. Para aqueles que se sentem tensos, que não se permitem os prazeres da vida, que não conseguem se desvincular dos afazeres, que se sentem ansiosos, aflitos, temerosos sem saber o porque.",
+      "Descrição O DOSE ÚNICA foi criado para acompanhar sua terapia floral em momentos em que passamos por situações intensas. Em 7 ml, é um floral prático para levar na bolsa. O Dose Única ANSIEDADE é pensado para as sensações e reflexos emocionais ligados à ansiedade, para aqueles que se sentem tensos, que não se permitem os prazeres da vida, que não conseguem se desvincular dos afazeres, que se sentem ansiosos, aflitos, temerosos sem saber o porquê. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
       "Conservado no mais puro brandy, o floral DOSE ÚNICA potencializa seu tratamento. A indicação recomendada é de um frasco ao dia, de um a sete dias. Seu uso pode ser no início do tratamento contínuo ou naqueles momentos em que queremos potencializar o tratamento. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose única – ANSIEDADE – 7 ml",
@@ -1351,7 +1351,7 @@ importantNote:
   },
   "dose-unica-floral-dose-unica-stress": {
     about:
-      "Descrição O DOSE ÚNICA foi criado para potencializar sua terapia floral, em momentos que passamos por situações extremas e necessitamos de um auxílio rápido. Em 7 ml é um floral que chamamos de “DOSE de ATAQUE”, mais potente quando comparado ao Bio Florais Linha Adulta uso contínuo. O Dose Única STRESS potencializa o tratamento de forma revitalizadora nas energias emocionais e espirituais trazendo leveza e coragem. O composto dinamiza a conexão com os sentimentos de segurança e proteção natural de cada ser.",
+      "Descrição O DOSE ÚNICA foi criado para acompanhar sua terapia floral em momentos em que passamos por situações intensas. Em 7 ml, é um floral prático para levar na bolsa. O Dose Única STRESS busca revitalizar as energias emocionais e espirituais, com a proposta de leveza e coragem, e a conexão com os sentimentos de segurança e proteção natural de cada ser. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
       "Conservado no mais puro brandy, o floral DOSE ÚNICA potencializa seu tratamento. A indicação recomendada é de um frasco ao dia, de um a sete dias. Seu uso pode ser no início do tratamento contínuo ou naqueles momentos em que queremos potencializar o tratamento. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO. Dose única – STRESS- 7 ml",
@@ -1364,7 +1364,7 @@ importantNote:
   },
   "dose-unica-floral-dose-unica-sono": {
     about:
-      "Descrição O DOSE ÚNICA foi criado para potencializar sua terapia floral, em momentos que passamos por situações extremas e necessitamos de um auxílio rápido. Em 7 ml é um floral que chamamos de “DOSE de ATAQUE”, mais potente quando comparado ao Bio Florais Linha Adulta uso contínuo. O Dose Única SONO potencializa a sublimação sobre as sensações de preocupação, medo e insegurança que prejudicam a chegada do sono, buscando dinamizar no mais intimo do ser as energias de paz e serenidade emocional. Através do equilíbrio emocional distúrbios como pesadelos, fobias, medo, agitações e sonambulismo serão dissipados. Este composto não é um calmante.",
+      "Descrição O DOSE ÚNICA foi criado para acompanhar sua terapia floral em momentos em que passamos por situações intensas. Em 7 ml, é um floral prático para levar na bolsa. O Dose Única SONO é pensado para as noites em que preocupação, medo e insegurança dificultam o descanso, buscando dinamizar no mais íntimo do ser as energias de paz e serenidade emocional. Este composto não é um calmante. Floral não é medicamento. Se o sono mudar de forma persistente, procure um médico.",
 
     howToUse:
       "Conservado no mais puro brandy, o floral DOSE ÚNICA potencializa seu tratamento. A indicação recomendada é de um frasco ao dia, de um a sete dias. Seu uso pode ser no início do tratamento contínuo ou naqueles momentos em que queremos potencializar o tratamento. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose única – SONO- 7 ml",
@@ -1390,7 +1390,7 @@ importantNote:
   },
   "dose-unica-floral-dose-unica-depressao": {
     about:
-      "Descrição O DOSE ÚNICA foi criado para potencializar sua terapia floral, em momentos que passamos por situações extremas e necessitamos de um auxílio rápido. Em 7 ml é um floral que chamamos de “DOSE de ATAQUE”, mais potente quando comparado ao Bio Florais Linha Adulta uso contínuo. O Dose Única DEPRESSÃO potencializa o tratamento para aqueles que se sentem tristes, desesperados, com melancolia, que tem sensações de aperto no peito e tensões no plexo solar, e que precisam despertar a alegria interior. Atua ajudando o indivíduo neste momento tão difícil a perceber sua fragilidade interna, e faz despertar o interesse pela vida, a iniciativa, a coragem, o ânimo, a motivação, a fé e a alegria. O Dose Única DEPRESSÃO não é um anti-depressivo.",
+      "Descrição O DOSE ÚNICA foi criado para acompanhar sua terapia floral em momentos em que passamos por situações intensas. Em 7 ml, é um floral prático para levar na bolsa. O Dose Única DEPRESSÃO é pensado para aqueles que se sentem tristes ou melancólicos e que desejam cultivar a alegria interior, buscando as energias de interesse pela vida, iniciativa, coragem, ânimo, motivação, fé e alegria. O Dose Única DEPRESSÃO não é um antidepressivo. Floral não é medicamento. Se a tristeza persistir, procure um médico ou psicólogo.",
 
     howToUse:
       "Conservado no mais puro brandy, o floral DOSE ÚNICA potencializa seu tratamento. A indicação recomendada é de um frasco ao dia, de um a sete dias. Seu uso pode ser no início do tratamento contínuo ou naqueles momentos em que queremos potencializar o tratamento. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose Única – DEPRESSÃO- 7 ml",
@@ -1403,7 +1403,7 @@ importantNote:
   },
   "dose-unica-floral-dose-unica-perda-de-peso": {
     about:
-      "Descrição O DOSE ÚNICA foi criado para potencializar sua terapia floral, em momentos que passamos por situações extremas e necessitamos de um auxílio rápido. Em 7 ml é um floral que chamamos de “DOSE de ATAQUE”, mais potente quando comparado ao Bio Florais Linha Adulta uso contínuo. O Dose Única REDUÇÃO DE PESO, potencializa o tratamento para pessoas na fase em que buscam equilíbrio do descontrole alimentar. Este composto favorece o equilíbrio em seu nível mais profundo, catalisando as energias sutis da alma, conferindo autocontrole e autodeterminação em relação ao consumo de alimentos. Auxiliando o indivíduo a passar por esse momento por vezes tão difícil.",
+      "Descrição O DOSE ÚNICA foi criado para acompanhar sua terapia floral em momentos em que passamos por situações intensas. Em 7 ml, é um floral prático para levar na bolsa. O Dose Única REDUÇÃO DE PESO é pensado para a fase em que a pessoa busca equilíbrio na relação com a alimentação, buscando as energias sutis da alma ligadas a autocontrole e autodeterminação. Floral não é medicamento, não emagrece e não controla o apetite; para o peso e a alimentação, procure um médico ou nutricionista.",
 
     howToUse:
       "Conservado no mais puro brandy, o floral DOSE ÚNICA potencializa seu tratamento. A indicação recomendada é de um frasco ao dia, de um a sete dias. Seu uso pode ser no início do tratamento contínuo ou naqueles momentos em que queremos potencializar o tratamento. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose Única – REDUÇÃO DE PESO- 7 ml",
@@ -2617,7 +2617,7 @@ importantNote:
 
   "cosmeticos-pet-condicionador-rescue-sos": {
     about:
-      "O Composto Floral Bio Florais Resgate S.O.S, contido no Condicionador Resgate S.O.S, é um buquê de emergência e deve ser usado quando o animal está ou passará por situações de conflito, tais como: viagens, mudanças de ambiente, de rotina, banho, introdução de um novo animal ou criança na casa, morte do dono, morte do companheiro, viagem do dono, mudança de tratadores, obras ou reformas. O composto induz à segurança, à sensação de paz e bem-estar, ajudando o animal a superar os problemas e as tensões eminentes. Notas de kiwi e lichia trazem uma explosão de aromas ao condicionador.",
+      "O Composto Floral Bio Florais Resgate S.O.S, contido no Condicionador Resgate S.O.S, é um buquê pensado para quando o animal está ou passará por situações novas, tais como: viagens, mudanças de ambiente, de rotina, banho, introdução de um novo animal ou criança na casa, viagem do dono, mudança de tratadores, obras ou reformas, e despedidas em casa. O composto propõe as energias de segurança, paz e bem-estar, acompanhando o animal nesses momentos. Notas de kiwi e lichia trazem uma explosão de aromas ao condicionador. Floral não é medicamento.",
 
     howToUse:
       "Após usar o Shampoo da Linha Pet Bio Florais, ainda com o pelo molhado, aplicar o Condicionador da Linha Pet Bio Florais em toda a extensão do corpo do animal, deixar agir por 1 minuto e enxaguar abundantemente.",
@@ -2627,7 +2627,7 @@ importantNote:
   },
   "cosmeticos-pet-shampoo-tristeza-e-depressao": {
     about:
-      "O Composto Floral Bio Florais Tristeza e Depressão, contido neste Shampoo, é indicado para aqueles animais que se encontram apáticos, desanimados, chegando inclusive a não se alimentar. Para animais que por tristeza preferem ficar parados a maior parte do dia, às vezes escondidos, que não se mostram receptivos, para animais que de repente mudaram de hábitos e passaram a ser mais reservados, mais distantes. O composto dinamiza a conexão com os sentimentos de iniciativa, de alegria, de coragem, de ânimo e motivação. Favorece a sublimação das energias negativas, transformando-as em vibrações positivas de coragem e bem-estar. Acrescido das sofisticadas notas de Verbenna officinalis, capim-limão e tangerina do mato e de óleos essenciais de capim-limão, erva-cidreira e petit grain.",
+      "O Composto Floral Bio Florais Tristeza e Depressão, contido neste Shampoo, é pensado para animais mais quietos e desanimados, que preferem ficar parados a maior parte do dia, às vezes escondidos, que não se mostram receptivos, ou que de repente mudaram de hábitos e passaram a ser mais reservados e distantes. O composto propõe a conexão com os sentimentos de iniciativa, de alegria, de coragem, de ânimo e motivação, em vibrações de bem-estar. Acrescido das sofisticadas notas de Verbenna officinalis, capim-limão e tangerina do mato e de óleos essenciais de capim-limão, erva-cidreira e petit grain. Floral não é medicamento. Se o pet estiver apático ou sem comer, procure o veterinário.",
 
     howToUse:
       "Aplique o Shampoo da Linha Pet Bio Florais no sentido da cabeça ao rabo, evitando os olhos, e massageie com movimentos circulares até formar uma espuma cremosa. Enxágue e repita o procedimento se necessário. Aplique em seguida o Condicionador para Pelos da Linha Pet Bio Florais.",
@@ -2637,7 +2637,7 @@ importantNote:
   },
   "cosmeticos-pet-condicionador-tristeza-e-depressao": {
     about:
-      "O Composto Floral Bio Florais Tristeza e Depressão, contido neste condicionador, é indicado para aqueles animais que se encontram apáticos, desanimados, chegando inclusive a não se alimentar. Para animais que por tristeza preferem ficar parados a maior parte do dia, às vezes escondidos, que não se mostram receptivos, para animais que de repente mudaram de hábitos e passaram a ser mais reservados, mais distantes. O composto dinamiza a conexão com os sentimentos de iniciativa, de alegria, de coragem, de ânimo e motivação. Favorece a sublimação das energias negativas, transformando-as em vibrações positivas de coragem e bem-estar. Acrescido das notas de Verbenna officinalis, capim-limão e tangerina do mato e dos óleos essenciais de capim-limão, erva-cidreira e petit grain.",
+      "O Composto Floral Bio Florais Tristeza e Depressão, contido neste condicionador, é pensado para animais mais quietos e desanimados, que preferem ficar parados a maior parte do dia, às vezes escondidos, que não se mostram receptivos, ou que de repente mudaram de hábitos e passaram a ser mais reservados e distantes. O composto propõe a conexão com os sentimentos de iniciativa, de alegria, de coragem, de ânimo e motivação, em vibrações de bem-estar. Acrescido das notas de Verbenna officinalis, capim-limão e tangerina do mato e dos óleos essenciais de capim-limão, erva-cidreira e petit grain. Floral não é medicamento. Se o pet estiver apático ou sem comer, procure o veterinário.",
 
     howToUse:
       "Após usar o Shampoo da Linha Pet Bio Florais, ainda com o pelo molhado, aplicar o Condicionador da Linha Pet Bio Florais em toda a extensão do corpo do animal, deixar agir por 1 minuto e enxaguar abundantemente.",

@@ -133,11 +133,11 @@ test("IMG-01/IMG-02: alt descritivo sem promessa de saúde; só o herói tem pri
   assert.match(read("src/components/product/ProductGallery.tsx"), /alt=\{`\$\{productName\} – foto/);
 });
 
-test("CONT-01: Rescue sem o texto estrangeiro e com 'tranquilidade'", () => {
+test("CONT-01: Rescue sem o texto estrangeiro e sem promessa de socorro", () => {
   const content = read("src/lib/content/product-content.ts");
   assert.ok(!/Retten Sauvetage/.test(content));
-  const rescue = content.split("\n").find((line) => line.includes("Composto floral de emergência"));
-  assert.ok(rescue && /tranquilidade interior/.test(rescue) && !/tranqüilidade interior/.test(rescue));
+  const block = content.slice(content.indexOf('"adulto-floral-em-gotas-rescue": {'), content.indexOf('"adulto-floral-em-gotas-tristeza-estado-depressivo": {'));
+  assert.ok(block.includes("não é socorro de emergência") && !/primeiro socorro|tranqüilidade/.test(block));
 });
 
 test("NÃO QUEBRAR: sem no-referrer, sem tag de terceiros nova, banner e Image Tag intactos", () => {
