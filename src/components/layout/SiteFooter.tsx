@@ -42,6 +42,10 @@ export default function SiteFooter() {
             <Link href="/#linhas" className="hover:text-[#63326d]">
               Todas as linhas
             </Link>
+
+            <Link href="/combos" className="hover:text-[#63326d]">
+              Combos
+            </Link>
           </div>
         </div>
 
