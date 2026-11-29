@@ -26,13 +26,17 @@ test("regra única: a troca individual continua igual (boleto liberado pode; nã
   assert.match(rules.stageChangeError(order("paid", "shipped"), "separating"), /não pode voltar/);
 });
 
-test("lote: nunca pedido não pago (nem boleto a receber), nem cancelado, enviado ou já na etapa", () => {
+test("lote: pago ou boleto a prazo liberado (Luis, 28/11); nunca outro não pago, cancelado, enviado ou já na etapa", () => {
   const skip = (o, target = "separating") => rules.batchSkipReason(o, target);
   assert.equal(skip(order("paid", "paid_to_prepare")), null);
   assert.equal(skip(order("approved", "ready_to_ship")), null);
   assert.equal(skip(order("pending", "awaiting_payment")), "não pago");
   assert.equal(skip(order("quote", null)), "não pago");
-  assert.match(skip(boleto), /boleto a prazo ainda não pago/);
+  assert.equal(skip(boleto), null, "boleto liberado e não pago entra");
+  assert.equal(skip({ ...boleto, fulfillmentStatus: "awaiting_payment" }), "não pago", "boleto ainda não liberado");
+  assert.equal(skip({ ...boleto, b2bOfferId: null }), "não pago", "boleto fora do B2B");
+  assert.equal(skip({ ...boleto, paymentMethod: "pix" }), "não pago");
+  assert.equal(skip({ ...boleto, fulfillmentStatus: "cancelled" }), "cancelado");
   assert.equal(skip(order("paid", "cancelled")), "cancelado");
   assert.equal(skip(order("cancelled", "paid_to_prepare")), "cancelado");
   assert.equal(skip(order("paid", "shipped")), "já enviado ou concluído");
@@ -70,9 +74,11 @@ test("conferência com SQL real: quem muda, quem fica e quantos e-mails (já avi
   const all = [PAGO, PAGO_AVISADO, PENDENTE, BOLETO, CANCELADO, ENVIADO, NA_ETAPA, SEM_EMAIL, SUMIDO];
 
   const plan = await loadBatchStagePlan(run, all, "separating", true);
-  assert.deepEqual(plan.move, [PAGO, PAGO_AVISADO, SEM_EMAIL]);
-  assert.equal(plan.emails, 1, "só o PAGO ainda não recebeu o aviso de separação");
-  assert.deepEqual(plan.skipped.map((item) => item.id), [PENDENTE, BOLETO, CANCELADO, ENVIADO, NA_ETAPA, SUMIDO]);
+  assert.deepEqual(plan.move, [PAGO, PAGO_AVISADO, BOLETO, SEM_EMAIL]);
+  assert.equal(plan.boletos, 1);
+  assert.deepEqual(plan.notices, ["pedido em separação"]);
+  assert.equal(plan.emails, 2, "o PAGO e o boleto ainda não receberam o aviso de separação");
+  assert.deepEqual(plan.skipped.map((item) => item.id), [PENDENTE, CANCELADO, ENVIADO, NA_ETAPA, SUMIDO]);
   assert.equal(plan.skipped.at(-1).reason, "não encontrado");
 
   assert.equal((await loadBatchStagePlan(run, all, "separating", false)).emails, 0);
@@ -86,13 +92,21 @@ test("conferência com SQL real: quem muda, quem fica e quantos e-mails (já avi
 test("confirmação: quantos pedidos, e-mail, Omie e o que fica de fora", () => {
   const stage = { key: "separating", label: "Em separação" };
   const skipped = [{ id: PENDENTE, reason: "não pago" }, { id: SUMIDO, reason: "não pago" }, { id: NA_ETAPA, reason: "já nesta etapa" }];
-  const text = filters.batchConfirmText(stage, { move: [PAGO, SEM_EMAIL], emails: 1, mailConfigured: true, skipped });
+  const text = filters.batchConfirmText(stage, { move: [PAGO, SEM_EMAIL], emails: 1, mailConfigured: true, boletos: 0, notices: ["pedido em separação"], skipped });
   assert.ok(text.startsWith("Mover 2 pedidos para Em separação?"));
   assert.ok(text.includes('E-mail ao cliente: SIM, 1 cliente vai receber o aviso "pedido em separação".'));
   assert.ok(text.includes("Omie: nada é enviado por esta troca."));
   assert.ok(text.includes("Ficam como estão (3): 2: não pago; 1: já nesta etapa."));
-  assert.ok(filters.batchConfirmText(stage, { move: [PAGO], emails: 0, mailConfigured: true, skipped: [] }).includes("E-mail ao cliente: nenhum."));
-  assert.ok(filters.batchConfirmText(stage, { move: [PAGO], emails: 0, mailConfigured: false, skipped: [] }).includes("não está configurado"));
+  assert.ok(filters.batchConfirmText(stage, { move: [PAGO], emails: 0, mailConfigured: true, boletos: 0, notices: ["pedido em separação"], skipped: [] }).includes("E-mail ao cliente: nenhum."));
+  assert.ok(filters.batchConfirmText(stage, { move: [PAGO], emails: 0, mailConfigured: false, boletos: 0, notices: [], skipped: [] }).includes("não está configurado"));
+});
+
+test("confirmação com boleto: avisa que segue para a Omie; avisos diferentes aparecem juntos", () => {
+  const plan = { move: [PAGO, BOLETO], emails: 2, notices: ["pagamento confirmado", "pedido recebido"], boletos: 1, mailConfigured: true, skipped: [] };
+  const text = filters.batchConfirmText({ key: "paid_to_prepare", label: "A preparar" }, plan);
+  assert.ok(text.includes('2 e-mails vão sair, com o aviso "pagamento confirmado" e "pedido recebido".'), text);
+  assert.ok(text.includes("Inclui 1 boleto a prazo ainda não pago: segue para a Omie normalmente, é faturado e pago no vencimento."));
+  assert.ok(text.includes("Omie: nada é enviado por esta troca."));
 });
 
 test("a rota de conferência exige a sessão do admin e não grava; a troca de etapa não chama a Omie", () => {
