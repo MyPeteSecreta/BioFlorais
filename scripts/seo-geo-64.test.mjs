@@ -1,6 +1,7 @@
 // Item 64: llms.txt só com fatos do site, dados da empresa nos dados estruturados e canonical nas páginas institucionais.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
 import { buildLlmsTxt, HEALTH_NOTICE } from "../src/lib/seo/llms.ts";
@@ -57,10 +58,15 @@ test("guias: resposta no começo, rótulo sem reescrever, aviso, links que exist
   assert.ok(buildLlmsTxt(SITE, GUIDES).includes(`${SITE}/guia/floral-sono`));
 });
 
-test("guias: a foto é o frasco inteiro (arquivo próprio, em pé) e a página não corta", () => {
+test("guias: foto do produto inteira (medidas reais, sem corte); no Sono, a ambientada", async () => {
+  const { default: sharp } = await import("sharp");
   for (const guide of GUIDES) {
-    assert.ok(guide.image.src.startsWith("/assets/guias/") && existsSync(new URL(`../public${guide.image.src}`, import.meta.url)));
-    assert.ok(guide.image.height > guide.image.width * 2);
+    const file = new URL(`../public${guide.image.src}`, import.meta.url);
+    assert.ok(existsSync(file), guide.image.src);
+    const meta = await sharp(fileURLToPath(file)).metadata();
+    assert.deepEqual([meta.width, meta.height], [guide.image.width, guide.image.height]);
   }
-  assert.ok(read("src/app/guia/[slug]/page.tsx").includes("object-contain"));
+  assert.equal(GUIDES[0].image.src, "/products/floral-adulto/sono/sono.png");
+  const page = read("src/app/guia/[slug]/page.tsx");
+  assert.ok(page.includes("h-auto w-full") && !page.includes("object-cover"));
 });

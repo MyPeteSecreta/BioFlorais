@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -63,9 +64,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           {guide.answer}
         </p>
 
-        <div className="mt-8 grid items-start gap-6 sm:grid-cols-[220px_1fr]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={guide.image.src} alt={guide.image.alt} width={guide.image.width} height={guide.image.height} className="mx-auto h-[380px] w-auto max-w-full object-contain sm:h-[420px]" />
+        <div className="mt-8 grid items-start gap-6 sm:grid-cols-[320px_1fr]">
+          <Image
+            src={guide.image.src}
+            alt={guide.image.alt}
+            width={guide.image.width}
+            height={guide.image.height}
+            sizes="(max-width: 640px) 100vw, 320px"
+            priority
+            className="mx-auto h-auto w-full max-w-[360px] rounded-2xl"
+          />
           <div>
             <dl className="divide-y divide-[#eadfd9] rounded-[20px] border border-[#eadfd9] bg-white px-5">
               {guide.facts.map((fact) => (
