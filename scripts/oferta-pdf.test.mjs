@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import { OFFER_SHARE_TEXT, buildOfferPdfHtml, promotionRule, promotionUnitCents } from "../src/lib/b2b/offer-pdf.ts";
+import { OFFER_SUS_NOTICE } from "../src/lib/b2b/offer-pdf.ts";
 import { OFFER_PDF_CSS } from "../src/lib/b2b/offer-pdf-css.ts";
 import { paginateTable } from "../src/lib/b2b/offer-pdf.ts";
 import { offerVersions } from "../src/lib/b2b/offer-versions.ts";
@@ -149,4 +150,11 @@ test("item 56: linha não oferecida fica fora da tabela; várias linhas com iten
   // três promoções com lista comprida: duas por página
   const promos = lines.slice(-3).map((item) => ({ ...item, promotion: { ...popularPet[0].promotion, versions: [{ type: "", names: Array(60).fill("Versão") }] } }));
   assert.equal((buildOfferPdfHtml(data(promos)).match(/O que preparamos para você/g) ?? []).length, 2);
+});
+
+test("item 56: rodapé da Terapia Floral no SUS em todas as páginas com rodapé; sem citar a OMS", () => {
+  assert.equal(OFFER_SUS_NOTICE, "Terapia Floral: prática integrativa e complementar incluída no SUS (Política Nacional de Práticas Integrativas e Complementares, Portaria MS nº 702/2018).");
+  const html = buildOfferPdfHtml(data(popularPet));
+  assert.equal((html.match(/<p class="sus">/g) ?? []).length, (html.match(/<div class="rodape">/g) ?? []).length);
+  assert.ok(!/\bOMS\b|Organização Mundial/i.test(html));
 });

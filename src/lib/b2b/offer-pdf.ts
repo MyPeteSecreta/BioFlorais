@@ -68,6 +68,10 @@ export type OfferPdfData = {
 export const OFFER_SHARE_TEXT =
   "Veja aqui a oferta especial que elaboramos para você. No link a seguir você faz o seu pedido direto e ainda paga com desconto no Pix e no cartão, ou no boleto em até 3x.";
 
+/** Rodapé do PDF (Luis, 29/11). Texto dele, conferido na Portaria GM/MS nº 702, de 21/03/2018, que incluiu a terapia de florais na PNPIC. */
+export const OFFER_SUS_NOTICE =
+  "Terapia Floral: prática integrativa e complementar incluída no SUS (Política Nacional de Práticas Integrativas e Complementares, Portaria MS nº 702/2018).";
+
 const r2 = (value: number) => Math.round(value * 100) / 100;
 export const brl = (cents: number) =>
   `R$ ${r2(cents / 100)
@@ -169,7 +173,8 @@ export function buildOfferPdfHtml(data: OfferPdfData, options: { autoPrint?: boo
   const cols = promos.length > 3 ? 3 : promos.length === 3 && longList ? 2 : Math.max(1, promos.length);
   const button = (text = "Fazer meu pedido agora", href = data.offerUrl) => `<a class="btn" href="${esc(href)}">${esc(text)} →</a>`;
   let page = 1;
-  const footer = () => `<div class="rodape"><span>Oferta ${esc(data.brand)} · ${esc(data.clientName)}</span><span>${page++}</span></div>`;
+  const sus = `<p class="sus">${esc(OFFER_SUS_NOTICE)}</p>`;
+  const footer = () => `<div class="rodape"><span>Oferta ${esc(data.brand)} · ${esc(data.clientName)}</span><span>${page++}</span></div>${sus}`;
   const mosaic = data.lines
     .map((line) => image(data, line.image))
     .filter((src): src is string => Boolean(src))
@@ -255,6 +260,7 @@ export function buildOfferPdfHtml(data: OfferPdfData, options: { autoPrint?: boo
 .vers{font-size:7.8pt;line-height:1.35;margin-top:2mm;color:var(--tx)}
 .lv{table-layout:fixed}.lv th:nth-child(1),.lv th:nth-child(2),.lv th:nth-child(4){width:22%}.lv th:nth-child(3){width:34%}
 .lv tr td{background:#fff}.lv tr.z td{background:#faf8fc}.lv tr.m td{border-bottom:0}.lv tr.v td{padding-top:0;font-size:7.8pt;line-height:1.35;color:var(--tx)}
+.sus{position:absolute;left:16mm;right:16mm;bottom:2.6mm;margin:0;text-align:center;font-size:7pt;color:var(--mut)}
 @media screen{body{background:#ddd}.pg{margin:6mm auto;box-shadow:0 1mm 4mm #0003}}</style></head><body>
 
 <section class="pg capa">
@@ -266,7 +272,7 @@ export function buildOfferPdfHtml(data: OfferPdfData, options: { autoPrint?: boo
     ${button()}
   </div>
   <div class="mos">${mosaic.map((src) => `<img src="${esc(src)}" alt="">`).join("")}</div>
-  <div class="rodape"><span>${esc(data.brand)} · atendimento: ${esc(data.sellerName)}</span><span>${page++}</span></div>
+  <div class="rodape"><span>${esc(data.brand)} · atendimento: ${esc(data.sellerName)}</span><span>${page++}</span></div>${sus}
 </section>
 ${promoPages
   .map(
