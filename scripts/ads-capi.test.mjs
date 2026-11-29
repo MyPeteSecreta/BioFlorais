@@ -117,3 +117,19 @@ test("antes do SQL 61b nada é enviado nem quebra; 61a lê antes e depois; o fin
   assert.ok(finalizer.includes("await sendAdsServerPurchase(getAppSqlRunner(), input.orderId, { siteUrl: getSiteUrl(), paidAt });"));
   await pg.close();
 });
+
+test("conferência da chave: modo de validação, nada gravado, resposta sem a chave; só para o admin", async () => {
+  const { checkAdsCapiKey } = await import("../src/lib/ads-capi.ts");
+  for (const [status, result] of [[200, "accepted"], [401, "refused"], [403, "refused"], [400, "error"]]) {
+    const { calls, fetchImpl } = fake(status);
+    const answer = await checkAdsCapiKey({ env: ENV, fetchImpl, now: NOW });
+    assert.deepEqual(answer, { result, status });
+    assert.equal(calls[0].body.validate_only, true);
+    assert.ok(!JSON.stringify(answer).includes("chave-de-teste"));
+  }
+  assert.deepEqual(await checkAdsCapiKey({ env: {} }), { result: "no_key", status: null });
+  const route = read("src/app/api/admin/ads-capi/teste/route.ts");
+  assert.ok(route.indexOf("isAdminRequest(request)") < route.indexOf("checkAdsCapiKey("));
+  assert.ok(!route.includes("OPENAI_CONVERSIONS_API_KEY]") && !route.includes("process.env"));
+  assert.ok(read("src/lib/ads-capi.ts").includes('console.log("[ads-capi] venda enviada"'));
+});

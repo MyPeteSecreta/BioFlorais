@@ -39,6 +39,40 @@ export function buildAdsCapiBody(input: { eventId: string; amountCents: number; 
   };
 }
 
+export type AdsKeyCheck = "accepted" | "no_key" | "refused" | "error";
+
+/** Confere a chave com a OpenAI em modo de validação (validate_only): nada é registrado. Nunca devolve nem registra a chave. */
+export async function checkAdsCapiKey(
+  options: { env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: Date; siteUrl?: string } = {}
+): Promise<{ result: AdsKeyCheck; status: number | null }> {
+  const key = (options.env ?? process.env).OPENAI_CONVERSIONS_API_KEY?.trim();
+
+  if (!key) return { result: "no_key", status: null };
+
+  const body = buildAdsCapiBody({
+    eventId: "00000000-0000-4000-8000-000000000000",
+    amountCents: 100,
+    oppref: "teste-de-chave",
+    timestampMs: (options.now ?? new Date()).getTime(),
+    siteUrl: options.siteUrl ?? "https://www.bioflorais.com.br",
+  });
+
+  try {
+    const response = await (options.fetchImpl ?? fetch)(`${ADS_CAPI_ENDPOINT}?pid=${encodeURIComponent(ADS_PIXEL_ID)}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ ...body, validate_only: true }),
+      signal: AbortSignal.timeout(8000),
+    });
+
+    if (response.ok) return { result: "accepted", status: response.status };
+
+    return { result: response.status === 401 || response.status === 403 ? "refused" : "error", status: response.status };
+  } catch {
+    return { result: "error", status: null };
+  }
+}
+
 export type AdsCapiResult = "sent" | "no_key" | "too_old" | "not_eligible" | "failed";
 
 export async function sendAdsServerPurchase(
@@ -103,6 +137,8 @@ export async function sendAdsServerPurchase(
 
       return "failed";
     }
+
+    console.log("[ads-capi] venda enviada", { order: orderId.slice(0, 8) });
 
     return "sent";
   } catch {
