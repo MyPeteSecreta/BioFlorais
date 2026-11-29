@@ -7,7 +7,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import { OFFER_SHARE_TEXT, buildOfferPdfHtml, promotionRule, promotionUnitCents } from "../src/lib/b2b/offer-pdf.ts";
+import { OFFER_SUS_NOTICE } from "../src/lib/b2b/offer-pdf.ts";
 import { OFFER_PDF_CSS } from "../src/lib/b2b/offer-pdf-css.ts";
+import { offerVersions } from "../src/lib/b2b/offer-versions.ts";
+import { bioProducts, bioLines } from "../src/lib/catalog/bio-products.ts";
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const OFFER = "https://www.bioflorais.com.br/b2b/oferta/TOKEN-DE-TESTE";
@@ -44,13 +47,15 @@ test("páginas: capa, promoções, display, tabela de todas as linhas, condiçõ
   const html = buildOfferPdfHtml(data(popularPet));
 
   assert.ok(html.includes("Uma oferta especial para<br><span style=\"color:var(--ouro)\">Popular Pet</span>"));
-  assert.ok(html.includes("O que preparamos para você") && html.includes("Kit com display") && html.includes("Todas as linhas da sua oferta") && html.includes("Como comprar") && html.includes("Sua oferta está pronta"));
+  assert.ok(html.includes("O que preparamos para você") && html.includes("Kit com display") && html.includes("Mais linhas da sua oferta") && html.includes("Como comprar") && html.includes("Sua oferta está pronta"));
   assert.equal((html.match(/<section class="pg/g) ?? []).length, 6);
   assert.ok(html.includes("<b>R$ 9,95</b>") && html.includes("<b>R$ 9,68</b>"));
   assert.ok(html.includes("Oferta válida para o Spray para Hálito – Menta") && html.includes("vale nas suas próximas 3 compras"));
   assert.ok(html.includes("cada unidade rende R$ 25,95 de margem"), "35,90 − 9,95");
-  // tabela: linha sem promoção com "—"
-  assert.ok(/<b>Floral Adulto<\/b>[\s\S]*?<td class="n ">—<\/td>/.test(html));
+  // sem tabela de linhas (Luis, 28/11): a linha escolhida sem promoção tem cartão próprio, sem preço de promoção
+  assert.ok(!html.includes("Todas as linhas da sua oferta") && !html.includes("<table"));
+  const [, restCard] = html.split('<div class="promo linha">');
+  assert.ok(restCard.includes("<h3>Floral Adulto</h3>") && restCard.includes("Sugerido ao consumidor") && !restCard.split("</section>")[0].includes("Com a promoção"));
   // condições vindas dos parâmetros
   for (const part of ["7%", "Cartão em até 3x</b> com 3% de desconto", "28/42/56", "Parcela mínima de R$ 500,00", "a partir de R$ 450,00", "Pedido mínimo de R$ 250,00"]) assert.ok(html.includes(part), part);
   // todos os botões são links para a oferta (ou para a linha do kit)
@@ -92,7 +97,58 @@ test("numeração das páginas na ordem; promoção de um produto usa o nome e a
   ];
   const html = buildOfferPdfHtml(data(lines));
   const numbers = [...html.matchAll(/<div class="rodape"><span>[^<]*<\/span><span>(\d+)<\/span><\/div>/g)].map((match) => Number(match[1]));
-  assert.deepEqual(numbers, [1, 2, 3, 4, 5], "capa, promoções, display, tabela, condições");
+  assert.deepEqual(numbers, [1, 2, 3, 4, 5], "capa, promoções, linhas sem promoção, display, condições");
   assert.ok(html.includes("<h3>Spray para Hálito – Menta</h3>") && html.includes("/products/cosmeticos-pet/spray/halito.png"));
   assert.ok(html.includes("<div class=\"obs\">Cosméticos Pet · vale nas suas próximas 3 compras</div>"));
+});
+
+const lineProducts = (slug) => bioProducts.filter((product) => product.lineSlug === slug);
+
+test("item 56: versões saem dos produtos da própria oferta, na ordem do catálogo, por tipo e sem repetir tamanho", () => {
+  const some = lineProducts("adulto").slice(0, 3).reverse();
+  assert.deepEqual(offerVersions(some), [{ type: "", names: ["Sensação de Ansiedade", "Rescue", "Sono"] }]);
+
+  const pet = offerVersions(lineProducts("cosmeticos-pet"));
+  assert.ok(pet.length > 3 && pet.every((group) => group.type && new Set(group.names).size === group.names.length));
+  assert.ok(lineProducts("cosmeticos-pet").length > pet.reduce((sum, group) => sum + group.names.length, 0), "500 ml e 5 L viram um nome");
+  assert.deepEqual(offerVersions([{ slug: "novo-no-banco", name: "Produto Novo", category: null }]), [{ type: "", names: ["Produto Novo"] }]);
+});
+
+test("item 56: lista em letra menor embaixo da promoção e de cada linha; produto único sem lista; frases antigas fora do PDF", () => {
+  const versions = [{ type: "", names: ["Ansiedade", "Rescue", "S.O.S."] }];
+  const html = buildOfferPdfHtml(data([{ ...popularPet[0], versions, promotion: { ...popularPet[0].promotion, versions } }, popularPet[1], popularPet[2]]));
+  assert.ok(html.includes('<div class="vers"><b>Versões:</b> Ansiedade, Rescue, S.O.S.</div>'), "no cartão da promoção");
+  assert.equal((html.match(/<div class="vers">/g) ?? []).length, 1, "promoção sem versões (produto único) não ganha lista");
+  const rest = buildOfferPdfHtml(data([{ ...popularPet[2], versions }]));
+  assert.ok(rest.split('<div class="promo linha">')[1].includes('<div class="vers"><b>Versões:</b> Ansiedade, Rescue, S.O.S.</div>'), "na linha sem promoção");
+  assert.ok(html.includes("<b>R$ 9,95</b>") && html.includes(".vers{font-size:7.8pt"));
+  assert.ok(!read("src/lib/b2b/offer-pdf.ts").includes("offer-line-phrases") && !read("src/app/b2b/oferta/[token]/pdf/route.ts").includes("offer-line-phrases"));
+  assert.ok(read("src/app/b2b/oferta/[token]/pdf/route.ts").includes("versions: offerVersions(covered)"));
+});
+
+test("item 56: várias linhas sem promoção continuam em outra página, sem perder nem repetir; páginas numeradas", () => {
+  const lines = bioLines.map((item) => line({ name: item.name, slug: item.slug, versions: offerVersions(lineProducts(item.slug)) }));
+  const html = buildOfferPdfHtml(data(lines));
+  assert.deepEqual([...html.matchAll(/<div class="promo linha">(?:<img[^>]*>)?<div class="in">\s*<h3>([^<]+)<\/h3>/g)].map((match) => match[1]), lines.map((item) => item.name));
+  assert.ok(html.includes("As linhas da sua oferta") && !html.includes("O que preparamos para você"));
+  const numbers = [...html.matchAll(/<div class="rodape"><span>[^<]*<\/span><span>(\d+)<\/span><\/div>/g)].map((match) => Number(match[1]));
+  assert.deepEqual(numbers, numbers.map((_, index) => index + 1));
+
+  // três promoções com lista comprida: duas por página
+  const promos = lines.slice(-3).map((item) => ({ ...item, promotion: { ...popularPet[0].promotion, versions: [{ type: "", names: Array(60).fill("Versão") }] } }));
+  assert.equal((buildOfferPdfHtml(data(promos)).match(/O que preparamos para você/g) ?? []).length, 2);
+});
+
+test("item 56: sem tabela e sem miniaturas; na loja do link com promoção, vão só as linhas da promoção", () => {
+  const html = buildOfferPdfHtml(data(popularPet));
+  assert.ok(!html.includes("<table") && !html.includes("Todas as linhas da sua oferta") && !html.includes('class="outras"') && !html.includes("Conheça também"));
+  const route = read("src/app/b2b/oferta/[token]/pdf/route.ts");
+  assert.ok(route.includes("context.isStorefront && lines.some((line) => line.promotion)") && route.includes("lines: selected,") && !route.includes("loadOtherB2BLines"));
+});
+
+test("item 56: rodapé da Terapia Floral no SUS em todas as páginas com rodapé; sem citar a OMS", () => {
+  assert.equal(OFFER_SUS_NOTICE, "Terapia Floral: prática integrativa e complementar incluída no SUS (Política Nacional de Práticas Integrativas e Complementares, Portaria MS nº 702/2018).");
+  const html = buildOfferPdfHtml(data(popularPet));
+  assert.equal((html.match(/<p class="sus">/g) ?? []).length, (html.match(/<div class="rodape">/g) ?? []).length);
+  assert.ok(!/\bOMS\b|Organização Mundial/i.test(html));
 });

@@ -44,6 +44,12 @@ interface AddComboInput {
   conditioner: AddProductInput;
 }
 
+interface AddBundleInput {
+  /** Código do combo de preço fechado (lib/commerce/combos.ts). */
+  code: string;
+  products: AddProductInput[];
+}
+
 interface CartState {
   items: CartItem[];
   offers: CartOffer[];
@@ -64,6 +70,7 @@ interface CartContextValue {
   addCombo: (
     combo: AddComboInput
   ) => void;
+  addBundle: (bundle: AddBundleInput) => void;
   setQuantity: (
     productSlug: string,
     qty: number
@@ -394,6 +401,21 @@ export function CartProvider({
       []
     );
 
+  // Combo de preço fechado: põe os produtos na sacola e guarda o combo escolhido (o preço é conferido no servidor).
+  const addBundle = useCallback((bundle: AddBundleInput) => {
+    void trackEvent("sacola");
+    setState((current) => {
+      const items = bundle.products.reduce<CartItem[]>((list, product) => addOne(list, product), current.items);
+      const productSlugs = bundle.products.map((product) => product.productSlug);
+      const id = [bundle.code, ...productSlugs].join(":");
+      const offers = current.offers.some((offer) => offer.id === id)
+        ? current.offers.map((offer) => (offer.id === id ? { ...offer, qty: offer.qty + 1 } : offer))
+        : [...current.offers, { id, code: bundle.code, productSlugs, qty: 1 }];
+
+      return reconcileOffers({ items, offers });
+    });
+  }, []);
+
   const setQuantity =
     useCallback(
       (
@@ -486,6 +508,7 @@ export function CartProvider({
         hydrated,
         addProduct,
         addCombo,
+        addBundle,
         setQuantity,
         removeProduct,
         clearCart,
@@ -496,6 +519,7 @@ export function CartProvider({
         hydrated,
         addProduct,
         addCombo,
+        addBundle,
         setQuantity,
         removeProduct,
         clearCart,

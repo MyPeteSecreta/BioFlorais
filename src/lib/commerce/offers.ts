@@ -1,5 +1,8 @@
-﻿export type BioOfferCode =
-  "BIO_SHAMPOO_CONDICIONADOR_10";
+﻿import { combosActive, findCombo, matchComboVersion, type ComboCode } from "@/lib/commerce/combos";
+
+export type BioOfferCode =
+  | "BIO_SHAMPOO_CONDICIONADOR_10"
+  | ComboCode;
 
 export interface OfferInputLine {
   productSlug: string;
@@ -67,7 +70,9 @@ export const bioOffers = {
 export function calculateSelectedOffers(
   lines: OfferInputLine[],
   selectedOffers:
-    SelectedOfferInput[] = []
+    SelectedOfferInput[] = [],
+  /** Hora do pedido: os combos de preço fechado só valem a partir de 01/12. */
+  nowMs: number = Date.now()
 ): OfferResult {
 
   const grossSubtotalCents =
@@ -93,6 +98,42 @@ export function calculateSelectedOffers(
     );
 
   for (const selected of selectedOffers) {
+
+    const combo = findCombo(selected.code);
+
+    if (combo) {
+      // Combo de preço fechado: os produtos têm de ser exatamente os de uma versão; cada unidade entra num combo só.
+      const version = matchComboVersion(combo, selected.productSlugs ?? []);
+
+      if (!version || !combosActive(nowMs)) continue;
+
+      const comboLines = version.slugs.map((slug) => lines.find((line) => line.productSlug === slug));
+
+      if (comboLines.some((line) => !line)) continue;
+
+      const sets = Math.min(positiveInteger(selected.qty), ...version.slugs.map((slug) => remainingQty.get(slug) ?? 0));
+
+      if (sets <= 0) continue;
+
+      const regularPerSet = comboLines.reduce((sum, line) => sum + line!.unitPriceCents, 0);
+      // Desconto = o que falta para chegar ao preço do combo. Se os preços recebidos (ex.: campanha) já são menores, não há desconto: nada soma.
+      const discountPerSet = Math.max(0, regularPerSet - combo.priceCents);
+
+      if (discountPerSet === 0) continue;
+
+      breakdown.push({
+        code: combo.code,
+        label: `${combo.title} (${version.label})`,
+        qty: sets,
+        productSlugs: [...version.slugs],
+        regularCents: regularPerSet * sets,
+        discountCents: discountPerSet * sets,
+      });
+
+      for (const slug of version.slugs) remainingQty.set(slug, (remainingQty.get(slug) ?? 0) - sets);
+
+      continue;
+    }
 
     if (
       selected.code !==

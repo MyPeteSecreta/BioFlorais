@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/terapia-floral", priority: 0.9 },
     { path: "/sobre", priority: 0.8 },
     { path: "/quiz", priority: 0.8 },
+    { path: "/combos", priority: 0.7 },
     { path: "/frete-e-entrega", priority: 0.5 },
     { path: "/trocas-e-devolucoes", priority: 0.5 },
   ];

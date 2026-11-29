@@ -10,6 +10,7 @@ import { NextResponse } from "next/server";
 import { lineSlugsWithDisplay, displayPhotoUrl, loadDisabledDisplays } from "@/lib/b2b/displays-server";
 import { homeLineImage } from "@/lib/b2b/line-images";
 import { buildOfferPdfHtml, type OfferPdfLine } from "@/lib/b2b/offer-pdf";
+import { offerVersions } from "@/lib/b2b/offer-versions";
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
 import { bioProducts } from "@/lib/catalog/bio-products";
 import { getProductMainImage } from "@/lib/catalog/product-images.server";
@@ -71,6 +72,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ toke
         consumerMinCents: consumer.min,
         consumerMaxCents: consumer.max,
         hasDisplay: withDisplay.has(group.slug),
+        versions: offerVersions(products),
         promotion:
           notice && covered.length > 0
             ? {
@@ -81,7 +83,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ toke
                 validUntil: notice.validUntil,
                 scopeText: notice.productIds.length > 0 ? describeScope(covered) : null,
                 // promoção de UM produto: nome e foto dele no card (como no PDF modelo)
-                ...(notice.productIds.length > 0 && covered.length === 1 ? singleProduct(covered[0].slug, covered[0].name) : {}),
+                ...(notice.productIds.length > 0 && covered.length === 1 ? singleProduct(covered[0].slug, covered[0].name) : { versions: offerVersions(covered) }),
                 b2bMinCents: Math.min(...covered.map((product) => resolveB2BUnitPriceCents(product.b2cPriceCents, product.category))),
                 consumerMinCents: Math.min(...covered.map((product) => product.b2cPriceCents)),
               }
@@ -92,7 +94,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ toke
     // linhas com promoção primeiro (como no PDF modelo)
     .sort((a, b) => Number(Boolean(b.promotion)) - Number(Boolean(a.promotion)));
 
-  const displayLine = lines.find((line) => line.hasDisplay && DISPLAY_BY_LINE[line.slug]);
+  // Item 56: o PDF leva só as linhas escolhidas. Na loja de um link com promoção (que tem todas as linhas), as
+  // escolhidas são as da promoção. Linhas não oferecidas não entram.
+  const onlyPromoted = context.isStorefront && lines.some((line) => line.promotion);
+  const selected = onlyPromoted ? lines.filter((line) => line.promotion) : lines;
+  const displayLine = selected.find((line) => line.hasDisplay && DISPLAY_BY_LINE[line.slug]);
   const html = buildOfferPdfHtml(
     {
       brand: "Bio Florais",
@@ -101,7 +107,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ toke
       clientName: context.clientDisplayName,
       sellerName: context.responsibleName,
       lead: "Florais brasileiros em gotas, sem álcool, desde 1997, com preço de lojista e promoções escolhidas para a sua loja.",
-      lines,
+      lines: selected,
       displayPhoto: displayLine ? displayPhotoUrl(DISPLAY_BY_LINE[displayLine.slug]) : null,
       conditions: {
         pixPercent: B2B_PAYMENT_METHOD_DISCOUNT_PERCENT.pix * 100,
