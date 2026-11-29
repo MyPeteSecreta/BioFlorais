@@ -5,6 +5,7 @@ import InfoPage from "@/components/layout/InfoPage";
 export const metadata: Metadata = {
   title: "Terapia Floral | Bio Florais",
   description: "O que é terapia floral e como os florais Bio Florais, feitos com flores frescas brasileiras e sem álcool, acompanham o seu bem-estar.",
+  alternates: { canonical: "/terapia-floral" },
 };
 
 /* TEXTO INICIAL — o Luis deve revisar (principalmente afirmações sobre benefícios) e substituir pelo conteúdo oficial. */

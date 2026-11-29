@@ -5,6 +5,7 @@ import InfoPage from "@/components/layout/InfoPage";
 export const metadata: Metadata = {
   title: "Trocas e Devoluções | Bio Florais",
   description: "Direito de arrependimento em 7 dias, troca por defeito e como pedir troca ou devolução na Bio Florais.",
+  alternates: { canonical: "/trocas-e-devolucoes" },
 };
 
 /* TEXTO PADRÃO COM BASE NO CDC (Lei 8.078/1990) — o Luis/jurídico deve revisar antes de divulgar. */

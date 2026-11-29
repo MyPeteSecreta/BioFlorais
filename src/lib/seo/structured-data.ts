@@ -18,6 +18,16 @@ export function organizationJsonLd(siteUrl: string) {
     "@type": "Organization",
     name: "Bio Florais",
     url: siteUrl,
+    // Dados já publicados no site (rodapé e atendimento): ajudam buscadores e IAs a reconhecer a empresa.
+    legalName: "Pharma e Natural Distribuidora Ltda.",
+    taxID: "27.707.550/0001-00",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: "+55-21-3955-3713",
+      email: "sac@angelblanc.com",
+      availableLanguage: "pt-BR",
+    },
     // Só os perfis reais publicados no rodapé do site.
     sameAs: ["https://www.instagram.com/bioflorais", "https://www.instagram.com/insta.biofloraispet/"],
   };

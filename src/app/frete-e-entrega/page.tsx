@@ -5,6 +5,7 @@ import InfoPage from "@/components/layout/InfoPage";
 export const metadata: Metadata = {
   title: "Frete e Entrega | Bio Florais",
   description: "Como calculamos o frete, prazos de entrega, frete grátis e acompanhamento do pedido na Bio Florais.",
+  alternates: { canonical: "/frete-e-entrega" },
 };
 
 /* TEXTO PADRÃO — o Luis/operação deve revisar prazos, valores e transportadoras antes de divulgar. */
