@@ -13,7 +13,8 @@ export type Guide = {
   description: string;
   /** Resposta direta, no começo da página. */
   answer: string;
-  image: { src: string; alt: string };
+  /** Frasco inteiro, fundo transparente. */
+  image: { src: string; alt: string; width: number; height: number };
   facts: Array<{ label: string; value: string }>;
   /** Texto do rótulo (cadastro do produto), sem reescrever. */
   howToUse: string;
@@ -33,7 +34,8 @@ export const GUIDES: readonly Guide[] = [
     description: "O que é o Floral Sono Bio Florais, como tomar conforme o rótulo, composição e perguntas frequentes. Sem álcool. Não é medicamento.",
     answer:
       "O Floral Sono Bio Florais é um composto de essências florais brasileiras em gotas, sem álcool, em frasco de 31 ml, de uso adulto, para acompanhar a rotina da noite. Pelo rótulo, tomam-se 4 gotas, três vezes ao dia, sob a língua ou diluídas em água. Não é medicamento nem calmante.",
-    image: { src: "/feeds/adulto/sono.jpg", alt: "Frasco do Floral Sono Bio Florais, linha Adulto" },
+    // Frasco inteiro, recortado da foto do produto, sem fundo (Luis, 29/11).
+    image: { src: "/assets/guias/floral-sono.webp", alt: "Frasco do Floral Sono Bio Florais, linha Adulto", width: 339, height: 1036 },
     facts: [
       { label: "Produto", value: "Floral em gotas Sono, linha Adulto" },
       { label: "Apresentação", value: "Frasco de 31 ml com conta-gotas" },

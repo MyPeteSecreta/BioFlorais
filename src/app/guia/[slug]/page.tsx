@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${guide.title} | Bio Florais`,
     description: guide.description,
     alternates: { canonical: `/guia/${guide.slug}` },
-    openGraph: { title: guide.title, description: guide.description, type: "article", images: [{ url: guide.image.src, alt: guide.image.alt }] },
+    openGraph: { title: guide.title, description: guide.description, type: "article", images: [{ url: "/og/og-adulto.jpg", alt: guide.image.alt }] },
   };
 }
 
@@ -65,7 +65,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
         <div className="mt-8 grid items-start gap-6 sm:grid-cols-[220px_1fr]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={guide.image.src} alt={guide.image.alt} width={1000} height={1000} className="mx-auto w-full max-w-[220px] rounded-2xl bg-white" />
+          <img src={guide.image.src} alt={guide.image.alt} width={guide.image.width} height={guide.image.height} className="mx-auto h-[380px] w-auto max-w-full object-contain sm:h-[420px]" />
           <div>
             <dl className="divide-y divide-[#eadfd9] rounded-[20px] border border-[#eadfd9] bg-white px-5">
               {guide.facts.map((fact) => (

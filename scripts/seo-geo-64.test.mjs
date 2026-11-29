@@ -1,6 +1,6 @@
 // Item 64: llms.txt só com fatos do site, dados da empresa nos dados estruturados e canonical nas páginas institucionais.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { buildLlmsTxt, HEALTH_NOTICE } from "../src/lib/seo/llms.ts";
@@ -55,4 +55,12 @@ test("guias: resposta no começo, rótulo sem reescrever, aviso, links que exist
   assert.ok(page.indexOf('data-testid="resposta-curta"') < page.indexOf("Como usar, conforme o rótulo") && page.includes("HEALTH_NOTICE") && page.includes('"FAQPage"'));
   assert.ok(read("src/app/sitemap.ts").includes("/guia/${guide.slug}"));
   assert.ok(buildLlmsTxt(SITE, GUIDES).includes(`${SITE}/guia/floral-sono`));
+});
+
+test("guias: a foto é o frasco inteiro (arquivo próprio, em pé) e a página não corta", () => {
+  for (const guide of GUIDES) {
+    assert.ok(guide.image.src.startsWith("/assets/guias/") && existsSync(new URL(`../public${guide.image.src}`, import.meta.url)));
+    assert.ok(guide.image.height > guide.image.width * 2);
+  }
+  assert.ok(read("src/app/guia/[slug]/page.tsx").includes("object-contain"));
 });
