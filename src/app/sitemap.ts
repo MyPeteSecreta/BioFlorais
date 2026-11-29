@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { bioLines, bioProducts } from "@/lib/catalog/bio-products";
+import { GUIDES } from "@/lib/content/guides";
 import { getSiteUrl } from "@/lib/seo/site-url";
 
 /**
@@ -34,7 +35,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((product) => !product.slug.endsWith("-5l") && !product.slug.endsWith("-500ml"))
     .map((product) => ({ path: `/produto/${product.slug}`, priority: 0.6 }));
 
-  return [...institutionalRoutes, ...lineRoutes, ...productRoutes].map((route) => ({
+  const guideRoutes = GUIDES.map((guide) => ({ path: `/guia/${guide.slug}`, priority: 0.7 }));
+
+  return [...institutionalRoutes, ...lineRoutes, ...guideRoutes, ...productRoutes].map((route) => ({
     url: `${siteUrl}${route.path}`,
     priority: route.priority,
   }));

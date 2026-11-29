@@ -14,6 +14,7 @@ import CampaignPrice, { CampaignKitPriceInline, CampaignPriceInline } from "@/co
 import { bioOffers } from "@/lib/commerce/offers";
 import { shortHowToUse, trustBadges } from "@/lib/product-conversion";
 import ViewContentEvent from "@/components/measurement/ViewContentEvent";
+import { guideForProduct } from "@/lib/content/guides";
 import { getProductEditorialContent } from "@/lib/content/product-content";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -861,6 +862,12 @@ export default async function ProductPage({
               product.name
             }
           </h1>
+
+          {guideForProduct(product.slug) && (
+            <Link href={`/guia/${guideForProduct(product.slug)!.slug}`} className="mt-2 text-sm font-bold text-[#63326d] underline underline-offset-4" data-testid="link-guia">
+              Como usar e perguntas frequentes
+            </Link>
+          )}
 
           {!isPair && (
             <>

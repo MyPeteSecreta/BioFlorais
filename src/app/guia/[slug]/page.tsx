@@ -1,0 +1,134 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { findGuide, GUIDES } from "@/lib/content/guides";
+import { HEALTH_NOTICE } from "@/lib/seo/llms";
+import { getSiteUrl } from "@/lib/seo/site-url";
+import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo/structured-data";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return GUIDES.map((guide) => ({ slug: guide.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const guide = findGuide((await params).slug);
+
+  if (!guide) return {};
+
+  return {
+    title: `${guide.title} | Bio Florais`,
+    description: guide.description,
+    alternates: { canonical: `/guia/${guide.slug}` },
+    openGraph: { title: guide.title, description: guide.description, type: "article", images: [{ url: guide.image.src, alt: guide.image.alt }] },
+  };
+}
+
+const h2 = "font-serif text-2xl font-semibold text-[#422347]";
+
+/** Guia de produto (item 64): a resposta vem primeiro; o resto é ficha, rótulo, perguntas e links. */
+export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
+  const guide = findGuide((await params).slug);
+
+  if (!guide) notFound();
+
+  const siteUrl = getSiteUrl();
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "pt-BR",
+    dateModified: guide.updatedAt,
+    mainEntity: guide.faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
+  };
+  const breadcrumbLd = breadcrumbJsonLd(siteUrl, [
+    { name: "Início", path: "/" },
+    { name: "Linha Adulto", path: "/linha/adulto" },
+    { name: guide.title, path: `/guia/${guide.slug}` },
+  ]);
+
+  return (
+    <main className="min-h-[70vh] bg-[#fffdf9] px-5 py-10 text-[#2f2231] lg:px-10 lg:py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
+      <article className="mx-auto max-w-[820px]">
+        <Link href={`/produto/${guide.productSlug}`} className="text-sm font-bold text-[#63326d]">
+          ← Voltar ao produto
+        </Link>
+
+        <h1 className="mt-6 font-serif text-3xl font-semibold leading-tight text-[#422347] sm:text-5xl">{guide.title}</h1>
+
+        <p className="mt-6 rounded-[20px] border border-[#eadfd9] bg-white p-5 text-lg leading-8" data-testid="resposta-curta">
+          {guide.answer}
+        </p>
+
+        <div className="mt-8 grid items-start gap-6 sm:grid-cols-[220px_1fr]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={guide.image.src} alt={guide.image.alt} width={1000} height={1000} className="mx-auto w-full max-w-[220px] rounded-2xl bg-white" />
+          <div>
+            <dl className="divide-y divide-[#eadfd9] rounded-[20px] border border-[#eadfd9] bg-white px-5">
+              {guide.facts.map((fact) => (
+                <div key={fact.label} className="flex justify-between gap-4 py-3 text-sm">
+                  <dt className="text-[#746471]">{fact.label}</dt>
+                  <dd className="text-right font-bold">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href={`/produto/${guide.productSlug}`} className="mt-4 flex min-h-[48px] items-center justify-center rounded-full bg-[#55245f] px-6 text-base font-extrabold text-white">
+              Ver preço e comprar
+            </Link>
+          </div>
+        </div>
+
+        <section className="mt-10">
+          <h2 className={h2}>Como usar, conforme o rótulo</h2>
+          <p className="mt-3 leading-7">{guide.howToUse}</p>
+        </section>
+
+        <section className="mt-8">
+          <h2 className={h2}>Composição</h2>
+          <p className="mt-3 leading-7">{guide.ingredients}</p>
+        </section>
+
+        <p role="note" className="mt-8 rounded-[20px] border border-amber-300 bg-amber-50 p-5 text-sm font-bold leading-6 text-amber-950">
+          {HEALTH_NOTICE} No rótulo: “{guide.labelNotice}”
+        </p>
+
+        <section className="mt-10">
+          <h2 className={h2}>Perguntas frequentes</h2>
+          <div className="mt-4 space-y-5">
+            {guide.faq.map((item) => (
+              <div key={item.question}>
+                <h3 className="text-lg font-extrabold text-[#422347]">{item.question}</h3>
+                <p className="mt-1 leading-7">{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-10">
+          <h2 className={h2}>Veja também</h2>
+          <ul className="mt-3 space-y-2">
+            {guide.related.map((item) => (
+              <li key={item.path}>
+                <Link href={item.path} className="font-bold text-[#63326d] underline underline-offset-4">
+                  {item.label}
+                </Link>
+                <span className="text-[#746471]">: {item.about}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <p className="mt-10 border-t border-[#eadfd9] pt-4 text-xs text-[#8a7886]">
+          Texto da equipe Bio Florais, atualizado em {guide.updatedAt.split("-").reverse().join("/")}. Dúvidas:{" "}
+          <a href="https://wa.me/552139553713" className="font-bold underline">
+            WhatsApp (21) 3955-3713
+          </a>
+          .
+        </p>
+      </article>
+    </main>
+  );
+}

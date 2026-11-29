@@ -26,3 +26,33 @@ test("empresa nos dados estruturados e canonical nas páginas institucionais", (
     assert.ok(read(`src/app/${path}/page.tsx`).includes(`canonical: "/${path}"`), path);
   }
 });
+
+const { GUIDES, guideForProduct } = await import("../src/lib/content/guides.ts");
+const { bioProducts } = await import("../src/lib/catalog/bio-products.ts");
+const { productEditorialContent } = await import("../src/lib/content/product-content.ts");
+
+test("guias: resposta no começo, rótulo sem reescrever, aviso, links que existem e nenhuma promessa", () => {
+  const slugs = new Set(bioProducts.map((product) => product.slug));
+  for (const guide of GUIDES) {
+    assert.ok(slugs.has(guide.productSlug) && guideForProduct(guide.productSlug) === guide);
+    assert.ok(guide.answer.length <= 320 && guide.answer.includes("Não é medicamento"), "resposta curta com o aviso");
+    assert.ok(guide.faq.length >= 6);
+
+    const label = productEditorialContent[guide.productSlug];
+    const letters = (value) => value.toLowerCase().replace(/[^a-zà-ú0-9]/g, "");
+    assert.ok(letters(guide.howToUse) === letters(label.howToUse), "modo de uso igual ao cadastro");
+    assert.ok(letters(guide.ingredients) === letters(label.ingredients), "composição igual ao cadastro");
+
+    const everything = JSON.stringify([guide.title, guide.description, guide.answer, guide.faq, guide.related]);
+    assert.ok(!/\b(cura|curar|trata\b|alivia|combate|elimina|melhora o sono|ins[oô]nia|ansiedade|depress|comprovad|estudo|cient[ií]fic|depoimento)/i.test(everything), guide.slug);
+
+    for (const item of guide.related) {
+      const [, kind, slug] = item.path.split("/");
+      if (kind === "produto") assert.ok(slugs.has(slug), item.path);
+    }
+  }
+  const page = read("src/app/guia/[slug]/page.tsx");
+  assert.ok(page.indexOf('data-testid="resposta-curta"') < page.indexOf("Como usar, conforme o rótulo") && page.includes("HEALTH_NOTICE") && page.includes('"FAQPage"'));
+  assert.ok(read("src/app/sitemap.ts").includes("/guia/${guide.slug}"));
+  assert.ok(buildLlmsTxt(SITE, GUIDES).includes(`${SITE}/guia/floral-sono`));
+});
