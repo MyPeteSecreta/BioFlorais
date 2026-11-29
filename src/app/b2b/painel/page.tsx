@@ -23,6 +23,8 @@ import { loadDisabledDisplays } from "@/lib/b2b/displays-server";
 import { listPromoLinks, loadPromoLinkOptions, promoLinkPath, promoLinkStatus } from "@/lib/b2b/promo-links";
 import { getSiteUrl } from "@/lib/seo/site-url";
 import InstallHint from "@/components/b2b/InstallHint";
+import { visitReminders } from "@/lib/b2b/visits";
+import { todaySaoPaulo } from "@/lib/b2b/visits-view";
 
 export const dynamic = "force-dynamic";
 
@@ -89,6 +91,9 @@ export default async function B2BPanelPage() {
       ])
     : [[], [], new Set<string>()];
 
+  // Item 44: lembretes das visitas (null antes do SQL 60b; uma falha aqui nunca derruba o painel).
+  const visits = demo.isDemo ? null : await visitReminders(getAppSqlRunner(), responsible.id, todaySaoPaulo()).catch(() => null);
+
   return (
     <main className="mx-auto max-w-[1320px] px-5 py-10 lg:px-10">
       <h1 className="font-serif text-3xl font-semibold text-[#55245f] sm:text-4xl" data-testid="saudacao">
@@ -97,6 +102,28 @@ export default async function B2BPanelPage() {
 
       {/* Item 14e: no celular, ainda fora do app, convida a instalar (some ao dispensar). */}
       <InstallHint />
+
+      {visits && (
+        <section className="mt-5 rounded-[24px] border border-[#eadfd9] bg-white p-5 shadow-sm" data-testid="card-visitas">
+          <h2 className="text-xl font-extrabold text-[#422347]">Visitas</h2>
+          <p className={`mt-1 text-sm ${visits.due || visits.catalog ? "font-bold text-red-900" : "text-[#746471]"}`}>
+            {visits.due || visits.catalog
+              ? [
+                  visits.due ? `${visits.due} ${visits.due === 1 ? "retorno" : "retornos"} para hoje ou em atraso` : null,
+                  visits.catalog ? `${visits.catalog} ${visits.catalog === 1 ? "catálogo" : "catálogos"} para enviar` : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")
+              : "Lance a visita em poucos toques, ainda na loja."}
+          </p>
+          <Link
+            href="/b2b/painel/visitas"
+            className="mt-4 flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#55245f] px-6 text-base font-extrabold text-white sm:w-auto sm:inline-flex"
+          >
+            Lançar visita
+          </Link>
+        </section>
+      )}
 
       {/* 1. Card principal: a oferta personalizada é o que mais vende. */}
       <OfferForClientCard clients={clients.map((client) => ({ id: client.id, displayName: client.displayName }))} />

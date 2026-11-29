@@ -11,6 +11,7 @@ import { demoCtaUrl, loadDemoState } from "@/lib/b2b/demo";
 import CompleteProfileForm from "@/components/b2b/CompleteProfileForm";
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
 import { bannerText, loadVendorAccess } from "@/lib/b2b/vendor-profile";
+import { visitsReady } from "@/lib/b2b/visits";
 import { TRAINING_VIDEOS_URL } from "@/lib/b2b/sales-materials";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +32,8 @@ export default async function B2BPanelLayout({ children }: { children: ReactNode
   const responsible = await requireResponsiblePage();
   const access = await loadVendorAccess(getAppSqlRunner(), responsible.id);
   const demo = await loadDemoState(getAppSqlRunner(), responsible.id);
+  // Item 44: o menu só aparece depois do SQL 60b.
+  const showVisits = !demo.isDemo && (await visitsReady(getAppSqlRunner()));
 
   return (
     <div className="min-h-screen bg-[#fffaf6] text-[#422347]">
@@ -60,6 +63,11 @@ export default async function B2BPanelLayout({ children }: { children: ReactNode
                 <Link href="/b2b/painel" className="font-bold text-[#63326d] underline underline-offset-4">
                   Meus clientes
                 </Link>
+                {showVisits && (
+                  <Link href="/b2b/painel/visitas" className="font-bold text-[#63326d] underline underline-offset-4" data-testid="menu-visitas">
+                    Visitas
+                  </Link>
+                )}
                 {!demo.isDemo && (
                   <>
                     <Link href="/b2b/painel/lancar-pedido" className="font-bold text-[#63326d] underline underline-offset-4">
