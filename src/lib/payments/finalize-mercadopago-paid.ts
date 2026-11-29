@@ -12,6 +12,7 @@ import {
 import { confirmPartnerPaid } from "@/lib/partners/confirm-paid";
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
 import { sendMetaCapiPurchase } from "@/lib/meta-capi";
+import { sendAdsServerPurchase } from "@/lib/ads-capi";
 import { getSiteUrl } from "@/lib/seo/site-url";
 
 const databaseUrl = process.env.DATABASE_URL;
@@ -249,6 +250,9 @@ export async function finalizeMercadoPagoPaid(
   // API de Conversões da Meta (Purchase pelo servidor, event_id = id do pedido): timeout curto, nunca lança, nunca
   // atrapalha o pagamento. Sem META_CAPI_TOKEN ou sem aceite de marketing no pedido, não envia nada.
   await sendMetaCapiPurchase(getAppSqlRunner(), input.orderId, { siteUrl: getSiteUrl() });
+
+  // ChatGPT Ads pelo servidor (pega o Pix pago depois): só pedido com o código do anúncio; sem OPENAI_CONVERSIONS_API_KEY não envia.
+  await sendAdsServerPurchase(getAppSqlRunner(), input.orderId, { siteUrl: getSiteUrl(), paidAt });
 
   // E-mail "pagamento confirmado" (uma vez; nunca atrapalha a finalização).
   scheduleOrderEmail(input.orderId);
