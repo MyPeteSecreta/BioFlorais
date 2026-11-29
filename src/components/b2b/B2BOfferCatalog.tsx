@@ -51,6 +51,7 @@ function KitCard({
 }) {
   const [selected, setSelected] = useState(card.options[0]?.key ?? "");
   const [added, setAdded] = useState(false);
+  const [second, setSecond] = useState(false);
   const ref = useRef<HTMLLIElement>(null);
   const option = card.options.find((item) => item.key === selected) ?? card.options[0];
 
@@ -60,7 +61,9 @@ function KitCard({
 
   if (!option) return null;
 
-  const image = option.photo ?? card.lineImage;
+  const main = option.photo ?? card.lineImage;
+  const photos = main && option.photo2 ? [main, option.photo2] : [];
+  const image = second && option.photo2 ? option.photo2 : main;
   const belowMinimum = option.totalCents < B2B_MIN_ORDER_CENTS;
 
   return (
@@ -83,6 +86,27 @@ function KitCard({
           <span className="text-xs text-[#9c8c98]">Display</span>
         )}
       </div>
+
+      {photos.length > 1 && (
+        <div className="mt-2 flex justify-center gap-2" data-testid="fotos-display">
+          {photos.map((photo, index) => (
+            <button
+              key={photo}
+              type="button"
+              aria-label={index === 0 ? "Foto do display" : "Foto do tamanho, ao lado de uma caixa de bombom"}
+              aria-pressed={(index === 1) === second}
+              onClick={() => setSecond(index === 1)}
+              className={[
+                "h-14 w-14 overflow-hidden rounded-xl border-2 bg-[#fbf5f1]",
+                (index === 1) === second ? "border-[#55245f]" : "border-[#eadfd9]",
+              ].join(" ")}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photo} alt="" className="h-full w-full object-contain" />
+            </button>
+          ))}
+        </div>
+      )}
 
       <h3 className="mt-3 text-sm font-bold leading-snug text-[#422347]">{card.title}</h3>
       <p className="mt-1 text-xs text-[#6c5b69]">

@@ -434,3 +434,10 @@ test("/parceiros repassa utm_* e demais parâmetros (exceto os internos v e lanc
   const page = read("src/app/parceiros/page.tsx");
   assert.ok(page.includes("redirect(withForwardedParams(storePath, query))") && !page.includes("redirect(storePath)"));
 });
+
+test("display compacto tem a segunda foto (tamanho ao lado da caixa de bombom, Luis 28/11); os outros sem arquivo ficam com uma", () => {
+  assert.equal(server.displayPhotoUrl("adulto-compacto-2"), "/b2b/displays/adulto-compacto-2.webp");
+  assert.equal(server.displayPhotoUrl("pet-12-2"), null);
+  const card = readFileSync(new URL("../src/components/b2b/B2BOfferCatalog.tsx", import.meta.url), "utf8");
+  assert.ok(card.includes('data-testid="fotos-display"') && card.includes("option.photo2"));
+});
