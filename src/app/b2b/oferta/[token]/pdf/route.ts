@@ -94,13 +94,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ toke
     // linhas com promoção primeiro (como no PDF modelo)
     .sort((a, b) => Number(Boolean(b.promotion)) - Number(Boolean(a.promotion)));
 
-  // Item 56: na loja de um link com promoção (que traz todas as linhas), a tabela fica só com as linhas oferecidas,
-  // as da promoção. Na oferta montada pelo vendedor, todas as linhas são as que ele marcou.
-  if (context.isStorefront && lines.some((line) => line.promotion)) {
-    for (const line of lines) line.inTable = Boolean(line.promotion);
-  }
-
-  const displayLine = lines.find((line) => line.hasDisplay && DISPLAY_BY_LINE[line.slug]);
+  // Item 56: o PDF leva só as linhas escolhidas. Na loja de um link com promoção (que tem todas as linhas), as
+  // escolhidas são as da promoção. Linhas não oferecidas não entram.
+  const onlyPromoted = context.isStorefront && lines.some((line) => line.promotion);
+  const selected = onlyPromoted ? lines.filter((line) => line.promotion) : lines;
+  const displayLine = selected.find((line) => line.hasDisplay && DISPLAY_BY_LINE[line.slug]);
   const html = buildOfferPdfHtml(
     {
       brand: "Bio Florais",
@@ -109,7 +107,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ toke
       clientName: context.clientDisplayName,
       sellerName: context.responsibleName,
       lead: "Florais brasileiros em gotas, sem álcool, desde 1997, com preço de lojista e promoções escolhidas para a sua loja.",
-      lines,
+      lines: selected,
       displayPhoto: displayLine ? displayPhotoUrl(DISPLAY_BY_LINE[displayLine.slug]) : null,
       conditions: {
         pixPercent: B2B_PAYMENT_METHOD_DISCOUNT_PERCENT.pix * 100,
