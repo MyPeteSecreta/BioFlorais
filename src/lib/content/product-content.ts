@@ -2810,7 +2810,7 @@ importantNote:
       "Composto floral Bio Florais e componentes da formulação de higiene oral sabor menta, conforme rotulagem oficial do produto.",
 
     importantNote:
-      "A composição completa deste item deve ser conferida na rotulagem física durante a auditoria final de ingredientes, pois as fontes online localizadas publicam o composto floral, indicação e modo de uso, mas não exibem a fórmula integral. O produto não substitui higiene dental e avaliação veterinária.",
+      "O produto não substitui higiene dental e avaliação veterinária.",
   },
 
   /*
@@ -2879,9 +2879,6 @@ importantNote:
     howToUse:
       "Aplicar o produto na palma das mãos molhadas e massagear. Enxaguar a seguir. Pode ser usado várias vezes ao dia.",
 
-    ingredients:
-      "Componentes confirmados em material histórico: essências florais Bio Florais do composto Sensação de Tristeza e Depressão e Extrato de Ginseng. Composição INCI integral ainda pendente de recuperação da rotulagem ou ficha técnica original.",
-
     importantNote:
       "Uso externo.",
   },
@@ -2894,9 +2891,6 @@ importantNote:
 
     howToUse:
       "Aplicar sobre a pele úmida, massagear até formar espuma e enxaguar completamente.",
-
-    ingredients:
-      "Composição completa a validar na rotulagem oficial do produto durante a auditoria final de ingredientes.",
 
     importantNote:
       "Uso externo. O nome Ansiedade refere-se ao conceito da versão e não representa tratamento de transtorno de ansiedade.",
@@ -2912,9 +2906,6 @@ importantNote:
     howToUse:
       "Aplicar sobre a pele úmida, massagear suavemente até formar espuma e enxaguar bem.",
 
-    ingredients:
-      "Composição completa a validar na rotulagem oficial do produto durante a auditoria final de ingredientes.",
-
     importantNote:
       "Uso externo. O termo Energizante descreve a proposta sensorial do produto e não representa efeito estimulante fisiológico.",
   },
@@ -2928,9 +2919,6 @@ importantNote:
 
     howToUse:
       "Aplicar sobre a pele úmida, massagear até formar espuma e enxaguar completamente.",
-
-    ingredients:
-      "Composição completa a validar na rotulagem oficial do produto durante a auditoria final de ingredientes.",
 
     importantNote:
       "Uso externo. Em caso de irritação ou sensibilidade, suspender o uso.",
@@ -2946,9 +2934,6 @@ importantNote:
     howToUse:
       "Aplicar sobre a pele úmida, massagear suavemente e enxaguar completamente.",
 
-    ingredients:
-      "Composição completa a validar na rotulagem oficial do produto durante a auditoria final de ingredientes.",
-
     importantNote:
       "Uso externo. Harmonia Interior representa o conceito da versão e não constitui alegação terapêutica.",
   },
@@ -2962,9 +2947,6 @@ importantNote:
 
     howToUse:
       "Aplicar sobre a pele úmida, massagear até formar espuma e enxaguar completamente.",
-
-    ingredients:
-      "Composição completa a validar na rotulagem oficial do produto durante a auditoria final de ingredientes.",
 
     importantNote:
       "Uso externo. A referência aos chakras possui caráter simbólico e sensorial e não representa efeito médico ou fisiológico.",
@@ -2980,9 +2962,6 @@ importantNote:
     howToUse:
       "Aplicar sobre a pele úmida, massagear suavemente até formar espuma e enxaguar completamente.",
 
-    ingredients:
-      "Composição completa a validar na rotulagem oficial do produto durante a auditoria final de ingredientes.",
-
     importantNote:
       "Uso externo. O termo Refrescante descreve a experiência sensorial do produto.",
   },
@@ -2997,9 +2976,6 @@ importantNote:
     howToUse:
       "Aplicar sobre a pele úmida, massagear até formar espuma e enxaguar bem.",
 
-    ingredients:
-      "Composição completa a validar na rotulagem oficial do produto durante a auditoria final de ingredientes.",
-
     importantNote:
       "Uso externo. O termo Relaxante representa a proposta sensorial da versão; o produto não é sedativo nem medicamento.",
   },
@@ -3013,9 +2989,6 @@ importantNote:
 
     howToUse:
       "Aplicar sobre a pele úmida, massagear suavemente até formar espuma e enxaguar completamente.",
-
-    ingredients:
-      "Composição completa a validar na rotulagem oficial do produto durante a auditoria final de ingredientes.",
 
     importantNote:
       "Uso externo. S.O.S. é o nome conceitual da versão e não representa produto de emergência ou tratamento.",
