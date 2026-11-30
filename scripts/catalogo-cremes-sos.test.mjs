@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import { bioProducts } from "../src/lib/catalog/bio-products.ts";
+import { productEditorialContent } from "../src/lib/content/product-content.ts";
 
 const root = new URL("../", import.meta.url);
 
@@ -32,4 +33,21 @@ test("SQLs de conferência: 54a só lê (peso do frete dos cremes e nome no banc
 
   assert.ok(a.includes("weight_grams") && !/UPDATE|DELETE|INSERT|DROP/i.test(a));
   assert.ok(b.includes("UPDATE products SET name = 'S.O.S.' WHERE name = 'Rescue SOS'") && !/DELETE|DROP|TRUNCATE/i.test(b));
+});
+
+test("textos de produto: nenhum recado interno sobre composição aparece para o cliente; os avisos de uso continuam", () => {
+  const internal =
+    /auditoria|a validar|a confirmar|material histórico|fontes online|fórmula integral|(?:precisa|deve) ser conferid|conferir (?:o )?rótulo|pendente de|ainda pendente/i;
+  for (const [slug, content] of Object.entries(productEditorialContent)) {
+    for (const [field, text] of Object.entries(content)) assert.ok(!internal.test(text), `${slug}.${field}: ${text}`);
+  }
+
+  assert.equal(
+    productEditorialContent["cosmeticos-pet-higiene-oral-spray-para-halito-menta"].importantNote,
+    "O produto não substitui higiene dental e avaliação veterinária."
+  );
+
+  const soaps = Object.entries(productEditorialContent).filter(([slug]) => slug.startsWith("home-care-sabonete-liquido-"));
+  assert.equal(soaps.length, 9);
+  for (const [slug, content] of soaps) assert.match(content.importantNote ?? "", /^Uso externo[.]/, slug);
 });
