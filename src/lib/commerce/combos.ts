@@ -76,4 +76,14 @@ export function matchComboVersion(combo: Combo, slugs: readonly string[]): Combo
 
 export const comboProducts = (version: ComboVersion): BioProduct[] => version.slugs.map((slug) => getProduct(slug)!);
 
+/** Soma dos preços do site, só quando é a mesma em todas as versões (senão não há um preço riscado certo para o combo inteiro). */
+export function comboRegularCents(combo: Combo): number | null {
+  const sums = new Set(combo.versions.map((version) => comboProducts(version).reduce((sum, product) => sum + (product.priceCents ?? 0), 0)));
+
+  return sums.size === 1 ? [...sums][0] : null;
+}
+
+/** Âncora do combo em /combos (ex.: bio-combo-a). */
+export const comboAnchor = (code: ComboCode) => code.toLowerCase().replace(/_/g, "-");
+
 export const combosActive = (nowMs: number = Date.now()) => nowMs >= COMBOS_START_MS;

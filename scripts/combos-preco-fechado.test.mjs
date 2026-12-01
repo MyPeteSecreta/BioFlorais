@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const { COMBOS, COMBOS_START_MS, combosActive, findCombo } = await import("../src/lib/commerce/combos.ts");
+const { COMBOS, COMBOS_START_MS, comboAnchor, comboRegularCents, combosActive, findCombo } = await import("../src/lib/commerce/combos.ts");
 const { calculateSelectedOffers } = await import("../src/lib/commerce/offers.ts");
 const { campaignSelectedOffers } = await import("../src/lib/campaign/campaign-offers.ts");
 const { getProduct } = await import("../src/lib/catalog/bio-products.ts");
@@ -82,4 +82,39 @@ test("página /combos, sacola, rodapé e mapa do site; sem percentual e sem prom
   assert.ok(read("src/components/cart/CartProvider.tsx").includes("addBundle"));
   assert.ok(read("src/components/layout/SiteFooter.tsx").includes('href="/combos"') && read("src/app/sitemap.ts").includes('"/combos"'));
   for (const route of ["src/app/api/orders/create/route.ts", "src/app/api/cart/quote/route.ts"]) assert.ok(read(route).includes("calculateSelectedOffers("), route);
+});
+
+test("preço riscado na página inicial: só a soma igual em todas as versões, sempre maior que o combo", () => {
+  for (const combo of COMBOS) {
+    const sums = combo.versions.map((version) => version.slugs.reduce((sum, slug) => sum + getProduct(slug).priceCents, 0));
+    assert.ok(sums.every((sum) => sum === sums[0]), combo.code);
+    assert.equal(comboRegularCents(combo), sums[0], combo.code);
+    assert.ok(comboRegularCents(combo) > combo.priceCents, combo.code);
+  }
+  // versões com somas diferentes: não há um preço riscado certo
+  const mixed = { ...findCombo("BIO_COMBO_A"), versions: [findCombo("BIO_COMBO_A").versions[0], findCombo("BIO_COMBO_C").versions[0]] };
+  assert.equal(comboRegularCents(mixed), null);
+  assert.equal(comboAnchor("BIO_COMBO_A"), "bio-combo-a");
+});
+
+test("Combos Promocionais: destaque na página inicial logo depois do hero, menus e nome novo (Luis, 01/12)", () => {
+  const home = read("src/app/page.tsx");
+  const highlight = read("src/components/combos/HomeCombos.tsx");
+  assert.ok(home.indexOf('id="topo"') < home.indexOf("<HomeCombos />") && home.indexOf("<HomeCombos />") < home.indexOf("{/* TRIO */}"));
+  assert.ok(highlight.includes("if (!combosActive()) return null;") && highlight.includes("comboRegularCents(combo)") && highlight.includes("combo.priceCents"));
+  assert.ok(!highlight.includes('"use client"') && !/R\$ ?\d/.test(highlight), "sem script e sem preço escrito à mão");
+  assert.ok(!/\d+ ?%|frete|estoque|últim|\bcura\b|alivia|tratamento/i.test(highlight.replace(/className="[^"]*"/g, "")));
+  // sr-only é absoluto: sem o "relative" no cartão, escapa da rolagem e a página fica mais larga que o celular
+  assert.match(highlight, /className="relative flex w-full flex-col/);
+
+  assert.match(home, /\{combosActive\(\) && \(\s*<Link href="\/combos"[^>]*min-\[1440px\]:block/);
+  assert.match(read("src/components/layout/MobileLineBar.tsx"), /\{combosActive\(\) && \(\s*<Link\s+href="\/combos"/);
+
+  const page = read("src/app/combos/page.tsx");
+  assert.ok(page.includes('title: "Combos Promocionais | Bio Florais"') && page.includes(">Combos Promocionais</h1>") && page.includes('canonical: "/combos"'));
+  assert.ok(page.includes("anchor={comboAnchor(combo.code)}") && read("src/components/combos/ComboCard.tsx").includes("<li id={anchor}"));
+
+  // o rodapé é o mesmo em todo o site: B2B, admin e /parceiros continuam com "Combos"
+  const label = read("src/components/combos/CombosFooterLabel.tsx");
+  assert.ok(read("src/components/layout/SiteFooter.tsx").includes("<CombosFooterLabel />") && label.includes("(b2b|admin|parceiros)"));
 });

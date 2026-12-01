@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import HomeCombos from "@/components/combos/HomeCombos";
+import { combosActive } from "@/lib/commerce/combos";
 import { OG_IMAGES, OG_IMAGE_SIZE } from "@/lib/seo/metadata";
 import { getSiteUrl } from "@/lib/seo/site-url";
 
@@ -127,6 +129,13 @@ export default function Home() {
           </Link>
 
           <nav className="hidden items-center gap-7 text-sm font-semibold lg:flex">
+            {/* Só a partir de 1440 px: em telas menores não cabe no menu (o destaque logo abaixo do hero leva aos combos). */}
+            {combosActive() && (
+              <Link href="/combos" className="hidden whitespace-nowrap font-extrabold text-[#63326d] transition hover:text-[#7f4189] min-[1440px]:block">
+                Combos Promocionais
+              </Link>
+            )}
+
             <Link href="/linha/adulto" className="transition hover:text-[#7f4189]">
               Adulto
             </Link>
@@ -265,6 +274,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* COMBOS PROMOCIONAIS: logo depois do hero, no celular e no computador */}
+      <HomeCombos />
 
       {/* TRIO */}
       <section

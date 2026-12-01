@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import ComboCard from "@/components/combos/ComboCard";
-import { COMBOS, comboProducts, combosActive } from "@/lib/commerce/combos";
+import { COMBOS, comboAnchor, comboProducts, combosActive } from "@/lib/commerce/combos";
 import { feedImageFor } from "@/lib/feeds/items.server";
 import { getProductMainImage } from "@/lib/catalog/product-images.server";
 
@@ -10,8 +10,8 @@ import { getProductMainImage } from "@/lib/catalog/product-images.server";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Combos | Bio Florais",
-  description: "Combos Bio Florais com preço fechado: escolha a versão do floral, do ambiente, do perfume, do shampoo ou do sabonete.",
+  title: "Combos Promocionais | Bio Florais",
+  description: "Combos Promocionais Bio Florais com preço fechado: escolha a versão do floral, do ambiente, do perfume, do shampoo ou do sabonete.",
   alternates: { canonical: "/combos" },
 };
 
@@ -24,7 +24,7 @@ export default function CombosPage() {
         <Link href="/" className="text-sm font-bold text-[#63326d]">
           ← Voltar para Bio Florais
         </Link>
-        <h1 className="mt-6 font-serif text-4xl font-semibold text-[#422347] sm:text-5xl">Combos</h1>
+        <h1 className="mt-6 font-serif text-4xl font-semibold text-[#422347] sm:text-5xl">Combos Promocionais</h1>
         <p className="mt-3 max-w-[720px] text-base leading-7 text-[#665765]">
           Preço fechado para levar junto. Escolha a versão e adicione o combo à sacola. O preço de combo vale para o combo adicionado por esta página e não soma
           com campanha: vale o menor preço.
@@ -38,6 +38,7 @@ export default function CombosPage() {
           {COMBOS.map((combo) => (
             <ComboCard
               key={combo.code}
+              anchor={comboAnchor(combo.code)}
               code={combo.code}
               title={combo.title}
               items={combo.items}

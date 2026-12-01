@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { combosActive } from "@/lib/commerce/combos";
+
 const lines = [
   {
     "name": "Adulto",
@@ -78,6 +80,30 @@ export default function MobileLineBar() {
           [&::-webkit-scrollbar]:hidden
         "
       >
+        {combosActive() && (
+          <Link
+            href="/combos"
+            className="
+              shrink-0
+              rounded-full
+              border
+              border-[#63326d]
+              bg-[#63326d]
+              px-3
+              py-1.5
+              text-[10px]
+              font-bold
+              leading-none
+              text-white
+              shadow-sm
+              transition
+              active:scale-95
+            "
+          >
+            Combos Promocionais
+          </Link>
+        )}
+
         {lines.map((line) => (
           <Link
             key={line.href}

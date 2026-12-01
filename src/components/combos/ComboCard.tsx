@@ -15,6 +15,7 @@ export type ComboCardVersion = {
 
 /** Um combo: a cliente escolhe a versão e leva os produtos para a sacola com o preço do combo. */
 export default function ComboCard({
+  anchor,
   code,
   title,
   items,
@@ -22,6 +23,8 @@ export default function ComboCard({
   versions,
   active,
 }: {
+  /** Destino do link do cartão na página inicial (/combos#...). */
+  anchor: string;
   code: string;
   title: string;
   items: string;
@@ -38,7 +41,7 @@ export default function ComboCard({
   if (!version) return null;
 
   return (
-    <li className="flex flex-col rounded-[24px] border border-[#eadfd9] bg-white p-5 shadow-sm" data-testid="combo">
+    <li id={anchor} className="flex scroll-mt-6 flex-col rounded-[24px] border border-[#eadfd9] bg-white p-5 shadow-sm" data-testid="combo">
       <h2 className="font-serif text-2xl font-semibold text-[#422347]">{title}</h2>
       <p className="mt-1 text-sm text-[#746471]">{items}</p>
 

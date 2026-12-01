@@ -1,3 +1,4 @@
+import CombosFooterLabel from "@/components/combos/CombosFooterLabel";
 import CookieSettingsLink from "@/components/consent/CookieSettingsLink";
 import Link from "next/link";
 
@@ -44,7 +45,7 @@ export default function SiteFooter() {
             </Link>
 
             <Link href="/combos" className="hover:text-[#63326d]">
-              Combos
+              <CombosFooterLabel />
             </Link>
           </div>
         </div>
