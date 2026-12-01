@@ -96,7 +96,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
         <section className="mt-8">
           <h2 className={h2}>Composição</h2>
-          <p className="mt-3 leading-7">{guide.ingredients}</p>
+          <p className="mt-3 leading-7">{guide.ingredients ?? "Leia a composição completa no rótulo do frasco antes de usar."}</p>
         </section>
 
         <p role="note" className="mt-8 rounded-[20px] border border-amber-300 bg-amber-50 p-5 text-sm font-bold leading-6 text-amber-950">
