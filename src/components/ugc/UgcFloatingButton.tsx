@@ -1,15 +1,75 @@
 ﻿"use client";
 
+import { usePathname } from "next/navigation";
 import {
   useEffect,
+  useRef,
   useState,
 } from "react";
 
+import { IGNORED_SELECTOR, PROTECTED_SELECTOR, coversProtected, isPurchaseRoute } from "@/lib/ugc-invite";
+
 export default function UgcFloatingButton() {
+  const pathname = usePathname() ?? "";
+
+  // Fora da compra; ao voltar para a loja, o convite começa escondido e mede de novo.
+  return isPurchaseRoute(pathname) ? null : <UgcInvite />;
+}
+
+function UgcInvite() {
   const [
     open,
     setOpen,
   ] = useState(false);
+
+  // Começa escondido até medir: nunca aparece por cima de um botão, nem por um instante.
+  const [covering, setCovering] = useState(true);
+  const inviteRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    let timer: number | undefined;
+
+    const check = () => {
+      timer = undefined;
+      const invite = inviteRef.current;
+
+      if (!invite) return;
+
+      const targets = [...document.querySelectorAll<HTMLElement>(PROTECTED_SELECTOR)]
+        .filter((element) => !element.closest(IGNORED_SELECTOR))
+        .map((element) => element.getBoundingClientRect());
+
+      setCovering(coversProtected(invite.getBoundingClientRect(), targets));
+    };
+
+    // Tamanho da tela e conteúdo que chega depois: no máximo uma medição a cada 100 ms.
+    const schedule = () => {
+      if (timer === undefined) timer = window.setTimeout(check, 100);
+    };
+
+    // Rolagem (da página e dos cartões): some na hora e só mede quando ela para, para um toque rápido nunca cair no convite.
+    const onScroll = () => {
+      setCovering(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(check, 150);
+    };
+
+    schedule();
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    window.addEventListener("resize", schedule);
+    const mutations = new MutationObserver(schedule);
+    mutations.observe(document.body, { childList: true, subtree: true });
+    const size = new ResizeObserver(schedule);
+    size.observe(document.body);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("resize", schedule);
+      mutations.disconnect();
+      size.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) {
@@ -43,6 +103,9 @@ export default function UgcFloatingButton() {
   return (
     <>
       <button
+        ref={inviteRef}
+        data-ugc-invite
+        style={covering ? { visibility: "hidden" } : undefined}
         type="button"
         onClick={() =>
           setOpen(true)
@@ -119,6 +182,7 @@ export default function UgcFloatingButton() {
 
       {open && (
         <div
+          data-ugc-invite
           className="
             fixed
             inset-0

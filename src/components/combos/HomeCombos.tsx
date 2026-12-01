@@ -72,7 +72,7 @@ export default function HomeCombos() {
                   </p>
                   <p className="mt-1 text-xs leading-[18px] text-[#665765]">{combo.items}</p>
                   <span className="mt-auto pt-3">
-                    <span className="flex min-h-[44px] items-center justify-center rounded-full bg-[#63326d] px-4 text-sm font-extrabold text-white">Escolher versão</span>
+                    <span data-botao-compra className="flex min-h-[44px] items-center justify-center rounded-full bg-[#63326d] px-4 text-sm font-extrabold text-white">Escolher versão</span>
                   </span>
                 </Link>
               </li>
