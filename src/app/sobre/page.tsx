@@ -29,7 +29,7 @@ export default function Page() {
         },
         {
           heading: "Sem álcool",
-          paragraphs: ["As fórmulas são sem álcool, pensadas para serem usadas com tranquilidade por toda a família, inclusive crianças e animais."],
+          paragraphs: ["As fórmulas são sem álcool, pensadas para serem usadas com tranquilidade por toda a família, inclusive crianças e animais. A exceção é a linha Dose Única (7 ml), que contém álcool porque é conservada em brandy."],
         },
         {
           heading: "Para cada fase da vida",

@@ -129,7 +129,7 @@ const lineVisuals: Record<
       "Praticidade Bio Florais",
 
     description:
-      "Versões em apresentação prática para diferentes momentos do dia.",
+      "Frascos práticos de 7 ml para diferentes momentos do dia. Contêm álcool (conservados em brandy).",
 
     headline:
       "Praticidade para cuidar de você onde estiver.",

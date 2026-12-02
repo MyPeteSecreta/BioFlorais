@@ -33,8 +33,8 @@ export const BIO_QUIZ_START_QUESTION: BioQuizQuestion = {
     { id: "pet", label: "Pet" },
     {
       id: "dose-unica",
-      label: "Iniciar ou potencializar o cuidado",
-      supportLabel: "Dose \u00danica",
+      label: "Dias mais intensos (frasco de 7 ml)",
+      supportLabel: "Dose \u00danica \u00b7 cont\u00e9m \u00e1lcool",
     },
     {
       id: "virtudes",
@@ -506,7 +506,7 @@ export const BIO_QUIZ_QUESTIONS: Record<string, BioQuizQuestion> = {
   "dose-main": {
     id: "dose-main",
     universe: "dose-unica",
-    title: "O que voc\u00ea quer come\u00e7ar ou potencializar?",
+    title: "Para qual momento voc\u00ea quer a Dose \u00danica? (cont\u00e9m \u00e1lcool)",
     kind: "single",
     options: [
       { id: "anxiety", label: "Ansiedade ou tens\u00e3o do dia a dia" },

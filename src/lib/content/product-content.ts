@@ -1341,7 +1341,7 @@ importantNote:
       "Descrição O DOSE ÚNICA foi criado para acompanhar sua terapia floral em momentos em que passamos por situações intensas. Em 7 ml, é um floral prático para levar na bolsa. O Dose Única ANSIEDADE é pensado para as sensações e reflexos emocionais ligados à ansiedade, para aqueles que se sentem tensos, que não se permitem os prazeres da vida, que não conseguem se desvincular dos afazeres, que se sentem ansiosos, aflitos, temerosos sem saber o porquê. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
-      "Conservado no mais puro brandy, o floral DOSE ÚNICA potencializa seu tratamento. A indicação recomendada é de um frasco ao dia, de um a sete dias. Seu uso pode ser no início do tratamento contínuo ou naqueles momentos em que queremos potencializar o tratamento. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose única – ANSIEDADE – 7 ml",
+      "Contém álcool: o floral DOSE ÚNICA é conservado em brandy (bebida alcoólica). A indicação recomendada é de um frasco ao dia, de um a sete dias. Pode ser usado ao começar o uso contínuo dos florais ou em dias mais intensos da rotina. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose única – ANSIEDADE – 7 ml",
 
     ingredients:
       "3 ppm de essências florais líquidas. Conservado em Solução hidro alcóolica a 20 % de Brandy (Destilado Alcóolico de vinho, sacarose, caramelo natural). Contém Álcool. Buquê: Genái – Ixora coccínea, Nivus – Rhododendron x simsii, Alba – Catharanthus roseus.",
@@ -1354,10 +1354,10 @@ importantNote:
       "Descrição O DOSE ÚNICA foi criado para acompanhar sua terapia floral em momentos em que passamos por situações intensas. Em 7 ml, é um floral prático para levar na bolsa. O Dose Única STRESS busca revitalizar as energias emocionais e espirituais, com a proposta de leveza e coragem, e a conexão com os sentimentos de segurança e proteção natural de cada ser. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
-      "Conservado no mais puro brandy, o floral DOSE ÚNICA potencializa seu tratamento. A indicação recomendada é de um frasco ao dia, de um a sete dias. Seu uso pode ser no início do tratamento contínuo ou naqueles momentos em que queremos potencializar o tratamento. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO. Dose única – STRESS- 7 ml",
+      "Contém álcool: o floral DOSE ÚNICA é conservado em brandy (bebida alcoólica). A indicação recomendada é de um frasco ao dia, de um a sete dias. Pode ser usado ao começar o uso contínuo dos florais ou em dias mais intensos da rotina. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO. Dose única – STRESS- 7 ml",
 
     ingredients:
-      "3 ppm de essências florais líquidas. Conservado em Solução hidro alcóolica a 20 % de Brandy (Destilado Alcóolico de vinho, sacarose, caramelo natural). Não Contém Álcool. Buquê: Régia – Caesalpinia pulcherrima, Zanqui – Ruta graveolens, Lúmina – Nerium oleander, Alba – Catharanthus roseus.",
+      "3 ppm de essências florais líquidas. Conservado em Solução hidro alcóolica a 20 % de Brandy (Destilado Alcóolico de vinho, sacarose, caramelo natural). Contém Álcool. Buquê: Régia – Caesalpinia pulcherrima, Zanqui – Ruta graveolens, Lúmina – Nerium oleander, Alba – Catharanthus roseus.",
 
     importantNote:
       "Este produto não é um medicamento e não substitui os medicamentos alopáticos. Consulte sempre seu médico.",
@@ -1367,7 +1367,7 @@ importantNote:
       "Descrição O DOSE ÚNICA foi criado para acompanhar sua terapia floral em momentos em que passamos por situações intensas. Em 7 ml, é um floral prático para levar na bolsa. O Dose Única SONO é pensado para as noites em que preocupação, medo e insegurança dificultam o descanso, buscando dinamizar no mais íntimo do ser as energias de paz e serenidade emocional. Este composto não é um calmante. Floral não é medicamento. Se o sono mudar de forma persistente, procure um médico.",
 
     howToUse:
-      "Conservado no mais puro brandy, o floral DOSE ÚNICA potencializa seu tratamento. A indicação recomendada é de um frasco ao dia, de um a sete dias. Seu uso pode ser no início do tratamento contínuo ou naqueles momentos em que queremos potencializar o tratamento. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose única – SONO- 7 ml",
+      "Contém álcool: o floral DOSE ÚNICA é conservado em brandy (bebida alcoólica). A indicação recomendada é de um frasco ao dia, de um a sete dias. Pode ser usado ao começar o uso contínuo dos florais ou em dias mais intensos da rotina. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose única – SONO- 7 ml",
 
     ingredients:
       "3 ppm de essências florais líquidas. Conservado em Solução hidro alcóolica a 20 % de Brandy (Destilado Alcóolico de vinho, sacarose, caramelo natural). Contém Álcool. Buquê: Mimosa – Fuchsia x hybida, Alba – Catharanthus roseus, Nivus – Rhododendron x simsii, Cosmos – Bidens sulphurea.",
@@ -1377,10 +1377,10 @@ importantNote:
   },
   "dose-unica-floral-dose-unica-rescue-s-o-s": {
     about:
-      "Descrição O DOSE ÚNICA foi criado para potencializar sua terapia floral, em momentos que passamos por situações extremas e necessitamos de um auxílio rápido. Em 7 ml é um floral que chamamos de “DOSE de ATAQUE”, mais potente quando comparado ao Bio Florais Linha Adulta uso contínuo. O Dose Única SOS RESCUE potencializa os primeiros socorros para momentos difíceis, quando se está na iminência ou passando por uma situação de forte impacto físico, psíquico, ou emocional.",
+      "Descrição O DOSE ÚNICA foi criado para acompanhar sua terapia floral em momentos em que passamos por situações intensas. Em 7 ml, é um floral prático para levar na bolsa. O Dose Única SOS RESCUE é pensado para os momentos difíceis do dia a dia, de forte impacto emocional. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
-      "Conservado no mais puro brandy, o floral DOSE ÚNICA potencializa seu tratamento. A indicação recomendada é de um frasco ao dia, de um a sete dias. Seu uso pode ser no início do tratamento contínuo ou naqueles momentos em que queremos potencializar o tratamento. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose única -SOS Resgate Rescue Retten Sauvatage Salvataggio- 7 ml",
+      "Contém álcool: o floral DOSE ÚNICA é conservado em brandy (bebida alcoólica). A indicação recomendada é de um frasco ao dia, de um a sete dias. Pode ser usado ao começar o uso contínuo dos florais ou em dias mais intensos da rotina. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose única -SOS Resgate Rescue Retten Sauvatage Salvataggio- 7 ml",
 
     ingredients:
       "3 ppm de essências florais líquidas. Conservado em Solução hidro alcóolica a 20 % de Brandy (Destilado Alcóolico de vinho, sacarose, caramelo natural). Contém Álcool. Buquê: Pérola Azul – Cinnamomun comphora, Luz Lilás – Thunbergia grandiflora, Zanqui – Ruta graveolens, Tilândia – Coreopsis lanceolata, Violeta – Saintpaulia ionantha, Coração Róseo – Lagestroemia, Helicônia – Pachystachys lútea.",
@@ -1393,7 +1393,7 @@ importantNote:
       "Descrição O DOSE ÚNICA foi criado para acompanhar sua terapia floral em momentos em que passamos por situações intensas. Em 7 ml, é um floral prático para levar na bolsa. O Dose Única DEPRESSÃO é pensado para aqueles que se sentem tristes ou melancólicos e que desejam cultivar a alegria interior, buscando as energias de interesse pela vida, iniciativa, coragem, ânimo, motivação, fé e alegria. O Dose Única DEPRESSÃO não é um antidepressivo. Floral não é medicamento. Se a tristeza persistir, procure um médico ou psicólogo.",
 
     howToUse:
-      "Conservado no mais puro brandy, o floral DOSE ÚNICA potencializa seu tratamento. A indicação recomendada é de um frasco ao dia, de um a sete dias. Seu uso pode ser no início do tratamento contínuo ou naqueles momentos em que queremos potencializar o tratamento. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose Única – DEPRESSÃO- 7 ml",
+      "Contém álcool: o floral DOSE ÚNICA é conservado em brandy (bebida alcoólica). A indicação recomendada é de um frasco ao dia, de um a sete dias. Pode ser usado ao começar o uso contínuo dos florais ou em dias mais intensos da rotina. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose Única – DEPRESSÃO- 7 ml",
 
     ingredients:
       "3 ppm de essências florais líquidas. Conservado em Solução hidro alcóolica a 20 % de Brandy (Destilado Alcóolico de vinho, sacarose, caramelo natural). Contém Álcool. Buquê: Violeta – Santpaulia ionantha, Gatheia – Antigonon leptopus, Tilândia – Coreopsis lanceolata, Luz-Lilás – Thunbergia grandiflora.",
@@ -1406,7 +1406,7 @@ importantNote:
       "Descrição O DOSE ÚNICA foi criado para acompanhar sua terapia floral em momentos em que passamos por situações intensas. Em 7 ml, é um floral prático para levar na bolsa. O Dose Única REDUÇÃO DE PESO é pensado para a fase em que a pessoa busca equilíbrio na relação com a alimentação, buscando as energias sutis da alma ligadas a autocontrole e autodeterminação. Floral não é medicamento, não emagrece e não controla o apetite; para o peso e a alimentação, procure um médico ou nutricionista.",
 
     howToUse:
-      "Conservado no mais puro brandy, o floral DOSE ÚNICA potencializa seu tratamento. A indicação recomendada é de um frasco ao dia, de um a sete dias. Seu uso pode ser no início do tratamento contínuo ou naqueles momentos em que queremos potencializar o tratamento. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose Única – REDUÇÃO DE PESO- 7 ml",
+      "Contém álcool: o floral DOSE ÚNICA é conservado em brandy (bebida alcoólica). A indicação recomendada é de um frasco ao dia, de um a sete dias. Pode ser usado ao começar o uso contínuo dos florais ou em dias mais intensos da rotina. Caso queira repetir o uso deve-se observar um intervalo de sete dias para se iniciar nova série. “ESTE PRODUTO NÃO É UM MEDICAMENTO E NÃO SUBSTITUI OS MEDICAMENTOS ALOPÁTICOS. CONSULTE SEMPRE SEU MÉDICO.” Dose Única – REDUÇÃO DE PESO- 7 ml",
 
     ingredients:
       "3 ppm de essências florais líquidas. Conservado em Solução hidro alcóolica a 20 % de Brandy (Destilado Alcóolico de vinho, sacarose, caramelo natural). Contém Álcool. Buquê: Belladona- Plumbago capensis, Alba- Catharanthus roseus, Alegria- Russelia equisetiformis.",

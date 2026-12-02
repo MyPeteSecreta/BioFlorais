@@ -381,11 +381,11 @@ export default function BioQuizClient({
                   <div className="rounded-[28px] border border-[#e5d5b8] bg-[#fffaf0] p-5">
                     <div className="mb-4">
                       <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6c24]">
-                        Para iniciar ou potencializar o cuidado
+                        Também em Dose Única
                       </div>
 
                       <p className="mt-2 text-sm leading-6 text-[#6c5c6e]">
-                        Este resultado também possui uma opção em Dose Única.
+                        Este resultado também possui uma opção em Dose Única, de 7 ml. Atenção: a Dose Única contém álcool (é conservada em brandy).
                       </p>
                     </div>
 

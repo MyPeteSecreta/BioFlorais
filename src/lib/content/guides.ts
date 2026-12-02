@@ -51,7 +51,7 @@ export const GUIDES: readonly Guide[] = [
       { question: "O que é o Floral Sono?", answer: "É um composto de essências florais em gotas, sem álcool, da linha Adulto da Bio Florais, para quem quer incluir os florais na rotina da noite." },
       { question: "Como tomar?", answer: "Conforme o rótulo: 4 gotas, três vezes ao dia, sob a língua ou diluídas em água, se quiser atenuar o gosto." },
       { question: "É um calmante ou remédio para dormir?", answer: "Não. Não é medicamento, calmante nem indutor do sono. Se o seu sono mudar de forma persistente, procure um médico." },
-      { question: "Tem álcool?", answer: "Não. A fórmula é sem álcool." },
+      { question: "Tem álcool?", answer: "O Floral Sono em gotas não tem álcool. Atenção: o Floral Sono em Dose Única (7 ml) é diferente e contém álcool, porque é conservado em brandy." },
       { question: "Posso usar junto com os meus remédios?", answer: "O floral não substitui medicamento. Não interrompa nenhum tratamento e converse com o seu médico." },
       { question: "Serve para crianças ou bebês?", answer: "Esta versão é de uso adulto. Para crianças e bebês há linhas próprias, com o seu rótulo." },
       { question: "Qual a diferença para o Flormed Sono?", answer: "O Floral Sono é em gotas, em frasco de 31 ml. O Flormed Sono leva as essências Bio Florais Sono em bisnaga de 31 g, com sabor de baunilha, também sem álcool." },
@@ -60,7 +60,7 @@ export const GUIDES: readonly Guide[] = [
     related: [
       { label: "Comprar o Floral Sono", path: "/produto/adulto-floral-em-gotas-sono", about: "preço e compra" },
       { label: "Flormed Sono", path: "/produto/adulto-flormed-sono", about: "em bisnaga de 31 g" },
-      { label: "Floral Sono em dose única", path: "/produto/dose-unica-floral-dose-unica-sono", about: "para levar na bolsa" },
+      { label: "Floral Sono em dose única", path: "/produto/dose-unica-floral-dose-unica-sono", about: "7 ml, contém álcool (conservado em brandy)" },
       { label: "Floral Sono Infantil", path: "/produto/infantil-floral-em-gotas-sono", about: "linha Infantil" },
       { label: "Floral Sono Baby", path: "/produto/baby-floral-em-gotas-sono", about: "linha Baby" },
       { label: "Linha Adulto", path: "/linha/adulto", about: "todos os florais adultos" },

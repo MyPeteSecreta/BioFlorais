@@ -29,7 +29,7 @@ export default function Page() {
         },
         {
           heading: "Para quem é",
-          paragraphs: ["Há linhas para adultos, crianças, bebês, adolescentes e pets, com apresentações diferentes (gotas, dose única, sprays e cosméticos)."],
+          paragraphs: ["Há linhas para adultos, crianças, bebês, adolescentes e pets, com apresentações diferentes (gotas, dose única, sprays e cosméticos). A Dose Única contém álcool, porque é conservada em brandy."],
         },
         {
           heading: "Importante",

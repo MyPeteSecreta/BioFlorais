@@ -48,8 +48,8 @@ export const LINE_SEO: Record<string, LineSeo> = {
     ogImage: OG_IMAGES.infantil,
   },
   "dose-unica": {
-    title: "Florais Dose Única sem álcool | Bio Florais",
-    description: "Florais em dose única, sem álcool, práticos para levar na bolsa e usar em momentos pontuais. Desde 1997.",
+    title: "Florais Dose Única | Bio Florais",
+    description: "Florais em dose única de 7 ml, práticos para levar na bolsa. Contêm álcool (conservados em brandy). Desde 1997.",
     ogImage: OG_IMAGES.adulto,
   },
   "virtudes-divinas": {
