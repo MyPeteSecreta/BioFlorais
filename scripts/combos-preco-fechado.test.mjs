@@ -97,10 +97,18 @@ test("preço riscado na página inicial: só a soma igual em todas as versões, 
   assert.equal(comboAnchor("BIO_COMBO_A"), "bio-combo-a");
 });
 
-test("Combos Promocionais: destaque na página inicial logo depois do hero, menus e nome novo (Luis, 01/12)", () => {
+test("Combos Promocionais: destaque na página inicial depois dos cards de linhas, menus e nome novo (Luis, 02/12)", () => {
   const home = read("src/app/page.tsx");
   const highlight = read("src/components/combos/HomeCombos.tsx");
-  assert.ok(home.indexOf('id="topo"') < home.indexOf("<HomeCombos />") && home.indexOf("<HomeCombos />") < home.indexOf("{/* TRIO */}"));
+  // destaque só uma vez, depois do card Home Care (último da seção de linhas) e antes do CTA final
+  assert.equal(home.split("<HomeCombos />").length, 2);
+  assert.ok(home.indexOf('name="Home Care"') < home.indexOf("<HomeCombos />") && home.indexOf("<HomeCombos />") < home.indexOf("{/* CTA FINAL */}"));
+  // celular: convite acima do quiz, dentro do bloco que só aparece no celular
+  const convite = home.indexOf('data-testid="home-combos-convite"');
+  const mobileGrid = home.indexOf('<div className="mt-4 grid gap-4 md:hidden">');
+  assert.ok(mobileGrid > 0 && mobileGrid < convite && convite < home.indexOf("Descubra seu Bio Floral", mobileGrid));
+  assert.ok(home.includes("Conheça também nossos Combos Promocionais"));
+  assert.match(home, /\{combosActive\(\) && \(\s*<Link\s+href="\/combos"\s+data-testid="home-combos-convite"/);
   assert.ok(highlight.includes("if (!combosActive()) return null;") && highlight.includes("comboRegularCents(combo)") && highlight.includes("combo.priceCents"));
   assert.ok(!highlight.includes('"use client"') && !/R\$ ?\d/.test(highlight), "sem script e sem preço escrito à mão");
   assert.ok(!/\d+ ?%|frete|estoque|últim|\bcura\b|alivia|tratamento/i.test(highlight.replace(/className="[^"]*"/g, "")));

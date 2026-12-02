@@ -129,7 +129,7 @@ export default function Home() {
           </Link>
 
           <nav className="hidden items-center gap-7 text-sm font-semibold lg:flex">
-            {/* Só a partir de 1440 px: em telas menores não cabe no menu (o destaque logo abaixo do hero leva aos combos). */}
+            {/* Só a partir de 1440 px: em telas menores não cabe no menu (o destaque abaixo dos cards de linhas leva aos combos). */}
             {combosActive() && (
               <Link href="/combos" className="hidden whitespace-nowrap font-extrabold text-[#63326d] transition hover:text-[#7f4189] min-[1440px]:block">
                 Combos Promocionais
@@ -274,9 +274,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* COMBOS PROMOCIONAIS: logo depois do hero, no celular e no computador */}
-      <HomeCombos />
 
       {/* TRIO */}
       <section
@@ -494,6 +491,17 @@ export default function Home() {
               image="/assets/home/linhas/Infantil.png"
             />
 
+            {/* Celular: chamada para os combos logo acima do quiz; o destaque completo fica depois do Home Care (Luis, 02/12). */}
+            {combosActive() && (
+              <Link
+                href="/combos"
+                data-testid="home-combos-convite"
+                className="flex min-h-[48px] items-center justify-center rounded-full bg-[#63326d] px-5 py-3 text-center text-sm font-extrabold leading-5 text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#63326d]"
+              >
+                Conheça também nossos Combos Promocionais
+              </Link>
+            )}
+
             <div className="rounded-[22px] bg-white px-4 py-5">
               <p className="text-[9px] font-extrabold uppercase tracking-[0.23em] text-[#a0742b]">
                 Descubra seu Bio Floral
@@ -569,6 +577,9 @@ export default function Home() {
 
         </div>
       </section>
+
+      {/* COMBOS PROMOCIONAIS: depois do último card de linha (Home Care), no celular e no computador (Luis, 02/12) */}
+      <HomeCombos />
 
       {/* CTA FINAL */}
       <section className="bg-[#352238] px-5 py-8 text-center text-white lg:px-10 lg:py-20">
