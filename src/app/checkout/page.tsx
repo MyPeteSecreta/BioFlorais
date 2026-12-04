@@ -17,7 +17,8 @@ import { trackCheckoutStep, trackEvent, type CheckoutStep } from "@/lib/analytic
 import CartLoadingSkeleton from "@/components/cart/CartLoadingSkeleton";
 import CartReminderOptIn from "@/components/cart/CartReminderOptIn";
 import PurchaseMeasurement from "@/components/measurement/PurchaseMeasurement";
-import { metaInitiateCheckoutEvent } from "@/lib/measurement";
+import { useGoogleEventOnce } from "@/components/measurement/useGoogleEventOnce";
+import { googleBeginCheckoutEvent, metaInitiateCheckoutEvent } from "@/lib/measurement";
 import { trackMetaWithServer } from "@/lib/measurement-client";
 import { couponDiscountOn, decideCampaignCoupons } from "@/lib/campaign/esquenta-black";
 import PixPayBox from "@/components/payments/PixPayBox";
@@ -1029,6 +1030,19 @@ export default function CheckoutPage() {
 
     if (trackMetaWithServer(event.name, event.params)) initiateCheckoutSent.current = true;
   }, [quote, items]);
+
+  // GA4 begin_checkout: uma vez por visita ao checkout, com a sacola calculada pelo servidor (só com o aceite de marketing).
+  const beginCheckoutReady = Boolean(quote) && items.length > 0;
+
+  useGoogleEventOnce(
+    beginCheckoutReady ? "checkout" : null,
+    beginCheckoutReady && quote
+      ? googleBeginCheckoutEvent({
+          valueCents: quote.totalCents,
+          items: quote.items.map((item) => ({ slug: item.productSlug, name: item.name, qty: item.qty, unitCents: item.unitPriceCents })),
+        })
+      : null
+  );
 
   // Cupons aplicados (do rascunho ou de antes de mudar a sacola) valem sobre o valor ATUAL dos produtos: quando o total muda,
   // o servidor recalcula o desconto. Se o cupom não vale mais, sai da sacola com aviso.

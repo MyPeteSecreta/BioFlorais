@@ -37,6 +37,11 @@ export default function GoogleTag() {
     }
 
     gtag("js", new Date());
+    // endereço sem tokens também nos eventos automáticos do GA4 (que não passam por nós)
+    gtag("set", {
+      page_location: safePageLocation(window.location.href),
+      ...(document.referrer ? { page_referrer: safePageLocation(document.referrer) } : {}),
+    });
     for (const id of ids) gtag("config", id, { send_page_view: false });
 
     loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ids[0])}`);
@@ -56,6 +61,7 @@ export default function GoogleTag() {
 
     // um page_view por página navegada (o primeiro espera o efeito acima instalar o gtag)
     const timer = window.setTimeout(() => {
+      window.gtag?.("set", { page_location: safePageLocation(window.location.href) });
       trackGoogle("page_view", {
         page_location: safePageLocation(window.location.href),
         page_path: safePageLocation(window.location.pathname),

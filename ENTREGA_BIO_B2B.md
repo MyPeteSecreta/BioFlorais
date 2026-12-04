@@ -2148,3 +2148,10 @@ Conferi os rótulos das fotos principais de todas as linhas de florais:
 
 ### Priscila
 - O pedido é da **Secreta** (ad3f05c9), não da Bio. A janela Secreta B2B investiga.
+
+## GA4 da Bio: funil do Google Analytics (04/12/2026) (sem push)
+- **Variável nova (Vercel, Production):** `NEXT_PUBLIC_GA4_ID` = `G-…` da propriedade "Bio Florais" (conta Angel Blanc). Soma-se ao `NEXT_PUBLIC_GOOGLE_TAG_ID` (AW-), sem repetir; só aceita `G-`. Sem nenhuma das duas, o site fica como estava. Precisa de um novo deploy depois de criar.
+- **Eventos novos:** `view_item` (página do produto, um por produto aberto), `add_to_cart` (sacola: produto, combo shampoo + condicionador e combo de preço fechado; a sacola do navegador não guarda preço, então vai o produto e a quantidade, sem valor) e `begin_checkout` (checkout, uma vez por visita, com o total e os preços calculados pelo servidor). Itens com o mesmo id dos feeds e do `purchase` (`feedItemId`) e o nome do produto. Sem dado pessoal.
+- **Consentimento:** os 3 eventos novos só saem DEPOIS do aceite de marketing (a política diz que, sem aceite, o Google recebe só o aviso de compra); aceite dado na própria página envia o evento em seguida. `purchase` (valor e `transaction_id` = id do pedido), `page_view`, Consent Mode v2 e Google Ads: sem mudança.
+- **Privacidade:** a tag passa o endereço já sem tokens também aos eventos automáticos do GA4 (`gtag("set", page_location)`).
+- **Teste:** `scripts/medicao-ga4-funil.test.mjs` (4).

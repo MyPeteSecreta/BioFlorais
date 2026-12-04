@@ -3,7 +3,9 @@
  * Nada é carregado sem o ID (variável de ambiente); o pixel da Meta só carrega com aceite de marketing.
  */
 
+import { isPixelPath } from "@/lib/ads-tag";
 import { hasMarketingConsent } from "@/lib/consent";
+import { safePageLocation } from "@/lib/measurement";
 import { isMetaPixelPath } from "@/lib/meta-privacy";
 
 type Gtag = (...args: unknown[]) => void;
@@ -86,6 +88,16 @@ export function trackGoogle(name: string, params: Record<string, unknown>): bool
   window.gtag("event", name, params);
 
   return true;
+}
+
+/**
+ * Evento do funil do GA4 (view_item, add_to_cart, begin_checkout): só com o aceite de marketing (a política do site diz que, sem
+ * aceite, o Google recebe só o aviso de compra), em página que mede (nunca admin, área do vendedor ou /api) e com o endereço sem tokens.
+ */
+export function trackGoogleFunnel(event: { name: string; params: Record<string, unknown> }): boolean {
+  if (typeof window === "undefined" || !marketingAllowed() || !isPixelPath(window.location.pathname)) return false;
+
+  return trackGoogle(event.name, { ...event.params, page_location: safePageLocation(window.location.href) });
 }
 
 /** Evento da Meta: só se o pixel foi carregado E o aceite de marketing continua valendo. `eventId` deduplica com a API de Conversões. */

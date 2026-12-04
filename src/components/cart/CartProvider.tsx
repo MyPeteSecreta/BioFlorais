@@ -1,8 +1,8 @@
 ﻿"use client";
 
 import { trackEvent } from "@/lib/analytics-events";
-import { metaAddToCartEvent } from "@/lib/measurement";
-import { trackMetaWithServer } from "@/lib/measurement-client";
+import { googleAddToCartEvent, metaAddToCartEvent } from "@/lib/measurement";
+import { trackGoogleFunnel, trackMetaWithServer } from "@/lib/measurement-client";
 import {
   createContext,
   useCallback,
@@ -311,6 +311,8 @@ export function CartProvider({
           const event = metaAddToCartEvent(product.productSlug);
           if (event) trackMetaWithServer(event.name, event.params);
         }
+        // GA4 add_to_cart (só com o aceite de marketing; a sacola não guarda preço: vai o produto e a quantidade)
+        trackGoogleFunnel(googleAddToCartEvent([{ slug: product.productSlug, name: product.name, qty: quantity }]));
         setState(
           (current) =>
             reconcileOffers({
@@ -332,6 +334,9 @@ export function CartProvider({
           AddComboInput
       ) => {
         void trackEvent("sacola");
+        trackGoogleFunnel(
+          googleAddToCartEvent([combo.shampoo, combo.conditioner].map((item) => ({ slug: item.productSlug, name: item.name })))
+        );
         setState(
           (current) => {
             let items =
@@ -404,6 +409,7 @@ export function CartProvider({
   // Combo de preço fechado: põe os produtos na sacola e guarda o combo escolhido (o preço é conferido no servidor).
   const addBundle = useCallback((bundle: AddBundleInput) => {
     void trackEvent("sacola");
+    trackGoogleFunnel(googleAddToCartEvent(bundle.products.map((item) => ({ slug: item.productSlug, name: item.name }))));
     setState((current) => {
       const items = bundle.products.reduce<CartItem[]>((list, product) => addOne(list, product), current.items);
       const productSlugs = bundle.products.map((product) => product.productSlug);

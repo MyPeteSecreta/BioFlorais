@@ -393,5 +393,5 @@ test("Meta (fiação): sem content_name no código; pixel sem leitura automátic
 
   assert.ok(read("src/components/cart/CartProvider.tsx").includes("if (event) trackMetaWithServer(event.name, event.params);"), "AddToCart pelo pixel + servidor (16/11)");
   assert.ok(read("src/components/measurement/ViewContentEvent.tsx").includes("metaViewContentEvent({ slug, priceCents })"));
-  assert.ok(read("src/app/produto/[slug]/page.tsx").includes("<ViewContentEvent slug={product.slug} priceCents={product.priceCents} />"));
+  assert.ok(read("src/app/produto/[slug]/page.tsx").includes("<ViewContentEvent slug={product.slug} name={product.name} priceCents={product.priceCents} />"));
 });

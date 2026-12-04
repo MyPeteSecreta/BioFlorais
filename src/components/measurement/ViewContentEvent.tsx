@@ -3,15 +3,19 @@
 /**
  * ViewContent da Meta na página do produto (só com o pixel carregado e o aceite de marketing; tenta de novo se o aceite vier depois).
  * Sem o nome do produto; produto sensível não envia nada (meta-privacy.ts).
+ * Também o view_item do GA4 (um por produto aberto, só com o aceite de marketing; useGoogleEventOnce).
  */
 
 import { useEffect } from "react";
 
+import { useGoogleEventOnce } from "@/components/measurement/useGoogleEventOnce";
 import { CONSENT_EVENT } from "@/lib/consent";
-import { metaViewContentEvent } from "@/lib/measurement";
+import { googleViewItemEvent, metaViewContentEvent } from "@/lib/measurement";
 import { trackMetaWithServer } from "@/lib/measurement-client";
 
-export default function ViewContentEvent({ slug, priceCents }: { slug: string; priceCents: number | null }) {
+export default function ViewContentEvent({ slug, name, priceCents }: { slug: string; name: string; priceCents: number | null }) {
+  useGoogleEventOnce(slug, googleViewItemEvent({ slug, name, unitCents: priceCents }));
+
   useEffect(() => {
     let sent = false;
     const timers: number[] = [];

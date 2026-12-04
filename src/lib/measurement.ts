@@ -2,7 +2,9 @@
  * Medição para Google e Meta (só código; os IDs vêm de variáveis de ambiente, nada de chave no repositório).
  *
  *  - Google tag (gtag) com Consent Mode v2: tudo começa NEGADO e só passa a "concedido" depois do aceite do banner. Eventos:
- *    page_view e purchase (valor em BRL e id do pedido, sem dado pessoal). A ação "Compra" do Google Ads só conta com o evento
+ *    page_view e purchase (valor em BRL e id do pedido, sem dado pessoal). Funil do GA4 (04/12): view_item, add_to_cart e
+ *    begin_checkout, SÓ com o aceite de marketing (a política diz que, sem aceite, o Google recebe só o aviso de compra).
+ *    GA4: NEXT_PUBLIC_GA4_ID (G-…), somado ao NEXT_PUBLIC_GOOGLE_TAG_ID; sem nenhum dos dois, nada do Google carrega. A ação "Compra" do Google Ads só conta com o evento
  *    "conversion" com send_to = AW-…/rótulo: o rótulo vem de NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL (sem ele, esse evento não sai).
  *  - Pixel da Meta: só carrega depois do aceite de marketing. Eventos: PageView, ViewContent, AddToCart, InitiateCheckout e
  *    Purchase (event_id = id do pedido, para deduplicar com a API de Conversões no futuro). Privacidade (meta-privacy.ts):
@@ -18,12 +20,30 @@ import type { ConsentChoice } from "@/lib/consent";
 
 export const CURRENCY = "BRL";
 
-/** IDs públicos (visíveis no navegador por natureza). Vazio/ausente = a medição daquele serviço fica desligada. */
-export function googleTagIds(raw: string | null | undefined = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID): string[] {
-  return String(raw ?? "")
+/** ID do GA4 (só G-…) em NEXT_PUBLIC_GA4_ID; outro formato = ignorado. */
+export function ga4MeasurementId(raw: string | null | undefined = process.env.NEXT_PUBLIC_GA4_ID): string | null {
+  const value = String(raw ?? "").trim();
+
+  return /^G-[A-Z0-9]+$/i.test(value) ? value : null;
+}
+
+/**
+ * IDs públicos (visíveis no navegador por natureza): NEXT_PUBLIC_GOOGLE_TAG_ID (G-/AW-/GT-, separados por vírgula) mais o GA4 de
+ * NEXT_PUBLIC_GA4_ID, sem repetir. Vazio/ausente = a medição do Google fica desligada (o site fica como estava).
+ */
+export function googleTagIds(
+  raw: string | null | undefined = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID,
+  ga4: string | null | undefined = process.env.NEXT_PUBLIC_GA4_ID
+): string[] {
+  const ids = String(raw ?? "")
     .split(",")
     .map((value) => value.trim())
     .filter((value) => /^(G|AW|GT)-[A-Z0-9]+$/i.test(value));
+  const ga4Id = ga4MeasurementId(ga4);
+
+  if (ga4Id) ids.push(ga4Id);
+
+  return ids.filter((id, index) => ids.findIndex((other) => other.toUpperCase() === id.toUpperCase()) === index);
 }
 
 export function metaPixelId(raw: string | null | undefined = process.env.NEXT_PUBLIC_META_PIXEL_ID): string | null {
@@ -124,6 +144,35 @@ export function googleAdsConversionEvent(order: PurchasePayload, target: string)
     },
   };
 }
+
+/** Item do funil do GA4: produto do site (id = o mesmo dos feeds e do purchase), nunca dado da pessoa. */
+export type FunnelItem = { slug: string; name: string; qty?: number; unitCents?: number | null };
+
+/** Parâmetros no formato do GA4: BRL, valor (quando se sabe o preço) e itens. */
+function funnelParams(items: FunnelItem[], valueCents?: number | null) {
+  const rows = items.map((item) => ({
+    item_id: feedItemId(item.slug),
+    item_name: item.name,
+    quantity: Math.max(1, Math.floor(item.qty ?? 1)),
+    ...(item.unitCents ? { price: toValue(item.unitCents) } : {}),
+  }));
+  const priced = items.every((item) => Boolean(item.unitCents));
+  const total =
+    valueCents ?? (priced ? items.reduce((sum, item) => sum + (item.unitCents ?? 0) * Math.max(1, Math.floor(item.qty ?? 1)), 0) : null);
+
+  // sem preço conhecido (a sacola do navegador não guarda preço), o valor não vai: o GA4 aceita o evento só com os itens
+  return { currency: CURRENCY, ...(total !== null ? { value: toValue(total) } : {}), items: rows };
+}
+
+/** Funil do GA4: produto visto, entrou na sacola, chegou ao checkout (o purchase está acima). */
+export const googleViewItemEvent = (item: FunnelItem) => ({ name: "view_item" as const, params: funnelParams([item]) });
+export const googleAddToCartEvent = (items: FunnelItem[]) => ({ name: "add_to_cart" as const, params: funnelParams(items) });
+export const googleBeginCheckoutEvent = (cart: { valueCents: number; items: FunnelItem[] }) => ({
+  name: "begin_checkout" as const,
+  params: funnelParams(cart.items, cart.valueCents),
+});
+
+export type GoogleFunnelEvent = ReturnType<typeof googleViewItemEvent | typeof googleAddToCartEvent | typeof googleBeginCheckoutEvent>;
 
 /** Itens identificáveis para a Meta: só os não sensíveis, pelo código neutro; quantidade somada por código. */
 function metaContents(items: Array<{ slug: string; quantity: number; priceCents?: number }>) {
