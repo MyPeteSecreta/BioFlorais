@@ -4,6 +4,7 @@ import PayLinkButton from "@/components/admin/PayLinkButton";
 import { b2bPayLinkEligible, b2bPayLinkMessage, b2bPayLinkUrl } from "@/lib/b2b/pay-link";
 import { getSiteUrl } from "@/lib/seo/site-url";
 import { canFulfillOrder, isB2BBoleto } from "@/lib/b2b/boleto-release";
+import { isBoletoReceivable, ordersBackHref } from "@/lib/admin/order-filters";
 import Link from "next/link";
 import { eq, sql } from "drizzle-orm";
 import { notFound } from "next/navigation";
@@ -106,10 +107,14 @@ function fulfillmentLabel(status: string) {
 
 export default async function PedidoDetalhePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ de?: string | string[] }>;
 }) {
   const { id } = await params;
+  // Item 102: "Voltar aos pedidos" volta para a lista com o mesmo filtro (?de= vem do "Ver pedido").
+  const backHref = ordersBackHref((await searchParams).de);
 
   const [order] = await db
     .select()
@@ -255,8 +260,9 @@ export default async function PedidoDetalhePage({
     <main className="min-h-screen bg-[#faf8f3] px-4 py-8 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-[1280px]">
         <Link
-          href="/admin/pedidos"
+          href={backHref}
           className="text-sm font-bold text-amber-800 hover:underline"
+          data-testid="voltar-pedidos"
         >
           ← Voltar aos pedidos
         </Link>
@@ -326,6 +332,12 @@ export default async function PedidoDetalhePage({
             <span className="w-fit rounded-full bg-amber-100 px-5 py-2.5 text-sm font-extrabold text-amber-900">
               {orderStatusLabel(order.status)}
             </span>
+
+            {isBoletoReceivable(order) && (
+              <span className="w-fit rounded-full border-2 border-amber-500 bg-white px-5 py-2.5 text-sm font-extrabold text-amber-900" data-testid="etiqueta-a-receber">
+                Boleto a prazo · A receber
+              </span>
+            )}
 
             {!order.status.startsWith("quote") && (
               <span className="w-fit rounded-full bg-emerald-100 px-5 py-2.5 text-sm font-extrabold text-emerald-900">

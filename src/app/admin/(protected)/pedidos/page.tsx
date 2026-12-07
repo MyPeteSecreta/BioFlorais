@@ -1,6 +1,17 @@
 import Link from "next/link";
 import OrderBatchSelection from "@/components/admin/OrderBatchSelection";
-import { PAYMENT_FILTERS, STAGE_FILTERS, filterOrders, ordersFilterHref, parsePaymentFilter, parseStageFilter } from "@/lib/admin/order-filters";
+import {
+  PAYMENT_FILTERS,
+  STAGE_FILTERS,
+  filterHasStage,
+  filterOrders,
+  isBoletoReceivable,
+  orderDetailHref,
+  ordersFilterHref,
+  parseClienteFilter,
+  parsePaymentFilter,
+  parseStageFilter,
+} from "@/lib/admin/order-filters";
 import { and, desc, eq, ne, sql } from "drizzle-orm";
 
 import { notArchivedCondition } from "@/lib/b2b/archive";
@@ -95,10 +106,12 @@ export default async function AdminOrdersPage({
   const query = await searchParams;
   // ?cliente=<e-mail>: pedidos de um comprador do site (aba "Clientes do site (B2C)" do B2B).
   const clienteParam = query.cliente;
-  // Item 40: Todos / Só pagos / Só não pagos e, nos pagos, a etapa (src/lib/admin/order-filters.ts).
+  // Item 40/103: Todos / Só pagos / Boleto a prazo (a receber) / Só não pagos e, nos pagos e boletos, a etapa (src/lib/admin/order-filters.ts).
   const paymentFilter = parsePaymentFilter(query.pagamento);
-  const stageFilter = paymentFilter === "pagos" ? parseStageFilter(query.etapa) : null;
-  const clienteEmail = String(Array.isArray(clienteParam) ? clienteParam[0] : clienteParam ?? "").trim().toLowerCase().slice(0, 254);
+  const stageFilter = filterHasStage(paymentFilter) ? parseStageFilter(query.etapa) : null;
+  const clienteEmail = parseClienteFilter(clienteParam);
+  // Item 102: a lista com os filtros atuais; o "Voltar" da página do pedido volta para ela.
+  const listHref = ordersFilterHref({ payment: paymentFilter, stage: stageFilter, cliente: clienteEmail });
   // V5: pedidos arquivados (dados de teste) não aparecem na Central/Omie.
   const notArchivedOrders = await notArchivedCondition(getAppSqlRunner(), "orders");
   const allOrderRows = await db
@@ -109,6 +122,10 @@ export default async function AdminOrdersPage({
       status: orders.status,
       fulfillmentStatus:
         orders.fulfillmentStatus,
+      paymentMethod:
+        orders.paymentMethod,
+      b2bOfferId:
+        orders.b2bOfferId,
 
       subtotalCents:
         orders.subtotalCents,
@@ -239,14 +256,14 @@ export default async function AdminOrdersPage({
             </Link>
           ))}
         </div>
-        {paymentFilter === "pagos" && (
+        {filterHasStage(paymentFilter) && (
           <div className="flex flex-wrap items-center gap-2" data-testid="filtro-etapa">
             <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#a0742b]">Etapa</span>
-            <Link href={ordersFilterHref({ payment: "pagos", cliente: clienteEmail })} className={chip(!stageFilter)}>
+            <Link href={ordersFilterHref({ payment: paymentFilter, cliente: clienteEmail })} className={chip(!stageFilter)}>
               Todas
             </Link>
             {STAGE_FILTERS.map((stage) => (
-              <Link key={stage.key} href={ordersFilterHref({ payment: "pagos", stage: stage.key, cliente: clienteEmail })} className={chip(stageFilter === stage.key)}>
+              <Link key={stage.key} href={ordersFilterHref({ payment: paymentFilter, stage: stage.key, cliente: clienteEmail })} className={chip(stageFilter === stage.key)}>
                 {stage.label}
               </Link>
             ))}
@@ -303,9 +320,15 @@ export default async function AdminOrdersPage({
                       Mostruário
                     </span>
                   )}
-                  <span className="rounded-full bg-[#f3ece6] px-4 py-2 text-xs font-extrabold text-[#422347]">
-                    {orderStatusLabel(order.status)}
-                  </span>
+                  {isBoletoReceivable(order) ? (
+                    <span className="rounded-full bg-amber-100 px-4 py-2 text-xs font-extrabold text-amber-900" data-testid="etiqueta-a-receber">
+                      Boleto a prazo · A receber
+                    </span>
+                  ) : (
+                    <span className="rounded-full bg-[#f3ece6] px-4 py-2 text-xs font-extrabold text-[#422347]">
+                      {orderStatusLabel(order.status)}
+                    </span>
+                  )}
 
                   {!order.status.startsWith("quote") && (
                     <span className="rounded-full bg-[#edf5ee] px-4 py-2 text-xs font-extrabold text-[#355c3d]">
@@ -487,7 +510,7 @@ export default async function AdminOrdersPage({
                   )}
 
                   <Link
-                    href={`/admin/pedidos/${order.id}`}
+                    href={orderDetailHref(order.id, listHref)}
                     className="mt-6 inline-flex rounded-full bg-[#422347] px-5 py-3 text-sm font-extrabold text-white transition hover:opacity-90"
                   >
                     Ver pedido

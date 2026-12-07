@@ -13,24 +13,56 @@ const rows = [
   { id: "pago-preparar", status: "paid", fulfillmentStatus: "paid_to_prepare" },
   { id: "pago-separando", status: "approved", fulfillmentStatus: "separating" },
   { id: "pago-enviado", status: "paid", fulfillmentStatus: "shipped" },
-  { id: "boleto-liberado", status: "pending", fulfillmentStatus: "paid_to_prepare" },
+  { id: "boleto-liberado", status: "pending", fulfillmentStatus: "paid_to_prepare", paymentMethod: "boleto", b2bOfferId: "oferta-1" },
+  { id: "boleto-parado", status: "pending", fulfillmentStatus: "awaiting_payment", paymentMethod: "boleto", b2bOfferId: "oferta-2" },
+  { id: "boleto-quitado", status: "paid", fulfillmentStatus: "shipped", paymentMethod: "boleto", b2bOfferId: "oferta-3" },
   { id: "pendente", status: "pending", fulfillmentStatus: "awaiting_payment" },
   { id: "orcamento", status: "quote", fulfillmentStatus: null },
   { id: "cancelado", status: "cancelled", fulfillmentStatus: "cancelled" },
+  { id: "boleto-cancelado", status: "cancelled", fulfillmentStatus: "cancelled", paymentMethod: "boleto", b2bOfferId: "oferta-4" },
 ];
 const ids = (list) => list.map((row) => row.id);
 
-test("filtros: Todos / Só pagos (com boleto a prazo liberado) / Só não pagos; cancelado só em Todos", () => {
+test("item 103: Só pagos = só status pago/aprovado; boleto a prazo em filtro próprio (a receber) e em não pagos; cancelado só em Todos", () => {
   assert.deepEqual(ids(lib.filterOrders(rows, "todos", null)), ids(rows));
-  assert.deepEqual(ids(lib.filterOrders(rows, "pagos", null)), ["pago-preparar", "pago-separando", "pago-enviado", "boleto-liberado"]);
-  assert.deepEqual(ids(lib.filterOrders(rows, "nao-pagos", null)), ["pendente", "orcamento"]);
-  assert.deepEqual(ids(lib.filterOrders(rows, "pagos", "paid_to_prepare")), ["pago-preparar", "boleto-liberado"]);
-  assert.deepEqual(ids(lib.filterOrders(rows, "pagos", "shipped")), ["pago-enviado"]);
-  assert.deepEqual(ids(lib.filterOrders(rows, "nao-pagos", "shipped")), ["pendente", "orcamento"], "etapa só vale nos pagos");
+  assert.deepEqual(ids(lib.filterOrders(rows, "pagos", null)), ["pago-preparar", "pago-separando", "pago-enviado", "boleto-quitado"]);
+  assert.deepEqual(ids(lib.filterOrders(rows, "a-receber", null)), ["boleto-liberado", "boleto-parado"]);
+  assert.deepEqual(ids(lib.filterOrders(rows, "nao-pagos", null)), ["boleto-liberado", "boleto-parado", "pendente", "orcamento"]);
+  assert.deepEqual(ids(lib.filterOrders(rows, "pagos", "paid_to_prepare")), ["pago-preparar"], "boleto liberado NÃO entra em pagos + A preparar");
+  assert.deepEqual(ids(lib.filterOrders(rows, "a-receber", "paid_to_prepare")), ["boleto-liberado"]);
+  assert.deepEqual(ids(lib.filterOrders(rows, "pagos", "shipped")), ["pago-enviado", "boleto-quitado"]);
+  assert.deepEqual(ids(lib.filterOrders(rows, "nao-pagos", "shipped")), ["boleto-liberado", "boleto-parado", "pendente", "orcamento"], "etapa não vale em não pagos");
+  assert.equal(lib.isBoletoReceivable(rows[3]), true);
+  assert.equal(lib.isBoletoReceivable(rows[5]), false, "boleto quitado não é a receber");
+  assert.equal(lib.isBoletoReceivable(rows[6]), false, "Pix/cartão pendente não é boleto");
+  assert.equal(lib.isBoletoReceivable(rows[9]), false, "cancelado não é a receber");
+  assert.deepEqual(lib.PAYMENT_FILTERS.map((filter) => filter.label), ["Todos", "Só pagos", "Boleto a prazo (a receber)", "Só não pagos"]);
 });
 
-test("parâmetros da URL: valores estranhos voltam ao padrão; o link mantém o cliente e só leva a etapa nos pagos", () => {
+test("item 102: Ver pedido leva a lista em ?de=; o Voltar volta para ela e só aceita filtros conhecidos", () => {
+  const list = lib.ordersFilterHref({ payment: "pagos", stage: "paid_to_prepare", cliente: "a@b.com" });
+  const detail = lib.orderDetailHref("abc-123", list);
+  assert.equal(detail, "/admin/pedidos/abc-123?de=cliente%3Da%2540b.com%26pagamento%3Dpagos%26etapa%3Dpaid_to_prepare");
+  const de = new URL(detail, "https://x.test").searchParams.get("de");
+  assert.equal(lib.ordersBackHref(de), list, "volta exatamente para a mesma lista");
+  assert.equal(lib.orderDetailHref("abc-123", "/admin/pedidos"), "/admin/pedidos/abc-123", "sem filtro, link limpo");
+  assert.equal(lib.ordersBackHref(undefined), "/admin/pedidos");
+  assert.equal(lib.ordersBackHref("pagamento=a-receber&etapa=separating"), "/admin/pedidos?pagamento=a-receber&etapa=separating");
+  assert.equal(lib.ordersBackHref("pagamento=nao-pagos&etapa=separating"), "/admin/pedidos?pagamento=nao-pagos");
+  assert.equal(lib.ordersBackHref("https://mal.example/x"), "/admin/pedidos", "endereço de fora vira a lista");
+  assert.equal(lib.ordersBackHref("pagamento=x&etapa=drop&outra=1"), "/admin/pedidos");
+
+  const page = read("src/app/admin/(protected)/pedidos/page.tsx");
+  assert.ok(page.includes("href={orderDetailHref(order.id, listHref)}") && page.includes('data-testid="etiqueta-a-receber"'));
+  const detailPage = read("src/app/admin/(protected)/pedidos/[id]/page.tsx");
+  assert.ok(detailPage.includes("ordersBackHref((await searchParams).de)") && detailPage.includes("href={backHref}"));
+  assert.ok(detailPage.includes('data-testid="etiqueta-a-receber"'));
+});
+
+test("parâmetros da URL: valores estranhos voltam ao padrão; o link mantém o cliente e só leva a etapa nos pagos e boletos", () => {
   assert.equal(lib.parsePaymentFilter("pagos"), "pagos");
+  assert.equal(lib.parsePaymentFilter("a-receber"), "a-receber");
+  assert.equal(lib.parseClienteFilter(["  A@B.com "]), "a@b.com");
   assert.equal(lib.parsePaymentFilter(["nao-pagos"]), "nao-pagos");
   assert.equal(lib.parsePaymentFilter("x"), "todos");
   assert.equal(lib.parseStageFilter("separating"), "separating");

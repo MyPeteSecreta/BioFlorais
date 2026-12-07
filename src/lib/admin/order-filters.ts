@@ -1,17 +1,22 @@
 /**
  * Filtros e mudança em lote da tela /admin/pedidos (item 40, 13/11). Funções puras (testáveis sem banco).
- *  - Pagamento: Todos / Só pagos / Só não pagos. "Pago" = status pago OU boleto a prazo B2B liberado para separação (já está numa etapa
- *    de separação), igual à regra da expedição (canFulfillOrder). Cancelado só aparece em "Todos".
- *  - Etapa (só dentro dos pagos): as etapas que já existem.
+ *  - Pagamento: Todos / Só pagos / Boleto a prazo (a receber) / Só não pagos. Cancelado só aparece em "Todos".
+ *    "Pago" = SÓ status pago/aprovado (item 103, Luis 07/12). O boleto a prazo B2B liberado para separação (status 'pending' +
+ *    etapa de separação, boleto-release.ts) NÃO é pago: fica em "Boleto a prazo (a receber)" (e em "Só não pagos"), com a etiqueta
+ *    "A receber". A liberação para separação, a Central/Omie e o lote seguem a regra de canFulfillOrder (nada muda lá).
+ *  - Etapa (nos pagos e nos boletos a receber): as etapas que já existem.
+ *  - Item 102 (07/12): filtro e cliente ficam no endereço; "Ver pedido" leva a lista em ?de=... e o "Voltar" da página do pedido
+ *    volta para ela (ordersBackHref só remonta parâmetros conhecidos, nunca um endereço solto).
  *  - Lote: só as etapas que a tela individual muda pela MESMA rota (PATCH /api/admin/orders/<id>/fulfillment). "Enviado" pede código de
  *    rastreio e fica na tela de cada pedido; "Cancelado" não vai em lote.
  */
 
-export type PaymentFilter = "todos" | "pagos" | "nao-pagos";
+export type PaymentFilter = "todos" | "pagos" | "a-receber" | "nao-pagos";
 
 export const PAYMENT_FILTERS: ReadonlyArray<{ key: PaymentFilter; label: string }> = [
   { key: "todos", label: "Todos" },
   { key: "pagos", label: "Só pagos" },
+  { key: "a-receber", label: "Boleto a prazo (a receber)" },
   { key: "nao-pagos", label: "Só não pagos" },
 ];
 
@@ -29,21 +34,41 @@ export const BATCH_STAGES: ReadonlyArray<{ key: string; label: string }> = STAGE
 );
 
 const PAID_STATUSES = ["paid", "approved"];
-const FULFILLMENT_STAGES = ["paid_to_prepare", "separating", "ready_to_ship", "shipped", "completed"];
 const CANCELLED = ["cancelled", "canceled"];
 
-export type FilterableOrder = { status: string; fulfillmentStatus: string | null };
+export type FilterableOrder = {
+  status: string;
+  fulfillmentStatus: string | null;
+  paymentMethod?: string | null;
+  b2bOfferId?: string | null;
+};
 
-export function isPaidOrReleased(order: FilterableOrder): boolean {
-  if (CANCELLED.includes(order.status)) return false;
+/** Pago de verdade: status pago/aprovado (Pix, cartão, boleto quitado). */
+export function isPaidOrder(order: FilterableOrder): boolean {
+  return PAID_STATUSES.includes(order.status);
+}
 
-  return PAID_STATUSES.includes(order.status) || FULFILLMENT_STAGES.includes(String(order.fulfillmentStatus ?? ""));
+/** Boleto a prazo B2B ainda não quitado (status 'pending'), liberado ou não para separação: o contas a receber. */
+export function isBoletoReceivable(order: FilterableOrder): boolean {
+  if (CANCELLED.includes(order.status) || CANCELLED.includes(String(order.fulfillmentStatus ?? ""))) return false;
+
+  return order.status === "pending" && Boolean(order.b2bOfferId) && order.paymentMethod === "boleto";
+}
+
+/** O filtro aceita etapa (pagos e boletos a receber). */
+export function filterHasStage(payment: PaymentFilter): boolean {
+  return payment === "pagos" || payment === "a-receber";
 }
 
 export function parsePaymentFilter(raw: unknown): PaymentFilter {
   const value = String(Array.isArray(raw) ? raw[0] : raw ?? "");
 
-  return value === "pagos" || value === "nao-pagos" ? value : "todos";
+  return value === "pagos" || value === "a-receber" || value === "nao-pagos" ? value : "todos";
+}
+
+/** ?cliente=<e-mail> (aba "Clientes do site (B2C)" do B2B): minúsculo, sem espaços nas pontas, até 254 letras. */
+export function parseClienteFilter(raw: unknown): string {
+  return String(Array.isArray(raw) ? raw[0] : raw ?? "").trim().toLowerCase().slice(0, 254);
 }
 
 export function parseStageFilter(raw: unknown): string | null {
@@ -56,12 +81,12 @@ export function filterOrders<T extends FilterableOrder>(rows: T[], payment: Paym
   if (payment === "todos") return rows;
 
   if (payment === "nao-pagos") {
-    return rows.filter((order) => !isPaidOrReleased(order) && !CANCELLED.includes(order.status));
+    return rows.filter((order) => !isPaidOrder(order) && !CANCELLED.includes(order.status));
   }
 
-  const paid = rows.filter(isPaidOrReleased);
+  const picked = rows.filter(payment === "pagos" ? isPaidOrder : isBoletoReceivable);
 
-  return stage ? paid.filter((order) => order.fulfillmentStatus === stage) : paid;
+  return stage ? picked.filter((order) => order.fulfillmentStatus === stage) : picked;
 }
 
 /** Link dos filtros (mantém o filtro de cliente). */
@@ -70,11 +95,32 @@ export function ordersFilterHref(input: { payment: PaymentFilter; stage?: string
 
   if (input.cliente) params.set("cliente", input.cliente);
   if (input.payment !== "todos") params.set("pagamento", input.payment);
-  if (input.payment === "pagos" && input.stage) params.set("etapa", input.stage);
+  if (filterHasStage(input.payment) && input.stage) params.set("etapa", input.stage);
 
   const query = params.toString();
 
   return query ? `/admin/pedidos?${query}` : "/admin/pedidos";
+}
+
+/** Item 102: link "Ver pedido" que leva junto a lista de onde veio (?de=<filtros da lista>). */
+export function orderDetailHref(orderId: string, listHref: string): string {
+  const base = `/admin/pedidos/${encodeURIComponent(orderId)}`;
+  const query = listHref.includes("?") ? listHref.slice(listHref.indexOf("?") + 1) : "";
+
+  return query ? `${base}?de=${encodeURIComponent(query)}` : base;
+}
+
+/** Item 102: "Voltar aos pedidos" da página do pedido, a partir do ?de=. Só remonta filtros conhecidos (nada de endereço solto). */
+export function ordersBackHref(raw: unknown): string {
+  const value = String(Array.isArray(raw) ? raw[0] : raw ?? "").slice(0, 600);
+  const params = new URLSearchParams(value.startsWith("?") ? value.slice(1) : value);
+  const payment = parsePaymentFilter(params.get("pagamento"));
+
+  return ordersFilterHref({
+    payment,
+    stage: filterHasStage(payment) ? parseStageFilter(params.get("etapa")) : null,
+    cliente: parseClienteFilter(params.get("cliente")),
+  });
 }
 
 /** Máximo de pedidos por troca em lote. */
