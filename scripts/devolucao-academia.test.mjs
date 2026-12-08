@@ -1,6 +1,6 @@
 /*
  * Item 3 (08/12): devolução de pedido com cupom de criadora avisa a Academia (evento "refunded") e o rodapé não diz mais
- * "Sem álcool" (a Dose Única tem álcool). Base do prêmio que volta = produtos − descontos; frete e desconto do Pix fora.
+ * "Sem álcool*" com "*exceto Dose Única" (Luis 08/12; antes o texto tinha saído). Base do prêmio que volta = produtos − descontos; frete e desconto do Pix fora.
  * Modelo: Secreta 4b2e9c9.
  */
 import { test } from "node:test";
@@ -51,8 +51,9 @@ test("aviso do Mercado Pago: devolução total chama enqueuePartnerRefunded", ()
   assert.ok(webhook.includes('if (remote.status === "refunded") {\n        await enqueuePartnerRefunded(localOrder.id, {\n          occurrenceId: `mp:${externalId}:refunded`,'));
 });
 
-test("rodapé sem \"Sem álcool\" (a Dose Única tem álcool)", () => {
+test("rodapé: \"Sem álcool*\" com a ressalva \"*exceto Dose Única\" (Luis 08/12: só a Dose Única tem álcool)", () => {
   const footer = read("src/components/layout/SiteFooter.tsx");
-  assert.ok(!/sem álcool/i.test(footer));
+  assert.ok(footer.includes("Sem álcool*"));
+  assert.ok(footer.includes("*exceto Dose Única"));
   assert.ok(footer.includes("Flores frescas brasileiras"));
 });
