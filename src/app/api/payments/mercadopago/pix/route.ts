@@ -10,6 +10,7 @@ import {
 } from "@/lib/db/schema";
 import { PIX_NO_CODE_MESSAGE, PIX_REUSE_MAX_AGE_MINUTES, PIX_VALIDITY_MINUTES, pixResponseFromOrder, reusablePix } from "@/lib/payments/pix-reuse";
 import { mercadoPagoPaymentId } from "@/lib/payments/card-decline";
+import { PIX_PROVIDER_TIMEOUT_MS, PIX_TIMEOUT_MESSAGE, isTimeoutError, readJsonSafe } from "@/lib/payments/checkout-timeouts";
 
 type RequestBody = {
   orderId?: string;
@@ -247,6 +248,9 @@ export async function POST(
         {
           method: "POST",
 
+          // 07/12: tempo-limite (a tela espera 25 s; aqui corta em 20 s e responde com erro claro).
+          signal: AbortSignal.timeout(PIX_PROVIDER_TIMEOUT_MS),
+
           headers: {
             Accept:
               "application/json",
@@ -314,7 +318,7 @@ export async function POST(
       );
 
     const data =
-      (await mercadoPagoResponse.json()) as
+      ((await readJsonSafe(mercadoPagoResponse)) ?? {}) as
         MercadoPagoOrderResponse;
 
     if (
@@ -442,6 +446,10 @@ export async function POST(
       "Erro ao criar Pix Mercado Pago:",
       error
     );
+
+    if (isTimeoutError(error)) {
+      return NextResponse.json({ error: PIX_TIMEOUT_MESSAGE }, { status: 504 });
+    }
 
     return NextResponse.json(
       {

@@ -4,6 +4,8 @@
  *    "Pago" = SÓ status pago/aprovado (item 103, Luis 07/12). O boleto a prazo B2B liberado para separação (status 'pending' +
  *    etapa de separação, boleto-release.ts) NÃO é pago: fica em "Boleto a prazo (a receber)" (e em "Só não pagos"), com a etiqueta
  *    "A receber". A liberação para separação, a Central/Omie e o lote seguem a regra de canFulfillOrder (nada muda lá).
+ *  - 08/12 (#C22E9091): "Cartão não concluído" = pedidos de cartão que não passaram (status checkout_pending). Ficam FORA dos outros
+ *    filtros (não são operação), mas aparecem aqui para achar o pedido e dar baixa de pagamento recebido fora do site.
  *  - Etapa (nos pagos e nos boletos a receber): as etapas que já existem.
  *  - Item 102 (07/12): filtro e cliente ficam no endereço; "Ver pedido" leva a lista em ?de=... e o "Voltar" da página do pedido
  *    volta para ela (ordersBackHref só remonta parâmetros conhecidos, nunca um endereço solto).
@@ -11,13 +13,14 @@
  *    rastreio e fica na tela de cada pedido; "Cancelado" não vai em lote.
  */
 
-export type PaymentFilter = "todos" | "pagos" | "a-receber" | "nao-pagos";
+export type PaymentFilter = "todos" | "pagos" | "a-receber" | "nao-pagos" | "cartao-pendente";
 
 export const PAYMENT_FILTERS: ReadonlyArray<{ key: PaymentFilter; label: string }> = [
   { key: "todos", label: "Todos" },
   { key: "pagos", label: "Só pagos" },
   { key: "a-receber", label: "Boleto a prazo (a receber)" },
   { key: "nao-pagos", label: "Só não pagos" },
+  { key: "cartao-pendente", label: "Cartão não concluído" },
 ];
 
 export const STAGE_FILTERS: ReadonlyArray<{ key: string; label: string }> = [
@@ -35,6 +38,7 @@ export const BATCH_STAGES: ReadonlyArray<{ key: string; label: string }> = STAGE
 
 const PAID_STATUSES = ["paid", "approved"];
 const CANCELLED = ["cancelled", "canceled"];
+const CARD_NOT_DONE = "checkout_pending";
 
 export type FilterableOrder = {
   status: string;
@@ -63,7 +67,7 @@ export function filterHasStage(payment: PaymentFilter): boolean {
 export function parsePaymentFilter(raw: unknown): PaymentFilter {
   const value = String(Array.isArray(raw) ? raw[0] : raw ?? "");
 
-  return value === "pagos" || value === "a-receber" || value === "nao-pagos" ? value : "todos";
+  return value === "pagos" || value === "a-receber" || value === "nao-pagos" || value === "cartao-pendente" ? value : "todos";
 }
 
 /** ?cliente=<e-mail> (aba "Clientes do site (B2C)" do B2B): minúsculo, sem espaços nas pontas, até 254 letras. */
@@ -77,7 +81,11 @@ export function parseStageFilter(raw: unknown): string | null {
   return STAGE_FILTERS.some((stage) => stage.key === value) ? value : null;
 }
 
-export function filterOrders<T extends FilterableOrder>(rows: T[], payment: PaymentFilter, stage: string | null): T[] {
+export function filterOrders<T extends FilterableOrder>(allRows: T[], payment: PaymentFilter, stage: string | null): T[] {
+  if (payment === "cartao-pendente") return allRows.filter((order) => order.status === CARD_NOT_DONE);
+
+  const rows = allRows.filter((order) => order.status !== CARD_NOT_DONE);
+
   if (payment === "todos") return rows;
 
   if (payment === "nao-pagos") {

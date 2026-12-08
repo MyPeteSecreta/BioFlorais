@@ -1,5 +1,5 @@
 /**
- * ADMIN — baixa manual de Pix recebido fora do site (16/11). Regras e registro em src/lib/admin/manual-pix.ts.
+ * ADMIN — baixa manual de pagamento recebido fora do site (Pix 16/11; qualquer forma do site 08/12). Regras e registro em src/lib/admin/manual-pix.ts.
  */
 
 import { NextResponse } from "next/server";
@@ -21,10 +21,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const { id } = await params;
   if (!isUuid(id)) return NextResponse.json({ error: "Pedido inválido." }, { status: 400 });
 
-  const body = (await request.json().catch(() => ({}))) as { by?: unknown; amountCents?: unknown; receivedOn?: unknown; reference?: unknown };
+  const body = (await request.json().catch(() => ({}))) as { by?: unknown; amountCents?: unknown; receivedOn?: unknown; reference?: unknown; channel?: unknown };
 
   try {
-    const result = await recordManualPix(getAppSqlRunner(), id, { by: body.by, amountCents: body.amountCents, receivedOn: body.receivedOn, reference: body.reference }, { today: todaySaoPaulo(), finalize: finalizeMercadoPagoPaid });
+    const result = await recordManualPix(getAppSqlRunner(), id, { by: body.by, amountCents: body.amountCents, receivedOn: body.receivedOn, reference: body.reference, channel: body.channel }, { today: todaySaoPaulo(), finalize: finalizeMercadoPagoPaid });
 
     return result.ok ? NextResponse.json({ ok: true, resumed: result.resumed }) : NextResponse.json({ error: result.error }, { status: result.status });
   } catch {

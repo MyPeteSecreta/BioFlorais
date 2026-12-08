@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 
-import { MANUAL_PIX_EVENT, recordManualPix, validateManualPix } from "../src/lib/admin/manual-pix.ts";
+import { MANUAL_PAID_EVENT, MANUAL_PIX_EVENT, defaultChannel, manualPaymentAllowed, recordManualPix, validateManualPix } from "../src/lib/admin/manual-pix.ts";
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const ORDER = "6d1f0c2a-1111-4c2b-9d7e-000000000001";
@@ -24,6 +24,12 @@ test("validação: nome, valor, data (não futura), referência; CPF/CNPJ na ref
   assert.equal(validateManualPix({ ...ok, reference: "ok" }, "2026-11-16").ok, false);
   assert.match(validateManualPix({ ...ok, reference: "pago por 123.456.789-09" }, "2026-11-16").error, /CPF/);
   assert.match(validateManualPix({ ...ok, reference: "12.345.678/0001-90" }, "2026-11-16").error, /CNPJ/);
+  assert.match(validateManualPix({ ...ok, reference: "cnpj 12345678000190" }, "2026-11-16").error, /CNPJ/);
+  assert.equal(validateManualPix({ ...ok, reference: "MP operação 98765432100" }, "2026-11-16").ok, true, "nº de operação do MP (11 dígitos) não é CPF");
+  assert.equal(validateManualPix({ ...ok, reference: "E18236120202612081432s0123456789A" }, "2026-11-16").ok, true, "ID E2E do Pix");
+  assert.equal(validateManualPix(ok, "2026-11-16").value.channel, "pix", "sem canal (tela antiga) = Pix");
+  assert.equal(validateManualPix({ ...ok, channel: "link_mp" }, "2026-11-16").value.channel, "link_mp");
+  assert.match(validateManualPix({ ...ok, channel: "cheque" }, "2026-11-16").error, /como o pagamento foi recebido/);
 });
 
 test("baixa: grava payments e order_events, chama o finalizador; 2ª baixa recusada; valor diferente, cartão, pago ou arquivado: recusa", async () => {
@@ -78,22 +84,48 @@ test("baixa: grava payments e order_events, chama o finalizador; 2ª baixa recus
   assert.equal((await run(`SELECT count(*)::int AS n FROM payments`))[0].n, 1);
   assert.equal((await run(`SELECT count(*)::int AS n FROM order_events`))[0].n, 1);
 
-  // cartão, arquivado e inexistente
+  // 08/12 (#C22E9091): cartão não concluído (checkout_pending) pago por link do Mercado Pago fora do site: aceita, pelo mesmo finalizador
   const CARD = "6d1f0c2a-1111-4c2b-9d7e-000000000002";
   const ARCH = "6d1f0c2a-1111-4c2b-9d7e-000000000003";
-  await run(`INSERT INTO orders (id, status, total_cents, payment_method) VALUES ($1, 'pending', 25990, 'card')`, [CARD]);
+  const BOLETO = "6d1f0c2a-1111-4c2b-9d7e-000000000004";
+  await run(`INSERT INTO orders (id, status, total_cents, payment_method) VALUES ($1, 'checkout_pending', 10770, 'card')`, [CARD]);
   await run(`INSERT INTO orders (id, status, total_cents, payment_method, archived_at) VALUES ($1, 'pending', 25990, 'pix', now())`, [ARCH]);
-  assert.match((await recordManualPix(run, CARD, ok, opts)).error, /não é de Pix/);
+  await run(`INSERT INTO orders (id, status, total_cents, payment_method) VALUES ($1, 'pending', 25990, 'boleto')`, [BOLETO]);
+  const link = { by: "Luis", channel: "link_mp", amountCents: 10770, receivedOn: "2026-11-16", reference: "MP operação 98765432100" };
+  assert.match((await recordManualPix(run, CARD, { ...link, amountCents: 10700 }, opts)).error, /diferente do total/);
+  assert.deepEqual(await recordManualPix(run, CARD, link, opts), { ok: true, resumed: false });
+  const [cardPay] = await run(`SELECT method, raw_payload FROM payments WHERE order_id = $1`, [CARD]);
+  assert.equal(cardPay.method, "card");
+  assert.equal(cardPay.raw_payload.channel, "link_mp");
+  const [cardEvent] = await run(`SELECT event, note FROM order_events WHERE order_id = $1`, [CARD]);
+  assert.equal(cardEvent.event, MANUAL_PAID_EVENT);
+  assert.match(cardEvent.note, /Pago fora do site \(Link de pagamento do Mercado Pago\): R\$\s?107,70 em 16\/11\/2026, comprovante MP operação 98765432100, por Luis/);
+  assert.equal(finalized.at(-1).orderId, CARD);
+  assert.match(finalized.at(-1).providerPaymentId, /^manual:/);
+  assert.equal((await run(`SELECT status FROM orders WHERE id = $1`, [CARD]))[0].status, "paid");
+  assert.match((await recordManualPix(run, BOLETO, ok, opts)).error, /Boleto/);
   assert.match((await recordManualPix(run, ARCH, ok, opts)).error, /arquivado/);
   assert.equal((await recordManualPix(run, "6d1f0c2a-1111-4c2b-9d7e-000000000009", ok, opts)).status, 404);
 });
 
-test("fiação: rota só para admin; usa o finalizador do pagamento aprovado; botão só em pedido Pix pendente", () => {
+test("botão: Pix ou cartão aguardando pagamento (inclui cartão não concluído); boleto, pago e cancelado não", () => {
+  assert.equal(manualPaymentAllowed({ status: "pending", paymentMethod: "pix" }), true);
+  assert.equal(manualPaymentAllowed({ status: "checkout_pending", paymentMethod: "card" }), true);
+  assert.equal(manualPaymentAllowed({ status: "pending", paymentMethod: "card" }), true);
+  assert.equal(manualPaymentAllowed({ status: "pending", paymentMethod: "boleto" }), false);
+  assert.equal(manualPaymentAllowed({ status: "paid", paymentMethod: "pix" }), false);
+  assert.equal(manualPaymentAllowed({ status: "cancelled", paymentMethod: "card" }), false);
+  assert.equal(defaultChannel("card"), "link_mp");
+  assert.equal(defaultChannel("pix"), "pix");
+});
+
+test("fiação: rota só para admin; usa o finalizador do pagamento aprovado; botão pela mesma regra da rota", () => {
   const route = read("src/app/api/admin/orders/[id]/manual-pix/route.ts");
   assert.ok(route.includes("if (!isAdminRequest(request))"));
   assert.ok(route.includes("finalize: finalizeMercadoPagoPaid"), "mesmo finalizador: status, separação, cupom, e-mail uma vez por etapa");
   const page = read("src/app/admin/(protected)/pedidos/[id]/page.tsx");
-  assert.ok(page.includes(`{order.status === "pending" && order.paymentMethod === "pix" && <ManualPixButton orderId={order.id} totalCents={order.totalCents} />}`));
+  assert.ok(page.includes(`{manualPaymentAllowed(order) && <ManualPixButton orderId={order.id} totalCents={order.totalCents} paymentMethod={order.paymentMethod} />}`));
+  assert.ok(route.includes("channel: body.channel"));
   // e-mail: uma vez por etapa (o finalizador agenda; a regra de não repetir é do order-emails)
   assert.ok(read("src/lib/payments/finalize-mercadopago-paid.ts").includes("scheduleOrderEmail(input.orderId)"));
 });

@@ -26,6 +26,7 @@ import { documentError } from "@/lib/checkout/document";
 import { B2C_FREE_SHIPPING_THRESHOLD_CENTS, B2C_PIX_DISCOUNT_PERCENT, B2C_SHIPPING_SUBSIDY_PERCENT, buildCheckoutBenefits, buildCheckoutTopStrip, pixDiscountCents } from "@/lib/checkout/benefits";
 import { clearGpt10, readGpt10, removeGpt10, shouldAutoApplyGpt10 } from "@/lib/campaign/gpt10";
 import { COMPLEMENT_HELP, ORDER_NOTE_MAX, validateComplement, validateOrderNote } from "@/lib/order-note";
+import { PIX_SCREEN_TIMEOUT_MS, PIX_TIMEOUT_MESSAGE, fetchWithTimeout, isTimeoutError, readJsonSafe } from "@/lib/payments/checkout-timeouts";
 
 import {
   useCallback,
@@ -606,6 +607,8 @@ export default function CheckoutPage() {
     }
 
     let cancelled = false;
+    // 07/12: a tela espera no máximo 25 s pelo Pix (checkout-timeouts.ts) e cancela se sair do Pix.
+    const pixAbort = new AbortController();
 
     async function loadPixPayment() {
       setLoadingPix(true);
@@ -621,7 +624,7 @@ export default function CheckoutPage() {
         const useMercadoPago =
           process.env.NEXT_PUBLIC_PIX_PROVIDER !== "lunium";
 
-        const response = await fetch(
+        const response = await fetchWithTimeout(
           useMercadoPago
             ? "/api/payments/mercadopago/pix"
             : "/api/payments/lunium/pix",
@@ -637,16 +640,18 @@ export default function CheckoutPage() {
               orderId:
                 pendingOrderId,
             }),
-          }
+          },
+          PIX_SCREEN_TIMEOUT_MS,
+          pixAbort.signal
         );
 
         const rawData =
-          await response.json();
+          await readJsonSafe<any>(response); // eslint-disable-line @typescript-eslint/no-explicit-any
 
-        if (!response.ok) {
+        if (!response.ok || !rawData) {
           throw new Error(
             rawData?.error ??
-              "Não foi possível gerar o Pix."
+              "Não foi possível gerar o Pix. Tente de novo em instantes."
           );
         }
 
@@ -712,9 +717,11 @@ export default function CheckoutPage() {
         }
 
         setPixError(
-          error instanceof Error
-            ? error.message
-            : "Não foi possível carregar o Pix."
+          isTimeoutError(error)
+            ? PIX_TIMEOUT_MESSAGE
+            : error instanceof Error
+              ? error.message
+              : "Não foi possível carregar o Pix."
         );
       } finally {
         if (!cancelled) {
@@ -727,6 +734,7 @@ export default function CheckoutPage() {
 
     return () => {
       cancelled = true;
+      pixAbort.abort();
     };
   }, [
     pendingOrderId,
@@ -801,6 +809,28 @@ export default function CheckoutPage() {
     }
   };
   // BIO_CONTINUE_SHOPPING_CARD_V1
+  // 07/12 (achado do pagamento B2C): pedido criado = forma travada (o pedido já tem Pix OU cartão, com totais diferentes).
+  // Para pagar de outro jeito: "Trocar forma de pagamento" limpa a tentativa (como "Fazer nova tentativa") e escolhe a outra.
+  const paymentLocked = Boolean(pendingOrderId);
+  const switchPaymentMethod = () => {
+    const next = paymentMethod === "pix" ? "card" : "pix";
+
+    try {
+      window.sessionStorage.removeItem("bio-payment-pending");
+    } catch {
+      // sessionStorage indisponivel nao pode bloquear a troca.
+    }
+
+    setPendingOrderId(null);
+    setPendingOrderStatus(null);
+    setPendingCartRequestKey(null);
+    setCardOrderTotalCents(null);
+    setCardPayerEmail("");
+    setPixPayment(null);
+    setPixError("");
+    setOrderError("");
+    setPaymentMethod(next);
+  };
   const continueShoppingFromCard = () => {
     if (
       paymentMethod !== "card" ||
@@ -2743,14 +2773,19 @@ export default function CheckoutPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    if (paymentLocked) return;
                     markStep("pagamento");
                     setPaymentMethod("pix");
                   }}
                   aria-pressed={paymentMethod === "pix"}
+                  disabled={paymentLocked && paymentMethod !== "pix"}
+                  data-testid="forma-pix"
                   className={`relative min-h-36 rounded-2xl border p-5 text-left transition ${
                     paymentMethod === "pix"
                       ? "border-[#46644f] bg-[#f5f7f2] shadow-sm"
-                      : "border-[#26352c]/10 bg-white hover:border-[#46644f]/50"
+                      : paymentLocked
+                        ? "cursor-not-allowed border-[#26352c]/10 bg-white opacity-45"
+                        : "border-[#26352c]/10 bg-white hover:border-[#46644f]/50"
                   }`}
                 >
                   {paymentMethod === "pix" ? (
@@ -2779,14 +2814,19 @@ export default function CheckoutPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    if (paymentLocked) return;
                     markStep("pagamento");
                     setPaymentMethod("card");
                   }}
                   aria-pressed={paymentMethod === "card"}
+                  disabled={paymentLocked && paymentMethod !== "card"}
+                  data-testid="forma-card"
                   className={`relative min-h-36 rounded-2xl border p-5 text-left transition ${
                     paymentMethod === "card"
                       ? "border-[#46644f] bg-[#f5f7f2] shadow-sm"
-                      : "border-[#26352c]/10 bg-white hover:border-[#46644f]/50"
+                      : paymentLocked
+                        ? "cursor-not-allowed border-[#26352c]/10 bg-white opacity-45"
+                        : "border-[#26352c]/10 bg-white hover:border-[#46644f]/50"
                   }`}
                 >
                   {paymentMethod === "card" ? (
@@ -2806,6 +2846,22 @@ export default function CheckoutPage() {
                   </p>
                 </button>
               </div>
+
+              {paymentLocked && pendingOrderStatus !== "paid" ? (
+                <div className="mt-4 rounded-2xl border border-[#26352c]/10 bg-[#f7f4ed] p-4 text-sm leading-5 text-[#26352c]/75" data-testid="forma-travada">
+                  <p>
+                    Este pedido foi criado para pagamento com {paymentMethod === "pix" ? "Pix" : "cartão de crédito"}.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={switchPaymentMethod}
+                    className="mt-3 rounded-full border border-[#46644f]/40 bg-white px-4 py-2.5 text-sm font-medium text-[#26352c] transition hover:bg-[#f5f7f2]"
+                    data-testid="trocar-forma"
+                  >
+                    {paymentMethod === "pix" ? "Prefiro pagar com cartão" : "Prefiro pagar com Pix"}
+                  </button>
+                </div>
+              ) : null}
             </section>
           </form>
 

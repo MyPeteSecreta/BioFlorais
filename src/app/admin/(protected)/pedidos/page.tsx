@@ -61,6 +61,9 @@ function orderStatusLabel(status: string) {
     case "pending":
       return "Aguardando pagamento";
 
+    case "checkout_pending":
+      return "Cartão não concluído (aguardando pagamento)";
+
     case "cancelled":
     case "canceled":
       return "Cancelado";
@@ -190,10 +193,14 @@ export default async function AdminOrdersPage({
     // comercial e nao entra na operacao da Central.
     .where(
       and(
-        ne(
-          orders.status,
-          "checkout_pending"
-        ),
+        // 08/12 (#C22E9091): ficam fora da operação, mas aparecem no filtro próprio "Cartão não concluído" (para achar e dar baixa
+        // de pagamento recebido fora do site).
+        paymentFilter === "cartao-pendente"
+          ? eq(orders.status, "checkout_pending")
+          : ne(
+              orders.status,
+              "checkout_pending"
+            ),
         sql.raw(notArchivedOrders),
         clienteEmail ? sql`lower(btrim(${customers.email})) = ${clienteEmail}` : undefined
       )

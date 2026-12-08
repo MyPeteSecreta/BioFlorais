@@ -36,7 +36,19 @@ test("item 103: Só pagos = só status pago/aprovado; boleto a prazo em filtro p
   assert.equal(lib.isBoletoReceivable(rows[5]), false, "boleto quitado não é a receber");
   assert.equal(lib.isBoletoReceivable(rows[6]), false, "Pix/cartão pendente não é boleto");
   assert.equal(lib.isBoletoReceivable(rows[9]), false, "cancelado não é a receber");
-  assert.deepEqual(lib.PAYMENT_FILTERS.map((filter) => filter.label), ["Todos", "Só pagos", "Boleto a prazo (a receber)", "Só não pagos"]);
+  assert.deepEqual(lib.PAYMENT_FILTERS.map((filter) => filter.label), ["Todos", "Só pagos", "Boleto a prazo (a receber)", "Só não pagos", "Cartão não concluído"]);
+});
+
+test("08/12 (#C22E9091): cartão não concluído só no filtro próprio; fora de Todos, pagos e não pagos", () => {
+  const withCard = [...rows, { id: "cartao-parado", status: "checkout_pending", fulfillmentStatus: "awaiting_payment", paymentMethod: "card" }];
+  assert.deepEqual(ids(lib.filterOrders(withCard, "cartao-pendente", null)), ["cartao-parado"]);
+  for (const filter of ["todos", "pagos", "a-receber", "nao-pagos"]) assert.ok(!ids(lib.filterOrders(withCard, filter, null)).includes("cartao-parado"), filter);
+  assert.equal(lib.parsePaymentFilter("cartao-pendente"), "cartao-pendente");
+  assert.equal(lib.ordersFilterHref({ payment: "cartao-pendente" }), "/admin/pedidos?pagamento=cartao-pendente");
+  assert.equal(lib.ordersBackHref("pagamento=cartao-pendente"), "/admin/pedidos?pagamento=cartao-pendente");
+  const page = read("src/app/admin/(protected)/pedidos/page.tsx");
+  assert.ok(page.includes(`paymentFilter === "cartao-pendente"
+          ? eq(orders.status, "checkout_pending")`));
 });
 
 test("item 102: Ver pedido leva a lista em ?de=; o Voltar volta para ela e só aceita filtros conhecidos", () => {

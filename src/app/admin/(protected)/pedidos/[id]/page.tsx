@@ -1,5 +1,6 @@
 import ReleaseBoletoButton from "@/components/admin/ReleaseBoletoButton";
 import ManualPixButton from "@/components/admin/ManualPixButton";
+import { manualPaymentAllowed } from "@/lib/admin/manual-payment-channels";
 import PayLinkButton from "@/components/admin/PayLinkButton";
 import { b2bPayLinkEligible, b2bPayLinkMessage, b2bPayLinkUrl } from "@/lib/b2b/pay-link";
 import { getSiteUrl } from "@/lib/seo/site-url";
@@ -77,6 +78,8 @@ function orderStatusLabel(status: string) {
       return "Cancelado";
     case "pending":
       return "Aguardando pagamento";
+    case "checkout_pending":
+      return "Cartão não concluído (aguardando pagamento)";
     default:
       return status;
   }
@@ -616,7 +619,7 @@ export default async function PedidoDetalhePage({
           {boletoWaiting && <ReleaseBoletoButton orderId={order.id} />}
 
           {/* Pix recebido fora do site (16/11): baixa manual com registro de quem, quando, valor e comprovante. */}
-          {order.status === "pending" && order.paymentMethod === "pix" && <ManualPixButton orderId={order.id} totalCents={order.totalCents} />}
+          {manualPaymentAllowed(order) && <ManualPixButton orderId={order.id} totalCents={order.totalCents} paymentMethod={order.paymentMethod} />}
 
           {payLink && <PayLinkButton url={payLink.url} message={payLink.message} phone={customer?.phone ?? null} />}
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { CARD_FORM_TIMEOUT_MESSAGE, CARD_FORM_TIMEOUT_MS } from "@/lib/payments/checkout-timeouts";
 import {
   CardPayment,
   initMercadoPago,
@@ -80,6 +81,9 @@ export default function MercadoPagoCardPayment({
   onStatusChange,
 }: Props) {
   const [error, setError] = useState("");
+  // 07/12 (#C22E9091): o quadro do MP não chama onError se o script dele não carrega (bloqueador/antivírus/rede): sem onReady em 15 s, avisa.
+  const [formReady, setFormReady] = useState(false);
+  const [formTimedOut, setFormTimedOut] = useState(false);
   const [processing, setProcessing] =
     useState(false);
 
@@ -107,6 +111,14 @@ export default function MercadoPagoCardPayment({
 
     initializedPublicKey = publicKey;
   }, [publicKey]);
+
+  useEffect(() => {
+    if (!publicKey || formReady) return;
+
+    const timer = window.setTimeout(() => setFormTimedOut(true), CARD_FORM_TIMEOUT_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [publicKey, formReady]);
 
   const amount = useMemo(
     () => amountCents / 100,
@@ -308,6 +320,16 @@ export default function MercadoPagoCardPayment({
           </div>
         ) : null}
 
+        {formTimedOut && !formReady ? (
+          <div
+            role="alert"
+            data-testid="cartao-nao-carregou"
+            className="mb-5 rounded-2xl border border-amber-900/15 bg-amber-50 p-4 text-sm font-medium text-amber-950"
+          >
+            {CARD_FORM_TIMEOUT_MESSAGE}
+          </div>
+        ) : null}
+
         {processing ? (
           <div className="mb-5 rounded-2xl border border-[#26352c]/10 bg-[#f7f4ed] p-4 text-sm text-[#26352c]/75">
             Processando seu pagamento com segurança. Não feche esta página.
@@ -414,6 +436,8 @@ export default function MercadoPagoCardPayment({
               }
             }}
             onReady={() => {
+              setFormReady(true);
+              setFormTimedOut(false);
               setError("");
             }}
             onError={(brickError) => {
