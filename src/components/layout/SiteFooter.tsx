@@ -166,7 +166,7 @@ export default function SiteFooter() {
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-5">
           <span>
-            Flores frescas brasileiras · Sem álcool
+            Flores frescas brasileiras
           </span>
 
           <Link

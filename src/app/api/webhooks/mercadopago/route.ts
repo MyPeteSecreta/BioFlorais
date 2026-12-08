@@ -6,6 +6,7 @@ import { eq } from "drizzle-orm";
 
 import { db } from "@/lib/db/client";
 import { finalizeMercadoPagoPaid } from "@/lib/payments/finalize-mercadopago-paid";
+import { enqueuePartnerRefunded } from "@/lib/partners/confirm-paid";
 import {
   orders,
   payments,
@@ -414,6 +415,17 @@ export async function POST(
               localPayment.id
             )
           );
+      }
+
+      /*
+       * PRÊMIO DA CRIADORA (item 3, 08/12): devolução total no Mercado Pago avisa a Academia com o evento
+       * "refunded" (base = produtos − descontos, sem frete). Pedido sem cupom de criadora: nada. Uma vez por
+       * cobrança; nunca lança. O pedido local não muda aqui (como antes).
+       */
+      if (remote.status === "refunded") {
+        await enqueuePartnerRefunded(localOrder.id, {
+          occurrenceId: `mp:${externalId}:refunded`,
+        });
       }
 
       return NextResponse.json({

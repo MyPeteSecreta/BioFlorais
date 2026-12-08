@@ -8,6 +8,7 @@ import {
 import {
   dispatchPartnerOutbox,
 } from "@/lib/partners/outbox";
+import { partnerRefundBaseCents, partnerRefundOccurrenceId } from "@/lib/partners/refund-base";
 
 const BRAND = "bio-florais";
 
@@ -52,6 +53,76 @@ export async function enqueuePartnerCancelled(orderId: string, occurredAt = new 
     return { partner: true as const, eventId };
   } catch (error) {
     console.error("[partners] cancelamento não registrado", error instanceof Error ? error.message : error);
+
+    return { partner: false as const };
+  }
+}
+
+/**
+ * Devolução de um pedido com cupom de criadora (item 3, 08/12; modelo Secreta 4b2e9c9): avisa a Academia com o evento
+ * "refunded". Cada devolução tem um occurrenceId próprio (uma vez por ocorrência).
+ * Devolução TOTAL: commissionBaseReversalCents = base do prêmio que voltou = produtos − descontos (frete nunca entra).
+ * Devolução PARCIAL (partial: true): a base não é adivinhada; a Academia trava o prêmio para conferência.
+ * Pedido sem cupom de criadora: nada. Nunca lança: falha de envio fica na fila e o cron tenta de novo.
+ */
+export async function enqueuePartnerRefunded(
+  orderId: string,
+  refund: { occurrenceId: string; occurredAt?: string; partial?: boolean; amountCents?: number }
+) {
+  try {
+    const occurrenceId = partnerRefundOccurrenceId(refund.occurrenceId);
+
+    if (!occurrenceId) return { partner: false as const };
+
+    const [order] = await db
+      .select({
+        partnerCouponId: orders.partnerCouponId,
+        totalCents: orders.totalCents,
+        subtotalCents: orders.subtotalCents,
+        offerDiscountCents: orders.offerDiscountCents,
+        promotionDiscountCents: orders.promotionDiscountCents,
+        couponDiscountCents: orders.couponDiscountCents,
+        partnerCouponDiscountCents: orders.partnerCouponDiscountCents,
+      })
+      .from(orders)
+      .where(eq(orders.id, orderId))
+      .limit(1);
+
+    if (!order?.partnerCouponId) return { partner: false as const };
+
+    const eventId = `${BRAND}:${orderId}:refunded:${occurrenceId}`;
+
+    const payload = {
+      schemaVersion: 1,
+      eventId,
+      eventType: "refunded" as const,
+      brand: BRAND,
+      externalOrderId: orderId,
+      occurredAt: refund.occurredAt ?? new Date().toISOString(),
+      occurrenceId,
+      ...(refund.partial
+        ? refund.amountCents !== undefined ? { amountCents: refund.amountCents } : {}
+        : { amountCents: refund.amountCents ?? order.totalCents, commissionBaseReversalCents: partnerRefundBaseCents(order) }),
+    };
+
+    await db
+      .insert(partnerEventOutbox)
+      .values({
+        eventId,
+        eventType: "refunded",
+        brand: BRAND,
+        externalOrderId: orderId,
+        partnerCouponId: order.partnerCouponId,
+        payload,
+        status: "pending",
+      })
+      .onConflictDoNothing({ target: partnerEventOutbox.eventId });
+
+    await dispatchPartnerOutbox(10);
+
+    return { partner: true as const, eventId };
+  } catch (error) {
+    console.error("[partners] devolução não registrada", error instanceof Error ? error.message : error);
 
     return { partner: false as const };
   }
