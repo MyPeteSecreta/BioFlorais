@@ -135,7 +135,7 @@ test("pedido (servidor) e checkout: a mesma função (decideCampaignCoupons); co
   assert.ok(order.includes("activeCampaign(Date.now())") && order.includes("decideCampaignCoupons({"));
   assert.ok(!order.includes("decideCampaign({") && !order.includes("commercialCoupon = null;") && !order.includes("partnerCoupon = null;"), "nenhum cupom é descartado pela campanha");
   assert.ok(/resolveCoupon\(\s*body\.couponCode,\s*campaignCouponBaseCents,/.test(order), "comercial validado sobre o valor com a campanha");
-  assert.ok(order.includes("couponDiscountOn(commercialCoupon, siteCouponBaseCents)"), "criadora validada no cenário do preço do site");
+  assert.ok(order.includes("creatorCouponBaseCents(campaignCouponBaseCents, commercialCoupon)"), "criadora validada sobre o preço promocional depois do comercial (item 23)");
   assert.ok(order.includes("partnerDiscountOverridden ? 0 : partnerCoupon.discountPercent"), "evento da parceira (campo legado, sempre false desde 23/11)");
   assert.ok(order.includes("String(partnerDiscountOverridden ? 0 : partnerCoupon.discountPercent)"), "pedido: percentual de desconto da criadora 0");
   assert.ok(/const partnerCommissionCents =\s*partnerCoupon &&/.test(order), "comissão continua quando há cupom da criadora");
@@ -151,7 +151,7 @@ test("pedido (servidor) e checkout: a mesma função (decideCampaignCoupons); co
   assert.ok(checkout.includes("const commercialBaseOf = (quote: Quote) => quote.totalCents;"));
   assert.equal((checkout.match(/validateCommercialCoupon\([^)]*commercialBaseOf\(quote\)/g) ?? []).length, 3, "GPT10, revalidação e aplicar: base com a campanha");
   assert.ok(!/validateCommercialCoupon\([^)]*couponBaseOf\(quote\)/.test(checkout));
-  assert.ok(checkout.includes("Cupom da parceira registrado: a criadora recebe a comissão"));
+  assert.ok(!checkout.includes("Cupom da parceira registrado") && !checkout.includes("partnerCouponOverridden"), "sem aviso de 'vale o maior' (item 23)");
   assert.ok(!checkout.includes("O cupom não soma com o"));
   assert.equal((checkout.match(/data-testid="desconto-campanha"/g) ?? []).length, 1, "uma linha só no resumo");
 });

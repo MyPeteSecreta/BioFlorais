@@ -191,7 +191,8 @@ export async function POST(
       grossSubtotalCents -
       campaignSubtotalCents;
 
-    // Sem campanha (para comparar com o cupom da criadora: vale o maior desconto; o comercial soma): ofertas sobre o preço do site.
+    // Sem campanha: ofertas sobre o preço do site (siteTotalCents). Os cupons (comercial e criadora) somam em cascata sobre
+    // totalCents, o preço já promocional (item 23, 08/12).
     const siteOfferDiscountCents = campaign
       ? money(
           calculateSelectedOffers(

@@ -20,7 +20,7 @@ import PurchaseMeasurement from "@/components/measurement/PurchaseMeasurement";
 import { useGoogleEventOnce } from "@/components/measurement/useGoogleEventOnce";
 import { googleBeginCheckoutEvent, metaInitiateCheckoutEvent } from "@/lib/measurement";
 import { trackMetaWithServer } from "@/lib/measurement-client";
-import { couponDiscountOn, decideCampaignCoupons } from "@/lib/campaign/esquenta-black";
+import { creatorCouponBaseCents, decideCampaignCoupons } from "@/lib/campaign/esquenta-black";
 import PixPayBox from "@/components/payments/PixPayBox";
 import { documentError } from "@/lib/checkout/document";
 import { B2C_FREE_SHIPPING_THRESHOLD_CENTS, B2C_PIX_DISCOUNT_PERCENT, B2C_SHIPPING_SUBSIDY_PERCENT, buildCheckoutBenefits, buildCheckoutTopStrip, pixDiscountCents } from "@/lib/checkout/benefits";
@@ -87,15 +87,15 @@ interface Quote {
   offerBreakdown: OfferBreakdown[];
 }
 
-/** Preço do site depois das ofertas (base do frete grátis e do cupom da criadora, como no servidor). */
+/** Preço do site depois das ofertas, sem a campanha (só para perceber mudança na sacola e revalidar os cupons). */
 const couponBaseOf = (quote: Quote) => quote.siteTotalCents ?? quote.totalCents;
 
 /** Base do cupom comercial: o valor que o cliente vê (com o Esquenta/Black, quando houver): o comercial SOMA com a campanha. */
 const commercialBaseOf = (quote: Quote) => quote.totalCents;
 
-/** Base do cupom da criadora: preço do site depois do comercial (o cenário em que o desconto dela vale; decideCampaignCoupons). */
+/** Base do cupom da criadora (item 23, 08/12): preço já promocional depois do comercial, em cascata (a mesma função do servidor). */
 const partnerBaseOf = (quote: Quote, commercial: AppliedCoupon | null | undefined) =>
-  Math.max(0, couponBaseOf(quote) - couponDiscountOn(commercial ?? null, couponBaseOf(quote)));
+  creatorCouponBaseCents(commercialBaseOf(quote), commercial ?? null);
 
 function formatDocument(value: string) {
   const digits =
@@ -1713,7 +1713,7 @@ export default function CheckoutPage() {
   const customerShippingCents = shippingRule?.customerCents ?? 0;
 
   // Cupons x Esquenta/Black: a MESMA conta do servidor (decideCampaignCoupons). O comercial (GPT10, FLORESCE20) soma, sobre o
-  // preço já com desconto; o da criadora vale o maior desconto e, se a campanha vencer, fica registrado (comissão) sem desconto.
+  // preço já com desconto; o da criadora também SOMA (item 23, 08/12), em cascata depois do comercial. Frete nunca entra.
   const couponDecision = quote
     ? decideCampaignCoupons({
         siteSubtotalCents: merchandiseTotalCents,
@@ -1727,7 +1727,6 @@ export default function CheckoutPage() {
 
   const campaignWins = Boolean(couponDecision?.campaignApplied);
   const campaignSavingsCents = campaignWins ? couponDecision?.promotionDiscountCents ?? 0 : 0;
-  const partnerCouponOverridden = Boolean(appliedPartnerCoupon) && Boolean(couponDecision?.partnerDiscountOverridden);
 
   const couponDiscountCents = appliedCoupon ? couponDecision?.commercialCouponCents ?? 0 : 0;
 
@@ -2721,9 +2720,7 @@ export default function CheckoutPage() {
                           {appliedPartnerCoupon.code}
                         </strong>
                         <span className="text-[#26352c]/55">
-                          {partnerCouponOverridden
-                            ? `Cupom UGC/parceira · registrado (vale o desconto do ${quote?.campaign?.key === "black" ? "Black Friday" : "Esquenta Black"})`
-                            : `Cupom UGC/parceira · − ${formatMoney(partnerCouponDiscountCents)}`}
+                          {`Cupom UGC/parceira · − ${formatMoney(partnerCouponDiscountCents)}`}
                         </span>
                       </div>
 
@@ -2738,7 +2735,7 @@ export default function CheckoutPage() {
                   ) : null}
 
                   <p className="mt-3 text-[11px] leading-5 text-[#26352c]/45">
-                    Você pode usar 1 cupom comercial e 1 cupom de parceira/UGC no mesmo pedido.
+                    Você pode usar 1 cupom comercial e 1 cupom de parceira/UGC no mesmo pedido. O cupom vale em cima das promoções do site.
                   </p>
                 </div>
                 </details>
@@ -3023,13 +3020,6 @@ export default function CheckoutPage() {
                 <span>{quote.campaign.priceLabel}</span>
                 <strong className="font-medium">− {formatMoney(campaignSavingsCents)}</strong>
               </div>
-            ) : null}
-
-            {partnerCouponOverridden ? (
-              <p className="mb-3 rounded-xl bg-[#f6efe6] px-3 py-2 text-xs text-[#422347]" data-testid="cupom-criadora-registrado">
-                Cupom da parceira registrado: a criadora recebe a comissão; o desconto que vale é o do{" "}
-                {quote?.campaign?.key === "black" ? "Black Friday" : "Esquenta Black"}, que é maior.
-              </p>
             ) : null}
 
             {couponDiscountCents > 0 ? (

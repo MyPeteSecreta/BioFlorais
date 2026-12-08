@@ -1,6 +1,6 @@
 import { recoveryCouponOwnerError } from "@/lib/recovery-offer";
 import { scheduleOrderEmail } from "@/lib/order-emails-server";
-import { activeCampaign, campaignUnitPriceCents, couponDiscountOn, decideCampaignCoupons } from "@/lib/campaign/esquenta-black";
+import { activeCampaign, campaignUnitPriceCents, decideCampaignCoupons, creatorCouponBaseCents } from "@/lib/campaign/esquenta-black";
 import { campaignSelectedOffers } from "@/lib/campaign/campaign-offers";
 import { pixDiscountCents } from "@/lib/checkout/benefits";
 import { isValidCnpj, isValidCpf } from "@/lib/checkout/document";
@@ -920,8 +920,9 @@ export async function POST(
     /*
      * Cupons x Esquenta/Black (decideCampaignCoupons, regra do Luis 05/11; o checkout faz a mesma conta):
      *  - cupom comercial / de campanha (GPT10, FLORESCE20...) SOMA com a campanha, sobre o preço já com desconto;
-     *  - cupom da criadora: vale o MAIOR desconto (empate: campanha). Se a campanha vencer, a criadora fica registrada com
-     *    desconto 0 e recebe a comissão sobre os produtos com a campanha e o comercial, antes do Pix e sem frete.
+     *  - cupom da criadora (Academia) também SOMA (item 23, Luis 08/12, como Secreta e My Pet): em cascata, sobre o preço já
+     *    promocional e depois do comercial. Comissão = (produtos − todos os descontos) × percentual, antes do Pix e sem frete.
+     *  - 1 cupom comercial por compra (+ no máximo 1 da criadora, como nas outras marcas).
      */
     const siteCouponBaseCents =
       Math.max(
@@ -946,16 +947,12 @@ export async function POST(
       );
 
     /*
-     * Cupom UGC depois do comercial: validado no cenário em que o desconto dele vale (preço do site).
+     * Cupom UGC depois do comercial: validado sobre o preço já promocional menos o comercial (cascata; creatorCouponBaseCents).
      */
     const partnerCoupon =
       await resolvePartnerCoupon(
         body.partnerCouponCode,
-        Math.max(
-          0,
-          siteCouponBaseCents -
-            couponDiscountOn(commercialCoupon, siteCouponBaseCents)
-        )
+        creatorCouponBaseCents(campaignCouponBaseCents, commercialCoupon)
       );
 
     const couponDecision = decideCampaignCoupons({
@@ -981,7 +978,7 @@ export async function POST(
     const partnerCouponDiscountCents =
       partnerCoupon ? couponDecision.partnerCouponCents : 0;
 
-    // A campanha deu mais desconto que o cupom da criadora: desconto dela 0, criadora registrada e comissão mantida.
+    // Campo legado (antes a campanha podia vencer a criadora): desde 23/11 o cupom soma e este valor é sempre false.
     const partnerDiscountOverridden =
       Boolean(partnerCoupon) && couponDecision.partnerDiscountOverridden;
 
@@ -1320,7 +1317,7 @@ const orderRows =
               partnerCoupon.campaign.name,
           },
 
-          // Campanha venceu o cupom da criadora: desconto 0 (o pedido não teve desconto dela), comissão mantida.
+          // Legado (sempre false desde 23/11): o percentual da criadora vai inteiro; o desconto soma com a promoção.
           discountPercent:
             partnerDiscountOverridden ? 0 : partnerCoupon.discountPercent,
 

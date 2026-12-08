@@ -3,7 +3,7 @@
  *  - Esquenta: 10% sobre o PREÇO DO SITE de 04/11 00:00 a 26/11 23:59 (São Paulo).
  *  - Black: 25% sobre o preço do site de 27/11 00:00 a 30/11 23:59.
  * Automático (sem cupom). Cupom comercial/de campanha (GPT10, FLORESCE20) SOMA, sobre o preço já com desconto; cupom da
- * criadora (Academia): SOMA com a campanha (23/11), sobre o preço já promocional, no servidor (decideCampaignCoupons). O Pix (4%) continua, sobre o valor já com desconto. Frete: regra normal (base = preço do site). B2B não usa nada daqui.
+ * criadora (Academia): SOMA com a campanha (23/11; validação também sobre o preço promocional desde 08/12, creatorCouponBaseCents), sobre o preço já promocional, no servidor (decideCampaignCoupons). O Pix (4%) continua, sobre o valor já com desconto. Frete: regra normal (base = preço do site). B2B não usa nada daqui.
  *
  * Funções puras (a hora entra por parâmetro): tela, sacola, cotação, pedido e testes usam as mesmas.
  */
@@ -112,6 +112,17 @@ export function partnerDiscountOn(discountPercent: number | null | undefined, ba
   if (discountPercent === null || discountPercent === undefined) return 0;
 
   return Math.max(0, Math.min(baseCents, Math.round(baseCents * (discountPercent / 100))));
+}
+
+/**
+ * Base do cupom da criadora (item 23, Luis 08/12, igual à Secreta e à My Pet): o valor dos produtos JÁ com a promoção do site
+ * (campanha, combos/ofertas) e depois do cupom comercial, em cascata. É a base que vai para a validação na Academia; o frete
+ * nunca entra. Pedido (servidor) e checkout usam esta mesma função.
+ */
+export function creatorCouponBaseCents(promotionalBaseCents: number, commercial: CouponRule | null | undefined): number {
+  const base = Math.max(0, Math.round(promotionalBaseCents));
+
+  return Math.max(0, base - couponDiscountOn(commercial, base));
 }
 
 /** Páginas onde a campanha NÃO aparece (o B2B e o admin; /parceiros usa o casco do B2C, mas é a loja do lojista). */
