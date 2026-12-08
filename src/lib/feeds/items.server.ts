@@ -70,7 +70,7 @@ export function feedImageFor(product: BioProduct): string | null {
 
 /**
  * Catálogo da Meta (Luis, 16/11): a Meta pede imagem de pelo menos 500×500. Quando existe a versão quadrada 800×800 gerada
- * só para o feed (public/feeds/meta/<slug>.jpg, scripts/gerar-fotos-feed-meta.mjs), o meta.csv usa ela. O feed do Google não muda.
+ * só para o feed (public/feeds/meta/<slug>.jpg, scripts/gerar-fotos-feed-meta.mjs), o meta.csv usa ela; desde 08/12 (item 15) o google.xml também.
  */
 export function metaFeedImageFor(product: BioProduct): string | null {
   if (product.slug.endsWith("-5l")) return gallonPhoto(product);
@@ -84,7 +84,10 @@ export function metaFeedImageFor(product: BioProduct): string | null {
 
 export function loadFeedItems(options: { forMeta?: boolean } = {}): FeedItem[] {
   const siteUrl = getSiteUrl();
-  const imageFor = options.forMeta ? metaFeedImageFor : feedImageFor;
+  // Item 15 (08/12): o Google Merchant também avisa foto menor que 500×500; os dois feeds usam a versão 800×800 do feed
+  // (public/feeds/meta/<slug>.jpg, sem IA) quando ela existe. Ela só existe para foto do site menor que 500×500.
+  void options; // forMeta ficou igual ao Google (mantido para quem chama)
+  const imageFor = metaFeedImageFor;
 
   return bioProducts.flatMap((product) => {
     const item = buildFeedItem(product, siteUrl, imageFor);

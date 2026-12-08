@@ -25,7 +25,7 @@ import {
 } from "../src/lib/measurement.ts";
 import { FEED_AD_LABEL_ALLOWED, FEED_AD_LABEL_EXCLUDED, META_CSV_COLUMNS, buildFeedItem, feedDescription, isFeedEligible, renderGoogleFeedXml, renderMetaFeedCsv } from "../src/lib/feeds/products.ts";
 import { FEED_ID_MAX_LENGTH, FEED_SHORT_IDS, feedItemId } from "../src/lib/feeds/feed-id.ts";
-import { PET_COSMETIC_FOLDERS, loadFeedItems } from "../src/lib/feeds/items.server.ts";
+import { PET_COSMETIC_FOLDERS, feedImageFor, loadFeedItems } from "../src/lib/feeds/items.server.ts";
 import { bioProducts } from "../src/lib/catalog/bio-products.ts";
 import { META_CONTENT_IDS } from "../src/lib/feeds/meta-content-ids.ts";
 import { isMetaPixelPath, isMetaSensitiveProductSlug, metaAllowedProductSlugs, metaContentId, productSlugFromPath } from "../src/lib/meta-privacy.ts";
@@ -241,13 +241,15 @@ test("feeds: cada item de Cosméticos Pet usa a foto do próprio tipo (shampoo, 
     checked += 1;
     const file = decodeURI(new URL(item.imageLink).pathname);
     const name = product.slug.replace(`cosmeticos-pet-${folder}-`, "").replace(/-(5l|500ml)$/, "");
-    assert.ok(file.startsWith(`/products/cosmeticos-pet/${folder}/${name}/`), `${product.slug}: ${file}`);
+    // item 15 (08/12): a versão 800×800 do feed é feita a partir dessa mesma foto do tipo
+    assert.ok(file.startsWith(`/products/cosmeticos-pet/${folder}/${name}/`) || file === `/feeds/meta/${product.slug}.jpg`, `${product.slug}: ${file}`);
   }
 
   assert.ok(checked >= 20, `itens conferidos: ${checked}`); // sem os 5 L, que só entram com foto do galão
   // o caso que estava trocado: shampoo com foto de condicionador
   const shampoo = items.find((item) => item.id === "cosmeticos-pet-shampoo-agressividade");
-  assert.ok(decodeURI(shampoo.imageLink).includes("/cosmeticos-pet/shampoo/agressividade/"), shampoo.imageLink);
+  assert.ok(decodeURI(shampoo.imageLink).includes("/cosmeticos-pet/shampoo/agressividade/") || shampoo.imageLink.endsWith("/feeds/meta/cosmeticos-pet-shampoo-agressividade.jpg"), shampoo.imageLink);
+  assert.ok(feedImageFor(byId.get("cosmeticos-pet-shampoo-agressividade")).includes("/cosmeticos-pet/shampoo/agressividade/"), "fonte da versão 800×800 é a foto do shampoo");
 });
 
 test("feeds: id com até 50 caracteres (limite do Google); só os 10 longos mudam, de forma fixa; eventos usam o mesmo id", () => {

@@ -94,11 +94,25 @@ export function isFeedEligible(product: Pick<BioProduct, "name" | "slug" | "cate
 
 const clean = (value: string) => value.replace(/\s+/g, " ").trim();
 
+/** Tira acento e caixa para comparar palavras. */
+const fold = (text: string) => text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/**
+ * "Tipo Nome" sem repetir o tipo quando o nome já o traz (item 15, 08/12: "Spray Spray Desembaraçante" e
+ * "Finalizador Silicone Finalizador" no Google). Ex.: Spray + "Spray Desembaraçante" = "Spray Desembaraçante".
+ */
+export function typeAndName(type: string, name: string): string {
+  const words = new Set(fold(name).split(/[^a-z0-9]+/).filter(Boolean));
+  const typeWords = fold(type).split(/[^a-z0-9]+/).filter(Boolean);
+
+  return typeWords.length > 0 && typeWords.every((word) => words.has(word)) ? name : `${type} ${name}`;
+}
+
 export function feedTitle(product: Pick<BioProduct, "name" | "category" | "lineSlug" | "content">): string {
   const type = TYPE_SHORT[product.category] ?? product.category;
   const name = clean(product.name);
   // "Virtudes Divinas Amor" e "Shampoo Cabelos Normais" já dizem o tipo; o resto vira "Floral <nome>".
-  const head = product.category === "Virtudes Divinas" ? `Virtudes Divinas ${name}` : `${type} ${name}`;
+  const head = product.category === "Virtudes Divinas" ? `Virtudes Divinas ${name}` : typeAndName(type, name);
 
   return `${head} · Linha ${LINE_NAMES[product.lineSlug] ?? product.lineSlug} · ${clean(product.content)}`;
 }
@@ -110,7 +124,7 @@ export function feedTitle(product: Pick<BioProduct, "name" | "category" | "lineS
 export function feedDescription(product: Pick<BioProduct, "name" | "category" | "lineSlug" | "content">): string {
   const type = TYPE_SHORT[product.category] ?? product.category;
   const line = LINE_NAMES[product.lineSlug] ?? product.lineSlug;
-  const base = `${type} ${clean(product.name)} da linha ${line} da ${FEED_BRAND}, ${clean(product.content)}.`;
+  const base = `${typeAndName(type, clean(product.name))} da linha ${line} da ${FEED_BRAND}, ${clean(product.content)}.`;
 
   if (product.category === "Floral em gotas") return `${base} Fórmula sem álcool, feita com flores frescas brasileiras. Uso conforme a embalagem.`;
 

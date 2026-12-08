@@ -25,7 +25,7 @@ test("meta.csv: todas as imagens existem e têm pelo menos 500×500", async () =
   }
 });
 
-test("versões do feed: 800×800 quadradas, uma por produto existente; o feed do Google segue com as fotos originais", async () => {
+test("versões do feed: 800×800 quadradas, uma por produto existente; desde 08/12 (item 15) o Google usa as mesmas", async () => {
   const slugs = new Set(bioProducts.map((product) => product.slug));
   const files = readdirSync(new URL("../public/feeds/meta/", import.meta.url)).filter((name) => name.endsWith(".jpg"));
   assert.ok(files.length >= 55, `arquivos: ${files.length}`);
@@ -37,7 +37,7 @@ test("versões do feed: 800×800 quadradas, uma por produto existente; o feed do
   }
 
   const google = loadFeedItems();
-  assert.ok(google.every((item) => !item.imageLink.includes("/feeds/meta/")), "Google não usa as versões da Meta");
+  assert.equal(google.filter((item) => item.imageLink.includes("/feeds/meta/")).length, files.length, "Google usa as versões 800×800");
   const meta = loadFeedItems({ forMeta: true });
   assert.equal(meta.filter((item) => item.imageLink.includes("/feeds/meta/")).length, files.length);
   assert.deepEqual(meta.map((item) => item.metaId), google.map((item) => item.metaId), "mesmos itens nos dois feeds");
