@@ -40,7 +40,9 @@ test("35a/35b: aditivo e idempotente; todo vendedor existente recebe código ún
   const codes = after.map((row) => row.referral_code);
   assert.ok(codes.every((code) => /^[A-HJKMNP-Z2-9]{6}$/.test(code)));
   assert.equal(new Set(codes).size, codes.length);
-  assert.ok(!codes.some((code) => /ana|beto|casa/i.test(code)));
+  // Código sorteado, nunca tirado do nome ou do e-mail (antes o teste procurava "ana" no código e falhava por sorte, 08/12).
+  const loop = sql.slice(sql.indexOf("FOR r IN SELECT id FROM b2b_responsibles"), sql.indexOf("UPDATE b2b_responsibles SET referral_code"));
+  assert.ok(loop.includes("random()") && !/(name|email)/i.test(loop));
   const info = (await run(read("sql/b2b/35a_parceiros_preflight_one_shot.sql")))[0].preflight_parceiros;
   assert.equal(info.colunas_existem, true);
   assert.equal(info.vendedores_ativos, 3);
