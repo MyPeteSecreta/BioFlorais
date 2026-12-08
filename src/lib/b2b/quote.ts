@@ -34,6 +34,8 @@ import { loadOtherLineProducts } from "@/lib/b2b/line-views";
 import { DISPLAY_DIMENSIONS_CM, DISPLAY_WEIGHT_GRAMS, validateDisplays } from "@/lib/b2b/displays";
 import { loadDisabledDisplays } from "@/lib/b2b/displays-server";
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
+import { resolveClientSpecialPrice, specialPriceCartFields } from "@/lib/b2b/client-special-prices";
+import { loadClientSpecialPriceRules } from "@/lib/b2b/client-special-prices-server";
 import type { ShippingItem } from "@/lib/shipping/types";
 
 export type B2BQuoteInput = {
@@ -45,6 +47,11 @@ export type B2BQuoteInput = {
   customerEmail?: string;
   /** Chaves dos displays do kit (brinde R$ 0,00). O servidor exige o kit COMPLETO nas linhas. */
   displays?: unknown;
+  /**
+   * Item 105: aplicar o preço EXCLUSIVO do distribuidor (b2b_client_special_prices). Padrão: só no link de oferta
+   * do próprio cliente (nunca na vitrine pública nem em demonstração). O pedido da vitrine passa false.
+   */
+  applySpecialPrices?: boolean;
 };
 
 export type B2BQuoteLine = {
@@ -58,6 +65,8 @@ export type B2BQuoteLine = {
   listUnitPriceCents: number;
   discountPercent: number | null;
   discountPromotionId: string | null;
+  /** Item 105: regra de preço exclusivo do distribuidor aplicada (null = preço B2B normal). */
+  specialPriceRuleId: string | null;
 };
 
 export type B2BQuoteShippingOption = {
@@ -157,6 +166,7 @@ export async function computeB2BQuote(input: B2BQuoteInput): Promise<B2BQuoteRes
         listUnitPriceCents: resolveB2BUnitPriceCents(product.b2cPriceCents, product.category),
         discountPercent: null,
         discountPromotionId: null,
+        specialPriceRuleId: null,
       };
     }
   );
@@ -171,12 +181,35 @@ export async function computeB2BQuote(input: B2BQuoteInput): Promise<B2BQuoteRes
     return fail(400, displayCheck.error);
   }
 
+  // ---- Preço EXCLUSIVO do distribuidor (item 105): lojista cheio × desconto da linha/produto, ou preço fixo.
+  // Produto com preço exclusivo fica FORA das promoções da oferta (regra do Luis: a promoção não soma).
+  const applySpecialPrices = input.applySpecialPrices ?? (!context.isStorefront && !context.isDemo);
+  const specialRules = applySpecialPrices ? await loadClientSpecialPriceRules(getAppSqlRunner(), context.clientId) : [];
+
+  if (specialRules.length > 0) {
+    const now = new Date();
+
+    for (const line of lines) {
+      const product = allowed.get(line.productId)!;
+      const special = resolveClientSpecialPrice(
+        specialRules,
+        { id: line.productId, commercialGroupIds: product.commercialGroupIds, listUnitPriceCents: line.listUnitPriceCents },
+        now
+      );
+
+      if (special) {
+        Object.assign(line, specialPriceCartFields(special, line.listUnitPriceCents));
+        line.specialPriceRuleId = special.ruleId;
+      }
+    }
+  }
+
   // ---- Promoções da oferta (C3: "X% de desconto" muda o preço; "leve Y grátis" gera bônus).
   // Vem ANTES do mínimo: o pedido mínimo conta DEPOIS da promoção % e ANTES do cupom.
   const { bonusLines, discountLines, promotionIdsUsed } = await resolveB2BPromotionBonusLines(
     context.offerId,
     context.products,
-    lines,
+    lines.filter((line) => line.specialPriceRuleId === null),
     context.clientId
   );
 

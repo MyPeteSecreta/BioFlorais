@@ -253,6 +253,8 @@ export async function POST(request: NextRequest) {
       couponCode: body.couponCode,
       customerEmail: email,
       displays: body.displays,
+      // Item 105: preço exclusivo do distribuidor só no link de oferta dele; na vitrine o checkout mostrou o preço normal.
+      applySpecialPrices: !storefront && !context.isDemo,
     });
 
     if (!result.ok) {

@@ -12,6 +12,7 @@ import PromotionsTab from "./PromotionsTab";
 import SiteClientsTab from "./SiteClientsTab";
 import ResponsiblesTab from "./ResponsiblesTab";
 import ShowcaseTab from "./ShowcaseTab";
+import SpecialPricesTab from "./SpecialPricesTab";
 import TestDataTab from "./TestDataTab";
 import TrackingTab from "./TrackingTab";
 
@@ -21,6 +22,7 @@ const TABS = [
   { id: "siteclients", label: "Clientes do site (B2C)" },
   { id: "groups", label: "Linhas comerciais" },
   { id: "promotions", label: "Promoções" },
+  { id: "specialprices", label: "Preços por distribuidor" },
   { id: "tracking", label: "Acompanhamento" },
   { id: "boletos", label: "Boletos a receber" },
   { id: "commissions", label: "Comissões" },
@@ -65,6 +67,7 @@ export default function AdminB2BTabs({ initialTab }: { initialTab?: string }) {
         {tab === "testdata" && <TestDataTab />}
         {tab === "groups" && <GroupsTab />}
         {tab === "promotions" && <PromotionsTab />}
+        {tab === "specialprices" && <SpecialPricesTab />}
         {tab === "tracking" && <TrackingTab />}
         {tab === "boletos" && <BoletosTab />}
         {tab === "commissions" && <CommissionsTab />}

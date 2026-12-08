@@ -18,6 +18,8 @@ import { findOtherB2BLine, loadOtherLineProducts } from "@/lib/b2b/line-views";
 import { buildWhatsAppUrl } from "@/lib/b2b/invite-links";
 import { b2bProductContent, bonusLabel, percentText, productPromotionRule, productPromotionText } from "@/lib/b2b/offer-notices";
 import { resolveB2BUnitPriceCents } from "@/lib/b2b/pricing";
+import { resolveClientSpecialPrice, specialPriceCartFields, type ClientSpecialPriceRule } from "@/lib/b2b/client-special-prices";
+import { loadClientSpecialPriceRules } from "@/lib/b2b/client-special-prices-server";
 import { listOfferPromotionNotices } from "@/lib/b2b/promotion-resolver";
 import { loadPublicB2BOfferContext, type PublicB2BProduct } from "@/lib/b2b/public-offer-context";
 import { getProduct } from "@/lib/catalog/bio-products";
@@ -50,6 +52,33 @@ function toCatalogProduct(
     priceCents: resolveB2BUnitPriceCents(product.b2cPriceCents, product.category),
     promotionText,
     promotion,
+  };
+}
+
+const SPECIAL_PRICE_TEXT = "Preço exclusivo para você";
+
+/** Item 105: preço EXCLUSIVO do distribuidor no card (mesma conta do servidor; a promoção da oferta não soma). */
+function withSpecialPrice(
+  catalogProduct: B2BCatalogProduct,
+  product: PublicB2BProduct,
+  rules: readonly ClientSpecialPriceRule[],
+  now: Date
+): B2BCatalogProduct {
+  const special = resolveClientSpecialPrice(
+    rules,
+    { id: product.id, commercialGroupIds: product.commercialGroupIds, listUnitPriceCents: catalogProduct.priceCents },
+    now
+  );
+
+  if (!special) return catalogProduct;
+
+  const fields = specialPriceCartFields(special, catalogProduct.priceCents);
+
+  return {
+    ...catalogProduct,
+    priceCents: fields.listUnitPriceCents,
+    promotionText: SPECIAL_PRICE_TEXT,
+    promotion: fields.discountPercent !== null ? { buyQuantity: 0, freeQuantity: 0, percent: fields.discountPercent } : null,
   };
 }
 
@@ -129,6 +158,25 @@ export default async function B2BLinePage({
     const lineProducts = await loadOtherLineProducts(context, line.id);
     kitSourceProducts = lineProducts;
     catalogProducts = lineProducts.map((product) => toCatalogProduct(product, null));
+  }
+
+  // Item 105: preço exclusivo do distribuidor (só no link de oferta do próprio cliente; nunca vitrine/demonstração).
+  const specialRules =
+    context.isStorefront || context.isDemo ? [] : await loadClientSpecialPriceRules(getAppSqlRunner(), context.clientId);
+
+  if (specialRules.length > 0) {
+    const now = new Date();
+    const sourceById = new Map(kitSourceProducts.map((product) => [product.id, product]));
+
+    catalogProducts = catalogProducts.map((catalogProduct) => {
+      const source = sourceById.get(catalogProduct.id);
+      return source ? withSpecialPrice(catalogProduct, source, specialRules, now) : catalogProduct;
+    });
+
+    // Linha toda com preço exclusivo: o aviso de promoção da linha não vale (não soma).
+    if (catalogProducts.length > 0 && catalogProducts.every((product) => product.promotionText === SPECIAL_PRICE_TEXT)) {
+      promotionNote = "Preço exclusivo para você em toda esta linha.";
+    }
   }
 
   // Kits com display (ligados no admin): PRIMEIROS cards da linha, só desta linha.
