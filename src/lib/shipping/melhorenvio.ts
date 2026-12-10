@@ -1,4 +1,5 @@
 ﻿import { getValidMelhorEnvioToken } from "./melhorenvio-auth";
+import { prazoComNatal } from "./prazo-natal";
 import type {
   ShippingItem,
   ShippingOption,
@@ -158,10 +159,12 @@ const lengthCm = item.lengthCm ?? null;
           ) * 100
         ),
 
-        etaDays:
+        // Natal (Luis, 10/12): soma os dias extras conforme o dia da compra (src/lib/shipping/prazo-natal.ts).
+        etaDays: prazoComNatal(
           option.custom_delivery_time ??
-          option.delivery_time ??
-          0,
+            option.delivery_time ??
+            0
+        ),
       }))
       .sort(
         (a, b) =>
