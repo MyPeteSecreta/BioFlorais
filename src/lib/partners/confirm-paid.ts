@@ -9,6 +9,7 @@ import {
   dispatchPartnerOutbox,
 } from "@/lib/partners/outbox";
 import { partnerRefundBaseCents, partnerRefundOccurrenceId } from "@/lib/partners/refund-base";
+import { enqueueStoreCredit } from "@/lib/partners/store-credit";
 
 const BRAND = "bio-florais";
 
@@ -24,6 +25,9 @@ export const PARTNER_EVENT_PARKED_UNTIL = new Date("2999-01-01T00:00:00.000Z");
  * estornar a comissão. Pedido sem cupom de criadora: nada. Nunca lança: falha de envio fica na fila e o cron tenta de novo.
  */
 export async function enqueuePartnerCancelled(orderId: string, occurredAt = new Date().toISOString()) {
+  // Crédito +25% da Academia (10/12): pedido cancelado sem pagar devolve o código à criadora. Sem código: nada. Nunca lança.
+  await enqueueStoreCredit(orderId, "soltar");
+
   try {
     const [order] = await db
       .select({ partnerCouponId: orders.partnerCouponId })
@@ -143,6 +147,12 @@ export async function confirmPartnerPaid(
     .limit(1);
 
   const order = rows[0];
+
+  // Crédito +25% da Academia (10/12): pedido pago baixa o código com o valor usado (orders.credit_cents). Crédito não junta
+  // com cupom de criadora, então vem antes do retorno abaixo. Nunca lança: falha fica na fila.
+  if (order && order.creditCents > 0) {
+    await enqueueStoreCredit(orderId, "baixar");
+  }
 
   if (!order?.partnerCouponId) {
     return {

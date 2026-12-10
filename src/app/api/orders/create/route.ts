@@ -27,6 +27,11 @@ import { db } from "@/lib/db/client";
 import { PARTNER_EVENT_PARKED_UNTIL } from "@/lib/partners/confirm-paid";
 
 import { validatePartnerCoupon } from "@/lib/partners/academia";
+import { storeCreditRequest, storeCreditRefusalMessage } from "@/lib/partners/store-credit-api";
+import { enqueueStoreCreditEvent } from "@/lib/partners/store-credit";
+import { isStoreCreditCode, normalizeStoreCreditCode, splitStoreCredit } from "@/lib/checkout/store-credit-math";
+import { finalizeMercadoPagoPaid } from "@/lib/payments/finalize-mercadopago-paid";
+import { randomUUID } from "node:crypto";
 import { computeB2CShipping, ufFromCep } from "@/lib/checkout/shipping-b2c";
 
 import {
@@ -90,6 +95,9 @@ type RequestBody = {
 
   couponCode?: string | null;
   partnerCouponCode?: string | null;
+
+  /* Crédito +25% da Academia (código CRED…, 10/12): não junta com cupom; a promoção continua. */
+  storeCreditCode?: string | null;
 
   /* Observações do cliente (até 500 caracteres): gravadas no pedido e enviadas ao Omie. */
   orderNote?: string | null;
@@ -336,9 +344,26 @@ async function resolvePartnerCoupon(
 export async function POST(
   request: NextRequest
 ) {
+  // Código de saldo já segurado na Academia para um pedido que ainda não terminou de ser gravado.
+  let heldStoreCredit: { code: string; orderId: string } | null = null;
+
   try {
     const body =
       (await request.json()) as RequestBody;
+
+    /*
+     * Crédito +25% da Academia (plano de 10/12): o código CRED… pode vir no campo próprio ou digitado no campo de cupom.
+     * Crédito NÃO junta com cupom (comercial nem de criadora): os cupons saem; a promoção do site continua.
+     */
+    const storeCreditCode =
+      [body.storeCreditCode, body.couponCode, body.partnerCouponCode]
+        .map(normalizeStoreCreditCode)
+        .find((code) => isStoreCreditCode(code)) ?? null;
+
+    if (storeCreditCode) {
+      body.couponCode = null;
+      body.partnerCouponCode = null;
+    }
 
     const customer =
       body.customer;
@@ -670,7 +695,7 @@ export async function POST(
      * Ainda sem regra ativa nesta etapa.
      */
     let promotionDiscountCents = 0;
-    const creditCents = 0;
+    let creditCents = 0;
 
     /*
      * ======================================================
@@ -1014,10 +1039,52 @@ export async function POST(
 
     const merchandiseAfterDiscountsCents = Math.max(
       0,
-      subtotalCents - offerDiscountCents - promotionDiscountCents - couponDiscountCents - partnerCouponDiscountCents - creditCents
+      subtotalCents - offerDiscountCents - promotionDiscountCents - couponDiscountCents - partnerCouponDiscountCents
     );
 
-    const paymentMethodDiscountCents = requestedPaymentMethod === "pix" ? pixDiscountCents(merchandiseAfterDiscountsCents) : 0;
+    let paymentMethodDiscountCents = requestedPaymentMethod === "pix" ? pixDiscountCents(merchandiseAfterDiscountsCents) : 0;
+
+    let totalCents = Math.max(0, merchandiseAfterDiscountsCents - paymentMethodDiscountCents + shippingCents);
+
+    /*
+     * Crédito +25% da Academia: paga produtos e frete (splitStoreCredit). Cobre tudo → total 0, pedido pago sem gateway
+     * logo abaixo. Senão a cliente paga o resto por Pix (com o desconto normal) ou cartão. O crédito entra no desconto (NF).
+     */
+    let storeCreditCoversAll = false;
+
+    if (storeCreditCode) {
+      let consulted: Awaited<ReturnType<typeof storeCreditRequest>>;
+
+      try {
+        consulted = await storeCreditRequest("consultar", storeCreditCode);
+      } catch (error) {
+        console.error("[store-credit] consulta falhou", error instanceof Error ? error.message : error);
+
+        return NextResponse.json({ error: "Não foi possível conferir o código de saldo agora. Tente de novo em instantes.", field: "coupon" }, { status: 400 });
+      }
+
+      if (!consulted.valid || !consulted.valueCents || consulted.valueCents <= 0) {
+        return NextResponse.json({ error: storeCreditRefusalMessage(consulted.reason), field: "coupon" }, { status: 400 });
+      }
+
+      const split = splitStoreCredit({
+        merchandiseCents: merchandiseAfterDiscountsCents,
+        shippingCents,
+        creditValueCents: consulted.valueCents,
+        paymentMethod: requestedPaymentMethod,
+      });
+
+      creditCents = split.creditCents;
+      paymentMethodDiscountCents = split.paymentMethodDiscountCents;
+      totalCents = split.totalCents;
+      storeCreditCoversAll = split.coversAll;
+    }
+
+    // Pedido pago só com o crédito e sem desconto Pix: não há forma de pagamento (a coluna só aceita pix/card/boleto).
+    const orderPaymentMethod =
+      storeCreditCoversAll && paymentMethodDiscountCents === 0
+        ? null
+        : requestedPaymentMethod === "pix" || requestedPaymentMethod === "card" ? requestedPaymentMethod : null;
 
     const discountCents =
       offerDiscountCents +
@@ -1026,8 +1093,6 @@ export async function POST(
       partnerCouponDiscountCents +
       creditCents +
       paymentMethodDiscountCents;
-
-    const totalCents = Math.max(0, merchandiseAfterDiscountsCents - paymentMethodDiscountCents + shippingCents);
 const commercialAdjustmentsJson =
       JSON.stringify({
         storeKey: "bio",
@@ -1060,8 +1125,12 @@ const commercialAdjustmentsJson =
 
         creditCents,
 
+        // Crédito +25% da Academia: código (baixa/soltura pela fila) e se pagou o pedido inteiro.
+        storeCreditCode,
+        storeCreditCoversAll,
+
         // Desconto Pix (linha própria para a conciliação e para o Omie); já está dentro do total do pedido.
-        paymentMethod: requestedPaymentMethod === "pix" || requestedPaymentMethod === "card" ? requestedPaymentMethod : null,
+        paymentMethod: orderPaymentMethod,
         paymentMethodDiscountCents,
 
         shippingSubsidyCents,
@@ -1151,11 +1220,35 @@ const commercialAdjustmentsJson =
         .toLowerCase();
 
     const isCardCheckout =
-      checkoutPaymentMethod === "card";
+      checkoutPaymentMethod === "card" && !storeCreditCoversAll;
+
+    // Crédito: o id do pedido nasce aqui para segurar o código ANTES de gravar (dois pedidos com o mesmo código: só um passa).
+    const newOrderId = randomUUID();
+
+    if (storeCreditCode) {
+      let held: Awaited<ReturnType<typeof storeCreditRequest>>;
+
+      try {
+        held = await storeCreditRequest("segurar", storeCreditCode, newOrderId);
+      } catch (error) {
+        console.error("[store-credit] segurar falhou", error instanceof Error ? error.message : error);
+
+        return NextResponse.json({ error: "Não foi possível usar o código de saldo agora. Tente de novo em instantes.", field: "coupon" }, { status: 400 });
+      }
+
+      if (!held.valid) {
+        return NextResponse.json({ error: storeCreditRefusalMessage(held.reason), field: "coupon" }, { status: 400 });
+      }
+
+      // Se gravar o pedido falhar daqui até os itens, o catch do fim solta o código.
+      heldStoreCredit = { code: storeCreditCode, orderId: newOrderId };
+    }
+
 const orderRows =
       await db
         .insert(orders)
         .values({
+          id: newOrderId,
           customerId,
           shippingAddressId,
 
@@ -1213,7 +1306,7 @@ const orderRows =
 
           creditCents,
 
-          paymentMethod: requestedPaymentMethod === "pix" || requestedPaymentMethod === "card" ? requestedPaymentMethod : null,
+          paymentMethod: orderPaymentMethod,
           paymentMethodDiscountCents,
 
           commercialAdjustmentsJson,
@@ -1276,6 +1369,9 @@ const orderRows =
           })
         )
       );
+
+    // Pedido e itens gravados: daqui em diante o código fica com o pedido (pago → baixa; cancelado/abandonado → solta).
+    heldStoreCredit = null;
 
     /*
      * Partner 3B:
@@ -1429,8 +1525,34 @@ const orderRows =
         );
     }
 
-    // E-mail "recebemos seu pedido" (depois da resposta; nunca atrapalha o pedido).
-    scheduleOrderEmail(order.id);
+    /*
+     * Crédito +25% cobriu o pedido inteiro (total 0): pago na hora, sem gateway. Registro em payments (como a baixa
+     * manual) e a mesma finalização dos outros pagamentos: status pago, e-mail, conversões e a baixa do crédito.
+     */
+    let responseStatus = order.status;
+
+    if (storeCreditCode && storeCreditCoversAll && order.totalCents === 0) {
+      const paidAt = new Date().toISOString();
+
+      await getAppSqlRunner()(
+        `INSERT INTO payments (order_id, provider, external_id, method, status, raw_payload, created_at)
+         SELECT $1::uuid, 'credito_academia', $2, 'credito', 'paid', $3::jsonb, $4::timestamptz
+          WHERE NOT EXISTS (SELECT 1 FROM payments WHERE order_id = $1::uuid AND provider = 'credito_academia' AND status = 'paid')`,
+        [order.id, storeCreditCode, JSON.stringify({ storeCredit: true, code: storeCreditCode, creditCents }), paidAt]
+      );
+
+      try {
+        await finalizeMercadoPagoPaid({ orderId: order.id, providerPaymentId: `credito:${storeCreditCode}`, paidAt });
+
+        responseStatus = "paid";
+      } catch (error) {
+        // Raro (banco): o pedido fica gravado com o pagamento registrado; a baixa manual no admin conclui.
+        console.error("[store-credit] pedido pago com crédito não finalizado", order.id, error instanceof Error ? error.message : error);
+      }
+    } else {
+      // E-mail "recebemos seu pedido" (depois da resposta; nunca atrapalha o pedido).
+      scheduleOrderEmail(order.id);
+    }
 
     return NextResponse.json({
       success: true,
@@ -1440,7 +1562,10 @@ const orderRows =
           order.id,
 
         status:
-          order.status,
+          responseStatus,
+
+        storeCreditCode,
+        storeCreditCoversAll,
 
         subtotalCents,
 
@@ -1488,6 +1613,13 @@ const orderRows =
       "Erro ao criar pedido Bio Florais:",
       error
     );
+
+    // O pedido com código de saldo não chegou a ser gravado: o código volta a valer (direto; se falhar, pela fila).
+    if (heldStoreCredit) {
+      const { code, orderId } = heldStoreCredit;
+
+      await storeCreditRequest("soltar", code, orderId).catch(() => enqueueStoreCreditEvent(orderId, "soltar", code, null));
+    }
 
     if (error instanceof CouponAlreadyUsedError) {
       return NextResponse.json({ error: error.message, field: "coupon" }, { status: 400 });

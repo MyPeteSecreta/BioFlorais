@@ -259,7 +259,10 @@ test("Omie: a Central calcula o desconto por subtotal + frete − total; o pedid
   assert.ok(route.includes("const offerResult =\n      calculateSelectedOffers(\n        offerLines(false),"), "subtotal pelo preço do site");
   assert.ok(/const subtotalCents =\s*offerResult\s*\.grossSubtotalCents;/.test(route));
   assert.ok(/const discountCents =\s*offerDiscountCents \+\s*promotionDiscountCents \+\s*couponDiscountCents \+\s*partnerCouponDiscountCents \+\s*creditCents \+\s*paymentMethodDiscountCents;/.test(route));
-  assert.ok(route.includes("const totalCents = Math.max(0, merchandiseAfterDiscountsCents - paymentMethodDiscountCents + shippingCents);"));
+  // sem crédito: produtos − descontos − Pix + frete; com o crédito +25% da Academia (10/12) o total vem de splitStoreCredit
+  // (crédito entra em discount_cents, então subtotal + frete − total = desconto continua valendo para o Omie)
+  assert.ok(route.includes("let totalCents = Math.max(0, merchandiseAfterDiscountsCents - paymentMethodDiscountCents + shippingCents);"));
+  assert.ok(route.includes("totalCents = split.totalCents;"));
   assert.equal((route.match(/\.insert\(orders\)/g) ?? []).length, 1);
   assert.ok(/\.insert\(orders\)[\s\S]*?subtotalCents,\s*discountCents,/.test(route));
 });

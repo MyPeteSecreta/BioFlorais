@@ -8,6 +8,7 @@
  */
 
 import { dispatchPartnerOutbox } from "@/lib/partners/outbox";
+import { releaseAbandonedStoreCredits } from "@/lib/partners/store-credit";
 import { runRecoveryOffers } from "@/lib/recovery-offer";
 import { runCartRecovery } from "@/lib/cart-recovery";
 import { readActiveOfferLink } from "@/lib/b2b/offer-link";
@@ -42,7 +43,9 @@ export async function GET(request: NextRequest) {
 
   // Fila de eventos das criadoras (Academia, item 20 de 18/11): reenvia o que falhou. Antes só saía quando outro pedido com
   // cupom de criadora era pago. Independe do e-mail e nunca derruba o cron.
-  const partners = await dispatchPartnerOutbox(20).catch((error) => {
+  // Crédito +25% (10/12): código de saldo preso em pedido abandonado há 3 dias volta para a criadora (entra na mesma fila).
+  const storeCredit = await releaseAbandonedStoreCredits(getAppSqlRunner());
+  const partners = await dispatchPartnerOutbox(20).then((result) => ({ ...result, storeCreditReleased: storeCredit.released })).catch((error) => {
     console.error("[cron/remind-unpaid-orders] fila de parceiras", error instanceof Error ? error.message : error);
     return null;
   });

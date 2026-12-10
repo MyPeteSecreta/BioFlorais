@@ -17,6 +17,11 @@ import {
   sendPartnerEvent,
 } from "@/lib/partners/academia";
 
+import {
+  runStoreCreditOutboxEvent,
+  type StoreCreditOutboxPayload,
+} from "@/lib/partners/store-credit-api";
+
 const MAX_ATTEMPTS = 10;
 
 export async function dispatchPartnerOutbox(
@@ -85,6 +90,39 @@ export async function dispatchPartnerOutbox(
       );
 
     try {
+      // Crédito +25% da Academia (10/12): mesma fila, outra rota. Recusa de negócio (código já usado, pedido diferente,
+      // vencido) não melhora tentando de novo: vai direto para dead_letter com o motivo, para conferência.
+      if (event.eventType.startsWith("store_credit_")) {
+        const refusal =
+          await runStoreCreditOutboxEvent(
+            event.payload as StoreCreditOutboxPayload
+          );
+
+        await db
+          .update(partnerEventOutbox)
+          .set({
+            status:
+              refusal ? "dead_letter" : "delivered",
+            deliveredAt:
+              refusal ? null : new Date(),
+            nextAttemptAt:
+              null,
+            lastErrorCode:
+              refusal ? `store_credit:${refusal}`.slice(0, 120) : null,
+          })
+          .where(
+            eq(
+              partnerEventOutbox.id,
+              event.id
+            )
+          );
+
+        if (refusal) failed += 1;
+        else delivered += 1;
+
+        continue;
+      }
+
       await sendPartnerEvent(
         event.payload as Parameters<
           typeof sendPartnerEvent

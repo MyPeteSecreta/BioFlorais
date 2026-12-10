@@ -25,6 +25,7 @@ import PixPayBox from "@/components/payments/PixPayBox";
 import { documentError } from "@/lib/checkout/document";
 import { B2C_FREE_SHIPPING_THRESHOLD_CENTS, B2C_PIX_DISCOUNT_PERCENT, B2C_SHIPPING_SUBSIDY_PERCENT, buildCheckoutBenefits, buildCheckoutTopStrip, pixDiscountCents } from "@/lib/checkout/benefits";
 import { clearGpt10, readGpt10, removeGpt10, shouldAutoApplyGpt10 } from "@/lib/campaign/gpt10";
+import { isStoreCreditCode, splitStoreCredit } from "@/lib/checkout/store-credit-math";
 import { COMPLEMENT_HELP, ORDER_NOTE_MAX, validateComplement, validateOrderNote } from "@/lib/order-note";
 import { PIX_SCREEN_TIMEOUT_MS, PIX_TIMEOUT_MESSAGE, fetchWithTimeout, isTimeoutError, readJsonSafe } from "@/lib/payments/checkout-timeouts";
 
@@ -241,6 +242,12 @@ export default function CheckoutPage() {
     appliedPartnerCoupon,
     setAppliedPartnerCoupon,
   ] = useState<AppliedCoupon | null>(null);
+
+  // Crédito +25% da Academia (código CRED…, 10/12): digitado no campo de cupom; não junta com cupom.
+  const [
+    appliedStoreCredit,
+    setAppliedStoreCredit,
+  ] = useState<{ code: string; valueCents: number } | null>(null);
 
   const [
     couponError,
@@ -1525,6 +1532,43 @@ export default function CheckoutPage() {
 
     if (!code || !quote) return;
 
+    // C\u00f3digo de saldo da Academia (CRED\u2026): confere o valor e tira os cupons (saldo n\u00e3o junta com cupom; a promo\u00e7\u00e3o fica).
+    if (isStoreCreditCode(code)) {
+      setLoadingCoupon(true);
+      setCouponError("");
+
+      try {
+        const response = await fetch("/api/store-credit/validate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code }),
+        });
+        const data = (await response.json().catch(() => null)) as { valid?: boolean; valueCents?: number; error?: string } | null;
+
+        if (!response.ok || !data?.valid || !data.valueCents) {
+          throw new Error(data?.error ?? "C\u00f3digo de saldo inv\u00e1lido.");
+        }
+
+        resetPendingCardAttempt();
+        setAppliedCoupon(null);
+        setAppliedPartnerCoupon(null);
+        setPartnerCouponError("");
+        setAppliedStoreCredit({ code, valueCents: data.valueCents });
+        setCouponCode("");
+      } catch (err) {
+        setCouponError(err instanceof Error ? err.message : "N\u00e3o foi poss\u00edvel usar o c\u00f3digo de saldo.");
+      } finally {
+        setLoadingCoupon(false);
+      }
+
+      return;
+    }
+
+    if (appliedStoreCredit) {
+      setCouponError("O saldo da Academia n\u00e3o junta com cupom. Remova o saldo para usar um cupom.");
+      return;
+    }
+
     if (appliedCoupon) {
       setCouponError(
         "J\u00e1 existe um cupom comercial aplicado."
@@ -1577,6 +1621,15 @@ export default function CheckoutPage() {
       partnerCouponCode.trim().toUpperCase();
 
     if (!code || !quote) return;
+
+    if (appliedStoreCredit || isStoreCreditCode(code)) {
+      setPartnerCouponError(
+        isStoreCreditCode(code)
+          ? "Código de saldo (CRED): use o campo de cupom acima."
+          : "O saldo da Academia não junta com cupom. Remova o saldo para usar um cupom."
+      );
+      return;
+    }
 
     if (appliedPartnerCoupon) {
       setPartnerCouponError(
@@ -1736,12 +1789,29 @@ export default function CheckoutPage() {
 
   // Pix com desconto (B2C): sobre os produtos depois dos cupons, nunca sobre o frete. O percentual não aparece, só o valor.
   const pixSavingsCents = pixDiscountCents(merchandiseAfterCouponsCents);
-  const pixDiscountAppliedCents = paymentMethod === "pix" ? pixSavingsCents : 0;
 
-  const checkoutTotalCents =
+  // Saldo da Academia: a MESMA conta do servidor (splitStoreCredit). Paga produtos e frete; cobrindo tudo, total 0.
+  const storeCreditSplit = appliedStoreCredit && quote && selectedShipping
+    ? splitStoreCredit({
+        merchandiseCents: merchandiseAfterCouponsCents,
+        shippingCents: customerShippingCents,
+        creditValueCents: appliedStoreCredit.valueCents,
+        paymentMethod,
+      })
+    : null;
+
+  const pixDiscountAppliedCents = storeCreditSplit
+    ? storeCreditSplit.paymentMethodDiscountCents
+    : paymentMethod === "pix" ? pixSavingsCents : 0;
+
+  const storeCreditCoversAll = Boolean(storeCreditSplit?.coversAll);
+
+  const totalWithoutStoreCreditCents =
     merchandiseAfterCouponsCents -
     pixDiscountAppliedCents +
     customerShippingCents;
+
+  const checkoutTotalCents = storeCreditSplit ? storeCreditSplit.totalCents : totalWithoutStoreCreditCents;
 
   // Botão de continuar: o mesmo no resumo e na barra fixa do celular.
   const submitDisabled =
@@ -1750,9 +1820,11 @@ export default function CheckoutPage() {
     ? "Criando pedido..."
     : pendingOrderId
       ? paymentMethod === "card" && pendingOrderStatus !== "paid" ? "Pagamento pendente" : "Pedido criado"
-      : paymentMethod === "pix"
-        ? "Continuar com Pix"
-        : "Continuar com cartão";
+      : storeCreditCoversAll
+        ? "Finalizar com o saldo"
+        : paymentMethod === "pix"
+          ? "Continuar com Pix"
+          : "Continuar com cartão";
   // Por que o botão está apagado (antes não dizia nada).
   const submitHint = pendingOrderId
     ? ""
@@ -2020,6 +2092,10 @@ export default function CheckoutPage() {
 
                         partnerCouponCode:
                           appliedPartnerCoupon?.code ??
+                          null,
+
+                        storeCreditCode:
+                          appliedStoreCredit?.code ??
                           null,
 
                         orderNote:
@@ -3037,6 +3113,31 @@ export default function CheckoutPage() {
                 <span>Cupom UGC/parceira</span>
                 <strong className="font-medium">
                   − {formatMoney(partnerCouponDiscountCents)}
+                </strong>
+              </div>
+            ) : null}
+            {appliedStoreCredit ? (
+              <div className="mb-3 flex justify-between gap-5 text-sm text-[#46644f]" data-testid="linha-saldo-academia">
+                <span>
+                  Saldo da Academia ({appliedStoreCredit.code})
+                  {!pendingOrderId ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        resetPendingCardAttempt();
+                        setAppliedStoreCredit(null);
+                        setCouponError("");
+                      }}
+                      className="ml-2 text-xs underline text-[#26352c]/55"
+                    >
+                      remover
+                    </button>
+                  ) : null}
+                </span>
+                <strong className="font-medium">
+                  {storeCreditSplit
+                    ? `− ${formatMoney(storeCreditSplit.creditCents)}`
+                    : `até ${formatMoney(appliedStoreCredit.valueCents)}`}
                 </strong>
               </div>
             ) : null}
