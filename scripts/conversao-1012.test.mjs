@@ -1,14 +1,13 @@
 /*
- * Conversão do site (10/12, lista da Marketing Bio "BIO_VENDER_09_12"): compra rápida na linha, "Mais procurados" na home, aviso
- * "Adicionado", ícone da sacola abre a sacola, CEP antes dos dados pessoais e convite de criadora só depois de rolar no celular.
+ * Conversão do site (10/12, lista da Marketing Bio "BIO_VENDER_09_12"): aviso "Adicionado",
+ * ícone da sacola abre a sacola, CEP antes dos dados pessoais e convite de criadora só depois de rolar no celular.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import { CART_ADDED_EVENT, cartAddedText, hideCartAddedOn } from "../src/components/cart/cart-added.ts";
 import { INVITE_MIN_SCROLL, inviteAllowedAt } from "../src/lib/ugc-invite.ts";
-import { getProduct } from "../src/lib/catalog/bio-products.ts";
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
@@ -37,34 +36,13 @@ test("ícone da sacola abre a sacola (/carrinho, com 'falta R$ X'), não o pagam
   assert.ok(cart.includes("<CartShippingSuggestions") && cart.includes('href="/checkout"'), "a sacola segue levando ao checkout");
 });
 
-test("página da linha: todo cartão tem compra rápida (preço, Pix, Adicionar); kit de shampoo + condicionador leva à página", () => {
+test("linha e home sem compra rápida nem 'Mais procurados' (Luis 10/12: não poluir)", () => {
   const line = read("src/app/linha/[slug]/page.tsx");
-  assert.ok(line.includes('import QuickBuy from "@/components/product/QuickBuy";'));
-  assert.ok(/<QuickBuy\s+productSlug=\{card\.product\.slug\}[\s\S]*?priceCents=\{card\.product\.priceCents\}[\s\S]*?chooseOnPage=\{card\.isPair\}/.test(line));
-  assert.ok(line.includes('className={isPriorityLine && index < 6 ? "lg:col-span-3" : "lg:col-span-2"}'), "mesma grade de antes");
-
-  const quick = read("src/components/product/QuickBuy.tsx");
-  assert.ok(quick.includes("campaignUnitPriceCents(priceCents, phase, productSlug)") && quick.includes("pixPrice(salePriceCents)"), "mesmo preço e Pix da página de produto");
-  assert.ok(quick.includes("addProduct({ productSlug, name, image })"), "mesmo addProduct (mesma medição)");
-  assert.ok(quick.includes('"Ver opções"') && quick.includes('"Ver produto"'));
-  assert.ok(!/\d+\s*%/.test(quick), "sem percentual na tela");
-});
-
-test("home: 'Mais procurados' logo depois da primeira tela, só produtos com preço, florais de 31 ml", async () => {
-  const { HOME_BEST_SELLERS } = { HOME_BEST_SELLERS: read("src/components/product/HomeBestSellers.tsx").match(/"[a-z0-9-]+"/g).map((s) => s.slice(1, -1)).filter((s) => s.includes("-floral-")) };
-  assert.equal(HOME_BEST_SELLERS.length, 4);
-  for (const slug of HOME_BEST_SELLERS) {
-    const product = getProduct(slug);
-    assert.ok(product, slug);
-    assert.ok(product.priceCents > 0, `${slug} com preço`);
-    assert.equal(product.content, "31 ml", `${slug} 31 ml`);
-  }
-
+  assert.ok(!line.includes("QuickBuy") && !line.includes("compra-rapida"), "cartão da linha volta a ser só a arte com link");
   const home = read("src/app/page.tsx");
-  const best = home.indexOf("<HomeBestSellers />");
-  assert.ok(best > home.indexOf("{/* HERO */}") && best < home.indexOf("{/* TRIO */}"), "entre a primeira tela e o trio");
-  const block = read("src/components/product/HomeBestSellers.tsx");
-  assert.ok(block.includes("Mais procurados") && !block.includes(">Mais vendidos<"), "não afirma 'mais vendidos' sem conferir as vendas");
+  assert.ok(!home.includes("HomeBestSellers") && !home.includes("Mais procurados"));
+  assert.ok(!existsSync(new URL("../src/components/product/QuickBuy.tsx", import.meta.url)));
+  assert.ok(!existsSync(new URL("../src/components/product/HomeBestSellers.tsx", import.meta.url)));
 });
 
 test("checkout: CEP (endereço e frete) antes dos dados pessoais; RG segue opcional e recolhido", () => {

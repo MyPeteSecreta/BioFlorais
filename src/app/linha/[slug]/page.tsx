@@ -7,7 +7,6 @@ import { getSiteUrl } from "@/lib/seo/site-url";
 import { breadcrumbJsonLd, imageAlt, jsonLdString } from "@/lib/seo/structured-data";
 import Image from "next/image";
 import Link from "next/link";
-import QuickBuy from "@/components/product/QuickBuy";
 import { notFound } from "next/navigation";
 
 import {
@@ -1939,10 +1938,13 @@ export default async function LinePage({
                 );
 
               return (
-                // Cartão = arte da linha + compra rápida (nome, preço, Pix e "Adicionar") logo abaixo (conversão, 10/12).
-                <div
-                  key={card.key}
-                  className={isPriorityLine && index < 6 ? "lg:col-span-3" : "lg:col-span-2"}
+                <Link
+                  key={
+                    card.key
+                  }
+                  href={
+                    card.href
+                  }
                   style={{
                     order:
                       index +
@@ -1959,14 +1961,17 @@ export default async function LinePage({
                           : 0
                       ),
                   }}
-                >
-                <Link
-                  href={card.href}
                   className={`
                     group
                     relative
                     block
                     aspect-video
+                    ${
+                      isPriorityLine &&
+                      index < 6
+                        ? "lg:col-span-3"
+                        : "lg:col-span-2"
+                    }
                     overflow-hidden
                     rounded-[26px]
                     border
@@ -2049,16 +2054,6 @@ export default async function LinePage({
 
 
                 </Link>
-                <QuickBuy
-                  productSlug={card.product.slug}
-                  name={card.product.name}
-                  image={card.product.image}
-                  priceCents={card.product.priceCents}
-                  href={card.href}
-                  eyebrow={card.isPair ? "Shampoo + Condicionador" : null}
-                  chooseOnPage={card.isPair}
-                />
-                </div>
               );
             }
           )}

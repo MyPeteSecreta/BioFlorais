@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import HomeCombos from "@/components/combos/HomeCombos";
-import HomeBestSellers from "@/components/product/HomeBestSellers";
 import { combosActive } from "@/lib/commerce/combos";
 import { OG_IMAGES, OG_IMAGE_SIZE } from "@/lib/seo/metadata";
 import { getSiteUrl } from "@/lib/seo/site-url";
@@ -275,9 +274,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* MAIS PROCURADOS: produto, preço e "Adicionar" logo depois da primeira tela (conversão, 10/12) */}
-      <HomeBestSellers />
 
       {/* TRIO */}
       <section
