@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 
-import { IGNORED_SELECTOR, PROTECTED_SELECTOR, coversProtected, isPurchaseRoute } from "@/lib/ugc-invite";
+import { IGNORED_SELECTOR, PROTECTED_SELECTOR, coversProtected, inviteAllowedAt, isPurchaseRoute } from "@/lib/ugc-invite";
 
 export default function UgcFloatingButton() {
   const pathname = usePathname() ?? "";
@@ -34,6 +34,12 @@ function UgcInvite() {
       const invite = inviteRef.current;
 
       if (!invite) return;
+
+      // Celular: só depois de rolar a primeira tela (conversão, 10/12).
+      if (!inviteAllowedAt(window.scrollY, window.innerWidth)) {
+        setCovering(true);
+        return;
+      }
 
       const targets = [...document.querySelectorAll<HTMLElement>(PROTECTED_SELECTOR)]
         .filter((element) => !element.closest(IGNORED_SELECTOR))

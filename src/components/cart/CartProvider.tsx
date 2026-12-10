@@ -3,6 +3,7 @@
 import { trackEvent } from "@/lib/analytics-events";
 import { googleAddToCartEvent, metaAddToCartEvent } from "@/lib/measurement";
 import { trackGoogleFunnel, trackMetaWithServer } from "@/lib/measurement-client";
+import { announceCartAdded } from "@/components/cart/cart-added";
 import {
   createContext,
   useCallback,
@@ -313,6 +314,8 @@ export function CartProvider({
         }
         // GA4 add_to_cart (só com o aceite de marketing; a sacola não guarda preço: vai o produto e a quantidade)
         trackGoogleFunnel(googleAddToCartEvent([{ slug: product.productSlug, name: product.name, qty: quantity }]));
+        // Aviso "Adicionado ✓ — Ver sacola / Continuar comprando" (conversão, 10/12).
+        announceCartAdded({ name: product.name, qty: quantity });
         setState(
           (current) =>
             reconcileOffers({
@@ -337,6 +340,7 @@ export function CartProvider({
         trackGoogleFunnel(
           googleAddToCartEvent([combo.shampoo, combo.conditioner].map((item) => ({ slug: item.productSlug, name: item.name })))
         );
+        announceCartAdded({ name: `Combo ${combo.shampoo.name}`, qty: 1 });
         setState(
           (current) => {
             let items =
@@ -410,6 +414,7 @@ export function CartProvider({
   const addBundle = useCallback((bundle: AddBundleInput) => {
     void trackEvent("sacola");
     trackGoogleFunnel(googleAddToCartEvent(bundle.products.map((item) => ({ slug: item.productSlug, name: item.name }))));
+    announceCartAdded({ name: bundle.products.length > 1 ? `Combo com ${bundle.products.length} produtos` : (bundle.products[0]?.name ?? "Combo"), qty: 1 });
     setState((current) => {
       const items = bundle.products.reduce<CartItem[]>((list, product) => addOne(list, product), current.items);
       const productSlugs = bundle.products.map((product) => product.productSlug);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { CartProvider } from "@/components/cart/CartProvider";
 import GlobalCartButton from "@/components/cart/GlobalCartButton";
+import CartAddedToast from "@/components/cart/CartAddedToast";
 import SiteFooter from "@/components/layout/SiteFooter";
 import MobileLineBar from "@/components/layout/MobileLineBar";
 import UgcFloatingButton from "@/components/ugc/UgcFloatingButton";
@@ -51,6 +52,7 @@ export default function RootLayout({
           {children}
           <HideOnB2B>
             <GlobalCartButton />
+            <CartAddedToast />
           </HideOnB2B>
           <SiteFooter />
           <HideOnB2B hideOnProductMobile>

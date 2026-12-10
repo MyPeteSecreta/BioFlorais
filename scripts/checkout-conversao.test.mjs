@@ -118,7 +118,8 @@ test("14/11: calcular frete na sacola (mesma cotação e regra do checkout; CEP 
   const checkout = norm("src/app/checkout/page.tsx");
   assert.ok(/name="number"\s*\n\s*inputMode="numeric"/.test(checkout), "teclado numérico");
   assert.ok(checkout.includes('data-testid="sem-numero"') && checkout.includes('input.value = "S/N";'), "S/N continua possível");
-  assert.ok(checkout.indexOf('name="name"') < checkout.indexOf('name="postalCode"'), "ordem dos campos do checkout igual");
+  // 10/12 (conversão, item 8): o CEP (endereço e frete) vem ANTES dos dados pessoais.
+  assert.ok(checkout.indexOf('name="postalCode"') < checkout.indexOf('name="name"'), "CEP antes dos dados pessoais");
 });
 
 test("aviso aberto no celular: a sacola flutuante desce para baixo do cabeçalho (não cobre a faixa nem o Voltar para…) (Luis, 14/11)", () => {

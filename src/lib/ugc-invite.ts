@@ -18,6 +18,17 @@ export const PROTECTED_SELECTOR = `[${PROTECTED_MARK}], button, input, select, t
 /** Fora da conta: o próprio convite (e a janela dele) e a barra de linhas, que fica sempre logo abaixo dele. */
 export const IGNORED_SELECTOR = '[data-ugc-invite], nav[aria-label="Linhas Bio Florais"]';
 
+/**
+ * Conversão (10/12): no celular o convite não aparece na primeira tela (tirava a atenção da compra). Só depois de rolar
+ * INVITE_MIN_SCROLL px. No computador (>= INVITE_DESKTOP_WIDTH) segue como antes.
+ */
+export const INVITE_MIN_SCROLL = 600;
+export const INVITE_DESKTOP_WIDTH = 768;
+
+export function inviteAllowedAt(scrollY: number, viewportWidth: number): boolean {
+  return viewportWidth >= INVITE_DESKTOP_WIDTH || scrollY >= INVITE_MIN_SCROLL;
+}
+
 /** Mais alto que isto é cartão, não botão. */
 export const PROTECTED_MAX_HEIGHT = 90;
 

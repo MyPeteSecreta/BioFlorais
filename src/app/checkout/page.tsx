@@ -2110,103 +2110,10 @@ export default function CheckoutPage() {
               }
             }}
           >
-            <section className="rounded-[28px] border border-[#26352c]/10 bg-white p-5 shadow-sm sm:p-6 md:p-8">
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#26352c]/45">
-                    Etapa 1
-                  </p>
-
-                  <h2 className="mt-1 text-xl font-medium">
-                    Seus dados
-                  </h2>
-                </div>              </div>
-
-              <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
-                <label className="text-sm font-medium md:col-span-2">
-                  Nome completo
-                  <input
-                    name="name"
-                    autoComplete="name"
-                    required
-                    className={inputClass}
-                    placeholder="Seu nome completo"
-                  />
-                </label>
-
-                <label className="text-sm font-medium">
-                  E-mail
-                  <input
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    className={inputClass}
-                    placeholder="voce@email.com"
-                  />
-                </label>
-
-
-                <label className="text-sm font-medium">
-                  Telefone
-                  <input
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    required
-                    className={inputClass}
-                    placeholder="(11) 99999-9999"
-                  />
-                </label>
-
-                <label className="text-sm font-medium">
-                  CPF ou CNPJ
-                  <input
-                    name="document"
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="off"
-                    required
-                    maxLength={18}
-                    onChange={(event) => {
-                      event.currentTarget.value =
-                        formatDocument(
-                          event.currentTarget.value
-                        );
-                      if (documentFieldError && !documentError(event.currentTarget.value)) setDocumentFieldError("");
-                    }}
-                    onBlur={(event) => {
-                      const value = event.currentTarget.value;
-                      setDocumentFieldError(value.replace(/\D/g, "").length > 0 ? documentError(value) ?? "" : "");
-                    }}
-                    aria-invalid={documentFieldError ? true : undefined}
-                    className={inputClass}
-                    placeholder="CPF ou CNPJ, só números"
-                  />
-                  {documentFieldError ? (
-                    <span className="mt-2 block text-xs text-red-700" data-testid="erro-documento">
-                      {documentFieldError}
-                    </span>
-                  ) : null}
-                </label>
-
-                <details className="text-sm md:col-span-2" data-testid="campo-opcional-rg">
-                  <summary className="cursor-pointer font-medium text-[#46644f]">Informar RG ou Inscrição Estadual (opcional)</summary>
-                  <label className="mt-3 block font-medium">
-                    RG ou Inscrição Estadual
-                    <input
-                      name="secondaryDocument"
-                      className={inputClass}
-                      placeholder="RG ou Inscrição Estadual"
-                    />
-                  </label>
-                </details>
-              </div>
-            </section>
-
+            {/* CEP primeiro (conversão, 10/12): o endereço (CEP preenche rua, bairro, cidade e estado) e o frete vêm antes dos dados pessoais. */}
             <section className="rounded-[28px] border border-[#26352c]/10 bg-white p-5 shadow-sm sm:p-6 md:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#26352c]/45">
-                Etapa 2
+                Etapa 1
               </p>
 
               <h2 className="mt-1 text-xl font-medium">
@@ -2362,6 +2269,100 @@ export default function CheckoutPage() {
                 </span>
               </label>
               </details>
+            </section>
+
+            <section className="rounded-[28px] border border-[#26352c]/10 bg-white p-5 shadow-sm sm:p-6 md:p-8">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#26352c]/45">
+                    Etapa 2
+                  </p>
+
+                  <h2 className="mt-1 text-xl font-medium">
+                    Seus dados
+                  </h2>
+                </div>              </div>
+
+              <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
+                <label className="text-sm font-medium md:col-span-2">
+                  Nome completo
+                  <input
+                    name="name"
+                    autoComplete="name"
+                    required
+                    className={inputClass}
+                    placeholder="Seu nome completo"
+                  />
+                </label>
+
+                <label className="text-sm font-medium">
+                  E-mail
+                  <input
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    className={inputClass}
+                    placeholder="voce@email.com"
+                  />
+                </label>
+
+
+                <label className="text-sm font-medium">
+                  Telefone
+                  <input
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    required
+                    className={inputClass}
+                    placeholder="(11) 99999-9999"
+                  />
+                </label>
+
+                <label className="text-sm font-medium">
+                  CPF ou CNPJ
+                  <input
+                    name="document"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    required
+                    maxLength={18}
+                    onChange={(event) => {
+                      event.currentTarget.value =
+                        formatDocument(
+                          event.currentTarget.value
+                        );
+                      if (documentFieldError && !documentError(event.currentTarget.value)) setDocumentFieldError("");
+                    }}
+                    onBlur={(event) => {
+                      const value = event.currentTarget.value;
+                      setDocumentFieldError(value.replace(/\D/g, "").length > 0 ? documentError(value) ?? "" : "");
+                    }}
+                    aria-invalid={documentFieldError ? true : undefined}
+                    className={inputClass}
+                    placeholder="CPF ou CNPJ, só números"
+                  />
+                  {documentFieldError ? (
+                    <span className="mt-2 block text-xs text-red-700" data-testid="erro-documento">
+                      {documentFieldError}
+                    </span>
+                  ) : null}
+                </label>
+
+                <details className="text-sm md:col-span-2" data-testid="campo-opcional-rg">
+                  <summary className="cursor-pointer font-medium text-[#46644f]">Informar RG ou Inscrição Estadual (opcional)</summary>
+                  <label className="mt-3 block font-medium">
+                    RG ou Inscrição Estadual
+                    <input
+                      name="secondaryDocument"
+                      className={inputClass}
+                      placeholder="RG ou Inscrição Estadual"
+                    />
+                  </label>
+                </details>
+              </div>
             </section>
 
             <section

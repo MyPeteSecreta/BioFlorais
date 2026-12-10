@@ -50,8 +50,9 @@ export default function GlobalCartButton() {
   }
 
   return (
+    // Abre a sacola (resumo, "falta R$ X para o frete grátis" e sugestões), não o pagamento direto (conversão, 10/12).
     <Link
-      href="/checkout"
+      href="/carrinho"
       aria-label={`Ver carrinho com ${itemCount} ${
         itemCount === 1
           ? "item"
