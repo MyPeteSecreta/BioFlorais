@@ -43,7 +43,7 @@ export const GUIDES: readonly Guide[] = [
       { label: "Uso", value: "Adulto" },
       { label: "Marca", value: "Bio Florais, desde 1997" },
     ],
-    howToUse: "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto.",
+    howToUse: "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
     ingredients:
       "3 ppm de essências florais líquidas (Mimosa – Fuchsia x hybida, Alba – Catharanthus roseus, Nivus – Rhododendron x simsii, Cosmos – Bidens sulphurea), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
     labelNotice: "Este produto não é um medicamento e não substitui os medicamentos alopáticos. Consulte sempre seu médico.",

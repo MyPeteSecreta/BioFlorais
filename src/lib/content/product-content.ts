@@ -20,7 +20,7 @@ export const productEditorialContent:
       "Flormed Bio Florais Adulto Ansiedade: as essências florais Bio Florais Ansiedade em bisnaga de 31 g, com sabor suave de baunilha e sem álcool. Um cuidado floral para o dia a dia, suave e natural.",
 
     howToUse:
-      "Tomar 4 gotas 3 vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "Água purificada, vitamina C (ácido ascórbico), sorbitol (adoçante de baixa caloria), benzoato de sódio (antimicrobiano e antifúngico), flavorizante de baunilha e essências florais Bio Florais (nesta versão, Essência Floral Bio Florais Ansiedade). Não contém álcool.",
@@ -33,7 +33,7 @@ export const productEditorialContent:
       "Flormed Bio Florais Adulto Sono: as essências florais Bio Florais Sono em bisnaga de 31 g, com sabor suave de baunilha e sem álcool. Um cuidado floral para a rotina da noite, suave e natural.",
 
     howToUse:
-      "Tomar 4 gotas 3 vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "Água purificada, vitamina C (ácido ascórbico), sorbitol (adoçante de baixa caloria), benzoato de sódio (antimicrobiano e antifúngico), flavorizante de baunilha e essências florais Bio Florais (nesta versão, Essência Floral Bio Florais Sono). Não contém álcool.",
@@ -46,7 +46,7 @@ export const productEditorialContent:
       "Flormed Bio Florais Adulto Stress: as essências florais Bio Florais Stress em bisnaga de 31 g, com sabor suave de baunilha e sem álcool. Um cuidado floral para os dias corridos, suave e natural.",
 
     howToUse:
-      "Tomar 4 gotas 3 vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "Água purificada, vitamina C (ácido ascórbico), sorbitol (adoçante de baixa caloria), benzoato de sódio (antimicrobiano e antifúngico), flavorizante de baunilha e essências florais Bio Florais (nesta versão, Essência Floral Bio Florais Stress). Não contém álcool.",
@@ -62,7 +62,7 @@ export const productEditorialContent:
       "Agitação antes de dormir, dificuldade de desacelerar e mudanças na rotina do sono.",
 
     howToUse:
-      "Pode ser oferecido puro ou diluído em água. Duas gotinhas, três vezes ao dia.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "Água purificada, vitamina C (ácido ascórbico), sorbitol (adoçante de baixa caloria), benzoato de sódio (antimicrobiano e antifúngico), flavorizante de morango e essências florais Bio Florais (nesta versão, Essência Floral Bio Florais Ninar). Não contém álcool.",
@@ -78,7 +78,7 @@ export const productEditorialContent:
       "Choros frequentes, irritabilidade e sensibilidade aumentada.",
 
     howToUse:
-      "Pode ser oferecido puro ou diluído em água. Duas gotinhas, três vezes ao dia.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "Água purificada, vitamina C (ácido ascórbico), sorbitol (adoçante de baixa caloria), benzoato de sódio (antimicrobiano e antifúngico), flavorizante de morango e essências florais Bio Florais (nesta versão, Essência Floral Bio Florais Ninnì Chorim). Não contém álcool.",
@@ -94,7 +94,7 @@ export const productEditorialContent:
       "Momentos de maior desconforto e necessidade extra de colo e acalento.",
 
     howToUse:
-      "Pode ser oferecido puro ou diluído em água. Duas gotinhas, três vezes ao dia.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "Água purificada, vitamina C (ácido ascórbico), sorbitol (adoçante de baixa caloria), benzoato de sódio (antimicrobiano e antifúngico), flavorizante de morango e essências florais Bio Florais (nesta versão, Essência Floral Bio Florais Kolin K). Não contém álcool.",
@@ -114,7 +114,7 @@ export const productEditorialContent:
       "Descrição Composto Floral pensado para os momentos de sensação de ansiedade no dia a dia. Para aqueles que se sentem tensos, que não se permitem os prazeres da vida, que não conseguem se desvincular dos afazeres, que se sentem ansiosos, aflitos, temerosos sem saber o porquê. As flores deste buquê buscam fortalecer na alma as energias de tolerância, serenidade, paciência e tranquilidade, em busca do bem-estar. Quando falamos em “Sensação de Ansiedade”, estamos falando de um estado de espírito, de um sentimento e não da doença ansiedade; o buquê “Sensação de Ansiedade” não é um ansiolítico. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Genái – Ixora coccínea, Nivus – Rhododendron x simsii, Alba – Catharanthus roseus), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água",
@@ -127,7 +127,7 @@ export const productEditorialContent:
       "Descrição Composto floral para ter por perto em momentos difíceis ou marcantes, quando se está diante de uma situação de forte impacto emocional. Também lembrado em situações do dia a dia, como uma ida ao dentista, antes de uma prova qualificatória ou de uma entrevista de emprego, e em fases como a perda de um ente querido, o fim de um relacionamento ou a perda do emprego. A proposta do composto é acompanhar esses momentos, buscando as energias de harmonia e tranquilidade interior. Floral não é medicamento, não é socorro de emergência e não substitui atendimento médico ou psicológico.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas(Pérola Azul – Cinnamomun comphora, Luz Lilás -Thunbergia gradiflora, Zanqui – Ruta graveolens,Tilândia – Coreopsis lanceolata, Violeta Saintpauliaionantha, Coração Róseo – Lagestroemia, Helicônia -Pachystachys Lútea), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sórbito, Água.",
@@ -140,7 +140,7 @@ export const productEditorialContent:
       "Descrição Este composto floral é pensado para aqueles que se sentem tristes ou melancólicos e que desejam cultivar a alegria interior. Convida a olhar para dentro em um momento delicado, buscando as energias de interesse pela vida, iniciativa, coragem, ânimo, motivação, fé e alegria. Quando falamos em momentos de “tristeza e sensação de depressão”, estamos falando de um estado de espírito, de um sentimento e não da doença depressão; o buquê “Momento de Tristeza e Estado Depressivo” não é um antidepressivo. Floral não é medicamento. Se a tristeza persistir, procure um médico ou psicólogo.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Violeta – Santpaulia ionantha, Gatheia – Antigonon leptopus, Tilândia – Coreopsis lanceolata, Luz Lilás – Thunbergia grandiflora), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -153,7 +153,7 @@ export const productEditorialContent:
       "Descrição Indicada para a fase em que buscamos o equilíbrio do descontrole alimentar. Este composto favorece o equilíbrio em seu nível mais profundo, catalisando as energias sutis da alma, conferindo autocontrole e autodeterminação em relação ao consumo de alimentos. Auxiliando o indivíduo a passar por esse momento por vezes tão difícil.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto I",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (BelladonaPlumbago capensis, AlbaCatharanthus roseus, AlegriaRusselia equisetiformis), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água,",
@@ -166,7 +166,7 @@ export const productEditorialContent:
       "Descrição Este composto busca revitalizar as energias emocionais e espirituais, com a proposta de leveza e coragem, e a conexão com os sentimentos de segurança e proteção natural de cada ser. Quando falamos em momentos de “Tensão e Sensação de Stress”, estamos falando de um estado de espírito, de um sentimento e não da doença stress; o buquê “Momento de Tensão e Sensação de Stress” não é um ansiolítico. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Régia – Caesalpinia pulcherrima, Zanqui – Ruta graveolens, Lúmina – Nerium oleander, Alba – Catharanthus roseus), ÁcidoAscórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -179,7 +179,7 @@ export const productEditorialContent:
       "Descrição Este composto foi cuidadosamente elaborado pensando nas noites em que preocupação, medo e insegurança dificultam o descanso, buscando dinamizar no mais íntimo do ser as energias de paz e serenidade emocional. Este composto não é um calmante e nem possui composição que atue diretamente na bioquímica do usuário. Floral não é medicamento. Se o sono mudar de forma persistente, procure um médico.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Mimosa – Fuchsia x hybida, Alba – Catharanthus roseus, Nivus – Rhododen dron x simsii, Cosmos – Bidens sulphurea), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -192,7 +192,7 @@ export const productEditorialContent:
       "Descrição Visando o autoconhecimento para uma melhor postura perante uma fase especial da vida, a fase da Menopausa. Esta fórmula acompanha as fases de transições biológicas da mulher, buscando a integração e a aceitação dos aspectos femininos. O buquê “Fase da Menopausa” foi desenvolvido para que a mulher cultive o autoconhecimento e viva esta fase especial com mais consciência. O floral não tem o intuito de “curar a menopausa” e sim estimular a integração e a aceitação dos aspectos femininos na mulher. Floral não é medicamento e não substitui o acompanhamento do seu médico.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Púrpura – Grevillea banksii , Acalento – Acalypha reptans, Alamanda – Allamanda catártica), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -205,7 +205,7 @@ export const productEditorialContent:
       "Descrição Pensado para quem está revendo atitudes de busca contínua por estímulos novos e por subterfúgios para obter bem-estar, ou formas de fuga da realidade. Busca as energias de autodomínio, tranquilidade e ponderação, o reequilíbrio das energias da verdadeira alegria e a coragem para viver. Floral não é medicamento e não interrompe o consumo de nenhuma substância. Se há uso de álcool ou outras drogas, procure ajuda profissional.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Pétala igran – Spathiphyllum wallisi, Sunaia – Pyracantha coccínea, Túnia – Salvia Leucantha, Mabela – Cassia Spectabilis), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -218,7 +218,7 @@ export const productEditorialContent:
       "Descrição Este composto floral é cuidadosamente desenvolvido para o autoconhecimento em seu nível mais profundo, buscando no EU interior as energias de confiança, de coragem, de fé e de equilíbrio. É pensado para os momentos em que o indivíduo se vê tomado por medo e insegurança. Essências: Amarila, Pérola Azul e Granatta. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Amarila – Lantana camara, Pérola Azul – Cinnamomun comphora, Grannata – Punica granatrun), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -231,7 +231,7 @@ export const productEditorialContent:
       "Descrição Todos sabemos que tudo que um estudante precisa para obter um bom desempenho é de clareza mental, concentração, facilidade de memorização e de assimilação de conceitos, que aliada a tranqüilidade e ao autocontrole levam ao sucesso. Este buquê foi cuidadosamente elaborado visando as energias de nutrição interna. Este buquê facilita a abertura mental, auxiliando o estudante na busca de seu equilíbrio interior.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Rosa Nina – Matricaria chamomilla, Solaris – Celosia spectabilis, Paltila – Tagetis pátula), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -244,7 +244,7 @@ export const productEditorialContent:
       "Descrição Este composto é elaborado com buquê floral cuidadosamente selecionado para auxílio da alma, e busca interior das energias relacionadas à autoconfiança e da determinação; energias estas, necessárias para obtenção do equilíbrio interno que visa facilitar a passagem por essa fase em que tentamos parar de fumar. Induz a aceitação de uma nova situação e favorece o abandono do velho hábito, fortalece o autodomínio e a sensação de capacidade.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Belladona – P lumbago capensis, Alamanda – Allamanda cathartica, Alba – Catharanthus roseus, Melmalva – Malvaviscus arboreus, Calindra – Callindra brevipes, Mabella – Cassia spectabilis), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água,",
@@ -257,7 +257,7 @@ export const productEditorialContent:
       "Descrição Essência composta por buquê floral cuidadosamente selecionado para acompanhar a alma na busca interior do equilíbrio dos centros de energia existentes em nosso corpo, “os chakras”. Este produto não é um medicamento e não substitui os medicamentos alopáticos. Consulte sempre seu médico.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Luz Lilás – Thunbergia grandiflora, Felicitas – Cestrum nocturnum, Zanqui – Ruta graveolens), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -270,7 +270,7 @@ export const productEditorialContent:
       "Descrição Visando o estímulo ao desenvolvimento da Autoestima este composto floral auxilia na recuperação da autoconfiança, autoestima, amor próprio, e induz coragem e sensação de capacidade, trazendo leveza, e coragem. Dinamiza a conexão com os sentimentos de segurança e proteção natural de cada ser.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Púrpura – Grevillea banksii, Melmava – Malvaviscus arboreus, Gatheia – Antigonon leptopus, Calindra – Callindra brevipes), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água,",
@@ -283,7 +283,7 @@ export const productEditorialContent:
       "Descrição Composto floral desenvolvida para dinamizar as energias sensoriais e intelectuais.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Felicitas-Cestrum nocturnum, Lúmina- Nerium oleander, Rosa Nina- Matricaria chamomilla, Solaris – Celosia spectabilis), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -296,7 +296,7 @@ export const productEditorialContent:
       "Descrição Este composto floral atua fortalecendo e amadurecendo o emocional do indivíduo, atua nas sensações de insegurança. Utilizado por adultos. No mundo em que vivemos é muito difícil não ser abatido por uma grande sensação de insegurança, pesquisas mostram que 70% dos brasileiros sofrem deste mal.Este composto atua trazendo gradativamente uma sensação de segurança e bem estar, é muito útil para indivíduos extremamente ciumentos.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Gatheia – Antigonon leptopus, Virtus – Hydrangea macrophylla, Lítzia – Strelitzia reginae, Venus – Portulaca grandiflora, Tigrídia – Hemerocallis flava, Alemanha – Allamanda cathartica, Melmava – Malviscus arboreus), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -309,7 +309,7 @@ export const productEditorialContent:
       "Descrição Visando os mecanismos vibracionais, emocionais e energéticos tipicamente femininos, pensado para as necessidades das mulheres nessa fase, quando podem aparecer oscilação de humor, choro fácil, sensação de ser incompreendida, irritabilidade e impaciência. Este composto floral busca no mais íntimo do ser feminino as energias vibracionais de harmonização, para que a mulher viva com mais suavidade essa fase tão peculiar da alma feminina. Floral não é medicamento e não age sobre cólicas ou dores; em caso de desconforto, procure o seu médico.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia . O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Acalento – Acalypha reptans, Alegria – Russelia equisetiformis, Cosmos – Bidens sulphurea, Poemi – Serissa foetida, Púrpura – Grevillea banksii), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -322,7 +322,7 @@ export const productEditorialContent:
       "Descrição Este composto floral busca fortalecer na alma as energias de fé e de esperança, estimulando a coragem, o ânimo e a motivação, em sintonia com vibrações de bem-estar, clareza, coragem e fé. Floral não é medicamento e não age sobre crises. Se as crises se repetirem, procure um médico ou psicólogo.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Tailândia – Coreopsis lanceolata, Pérola Azul – Cinnamomun comphora, Granatta -Punica granatrun), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -335,7 +335,7 @@ export const productEditorialContent:
       "Descrição Todos sabem que para a obtenção de êxitos na vida; além da anuência de Deus, a pessoa precisa estar bem, não só consigo, mas com o mundo. Precisa estar disposta, precisa estar com o chamado “6° Sentido” apurado, para saber o que fazer, para onde ir e quando ir. O composto atua como catalisador da paz e da harmonia, afia a intuição, trás das profundezas do ser as energias de motivação interna, estimula a clareza interna, trás sabedoria aos momentos de decisão, induz coragem, autoconfiança e sensação de capacidade.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Pérola Azul – Cinnamomun comphora, Luz Lilás – Thunbergia grandiflora, Zanqui – Ruta graveolens, Tilândia – Coreopsis lanceolata, Violeta Saintpaulia ionantha, Coração Róseo – Lagestroemia, Helicônia – Pachystachys Lútea), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -348,7 +348,7 @@ export const productEditorialContent:
       "Descrição Este composto floral age como catalisador em seres que manifestam uma certa sonolência interna, tendendo a letargia e ao desânimo.A fórmula busca a sublimação das energias positivas, despertando no indivíduo a sensação de bem estar e dando novo estímulo para encarar as tarefas cotidianas e as desventuras da vida, traz vitalidade para que se possa cumprir a vontade mais profunda da alma.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Buganville – Bougoinvillea glabra, Calindra – Callindra brevipes, Gatheia – Antigonon leptopus, Lúmina – Nerium oleander, Poemi – Serissa foetida), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -364,7 +364,7 @@ export const productEditorialContent:
       "Indicado para adultos que percebem dificuldade em lidar com mágoas e ressentimentos e desejam trabalhar emocionalmente maior compreensão, serenidade e capacidade de seguir adiante.",
 
     howToUse:
-      "Tomar 4 gotas, 3 vezes ao dia. Pode ser utilizado de forma sublingual ou diluído em água.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas (Giaguanto – Turnera ulmifolia, Túnia – Salvia leucantha, Violeta – Saintpaulia ionantha, Vidiana – Gomphrena globosa), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água.",
@@ -377,7 +377,7 @@ importantNote:
       "Descrição Fórmula desenvolvida visando o estímulo da capacidade de integração e harmonização da pessoa nas relações sociais, visando autodomínio e a inteligência emocional. Para aqueles que manifestam reações explosivas, irritabilidade e preocupações excessivas.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Nigrum – Gladiolus dalenii, Antária – Kalanchoe blossfeldiana, Tígridia – Hemerocallis flava, Giaguanto – Turnera ulmifiloia.), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -390,7 +390,7 @@ importantNote:
       "Descrição Visando o autoconhecimento para uma melhor postura perante a vida na adolescência, com foco em autoestima, descobertas vividas de forma suave e harmonia na convivência em grupo. Composto floral que acompanha desafios dessa fase, como desobediência, falsa autoimagem, egocentrismo, desleixo e resistência às regras. Floral não é medicamento e não substitui acompanhamento profissional.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Pétala Igran – Spathiphyllum wallisii, Sunaia –Pyracantha coccínea, Tigrída – Hemerocallis flava, Sutani – Spathodea campanulata, Mabella – Cassia spectabilis), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água",
@@ -406,7 +406,7 @@ importantNote:
       "Indicado para adultos que desejam trabalhar emocionalmente questões de confiança, segurança e abertura relacionadas à intimidade e à convivência com o parceiro sexual.",
 
     howToUse:
-      "Tomar 4 gotas, 3 vezes ao dia. Pode ser utilizado de forma sublingual ou diluído em água.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento, afrodisíaco ou tratamento para disfunções sexuais e não substitui acompanhamento médico, psicológico ou terapêutico quando necessário.",
@@ -417,7 +417,7 @@ importantNote:
       "Descrição Considerado o mais sutil dos compostos florais, este composto visa à busca interior das mais puras manifestações de energia de motivação interna e propósito de vida. Este buquê facilita a abertura mental, auxiliando o indivíduo a enxergar a beleza de viver, a maravilha da criação divina, o prazer do relacionar-se com o semelhante, facilita a ver o lado bom da vida.Indicado para seres negativistas, pessimistas, tristes, apáticos, entediados, infelizes, que precisam despertar a alegria interior.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Áurio – Macfadyena unguis-cati, Acalento – Acalypha reptans, Genái – Ixora coccínea, Litzía – Strelitzia reginae, Pétala Igran – Spathiphyllum wollisii), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -433,7 +433,7 @@ importantNote:
       "Indicado para adultos que desejam trabalhar emocionalmente autoaceitação, autoestima, segurança e liberdade para reconhecer e expressar a própria identidade.",
 
     howToUse:
-      "Tomar 4 gotas, 3 vezes ao dia. Pode ser utilizado de forma sublingual ou diluído em água.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta é de apoio ao equilíbrio emocional e não pressupõe que identidade, orientação ou expressão pessoal constituam doença ou condição que necessite de tratamento.",
@@ -447,7 +447,7 @@ importantNote:
       "Indicado para adultos que percebem medo, insegurança ou desconforto intenso diante de situações sociais e desejam trabalhar emocionalmente maior confiança, coragem e tranquilidade no convívio com outras pessoas.",
 
     howToUse:
-      "Tomar 4 gotas, 3 vezes ao dia. Pode ser utilizado de forma sublingual ou diluído em água.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "“Pânico Social” refere-se aqui a sensações e estados emocionais. Este produto não é medicamento e não se destina ao tratamento de transtorno de ansiedade social, síndrome do pânico ou outras condições clínicas. Não substitui acompanhamento médico ou psicológico.",
@@ -458,7 +458,7 @@ importantNote:
       "Descrição Visando o autoconhecimento e harmonização da Infância, este delicado e sutil buquê é cuidadosamente elaborado visando a motivação interior e o aprimoramento vibracional de amor, coragem, alegria, e serenidade. É útil nas carências, que se refletem no apego exagerado (chupeta, paninho, etc.). Nos desequilíbrios emocionais que geram indisciplina, falta de limites, manipulações, e agressividades, também nos medos, tais como medo de escuro, medo de dormir sozinho, medo de se separar dos pais, entre outros.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Mimosa – Fuchsi x hybida, Sunaia – Pyracantha coccíne, Acalento – Acalphylla, Lítzia – Strelitzia reginae, Rosa Nina – Matricaria chamomilla), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água,",
@@ -474,7 +474,7 @@ importantNote:
       "Indicado para adultos que desejam trabalhar emocionalmente características relacionadas à liderança, como confiança, iniciativa, firmeza, equilíbrio e capacidade de assumir responsabilidades.",
 
     howToUse:
-      "Tomar 4 gotas, 3 vezes ao dia. Pode ser utilizado de forma sublingual ou diluído em água.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao desenvolvimento pessoal, sem promessa de desempenho profissional ou resultado específico.",
@@ -485,7 +485,7 @@ importantNote:
       "Descrição O buquê do amor. Afinal ninguém na vida sabe mais de amor do que aqueles que estão na melhor idade. Amor a vida, amor ao próximo, amor incondicional. Esse composto resgata no mais intimo do individuo as sensações de bem estar, de serenidade, de paz e de alegria. Busca dinamizar as energias vibracionais de força e autoconfiança.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Gatheia- Antigonon leptopus, Túnia- Salvia eucantha, Cosmos- Bidens sulphurea, LítziaStrelitzia reginae), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
@@ -501,7 +501,7 @@ importantNote:
       "Indicado para adultos que percebem excesso de perfeccionismo e autocobrança e desejam trabalhar emocionalmente maior flexibilidade, aceitação, tranquilidade e equilíbrio diante de suas próprias expectativas.",
 
     howToUse:
-      "Tomar 4 gotas, 3 vezes ao dia. Pode ser utilizado de forma sublingual ou diluído em água.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas (Jolie – Clerodendrum thomsoniae, Régia – Caesalpinia pulcherrima, Lúmina – Nerium oleander, Envil – Pennisetum setaceum), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água.",
@@ -517,7 +517,7 @@ importantNote:
       "Indicado para adultos envolvidos com atividades artísticas ou criativas que desejam trabalhar emocionalmente inspiração, expressão, confiança e maior liberdade durante seus processos de criação.",
 
     howToUse:
-      "Tomar 4 gotas, 3 vezes ao dia. Pode ser utilizado de forma sublingual ou diluído em água.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento e não promete aumento de talento, criatividade ou desempenho artístico. Sua proposta está relacionada exclusivamente ao equilíbrio emocional.",
@@ -528,7 +528,7 @@ importantNote:
       "Descrição Este composto floral é especialmente desenvolvido para proporcionar um equilíbrio emocional adequado que auxiliará o desenvolvimento da gestação com harmonia e tranqüilidade.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Acalento – Acalypha reptans, Alamanda – Alamanda cathartica, Albacatharanthus roseus, Áurio – Macfadyena unguis-cati, Virtus – Hydrangea macrophylla), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água",
@@ -541,7 +541,7 @@ importantNote:
       "Descrição Mudanças na Vida: esta fórmula é especial para situações na vida em que se busca dinamizar as forças espirituais, psíquicas ou físicas em momentos de transição ou de um novo recomeço. Pensada para a harmonia pessoal em rompimentos, perdas afetivas, mudanças sociais e mudanças na vida, como após o nascimento de um filho, após o casamento ou em mudanças no trabalho. Para quem passa por despedidas de alguns e chegadas de outros, e em fases de readaptação a novas situações. Floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Uso Adulto",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas (Pérola Azul – Cinnamomun comphora, Luz Lilás – Thunbergia grandiflora, Zanqui – Ruta graveolens, Tilândia – Coreopsis lanceolata, Violeta Saintpaulia ionantha, Coração Róseo – Lagestroemia, Helicônia – Pachystachys Lútea), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água,",
@@ -631,7 +631,7 @@ importantNote:
       "Indicado para cães e gatos filhotes como apoio floral durante períodos de adaptação, socialização e mudanças próprias das primeiras fases da vida.",
 
     howToUse:
-      "Utilizar conforme a orientação indicada na embalagem do produto, respeitando o porte do animal e as recomendações do fabricante.",
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
 
     importantNote:
       "Filhotes necessitam acompanhamento veterinário regular, vacinação, alimentação adequada e orientação sobre socialização. O floral é complementar e não substitui esses cuidados.",
@@ -645,7 +645,7 @@ importantNote:
       "Indicado para cães e gatos que demonstram desconforto, inquietação ou dificuldade de adaptação durante viagens e deslocamentos.",
 
     howToUse:
-      "Utilizar conforme a orientação indicada na embalagem do produto, respeitando o porte do animal e as recomendações do fabricante.",
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
 
     importantNote:
       "O floral não substitui cuidados de segurança, caixa de transporte adequada, planejamento da viagem ou avaliação veterinária quando o pet apresenta enjoo, medo intenso ou outras alterações durante deslocamentos.",
@@ -686,7 +686,7 @@ importantNote:
       "Indicado para cães e gatos em momentos de maior tensão emocional, situações inesperadas, mudanças repentinas ou acontecimentos que possam provocar medo, insegurança ou forte agitação.",
 
     howToUse:
-      "Utilizar conforme a orientação indicada na embalagem do produto, respeitando o porte do animal e as recomendações do fabricante.",
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
 
     importantNote:
       "Este produto não é medicamento e não substitui atendimento veterinário. Situações de emergência, acidentes, intoxicações, dificuldade respiratória, dor intensa ou alterações súbitas de comportamento exigem avaliação veterinária imediata.",
@@ -730,7 +730,7 @@ importantNote:
       "Indicado para cães e gatos durante a fase do cio quando o tutor deseja oferecer apoio floral aos aspectos emocionais e comportamentais associados a esse período.",
 
     howToUse:
-      "Utilizar conforme a orientação indicada na embalagem do produto, respeitando o porte do animal e as recomendações do fabricante.",
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
 
     importantNote:
       "Este produto não interrompe o cio, não é contraceptivo e não altera a função reprodutiva do animal. Orientações sobre reprodução, castração e saúde reprodutiva devem ser obtidas com médico-veterinário.",
@@ -784,7 +784,7 @@ importantNote:
       "Indicado para cães e gatos que estejam passando por processos de educação, adaptação de comportamento ou aprendizado de novas rotinas.",
 
     howToUse:
-      "Utilizar conforme a orientação indicada na embalagem do produto, respeitando o porte do animal e as recomendações do fabricante.",
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
 
     importantNote:
       "O floral não substitui treinamento adequado. Processos de educação devem utilizar métodos respeitosos e compatíveis com o bem-estar do animal, preferencialmente com reforço positivo e orientação profissional quando necessária.",
@@ -798,7 +798,7 @@ importantNote:
       "Indicado para cães e gatos que apresentam resistência, medo, agitação ou desconforto emocional diante do banho e de situações relacionadas à higiene.",
 
     howToUse:
-      "Utilizar conforme a orientação indicada na embalagem do produto, respeitando o porte do animal e as recomendações do fabricante.",
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
 
     importantNote:
       "A resistência ao banho pode estar relacionada a experiências anteriores, manejo inadequado, sensibilidade, dor ou outras condições. O floral é complementar e não substitui manejo respeitoso ou avaliação veterinária quando necessária.",
@@ -849,7 +849,7 @@ importantNote:
       "Descrição Este composto floral foi cuidadosamente elaborado para esta fase tão delicada da vida de nossos pequenos. Por razões diversas, como medo, timidez, apego exagerado a mãe, nossas crianças possam a ter dificuldades para frequentar pré-escolas e creches. O composto floral Adaptação Escolar irá estimular as energias de coragem, aceitação e segurança, facilitando a integração da criança. Floral Infantil Adaptação Escolar 31 ml",
 
     howToUse:
-      "4 gotas, três vezes ao dia. O uso pode ser sub-lingual ou diluido em água, se desejar atenuar o gosto. Além disso adicionado à líquidos com leite, sopa etc. como forma de veiculação",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais liquidas (Giáguanto, Virtus, Luz Lilas, Acalento, Genái, Lítzia, Allamanda, Áurio), Ácido Ascórbico, Benzoato de Sódio, flavorizante, sorbitol e água. NÃO CONTÉM ÁLCOOL.",
@@ -859,7 +859,7 @@ importantNote:
       "Descrição Todos sabemos que, às vezes, as nossas crianças têm grande dificuldade em dormir ou manter o sono de forma a descansar adequadamente. O composto Sono busca sublimar as sensações de insegurança e medo que atrapalham a chegada do sono, resgatando estimulando as energias de paz e serenidade. Floral Infantil Sono 31 ml",
 
     howToUse:
-      "4 gotas, três vezes ao dia. O uso pode ser sub-lingual ou diluido em água, se desejar atenuar o gosto. Além disso adicionado à líquidos com leite, sopa etc. como forma de veiculação",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais liquidas, Ácido Ascórbico, Benzoato de Sódio, flavorizante, sorbitol e água. NÃO CONTÉM ÁLCOOL. Buquê: Acalento, Virtus, Luz Lilas, Mimosa, Alba, Alamanda, Litzia",
@@ -869,7 +869,7 @@ importantNote:
       "Descrição Este composto é indiciado para crianças que possuem excesso de energia, que são impacientes ou compulsivas. Ameniza a agitação, favorecendo o desbloqueio das energias de equilíbrio e bem-estar da criança. Floral Infantil Hiperatividade 31 ml",
 
     howToUse:
-      "4 gotas, três vezes ao dia. O uso pode ser sub-lingual ou diluido em água, se desejar atenuar o gosto. Além disso adicionado à líquidos com leite, sopa etc. como forma de veiculação",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, flavorizante, sorbitol e água. NÃO CONTÉM ÁLCOOL. Buquê : Envil, Genái, Nivus",
@@ -879,7 +879,7 @@ importantNote:
       "Descrição Temos que trabalhar os exageros e aprender com os medos saudáveis. O composto Pesadelos e Medos Infantis visa a motivação interior, estimula os sentimentos de autoconfiança e de coragem e procura resgatar no mais íntimo do ser, as energias de paz, tranquilidade, força e serenidade. Floral Infantil Medos Infantis e Pesadelos 31ml",
 
     howToUse:
-      "4 gotas, três vezes ao dia. O uso pode ser sub-lingual ou diluido em água, se desejar atenuar o gosto. Além disso adicionado à líquidos com leite, sopa etc. como forma de veiculação",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, flavorizante, sorbitol e água. NÃO CONTÉM ÁLCOOL. Buquê: Pérola Azul, Acalento, Zanqui, Lítzia, Mimosa, Granatta, Alba",
@@ -889,7 +889,7 @@ importantNote:
       "Descrição As essências florais deste composto buscam o equilíbrio em seu nível mais profundo, catalisando as energias sutis da alma e transformando-as em vibrações positivas de bem-estar, conforto e harmonia. Floral Infantil Choro Excessivo 31 ml",
 
     howToUse:
-      "4 gotas, três vezes ao dia. O uso pode ser sub-lingual ou diluido em água, se desejar atenuar o gosto. Além disso adicionado à líquidos com leite, sopa etc. como forma de veiculação.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, flavorizante, sorbitol e água. NÃO CONTÉM ÁLCOOL. Buquê: Acalento, Pérola Azul, Virtus, Tilândia, Sunaia, Giáguanto, Mimosa.",
@@ -899,7 +899,7 @@ importantNote:
       "Descrição Esse floral é elaborado para reequilibrar as vibrações emocionais do bebê nesse momento tão difícil. Uma fase mudança, onde afloram as energias de rompimento, de carência, de medo, o buque Tirando a Fralda atua buscando sublimar essas energias de maneira suave e gradual. Floral Infantil Tirando a Fralda e a Chupeta 31 ml",
 
     howToUse:
-      "4 gotas, três vezes ao dia. O uso pode ser sub-lingual ou diluido em água, se desejar atenuar o gosto. Além disso adicionado à líquidos com leite, sopa etc. como forma de veiculação",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, flavorizante, sorbitol e água. NÃO CONTÉM ÁLCOOL. Buquê: Mabella, Acalento, Coração Róseo, Allamanda, Áurio",
@@ -909,7 +909,7 @@ importantNote:
       "Descrição Temos inúmeras causas que podem gerar uma atitude resistente, e o importante é amenizar gradativamente até a obtenção de nosso objetivo. As essências deste floral visam sublimar os sentimentos de resistência, de negativismo e de relutância e de obstinação às próprias idéias. Floral Infantil Desobediência 31 ml",
 
     howToUse:
-      "4 gotas, três vezes ao dia. O uso pode ser sub-lingual ou diluido em água, se desejar atenuar o gosto. Além disso adicionado à líquidos com leite, sopa etc. como forma de veiculação",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, flavorizante, sorbitol e água. NÃO CONTÉM ÁLCOOL. Buquê : Giaguanto, Genái, Mabella, Rosa Nina, Nigrum",
@@ -919,7 +919,7 @@ importantNote:
       "Descrição Por que tanta braveza? A vida é linda e você está nela para ser feliz! O composto Não fica nervoso! foi carinhosamente elaborado para fazer despertar as energias positivas, induzindo ao relaxamento, à paz, a alegria. Temos que trabalhar os exageros e aprender com os medos saudáveis. O composto Pesadelos e Medos Infantis visa a motivação interior, estimula os sentimentos de autoconfiança e de coragem e procura resgatar no mais íntimo do ser, as energias de paz, tranquilidade, força e serenidade. Floral Infantil Não Fica Nervoso! 31ml",
 
     howToUse:
-      "4 gotas, três vezes ao dia. O uso pode ser sub-lingual ou diluido em água, se desejar atenuar o gosto. Além disso adicionado à líquidos com leite, sopa etc. como forma de veiculação",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, flavorizante, sorbitol e água. NÃO CONTÉM ÁLCOOL. Buquê: Pétala Igran, Áurio, Alba, Sunaia, Lítzia, Acalento",
@@ -929,7 +929,7 @@ importantNote:
       "Descrição O composto floral de emergência S.O.S Rescue Infantil é um primeiro socorro dos florais para quando nossos pequenos estão passando ou na iminência de passar por situações de impacto físico, psíquico ou emocional, tais como o nascimento dos primeiros dentinhos, quedas bruscas, os primeiros dias de pré-escola, perda de um animal ou ente querido. Floral Infantil Rescue – S.O.S 31ml",
 
     howToUse:
-      "4 gotas, três vezes ao dia. O uso pode ser sub-lingual ou diluido em água, se desejar atenuar o gosto. Além disso adicionado à líquidos com leite, sopa etc. como forma de veiculação",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, flavorizante, sorbito e água. NÃO CONTÉM ÁLCOOL. Buquê: Vidiana, Buganvile, Helicônia",
@@ -939,7 +939,7 @@ importantNote:
       "Descrição Quando falamos de ansiedade estamos falando de um estado de espirito, de um sentimento e não da doença ansiedade, o Sensação de Ansiedade não é um ansiolítico. As flores deste buquê foram selecionadas para fortalecer na alma as energias de tolerância, serenidade, paciência, tranquilidade e bem-estar. Floral Infantil Ansiedade 31 ml",
 
     howToUse:
-      "4 gotas, três vezes ao dia. O uso pode ser sub-lingual ou diluido em água, se desejar atenuar o gosto. Além disso adicionado à líquidos com leite, sopa etc. como forma de veiculação",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3ppm de essências florais líquidas, Ácido Ascórbico, Benzoato Sódio, flavorizante, sorbitol e água. NÃO CONTÉM ÁLCOOL. Buquê: Pérola Azul, Lúmina, Calindra, Zanzibar, Tigrí- da, Pétala Igran, Solaris.",
@@ -952,7 +952,7 @@ importantNote:
       "Indicado para bebês que apresentam períodos de maior inquietação ou irritabilidade e para os quais se deseja oferecer apoio floral ao equilíbrio emocional.",
 
     howToUse:
-      "Utilizar exclusivamente conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Pérola Azul, Áurio, Alba, Violeta, Sunaia, Lítzia e Acalento. Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -968,7 +968,7 @@ importantNote:
       "Indicado para bebês que apresentam choro frequente e para os quais se deseja oferecer apoio floral aos aspectos emocionais relacionados a esses momentos.",
 
     howToUse:
-      "Utilizar exclusivamente conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Acalento, Pérola Azul, Virtus, Tilândia, Sunaia, Giáguanto e Mimosa. Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -984,7 +984,7 @@ importantNote:
       "Indicado como apoio floral durante a fase de desenvolvimento da comunicação e da expressão do bebê.",
 
     howToUse:
-      "Utilizar exclusivamente conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Acalento, Virtus, Pérola Azul, Alamanda, Lítzia, Guiáguanto e Sutani. Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -1000,7 +1000,7 @@ importantNote:
       "Indicado para oferecer apoio floral aos aspectos emocionais relacionados a períodos de maior tensão e insegurança durante a gestação.",
 
     howToUse:
-      "Durante a gestação, utilizar somente conforme as orientações da embalagem e com conhecimento do profissional de saúde responsável pelo pré-natal.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Acalento, Virtus, Pérola Azul, Alamanda, Lítzia, Guiáguanto e Sutani. Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -1016,7 +1016,7 @@ importantNote:
       "Indicado como apoio floral durante a adaptação do bebê às mudanças de rotina e aos períodos de separação relacionados ao retorno da mãe ao trabalho.",
 
     howToUse:
-      "Utilizar exclusivamente conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Alamanda, Alba, Áurio, Acalento, Virtus e Poema. Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -1032,7 +1032,7 @@ importantNote:
       "Indicado como apoio floral aos aspectos emocionais do bebê após a vacinação, respeitando sempre os cuidados e orientações fornecidos pelo profissional de saúde.",
 
     howToUse:
-      "Utilizar exclusivamente conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Acalento, Virtus, Luz Lilás, Mimosa, Alba, Alamanda e Lítzia. Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -1048,7 +1048,7 @@ importantNote:
       "Indicado como apoio floral em momentos emocionalmente difíceis ou mudanças inesperadas que possam provocar maior inquietação ou insegurança no bebê.",
 
     howToUse:
-      "Utilizar exclusivamente conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Acalento, Lúmina, Virtus e Tilândia. Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -1064,7 +1064,7 @@ importantNote:
       "Indicado como apoio floral para bebês durante fases de maior contato com familiares, cuidadores e novos ambientes, especialmente quando demonstram insegurança diante dessas interações.",
 
     howToUse:
-      "Utilizar exclusivamente conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Mabella, Alamanda, Coração Róseo, Acalento e Lúmina. Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -1080,7 +1080,7 @@ importantNote:
       "Indicado como apoio floral para bebês que demonstram inquietação ou dificuldade emocional para desacelerar durante a rotina de sono.",
 
     howToUse:
-      "Utilizar exclusivamente conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Acalento, Virtus, Luz Lilás, Mimosa, Alba, Alamanda e Lítzia. Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -1096,7 +1096,7 @@ importantNote:
       "Indicado como apoio floral durante o processo de retirada da chupeta, respeitando o momento e o desenvolvimento individual da criança.",
 
     howToUse:
-      "Utilizar exclusivamente conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Mabella, Acalento, Alamanda e Coração Róseo. Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -1112,7 +1112,7 @@ importantNote:
       "Indicado como apoio floral durante o processo de desfralde, respeitando a maturidade, o desenvolvimento e o ritmo individual da criança.",
 
     howToUse:
-      "Utilizar exclusivamente conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Acalento, Alamanda, Buganvile, Coração Róseo, Paltila e Rosa Nina. Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -1131,7 +1131,7 @@ importantNote:
       "Descrição Por vezes a criança desenvolve dificuldades de se centrar para realizar as tarefas corriqueiras ou mesmo na escola, fala diversos assuntos ao mesmo tempo ou não consegue terminar algo, o que faz com que ela não consiga terminar as obrigaçãoes, gerando insegurança, pessimismo e falta de vontade. O buquê foi formulado para facilitar a abertura mental e o foco, trazendo leveza à alma estimulando a paz interior para que o processo de concentração se torne possível. NÃO CONTEM ÁLCOOL. FK Concentração 31 ml",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Kids – 3 aos 9 anos da criança.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. NÃO CONTÉM ALCOOL. Buquê: Paltila – Felicitas – Belladona – Celosia spectabilis, Nivus – Rosa Nina – Envil",
@@ -1141,7 +1141,7 @@ importantNote:
       "Descrição A criança, nesta fase da vida muitas vezes pode passar por dificuldades para se sociabilizar, já que sabidamente é uma fase extrema- mente egocêntrica e ela tende a se tornar egoísta e controladora. Além disso, a timidez pode também estar presente reforçando a dificuldade de se relacionarem com colegas, familiares e cuidadores. Dessa forma, o floral sociabilidade vem para amenizar as sensações perniciosas, estimulando as energias de aceitação e timidez e sublimando as energias de inferioridade e insegurança. NÃO CONTEM ÁLCOOL. FK Sociabilidade 31 ml",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Kids – 3 aos 9 anos da criança.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. NÃO CONTÉM ALCOOL. Buquê: Giáguanto – Virtus – Acalento – Génai – Calindra – Lítzia – Mabella",
@@ -1151,7 +1151,7 @@ importantNote:
       "Descrição Este composto acompanha as sensações e reflexos emocionais ligados à ansiedade. Quando falamos de sensação de ansiedade, estamos falando de um estado de espírito, de um sentimento e não da doença ansiedade; o buquê Sensação de Ansiedade Kids não é um ansiolítico. As flores destes buquês foram selecionadas para fortalecer na alma as energias de tolerância, serenidade, paciência, tranquilidade e bem-estar. NÃO CONTÉM ÁLCOOL. FK Sensação de Ansiedade 31 ml. Floral não é medicamento; fale com o pediatra sempre que algo preocupar.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Kids – 3 aos 9 anos da criança.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. NÃO CONTÉM ALCOOL. Buquê: Pérola Azul – Lúmina – Calindra – Zanzibar – Tigrídia – Pétala Igran – Solaris",
@@ -1161,7 +1161,7 @@ importantNote:
       "Descrição A separação dos pais é uma situação extremamente traumática para as crianças e deve ser vista e tratada com muito carinho e cuidado, para que haja o mínimo de dano possível à personalidade e ao controle emocional da criança. Para tal o buquê Separação vem para harmonizar as energias confusas que este momento gera, alinhando e balanceando as energias sutis, promovendo a calma e compreensão além da sensação de paz para que a criança supere e conviva com a nova informação do melhor modo possível. NÃO CONTEM ÁLCOOL. FK Separação 31 ml",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Kids – 3 aos 9 anos da criança.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. Não Contém álcool. NÃO CONTÉM ALCOOL. Buquê: Cosmos – Coração Róseo – Pétala Igran – Poemi – Almanda – Sutani",
@@ -1171,7 +1171,7 @@ importantNote:
       "Descrição Este composto foi cuidadosamente selecionado para a fase em que precisamos que nossos pequenos consigam encontrar um equilíbrio no descontrole alimentar. As essências florais buscam no âmago do ser catalisar as energias sutis da alma, confer- indo autocontrole e determinação para a melhor escolha dos alimentos. (Buque: Rosa Nina – Matricaria chamomilla, sunaia – Pyracantha coccínea, Tigríla – Hemerocallis flava, , Régia – Caesalpinia pulcherrima, Coração Róseo – Lagestroemiaindica, Régia – Caesalpiniapulcherrima) NÃO CONTEM ÁLCOOL. FK Momento Reequilíbrio Alimentar 31 ml",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Kids – 3 aos 9 anos da criança.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. Não Contém álcool. NÃO CONTÉM ALCOOL Buquê: Rosa Nina – Matricaria chamomilia, sunaia – Pyracantha coccínea, Tigrília – Hemerocailis flava, Régia Caesalpinia pulcherrima, Coração Róseo Lagestroemia indica, Régia – Caesalpinia Pulcherrima.",
@@ -1181,7 +1181,7 @@ importantNote:
       "Descrição Medos infantis, amigos imaginários, são muito comuns até o 7 anos. Os medos são importantes no desenvolvimento para evitar o perigo. Entretanto, podemos ter medo de ser mordido por um cachorro, mas não precisamos ficar apavorados ao ver um. Temos que trabalhar os exageros e aprender com os medos saudáveis. O composto Medos Infantis visa a motivação interior, estimula os sentimentos de autoconfiança e de coragem e procura resgatar no mais íntimo do ser, as energias de paz, tranquilidade, força e serenidade. (Pérola Azul – Acalento – Zanqui – Tilândia – Lítzia – Mimosa – Granatta) ]NÃO CONTEM ÁLCOOL. FK Medos Infantis 31 ml",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Kids – 3 aos 9 anos da criança.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. NÃO CONTÉM ALCOOL. Buquê: Pérola Azul – Acalento – Zanqui – Tilândia – Lítzia – Mimosa – Granatta",
@@ -1191,7 +1191,7 @@ importantNote:
       "Descrição As essências florais deste composto servem para harmonizar a sensação de desconforto quando longe dos pais ou cuidadores, reduzindo as atitudes de dependência, favorecendo o equilíbrio em seu nível mais profundo catalisando as energias sutis da alma que geram a sensação de conforto e bem estar. NÃO CONTEM ÁLCOOL. FK Carência 31 ml",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Kids – 3 aos 9 anos da criança.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. NÃO CONTÉM ALCOOL. Buquê: Luz Lilás – Acalento – Virtus – Tilândia – Calindra",
@@ -1201,7 +1201,7 @@ importantNote:
       "Descrição Pesadelos e Terror Noturno são fatores que podem gerar ansiedade na criança. Normalmente a criança que passa por este problemas noturnos tem um sono de baixa qualidade, se mexe muito, geme e chora durante o sono e acaba por acordar. O composto floral Pesadelos favorece. (Granatta – Gatheia – Zanqui – Tilândia – Mimosa – Alba) NÃO CONTEM ÁLCOOL. FK Pesadelos 31 ml",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Kids – 3 aos 9 anos da criança.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. NÃO CONTÉM ALCOOL. Buquê: Granatta – Gatheia – Zanqui – Tilândia – Mimosa – Alba.",
@@ -1211,7 +1211,7 @@ importantNote:
       "Descrição Às vezes parece impossível reverter um padrão de teimosia e indisciplina de nossos pequenos, e de fato é nem sempre é fácil. Temos inúmeras causas que podem gerar uma atitude resistente, e o importante é amenizar gradativamente até a obtenção de nosso objetivo. As essências deste floral visam sublimar os sentimentos de resistência, de negativismo e de relutância e de obstinação às próprias idéias. NÃO CONTEM ÁLCOOL",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Kids – 3 aos 9 anos da criança.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. NÃO CONTÉM ALCOOL. Buquê: Giáguanto – Genái – Mabel-la – Rosa Nina – Nigrum",
@@ -1221,7 +1221,7 @@ importantNote:
       "Descrição Composto floral de emergência Resgate Rescue Kids é um primeiro socorro dos florais elaborado especialmente para faixa etária dos 3 aos 9 anos. Para quando nossos filhos estão passando ou estão na iminência de passar por situações de impacto físico, psíquico, ou emocional, tais como o nascimento do irmãozinho, reinício das aulas escolares, queda dos dentes de leite, em momentos que há a necessidade de enfrentar uma cirurgia, nos casos da perda de um animal de estimação ou de um ente querido entre outros. Atua trazendo harmonia e tranquili- dade interior, ajudando a harmonizar as energias e facilitando a passagem por estas fases tão complexas. NÃO CONTEM ÁLCOOL.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Kids – 3 aos 9 anos da criança.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. NÃO CONTÉM ALCOOL. Buquê: Vidiana – Gomphrena globosa, Buganvile – Helicônia",
@@ -1231,7 +1231,7 @@ importantNote:
       "Descrição Esse resgate é para o momento que o adolescente está para passar ou está passando por uma fase extrema, como traumas, antes de provas complicadas ou algo que mexeu com grande peso em seu psicológico ou em seu físico, como cirurgias ou tombos. O composto reequilibra as energias de perturbação provocadas por situações extremamente descon- fortáveis, trazendo à tona os sentimentos de calma, paz e conforto, estimu- lando a melhora e o bem estar.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Teen – Adolescentes 10 aos 15 anos.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas Ácido Ascórbico, Benzoato de Sódio, Flavorizante, Sorbitol, Água. Buquê:Acalento, Acalypha reptans, gatheia – Anti gonon leptopus, Genái – Ixora Coccinea, Lúmina – Nerium oleander, Zanqui – Ruta graveolens, Tilândia, Coreopsis lanceolata, Violeta – Saintpaulia ionantha. NÃO CONTÉM ÁLCOOL.",
@@ -1241,7 +1241,7 @@ importantNote:
       "Descrição Controle Emocional: A adolescência é uma extraordinária etapa na vida de todas as pessoas. É nela que a pessoa descobre a sua identidade e define a sua personali- dade. Nesse processo, manifesta-se uma crise, na qual se reformulam os valores adquiridos na infância e se assimila numa nova estrutura mais madura. Muitas vezes em meio desse processo surgem descontroles emocionais como raivas inesperadas e sem motivos, tristezas e alegrias repentinas. Para tal, este buquê visa dinamizar as energias vibracionais facilitando a aceitação, o bem estar, induzindo ao relaxamento emocional.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Teen – Adolescentes 10 aos 15 anos.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas Ácido Ascórbico, Benzoato de Sódio, Flavorizante, Sorbitol e Água. Buquê: Mimosa – Fuchsia x hybida, Alba – Catha rantus roseus, Alamanda – Cathartica, Litzia – Strelitzia e reginae. NÃO CONTÉM ÁLCOOL",
@@ -1251,7 +1251,7 @@ importantNote:
       "Descrição A adolescência é uma fase marcada por muitas dúvidas e medos, já que ela marca a transição da vida infantil para a vida adulta. Nesse momento, os adolescentes necessitam encontrar seu lugar no mundo, se acharem em meio a tantos questionamentos e indecisões. O floral Meu Lugar no Mundo foi cuidadosamente elaborado ajudar o adolescente a sublimar as energias de negativismo, mal estar e medo trazendo à tona o bem estar do estímulo vibracional de paz, conforto e compreensão, induzindo ao relaxamento emocional, promovendo o encontro consigo mesmo.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Teen – Adolescentes 10 aos 15 anos.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas Ácido Ascórbico, Benzoato de sódio, flavorizante, sorbitol e água. Buquê: Nivus – Rhododedron x Simsii, Rosa Nina, Matriacaria Chamomila, Envil – Pennisetum Setaceum. NÃO CONTÉM ÁLCOOL.",
@@ -1261,7 +1261,7 @@ importantNote:
       "Descrição A adolescência é uma época de imaturidade em busca de maturidade, caracterizada por alterações físicas, psíquicas e sociais, o que muitas vezes faz com que os relacionamentos com os pais, colegas ou família fiquem abalados por essa instabilidade. Esse composto floral foi criado para amenizar a aflição, fortalecer as energias de tolerância e compreensão para que os relacionamentos se fortifiquem, trazendo calma, paciência e tranquilidade, reequilibrando o bem estar.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Teen – Adolescentes 10 aos 15 anos.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante, Sorbitol, Água. Buquê: Sutani – Spathodea campanulata, Púrpu ra – Grevilla banksii, Calindra – brevipes, Mabella – Cassia spectabillis. NÃO CONTEM ÁLCOOL.",
@@ -1271,7 +1271,7 @@ importantNote:
       "Descrição Na adolescencia, a sensação de ser incompreendido muitas vezes faz com que o adolescente se torne triste, fechado e agressivo. Esse composto foi formulado para dinamizar a conexão com as sensações de segurança e tranquilidade, sublimando as energias negativas e favorecendo a cordialidade e a compreensão do outro.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Teen – Adolescentes 10 aos 15 anos.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas Ácido Ascórbico, Benzoato de Sódio Flavorizante, Sorbitol, Água. Buquê:Áurio – Macfadyena unguis-cati, Nigrum – Gladiolus dalenii, Alba – Catharantus roseus, Pétala igran – Spathiphyllum waliisi Vidiana – Gomphrena globosa. NÃO CONTÉM ÁLCOOL.",
@@ -1284,7 +1284,7 @@ importantNote:
       "Indicado para adolescentes que apresentam dificuldade emocional de manter atenção em estudos ou tarefas e para os quais se deseja oferecer apoio floral à concentração e à organização.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
         ingredients:
       "3 ppm de essências florais líquidas. Buquê: Nivus – Rhododendron x simsii, Paltila – Tagetes patula, Felicitas – Cestrum nocturnum, Belladona – Plumbago capensis, Solaris – Celosia spectabilis, Rosa Nina – Matricaria chamomilla e Envil – Pennisetum setaceum. Ácido Ascórbico, Benzoato de Sódio, Flavorizante, Sorbitol e Água. NÃO CONTÉM ÁLCOOL.",
@@ -1297,7 +1297,7 @@ importantNote:
       "Descrição Teimosia: No momento que a criança decide se distanciar dos padrões infantis para se tornar um adolescente ela se depara com uma série de dúvidas e medos, já que a adolescência está intimamente ligada à transfor- mação da compreensão do desenvolvimento humano e também à transfor- mação da forma como ela enxerga o mundo, gerando a teimosia em ver as coisas ao seu modo. Assim, o buquê floral Teimosia visa motivação interior e o aprimoramento vibracional de amor para que a resistência à ideias e a padrões colocados diminua.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Teen – Adolescentes 10 aos 15 anos.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas Ácido Ascórbico, Benzoato de sódio, Flavorizante, Sorbitol, Água. Buquê: Belladona – Plumbago apensis, Acalento – Acalypha reptens, Jolie – Cleorodendron thomsonae, Zanzibar – Dichorisandra thysiflora, Lítzia – Strelitzia reginae. NÃO CONTÉM ÁLCOOL.",
@@ -1310,7 +1310,7 @@ importantNote:
       "Indicado para adolescentes que desejam trabalhar emocionalmente maior organização, disciplina e equilíbrio diante da rotina de estudos e outras responsabilidades.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem do produto e respeitando a recomendação de uso para a faixa etária.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento e não substitui estratégias práticas de organização, apoio familiar ou acompanhamento profissional quando necessário.",
@@ -1321,7 +1321,7 @@ importantNote:
       "Descrição Na adolescência, é muito comum o jovem descontar a ansiedade na alimentação, provocando descontroles indesejáveis, tanto para o ganho quanto para a perda de peso. Dessa forma, esse buquê vem para harmonizar as energias, favorecendo o equilíbrio em seu nível mais profundo, favorecendo o auto controle e determinação em relação à escolha dos alimentos e a conduta alimentar.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Teen – Adolescentes 10 aos 15 anos.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas Ácido Ascórbico, Benzoato de Sódio, Flavorizante, Sorbitol, Água. Buquê:Pérola Azul – Cinnamomun comphora, Giaguanto – Flor do Guarujá – Turnera Ulmi Folia, Alamanda, Cathartica, Belladona – Plumbago capensis, Acalento – Acalypha reptans. NÃO CONTÉM ÁLCOOL.",
@@ -1331,7 +1331,7 @@ importantNote:
       "Descrição A fase adolescente é a típica fase de mudanças onde o adolescente se depara com o fato de não ser mais criança mas também não se sente preparado em todos os sentidos para o mundo adulto. As mudanças na adolescência tem que serem vista de forma cuidadosa e delicada para que haja a aceitação da fase que muitas vezes se torna traumática.",
 
     howToUse:
-      "Tomar 4 gotas três vezes ao dia. O uso pode ser sub-lingual ou pode ser diluído em água se desejar atenuar o gosto. Além disso adicionado à líquidos como leite, sopa, como forma de veiculação. Teen – Adolescentes 10 aos 15 anos.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     ingredients:
       "3 ppm de essências florais líquidas Ácido Ascórbico, Benzoato de Sódio, Flavorizante, Sorbitol, Água. Buquê: Alamanda – cathartica, Vidiana – Gomphre na globosa, Régia – Caesalpinia pulcherrima, Sunaia – Pyracantha coccínea, lítzia – Strelit zia reginae, Coração Róseo – Lagestroemia indica. NÃO CONTÉM ÁLCOOL.",
@@ -1422,7 +1422,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior compreensão, abertura emocional e capacidade de considerar perspectivas diferentes das suas.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Compreensão.",
@@ -1436,7 +1436,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior generosidade, disponibilidade emocional e abertura para compartilhar atenção, tempo e cuidado.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Generosidade.",
@@ -1450,7 +1450,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior clareza, sinceridade interior e simplicidade na forma de perceber e conduzir suas escolhas.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "A referência à Pureza é simbólica e emocional. Este produto não é medicamento e não possui finalidade de purificação física.",
@@ -1464,7 +1464,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior contentamento, satisfação interior e valorização das experiências e conquistas já presentes em sua vida.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico do Contentamento.",
@@ -1478,7 +1478,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior gentileza, delicadeza e cuidado na forma de agir e se relacionar.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Gentileza.",
@@ -1492,7 +1492,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior coragem, confiança e disposição emocional diante de desafios e decisões importantes.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento e não substitui acompanhamento profissional quando medo ou insegurança provocarem sofrimento significativo.",
@@ -1506,7 +1506,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior gratidão, reconhecimento e valorização pelas experiências, relações e oportunidades presentes em sua trajetória.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Gratidão.",
@@ -1520,7 +1520,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior dedicação, constância e comprometimento com projetos, responsabilidades e objetivos pessoais.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento e não promete aumento de produtividade ou desempenho. Sua proposta está relacionada ao equilíbrio emocional.",
@@ -1534,7 +1534,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior honestidade, autenticidade e coerência em suas escolhas e relações.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Honestidade.",
@@ -1548,7 +1548,7 @@ importantNote:
       "Indicada para adultos que desejam trabalhar emocionalmente maior desapego de situações, objetos, expectativas ou relações que já não contribuem para seu momento atual.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Desapego não significa indiferença ou abandono de responsabilidades. Este produto não é medicamento e sua proposta é de equilíbrio emocional.",
@@ -1562,7 +1562,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior humildade, abertura ao aprendizado e capacidade de reconhecer diferentes perspectivas e contribuições.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Humildade não significa submissão ou diminuição do próprio valor. Este produto não é medicamento e sua proposta está ligada ao equilíbrio emocional.",
@@ -1576,7 +1576,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior respeito, consideração e equilíbrio nas relações e na convivência com diferenças.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico do Respeito.",
@@ -1597,7 +1597,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar emocionalmente maior abertura para o amor, o afeto, o acolhimento e vínculos mais harmoniosos.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da virtude do Amor.",
@@ -1611,7 +1611,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior suavidade, delicadeza e acolhimento em suas atitudes e relações.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da virtude da Doçura.",
@@ -1625,7 +1625,7 @@ importantNote:
       "Indicada para adultos que desejam trabalhar emocionalmente uma sensação de renovação, leveza e maior clareza interior.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "A referência à limpeza é simbólica e emocional. Este produto não possui ação de desintoxicação física e não é medicamento.",
@@ -1639,7 +1639,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior confiança em si mesmos e em sua capacidade de agir, decidir e enfrentar desafios.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento e não substitui acompanhamento psicológico quando insegurança ou baixa autoestima provocarem sofrimento significativo.",
@@ -1653,7 +1653,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior naturalidade, autenticidade e liberdade em sua forma de se expressar.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Espontaneidade.",
@@ -1667,7 +1667,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior boa vontade, compreensão e disposição benevolente diante de outras pessoas e situações.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Benevolência.",
@@ -1681,7 +1681,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior estabilidade emocional, constância e sensação de firmeza interior.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento e não substitui acompanhamento profissional diante de alterações emocionais intensas ou persistentes.",
@@ -1695,7 +1695,7 @@ importantNote:
       "Indicada para adultos que desejam trabalhar emocionalmente maior capacidade de perdoar, compreender e seguir adiante diante de mágoas ou ressentimentos.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "O cultivo do perdão não significa aceitar abusos, violência ou desrespeito. Este produto não é medicamento e não substitui acompanhamento psicológico quando necessário.",
@@ -1709,7 +1709,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior empatia, sensibilidade e compreensão diante das próprias dificuldades e das experiências de outras pessoas.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Compaixão.",
@@ -1723,7 +1723,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior flexibilidade emocional, abertura e capacidade de adaptação diante de situações, opiniões e mudanças.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Flexibilidade.",
@@ -1737,7 +1737,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior paciência, serenidade e capacidade de respeitar o tempo das situações e das pessoas.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Paciência.",
@@ -1751,7 +1751,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior ponderação, reflexão e prudência diante de escolhas, decisões e situações do cotidiano.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Prudência.",
@@ -1765,7 +1765,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior responsabilidade, comprometimento e consciência diante de suas escolhas, tarefas e relações.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Responsabilidade.",
@@ -1779,7 +1779,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior reflexão, maturidade e capacidade de aprender com as experiências vividas.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Sabedoria.",
@@ -1793,7 +1793,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior serenidade, tranquilidade e equilíbrio emocional.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento e não substitui acompanhamento médico ou psicológico quando houver sofrimento emocional intenso ou persistente.",
@@ -1807,7 +1807,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior determinação, constância e firmeza diante de metas, decisões e desafios.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento e não promete aumento de desempenho ou produtividade. Sua proposta está ligada ao equilíbrio emocional.",
@@ -1821,7 +1821,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior senso de justiça, equilíbrio e clareza na avaliação de situações e relações.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Justiça.",
@@ -1835,7 +1835,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior simplicidade, leveza e clareza na forma de viver e tomar decisões.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Simplicidade.",
@@ -1849,7 +1849,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior discernimento, clareza e capacidade de avaliar situações com equilíbrio.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico do Discernimento.",
@@ -1863,7 +1863,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior lealdade, coerência e compromisso em suas relações e escolhas.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Lealdade.",
@@ -1877,7 +1877,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior tolerância, paciência e compreensão diante de pessoas e situações diferentes.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Tolerância não significa aceitar abusos ou desrespeito. Este produto não é medicamento e sua proposta está ligada ao equilíbrio emocional.",
@@ -1891,7 +1891,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior disciplina, organização e constância em suas atividades e compromissos.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento e não promete aumento de desempenho. Sua proposta está relacionada ao equilíbrio emocional.",
@@ -1905,7 +1905,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior leveza, flexibilidade e uma forma mais tranquila de lidar com as experiências do cotidiano.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Leveza.",
@@ -1919,7 +1919,7 @@ importantNote:
       "Indicada para adultos que desejam cultivar maior autenticidade, clareza e coerência consigo mesmos e em suas relações.",
 
     howToUse:
-      "Utilizar conforme as orientações indicadas na embalagem da linha Virtudes Divinas.",
+      "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
 
     importantNote:
       "Este produto não é medicamento. Sua proposta está relacionada ao equilíbrio emocional e ao cultivo simbólico da Verdade.",
