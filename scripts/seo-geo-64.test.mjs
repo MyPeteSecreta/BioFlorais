@@ -17,6 +17,8 @@ test("llms.txt: marca, aviso, contato, todas as linhas e mapa do site; sem prome
   assert.ok(text.includes(`${SITE}/sitemap.xml`) && text.includes("R$ 70,00"));
   assert.ok(!/\b(cura|curar|trata|tratamento de|alivia|combate|elimina|ansiedade|depress)/i.test(text));
   assert.ok(read("src/app/llms.txt/route.ts").includes('"text/plain; charset=utf-8"'));
+  // Luis 08/12: só a Dose Única tem álcool; o resumo não pode dizer "sem álcool" sem a ressalva.
+  assert.ok(text.includes("sem álcool (exceto a linha Dose Única") && /Dose Única: .*contêm álcool/.test(text));
 });
 
 test("empresa nos dados estruturados e canonical nas páginas institucionais", () => {
