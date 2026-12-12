@@ -14,6 +14,7 @@ import { db } from "@/lib/db/client";
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
 import { displayByKey, displayOmieObservation } from "@/lib/b2b/displays";
 import { loadShowcaseOrderIds } from "@/lib/b2b/showcase";
+import { loadLateSampleIds } from "@/lib/samples/order-events";
 import { SAMPLE_ORIGIN } from "@/lib/samples/state";
 import { formatOrigin } from "@/lib/attribution";
 import { loadOrderAttribution } from "@/lib/attribution-server";
@@ -138,6 +139,7 @@ export default async function PedidoDetalhePage({
 
   // Pedido de MOSTRUÁRIO do vendedor: selo visível; a observação segue para o Omie.
   const isSample = (await loadShowcaseOrderIds(getAppSqlRunner(), SAMPLE_ORIGIN)).has(order.id);
+  const isLateSample = isSample && (await loadLateSampleIds(getAppSqlRunner())).has(order.id);
   const isShowcase = (await loadShowcaseOrderIds(getAppSqlRunner())).has(order.id);
 
   // Displays do kit (brinde): não são item do pedido; seguem ao Omie como observação.
@@ -318,6 +320,12 @@ export default async function PedidoDetalhePage({
             {displayNotes.length > 0 && (
               <p className="mt-1 text-sm font-bold text-emerald-800" data-testid="pedido-display">
                 {displayNotes.join(" | ")}
+              </p>
+            )}
+
+            {isLateSample && (
+              <p className="mt-1 text-sm font-bold text-orange-800" data-testid="sample-late">
+                Pago depois do prazo de 60 minutos. O pagamento vale: prepare e envie normalmente. Nesse caso, o limite de amostras da criadora pode ter passado.
               </p>
             )}
 

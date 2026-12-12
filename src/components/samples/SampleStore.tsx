@@ -84,7 +84,7 @@ function Payment({ order }: { order: PendingSampleOrder }) {
     return (
       <div className={`mt-6 ${card}`} role="status">
         <p className="font-bold text-[#422347]">O prazo de 60 minutos acabou e este pedido não pode mais ser pago.</p>
-        <p className="mt-1 text-sm text-[#746471]">Seu limite foi liberado. Se você já pagou, não pague de novo: fale com a gente no WhatsApp (21) 3955-3713.</p>
+        <p className="mt-1 text-sm text-[#746471]">Seu limite foi liberado. Se você já pagou, seu pedido vale: não pague de novo. Dúvidas no WhatsApp (21) 3955-3713.</p>
         <button type="button" className={`mt-4 ${primary}`} onClick={() => window.location.reload()}>Fazer um novo pedido</button>
       </div>
     );

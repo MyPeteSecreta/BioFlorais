@@ -107,7 +107,7 @@ test("Academia: recusa volta com motivo; 404 repete, 409 para", async (t) => {
 });
 
 const { createSampleOrder } = await import("../src/lib/samples/create-order.ts");
-const { enqueueSamplePaid, enqueueSampleCancelled, verifySampleOrderAccess } = await import("../src/lib/samples/order-events.ts");
+const { enqueueSamplePaid, enqueueSampleCancelled, loadLateSampleIds, verifySampleOrderAccess } = await import("../src/lib/samples/order-events.ts");
 const { SAMPLE_ORIGIN } = await import("../src/lib/samples/state.ts");
 const txOf = (db) => (queries) => db.transaction(async (t) => {
   const out = [];
@@ -173,6 +173,26 @@ test("pagamento: só a dona do pedido, com cookie válido e dentro do prazo", as
   assert.equal((await verifySampleOrderAccess(run, id, cookie("parceira-1"))).status, 409);
   const [common] = await run("INSERT INTO orders (status, origin) VALUES ('pending', 'mostruario') RETURNING id");
   assert.equal(await verifySampleOrderAccess(run, common.id, undefined), null);
+});
+
+test("pago depois do prazo: entra como pago e só o atrasado recebe o aviso", async () => {
+  const { db, run } = await dbWithOutbox();
+  await db.exec("CREATE TABLE payments(order_id uuid, provider text, status text)");
+  const id = await createSampleOrder(txOf(db), orderInput(0));
+  await run("UPDATE creator_sample_orders SET created_at = '2026-12-11T15:00:00Z'");
+  const paidAt = async (when) => {
+    await db.exec("DELETE FROM partner_event_outbox");
+    assert.equal(await enqueueSamplePaid(run, id, when), true);
+    return (await loadLateSampleIds(run)).has(id);
+  };
+  assert.equal(await paidAt("2026-12-11T15:59:00.000Z"), false);
+  assert.equal(await paidAt("2026-12-11T16:30:00.000Z"), true);
+  // Baixa manual (hora fixa 12h): mesmo dia não acusa; dia seguinte acusa.
+  await run("INSERT INTO payments VALUES ($1, 'manual', 'paid')", [id]);
+  await run("UPDATE creator_sample_orders SET created_at = '2026-12-11T12:00:00Z'");
+  assert.equal(await paidAt("2026-12-11T15:00:00.000Z"), false);
+  assert.equal(await paidAt("2026-12-12T15:00:00.000Z"), true);
+  assert.equal((await loadLateSampleIds(async () => { throw new Error("sem tabela"); })).size, 0);
 });
 
 // ---- Rotas (parte 3)

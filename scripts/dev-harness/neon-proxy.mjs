@@ -25,7 +25,7 @@ const pg = new PGlite();
 
 await pg.exec(readFileSync(schemaFile, "utf8").replace(/--> statement-breakpoint/g, ""));
 
-const SKIP = /^(06b|08|10|12|16|29b|40b|41b|42b)/;
+const SKIP = /^(06b|08|10|12|16|29b|40b|41b|42b|63b)/;
 const files = readdirSync(new URL("../../sql/b2b/", import.meta.url))
   .filter((name) => /^\d{2}[b-c]?_.*\.sql$/.test(name) && /^\d{2}[bc]_/.test(name) && !SKIP.test(name))
   .sort();
@@ -47,6 +47,9 @@ for (const product of bioProducts) {
     [product.slug, product.name, product.lineSlug, product.category, product.priceCents ?? 5000]
   );
 }
+
+// O 63b confere os produtos da Bio antes de aplicar: só roda depois deles.
+await pg.exec(readFileSync(new URL("../../sql/b2b/63b_amostras_criadora.sql", import.meta.url), "utf8"));
 
 await q(`INSERT INTO integration_credentials (provider, access_token, refresh_token, access_token_expires_at) VALUES ('melhorenvio', 'x', 'y', now() + interval '300 days') ON CONFLICT DO NOTHING`);
 
@@ -116,7 +119,9 @@ console.log("[harness] seed ok", JSON.stringify({ personalToken: info.personalTo
 
 // ---------------------------------------------------------------------------- endpoint /sql (protocolo HTTP do Neon)
 const identity = (value) => value;
-const parsers = Object.fromEntries(Object.values(types).filter((oid) => typeof oid === "number").map((oid) => [oid, identity]));
+// Listas (bool[], int[], text[], varchar[], uuid[]) também vão como texto "{a,b}", igual ao Neon: sem isso os grupos do mostruário chegam vazios.
+const ARRAY_OIDS = [1000, 1005, 1007, 1016, 1009, 1015, 2951];
+const parsers = Object.fromEntries([...Object.values(types), ...ARRAY_OIDS].filter((oid) => typeof oid === "number").map((oid) => [oid, identity]));
 
 function run(statement) {
   return pg.query(statement.query, statement.params ?? [], { rowMode: "array", parsers });

@@ -66,6 +66,27 @@ export async function enqueueSampleCancelled(run: SqlRunner, orderId: string, fr
   }
 }
 
+/**
+ * Amostras pagas depois do prazo (Pix gerado a tempo e pago mais tarde): o pagamento vale e o admin mostra um aviso.
+ * Baixa manual só guarda o dia (12h fixo): aí conta o começo do dia, para não acusar atraso que ninguém sabe. Falha = sem aviso.
+ */
+export async function loadLateSampleIds(run: SqlRunner): Promise<Set<string>> {
+  try {
+    const rows = await run(
+      `SELECT s.order_id FROM creator_sample_orders s
+         JOIN partner_event_outbox e ON e.event_id = $1 || s.order_id::text || ':creator_sample_pago'
+        WHERE (e.payload ->> 'paidAt')::timestamptz
+              - CASE WHEN EXISTS (SELECT 1 FROM payments p WHERE p.order_id = s.order_id AND p.provider = 'manual' AND p.status = 'paid')
+                     THEN interval '12 hours' ELSE interval '0' END
+              > s.created_at + $2::int * interval '1 minute'`,
+      [`${STORE_CREDIT_BRAND}:`, SHOWCASE_PENDING_HOLD_MINUTES]
+    );
+    return new Set(rows.map((row) => String(row.order_id)));
+  } catch {
+    return new Set();
+  }
+}
+
 /** null = não é amostra. Paga só a criadora dona do pedido, enquanto a cota estiver reservada. */
 export async function verifySampleOrderAccess(run: SqlRunner, orderId: string, cookie: string | undefined) {
   const sample = await sampleOf(run, orderId).catch(() => null);
