@@ -584,9 +584,9 @@ export async function loadShowcaseUsage(
 }
 
 /** Ids dos pedidos de mostruário (selo no admin de pedidos). Sem o SQL 37b: nenhum. */
-export async function loadShowcaseOrderIds(run: SqlRunner): Promise<Set<string>> {
+export async function loadShowcaseOrderIds(run: SqlRunner, origin: string = SHOWCASE_ORIGIN): Promise<Set<string>> {
   try {
-    const rows = await run(`SELECT id FROM orders WHERE to_jsonb(orders) ->> 'origin' = $1`, [SHOWCASE_ORIGIN]);
+    const rows = await run(`SELECT id FROM orders WHERE to_jsonb(orders) ->> 'origin' = $1`, [origin]);
     return new Set(rows.map((row) => String(row.id)));
   } catch {
     return new Set();

@@ -21,7 +21,10 @@ type Group = {
   perLine: boolean;
   lowestVolumeOnly: boolean;
   active: boolean;
+  creator?: Creator;
 };
+
+type Creator = { enabled: boolean; limitQty: number | null; windowDays: number | null; requiresSale: boolean };
 
 type ApiGroup = Omit<Group, "lineSlugs" | "categories" | "nameIncludes" | "nameExcludes"> & {
   lineSlugs: string[];
@@ -65,6 +68,43 @@ const toGroup = (group: ApiGroup): Group => ({
   nameExcludes: group.nameExcludes.join(", "),
 });
 
+/** Amostras da criadora (Academia), por grupo. Vazio = o mesmo limite e período do vendedor. */
+function CreatorForm({ group, onSave }: { group: Group; onSave: (group: Group, creator: Record<string, unknown>) => void }) {
+  const [draft, setDraft] = useState({
+    enabled: group.creator?.enabled ?? false,
+    limitQty: String(group.creator?.limitQty ?? ""),
+    windowDays: String(group.creator?.windowDays ?? ""),
+    requiresSale: group.creator?.requiresSale ?? false,
+  });
+
+  return (
+    <div className="mt-3 rounded-xl bg-sky-50 p-3 text-xs" data-testid="creator-form">
+      <label className="flex items-center gap-2 text-sm font-bold">
+        <input type="checkbox" checked={draft.enabled} onChange={(e) => setDraft({ ...draft, enabled: e.target.checked })} />
+        Aberto para criadoras
+      </label>
+      <div className="mt-2 flex flex-wrap items-end gap-3">
+        <label className="font-bold">
+          Limite (vazio = {group.limitQty})
+          <input className={`${field} block w-24`} type="number" min={0} max={99} value={draft.limitQty} onChange={(e) => setDraft({ ...draft, limitQty: e.target.value })} />
+        </label>
+        <label className="font-bold">
+          Período em dias (vazio = o do vendedor)
+          <input className={`${field} block w-24`} type="number" min={1} max={365} value={draft.windowDays} onChange={(e) => setDraft({ ...draft, windowDays: e.target.value })} />
+        </label>
+        <label className="flex items-center gap-2 font-bold">
+          <input type="checkbox" checked={draft.requiresSale} onChange={(e) => setDraft({ ...draft, requiresSale: e.target.checked })} />
+          Só com venda no mês anterior
+        </label>
+        <button type="button" onClick={() => onSave(group, draft)} className="rounded-full bg-sky-800 px-4 py-2 font-extrabold text-white">
+          Salvar criadoras
+        </button>
+      </div>
+      {draft.enabled && !group.active && <p className="mt-2 font-bold text-amber-900">Este grupo está desativado: ative o grupo para aparecer às criadoras.</p>}
+    </div>
+  );
+}
+
 export default function ShowcaseTab() {
   const api = useAdminApi();
   const [available, setAvailable] = useState(true);
@@ -77,6 +117,7 @@ export default function ShowcaseTab() {
   const [draft, setDraft] = useState<Group | null>(null);
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
+  const [creatorReady, setCreatorReady] = useState(false);
 
   const load = useCallback(async () => {
     const { ok, data } = await api("/api/admin/b2b/showcase");
@@ -93,6 +134,7 @@ export default function ShowcaseTab() {
     setOrders((data.orders ?? []) as ShowcaseOrder[]);
     setLineCaps((data.lines ?? []) as LineCap[]);
     setCapDraft({});
+    setCreatorReady(data.creatorReady === true);
   }, [api]);
 
   useEffect(() => {
@@ -149,6 +191,12 @@ export default function ShowcaseTab() {
       body: { action: "save_group", ...group, active: !group.active },
     });
     setMessage(ok ? (group.active ? "Grupo desativado." : "Grupo ativado.") : data.error ?? "Erro ao salvar.");
+    if (ok) void load();
+  }
+
+  async function saveCreator(group: Group, creator: Record<string, unknown>) {
+    const { ok, data } = await api("/api/admin/b2b/showcase", { method: "POST", body: { action: "save_group_creator", id: group.id, ...creator } });
+    setMessage(ok ? `Amostras da criadora salvas em "${group.name}".` : data.error ?? "Erro ao salvar.");
     if (ok) void load();
   }
 
@@ -271,6 +319,12 @@ export default function ShowcaseTab() {
         </form>
       )}
 
+      {!creatorReady && (
+        <p className="rounded-xl bg-[#fff4e5] p-3 text-sm font-semibold">
+          Amostras para criadoras: ainda não ligadas no banco (falta rodar o SQL 63b). O mostruário do vendedor funciona normalmente.
+        </p>
+      )}
+
       {groups.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-[#eadfd9] bg-white p-6 text-center text-sm text-[#7b6a77]">
           Nenhum grupo cadastrado: o mostruário fica vazio até você criar e ativar grupos.
@@ -309,6 +363,7 @@ export default function ShowcaseTab() {
                   Excluir
                 </button>
               </div>
+              {creatorReady && <CreatorForm group={group} onSave={saveCreator} />}
             </li>
           ))}
         </ul>

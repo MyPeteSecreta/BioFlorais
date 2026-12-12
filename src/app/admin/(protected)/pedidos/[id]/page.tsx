@@ -14,6 +14,7 @@ import { db } from "@/lib/db/client";
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
 import { displayByKey, displayOmieObservation } from "@/lib/b2b/displays";
 import { loadShowcaseOrderIds } from "@/lib/b2b/showcase";
+import { SAMPLE_ORIGIN } from "@/lib/samples/state";
 import { formatOrigin } from "@/lib/attribution";
 import { loadOrderAttribution } from "@/lib/attribution-server";
 import { loadOrderNote } from "@/lib/order-note-server";
@@ -136,6 +137,7 @@ export default async function PedidoDetalhePage({
   const customerNote = await loadOrderNote(getAppSqlRunner(), order.id);
 
   // Pedido de MOSTRUÁRIO do vendedor: selo visível; a observação segue para o Omie.
+  const isSample = (await loadShowcaseOrderIds(getAppSqlRunner(), SAMPLE_ORIGIN)).has(order.id);
   const isShowcase = (await loadShowcaseOrderIds(getAppSqlRunner())).has(order.id);
 
   // Displays do kit (brinde): não são item do pedido; seguem ao Omie como observação.
@@ -327,6 +329,11 @@ export default async function PedidoDetalhePage({
           </div>
 
           <div className="flex flex-wrap gap-2">
+            {isSample && (
+              <span className="w-fit rounded-full bg-sky-800 px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide text-white" data-testid="sample-badge">
+                Amostra de criadora
+              </span>
+            )}
             {isShowcase && (
               <span className="w-fit rounded-full bg-fuchsia-700 px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide text-white" data-testid="showcase-badge">
                 Mostruário

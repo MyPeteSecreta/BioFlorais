@@ -101,7 +101,10 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    return NextResponse.json({ ok: true, ...config, lines, orders });
+    // Campos da criadora na tela só depois do SQL 63b.
+    const [samples] = await run(`SELECT to_regclass('public.creator_sample_orders') IS NOT NULL AS ok`).catch(() => []);
+
+    return NextResponse.json({ ok: true, ...config, lines, orders, creatorReady: samples?.ok === true });
   } catch (error) {
     console.error("[admin/b2b/showcase GET]", error);
     return bad("Erro ao carregar o mostruário.", 500);
@@ -208,6 +211,31 @@ export async function POST(request: NextRequest) {
       );
 
       return NextResponse.json({ ok: true, id: String(created.id) });
+    }
+
+    // Amostras da criadora: gravação separada, para o save_group seguir funcionando antes do SQL 63b.
+    if (body.action === "save_group_creator") {
+      const id = String(body.id ?? "");
+      const optional = (value: unknown) => (String(value ?? "").trim() === "" ? null : Number(value));
+      const limitQty = optional(body.limitQty);
+      const windowDays = optional(body.windowDays);
+
+      if (!isUuid(id)) return bad("Grupo inválido.");
+      if (limitQty !== null && (!Number.isInteger(limitQty) || limitQty < 0 || limitQty > 99)) return bad("O limite da criadora vai de 0 a 99.");
+      if (windowDays !== null && (!Number.isInteger(windowDays) || windowDays < 1 || windowDays > 365)) return bad("O período da criadora vai de 1 a 365 dias.");
+
+      const [ready] = await run(`SELECT to_regclass('public.creator_sample_orders') IS NOT NULL AS ok`);
+      if (ready?.ok !== true) return bad("As amostras da criadora ainda não foram ligadas no banco (falta rodar o SQL 63b).", 409);
+
+      const rows = await run(
+        `UPDATE b2b_showcase_groups
+            SET creator_enabled = $2::boolean, creator_limit_qty = $3::int, creator_window_days = $4::int,
+                creator_requires_sale = $5::boolean, updated_at = now()
+          WHERE id = $1::uuid RETURNING id`,
+        [id, body.enabled === true, limitQty, windowDays, body.requiresSale === true]
+      );
+
+      return rows.length === 0 ? bad("Grupo não encontrado.", 404) : NextResponse.json({ ok: true, id });
     }
 
     if (body.action === "delete_group") {

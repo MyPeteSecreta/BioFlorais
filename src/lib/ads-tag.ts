@@ -26,6 +26,8 @@ export function isPixelPath(pathname: string | null | undefined): boolean {
   const path = String(pathname ?? "/").split("?")[0].split("#")[0];
 
   if (path === "/admin" || path.startsWith("/admin/")) return false;
+  // Compra de amostras da criadora: o endereço chega com o passe da Academia.
+  if (path === "/amostras-criadora" || path.startsWith("/amostras-criadora/")) return false;
   if (path === "/api" || path.startsWith("/api/")) return false;
 
   if (path === "/b2b" || path.startsWith("/b2b/")) {

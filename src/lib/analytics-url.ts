@@ -10,7 +10,7 @@ const TOKEN_PATHS: Array<[RegExp, string]> = [
   [/^\/acompanhe\/[^/?#]+/, "/acompanhe/[token]"],
 ];
 
-const SENSITIVE_PARAMS = ["b2b", "token", "email", "cpf", "cnpj"];
+const SENSITIVE_PARAMS = ["b2b", "token", "email", "cpf", "cnpj", "passe"];
 
 export function sanitizeAnalyticsUrl(rawUrl: string): string {
   try {

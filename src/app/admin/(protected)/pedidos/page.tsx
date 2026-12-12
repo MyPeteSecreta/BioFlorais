@@ -17,6 +17,7 @@ import { and, desc, eq, ne, sql } from "drizzle-orm";
 import { notArchivedCondition } from "@/lib/b2b/archive";
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
 import { loadShowcaseOrderIds } from "@/lib/b2b/showcase";
+import { SAMPLE_ORIGIN } from "@/lib/samples/state";
 
 import { db } from "@/lib/db/client";
 import {
@@ -215,6 +216,7 @@ export default async function AdminOrdersPage({
 
   // Pedidos de MOSTRUÁRIO do vendedor: selo bem visível (a Central separa e envia, sem comissão).
   const showcaseIds = await loadShowcaseOrderIds(getAppSqlRunner());
+  const sampleIds = await loadShowcaseOrderIds(getAppSqlRunner(), SAMPLE_ORIGIN);
 
   return (
     <main className="mx-auto max-w-[1280px] px-5 py-10 lg:px-10">
@@ -322,6 +324,11 @@ export default async function AdminOrdersPage({
                 </div>
 
                 <div className="flex flex-wrap gap-2">
+                  {sampleIds.has(order.id) && (
+                    <span className="rounded-full bg-sky-800 px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-white" data-testid="sample-badge">
+                      Amostra de criadora
+                    </span>
+                  )}
                   {showcaseIds.has(order.id) && (
                     <span className=" rounded-full bg-fuchsia-700 px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-white" data-testid="showcase-badge">
                       Mostruário

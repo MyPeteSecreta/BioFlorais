@@ -22,6 +22,8 @@ export default function HideOnB2B({ children, hideOnProductMobile = false }: { c
     pathname?.startsWith("/checkout/") ||
     // Sacola: o cartão de sugestões e o resumo ficam livres de botões flutuantes.
     pathname === "/carrinho" ||
+    // Compra de amostras da criadora: a barra "Continuar" ocupa o rodapé.
+    pathname === "/amostras-criadora" ||
     // Retomar pagamento (link do e-mail): mesma tela limpa do checkout.
     pathname?.startsWith("/pagar/") ||
     pathname?.startsWith("/admin/")

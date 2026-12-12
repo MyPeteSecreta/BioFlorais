@@ -174,3 +174,75 @@ test("pagamento: só a dona do pedido, com cookie válido e dentro do prazo", as
   const [common] = await run("INSERT INTO orders (status, origin) VALUES ('pending', 'mostruario') RETURNING id");
   assert.equal(await verifySampleOrderAccess(run, common.id, undefined), null);
 });
+
+// ---- Rotas (parte 3)
+const { enterSamples, quoteSamples, orderSamples, loadPendingSampleOrder } = await import("../src/lib/samples/checkout.ts");
+const { isPixelPath } = await import("../src/lib/ads-tag.ts");
+const { sanitizeAnalyticsUrl } = await import("../src/lib/analytics-url.ts");
+
+const pass = { ok: true, passId: "passe-1", partnerId: "parceira-1", salesRuleOk: true };
+const cookieOf = (partnerId = "parceira-1") => createSampleSession({ passId: "passe-1", partnerId, salesRuleOk: true });
+const orderBody = (extra = {}) => ({
+  items: [{ productId: P1, qty: 1 }],
+  buyer: { name: "Criadora Teste", email: "Teste@Exemplo.com", phone: "(21) 90000-0000", cpf: CPF },
+  address: { cep: "20000-000", street: "Rua A", number: "1", district: "Centro", city: "Rio de Janeiro", state: "RJ" },
+  shipping: { serviceName: "PAC" }, paymentMethod: "pix", ...extra,
+});
+const routeTx = (db) => (queries) => db.transaction(async (tx) => {
+  const out = [];
+  for (const [sql, params] of queries) out.push((await tx.query(sql, params)).rows);
+  return out;
+});
+
+test("entrar: passe bom vira cookie; recusa e Academia fora do ar não dão acesso", async () => {
+  const good = await enterSamples("abc", async () => pass);
+  assert.equal(readSampleSession(good.session)?.partnerId, "parceira-1");
+  const used = await enterSamples("abc", async () => ({ ok: false, reason: "passe_usado" }));
+  assert.deepEqual([used.status, used.session, used.body.reason], [403, undefined, "passe_usado"]);
+  const down = await enterSamples("abc", async () => { throw new Error("fora"); });
+  assert.deepEqual([down.status, down.session], [503, undefined]);
+  assert.equal((await enterSamples("", async () => assert.fail("não pode chamar"))).status, 400);
+});
+
+test("pedido: grava com preço do servidor, limite vale no segundo e o pendente volta à tela", async () => {
+  const { db, run } = await makeDb();
+  await open(db, 1);
+  const deps = { check: async () => pass, quote: freight };
+  const quoted = await quoteSamples(run, cookieOf(), { ...orderBody(), cep: "20000000", state: "RJ" }, freight);
+  const totalCents = quoted.body.quote.options[0].totalCents;
+  const send = (extra, d = deps, cookie = cookieOf()) => orderSamples(run, routeTx(db), cookie, orderBody({ totalCents, ...extra }), d);
+
+  assert.equal((await send({})).status, 200);
+  const [saved] = await run("SELECT origin, status, subtotal_cents, shipping_cents, total_cents FROM orders");
+  assert.deepEqual(saved, { origin: "amostra_criadora", status: "pending", subtotal_cents: totalCents - 2387, shipping_cents: 2387, total_cents: totalCents });
+  const pending = await loadPendingSampleOrder(run, "parceira-1");
+  assert.equal(pending.totalCents, totalCents);
+  assert.equal(pending.payerEmail, "teste@exemplo.com");
+  assert.ok(Math.abs(new Date(pending.payUntil).getTime() - Date.now() - 3_600_000) < 60_000);
+  assert.equal(await loadPendingSampleOrder(run, "outra"), null);
+
+  assert.ok((await send({ items: [{ productId: P1, qty: 2 }] })).status >= 400, "limite de 2 já tem 1 reservado");
+  await run("UPDATE creator_sample_orders SET created_at = now() - interval '61 minutes'");
+  assert.equal(await loadPendingSampleOrder(run, "parceira-1"), null);
+});
+
+test("pedido recusado: sem cookie, Academia fora, outra parceira, CPF, total diferente, grupo fechado", async () => {
+  const { db, run } = await makeDb();
+  const good = { check: async () => pass, quote: freight };
+  const send = (cookie, extra, deps = good) => orderSamples(run, routeTx(db), cookie, orderBody({ totalCents: 1, ...extra }), deps);
+  assert.equal((await send("falso.abc")).status, 401);
+  assert.equal((await send(cookieOf())).status, 403, "grupo fechado");
+  await open(db, 1);
+  assert.equal((await send(cookieOf())).status, 409, "total diferente do visto");
+  assert.equal((await send(cookieOf(), {}, { ...good, check: async () => { throw new Error("fora"); } })).status, 503);
+  assert.equal((await send(cookieOf(), {}, { ...good, check: async () => ({ ok: false, reason: "nao_aprovada" }) })).status, 403);
+  assert.equal((await send(cookieOf("outra"))).status, 403);
+  assert.equal((await send(cookieOf(), { buyer: { ...orderBody().buyer, cpf: "11111111111" } })).status, 400);
+  assert.equal((await run("SELECT count(*)::int AS n FROM orders"))[0].n, 0);
+});
+
+test("passe fora das etiquetas de anúncio e do endereço das visitas", () => {
+  assert.equal(isPixelPath("/amostras-criadora"), false);
+  assert.equal(isPixelPath("/"), true);
+  assert.equal(sanitizeAnalyticsUrl("https://x.com/amostras-criadora?passe=SEGREDO"), "https://x.com/amostras-criadora");
+});
