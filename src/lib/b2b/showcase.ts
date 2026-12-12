@@ -42,6 +42,8 @@ export type ShowcaseGroup = {
   fixedPriceCents: number | null;
   /** "Destaque": o grupo aparece no topo da loja do mostruário. (SQL 41b) */
   highlight: boolean;
+  /** Compra de amostras da criadora (SQL 63b). Ausente ou enabled false = grupo fechado para ela; não afeta o vendedor. */
+  creator?: { enabled: boolean; limitQty: number | null; windowDays: number | null; requiresSale: boolean };
 };
 
 /** Produto candidato (catálogo + preço do banco). */
@@ -493,7 +495,11 @@ export async function loadShowcaseConfig(run: SqlRunner): Promise<ShowcaseConfig
                 lowest_volume_only, active, sort_order,
                 to_jsonb(g) ->> 'window_days' AS window_days,
                 to_jsonb(g) ->> 'fixed_price_cents' AS fixed_price_cents,
-                to_jsonb(g) ->> 'highlight' AS highlight
+                to_jsonb(g) ->> 'highlight' AS highlight,
+                to_jsonb(g) ->> 'creator_enabled' AS creator_enabled,
+                to_jsonb(g) ->> 'creator_limit_qty' AS creator_limit_qty,
+                to_jsonb(g) ->> 'creator_window_days' AS creator_window_days,
+                to_jsonb(g) ->> 'creator_requires_sale' AS creator_requires_sale
            FROM b2b_showcase_groups g ORDER BY sort_order, name`
       ),
       run(`SELECT key, value FROM b2b_settings WHERE key IN ('showcase_price_percent', 'showcase_window_days')`).catch(() => []),
@@ -524,6 +530,12 @@ export async function loadShowcaseConfig(run: SqlRunner): Promise<ShowcaseConfig
         windowDays: row.window_days ? Number(row.window_days) : null,
         fixedPriceCents: row.fixed_price_cents ? Number(row.fixed_price_cents) : null,
         highlight: row.highlight === "true",
+        creator: {
+          enabled: row.creator_enabled === "true",
+          limitQty: row.creator_limit_qty ? Number(row.creator_limit_qty) : null,
+          windowDays: row.creator_window_days ? Number(row.creator_window_days) : null,
+          requiresSale: row.creator_requires_sale === "true",
+        },
       })),
     };
   } catch {
