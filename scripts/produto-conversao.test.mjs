@@ -124,3 +124,13 @@ test("frete grátis (R$ 70) pelo preço PRATICADO (Luis, 22/11): Esquenta e Blac
   assert.ok(tela.includes("freeShippingKitDisplay(priceCents, salePriceCents)") && !tela.includes("soma dos preços do site"));
   assert.ok(!/campaign??.percent|phase??.percent|ds*%s*(off|de desconto)/i.test(tela.replace(/10% de desconto/g, "")));
 });
+
+test("Flormed e florais sem o quadro \"Leve N\"; os outros produtos continuam com ele (Luis, 12/12)", async () => {
+  const { showsFreeShippingKit } = await import("../src/lib/product-conversion.ts");
+
+  assert.equal(showsFreeShippingKit({ slug: "adulto-flormed-sono", category: "Creme Corpo" }), false);
+  assert.equal(showsFreeShippingKit({ slug: "x", category: "Floral em gotas" }), false);
+  assert.equal(showsFreeShippingKit({ slug: "x", category: "Virtudes Divinas" }), false);
+  assert.equal(showsFreeShippingKit({ slug: "x", category: "Shampoo" }), true);
+  assert.ok(readFileSync(new URL("../src/app/produto/[slug]/page.tsx", import.meta.url), "utf8").includes("showKit={showsFreeShippingKit(product)}"));
+});

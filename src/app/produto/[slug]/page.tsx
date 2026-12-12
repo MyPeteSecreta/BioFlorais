@@ -12,7 +12,7 @@ import ProductGallery from "@/components/product/ProductGallery";
 import ProductPurchaseActions from "@/components/product/ProductPurchaseActions";
 import CampaignPrice, { CampaignKitPriceInline, CampaignPriceInline } from "@/components/campaign/CampaignPrice";
 import { bioOffers } from "@/lib/commerce/offers";
-import { shortHowToUse, trustBadges } from "@/lib/product-conversion";
+import { shortHowToUse, showsFreeShippingKit, trustBadges } from "@/lib/product-conversion";
 import ViewContentEvent from "@/components/measurement/ViewContentEvent";
 import { guideForProduct } from "@/lib/content/guides";
 import { getProductEditorialContent } from "@/lib/content/product-content";
@@ -1637,6 +1637,7 @@ export default async function ProductPage({
               priceCents={product.priceCents}
               badges={trustBadges({ lineSlug: product.lineSlug, category: product.category })}
               howToUse={shortHowToUse(editorial?.howToUse)}
+              showKit={showsFreeShippingKit(product)}
               product={{
                 productSlug:
                   product.slug,

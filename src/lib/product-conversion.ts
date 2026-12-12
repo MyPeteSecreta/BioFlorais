@@ -35,6 +35,11 @@ export function freeShippingKit(priceCents: number | null | undefined, threshold
   return { qty, totalCents: qty * priceCents, eachCents: priceCents };
 }
 
+/** Flormed e florais (Luis, 12/12) não mostram o quadro "Leve N e ganhe frete grátis". A regra do frete não muda. */
+export function showsFreeShippingKit(product: { slug: string; category: string }): boolean {
+  return !/flormed/i.test(product.slug) && !/^(floral|virtudes divinas)/i.test(product.category);
+}
+
 /**
  * Combo "Leve N e ganhe frete grátis" como a página mostra. REGRA DO FRETE (Luis, 22/11, vale no servidor, no checkout e na sacola:
  * freeShippingBaseCents): R$ 70 sobre o PREÇO PRATICADO, já com o Esquenta/Black. Então N sai do preço que o cliente paga
