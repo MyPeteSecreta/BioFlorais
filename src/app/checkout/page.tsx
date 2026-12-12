@@ -27,7 +27,18 @@ import { B2C_FREE_SHIPPING_THRESHOLD_CENTS, B2C_PIX_DISCOUNT_PERCENT, B2C_SHIPPI
 import { clearGpt10, readGpt10, removeGpt10, shouldAutoApplyGpt10 } from "@/lib/campaign/gpt10";
 import { isStoreCreditCode, splitStoreCredit } from "@/lib/checkout/store-credit-math";
 import { COMPLEMENT_HELP, ORDER_NOTE_MAX, validateComplement, validateOrderNote } from "@/lib/order-note";
-import { PIX_SCREEN_TIMEOUT_MS, PIX_TIMEOUT_MESSAGE, fetchWithTimeout, isTimeoutError, readJsonSafe } from "@/lib/payments/checkout-timeouts";
+import {
+  ORDER_NO_ANSWER_MESSAGE,
+  ORDER_SCREEN_TIMEOUT_MS,
+  PIX_SCREEN_TIMEOUT_MS,
+  PIX_TIMEOUT_MESSAGE,
+  SHIPPING_NO_ANSWER_MESSAGE,
+  SHIPPING_SCREEN_TIMEOUT_MS,
+  fetchWithTimeout,
+  isTimeoutError,
+  readJsonSafe,
+  requestErrorMessage,
+} from "@/lib/payments/checkout-timeouts";
 
 import {
   useCallback,
@@ -780,6 +791,19 @@ export default function CheckoutPage() {
     cardOrderTotalCents,
     cardPayerEmail,
   ]);
+  // Pix (12/12): no celular o Pix fica no resumo, no fim da página; sem rolar, a cliente não via o código.
+  const pixWaiting = Boolean(pendingOrderId) && paymentMethod === "pix" && pendingOrderStatus !== "paid";
+
+  useEffect(() => {
+    if (!pixWaiting) return;
+
+    const timer = window.setTimeout(() => {
+      document.getElementById("bio-payment-pending-state")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+
+    return () => window.clearTimeout(timer);
+  }, [pixWaiting, pendingOrderId]);
+
   // BIO_CHECKOUT_DRAFT_SAVE_V3
   const saveCheckoutDraft = () => {
     try {
@@ -1238,7 +1262,7 @@ export default function CheckoutPage() {
     setSelectedShipping(null);
 
     try {
-      const response = await fetch(
+      const response = await fetchWithTimeout(
         "/api/shipping/quote",
         {
           method: "POST",
@@ -1256,19 +1280,20 @@ export default function CheckoutPage() {
               })
             ),
           }),
-        }
+        },
+        SHIPPING_SCREEN_TIMEOUT_MS
       );
 
       const data =
-        await response.json();
+        await readJsonSafe<{ error?: string; options?: ShippingOption[] }>(response);
 
       // Outro CEP foi digitado enquanto este calculava: descarta esta resposta.
       if (cepLookupRef.current !== cep) return;
 
-      if (!response.ok) {
+      if (!response.ok || !data) {
         throw new Error(
-          data.error ??
-            "Não foi possível calcular o frete."
+          data?.error ??
+            SHIPPING_NO_ANSWER_MESSAGE
         );
       }
 
@@ -1317,11 +1342,7 @@ export default function CheckoutPage() {
       if (cepLookupRef.current !== cep) return;
 
       setCalculatedCep("");
-      setShippingError(
-        err instanceof Error
-          ? err.message
-          : "Não foi possível calcular o frete."
-      );
+      setShippingError(requestErrorMessage(err, SHIPPING_NO_ANSWER_MESSAGE));
     } finally {
       if (cepLookupRef.current === cep) setLoadingShipping(false);
     }
@@ -1837,6 +1858,8 @@ export default function CheckoutPage() {
           : !selectedShipping
             ? "Informe o CEP para ver o frete"
             : "";
+  // Celular (12/12): o erro aparece junto do botão fixo; antes só saía no resumo, fora da tela.
+  const fixedBarAlert = pendingOrderId ? "" : orderError || shippingError || (error ? String(error) : "");
 
   const inputClass =
     "mt-2 w-full rounded-2xl border border-[#26352c]/15 bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-[#26352c]/35 focus:border-[#26352c]/40";
@@ -1885,6 +1908,7 @@ export default function CheckoutPage() {
               window.setTimeout(saveCheckoutDraft, 0);
             }}
             onChange={() => {
+              setOrderError("");
               window.setTimeout(saveCheckoutDraft, 0);
             }}
             onSubmit={async (event) => {
@@ -1971,7 +1995,7 @@ export default function CheckoutPage() {
               try {
 
                 const response =
-                  await fetch(
+                  await fetchWithTimeout(
                     "/api/orders/create",
                     {
                       method: "POST",
@@ -2111,16 +2135,17 @@ export default function CheckoutPage() {
                         shippingServiceName:
                           selectedShipping.serviceName,
                       }),
-                    }
+                    },
+                    ORDER_SCREEN_TIMEOUT_MS
                   );
 
                 const data =
-                  await response.json();
+                  await readJsonSafe<any>(response); // eslint-disable-line @typescript-eslint/no-explicit-any
 
-                if (!response.ok) {
+                if (!response.ok || !data) {
                   throw new Error(
                     data?.error ??
-                      "Nao foi possivel criar o pedido."
+                      ORDER_NO_ANSWER_MESSAGE
                   );
                 }
 
@@ -2174,11 +2199,7 @@ export default function CheckoutPage() {
               }
               catch (err) {
 
-                setOrderError(
-                  err instanceof Error
-                    ? err.message
-                    : "Nao foi possivel criar o pedido."
-                );
+                setOrderError(requestErrorMessage(err, ORDER_NO_ANSWER_MESSAGE));
 
               }
               finally {
@@ -2267,14 +2288,6 @@ export default function CheckoutPage() {
                   <input
                     name="number"
                     inputMode="numeric"
-                    onBlur={() => {
-                      window.setTimeout(() => {
-                        window.scrollBy({
-                          top: 180,
-                          behavior: "smooth",
-                        });
-                      }, 80);
-                    }}
                     required
                     className={inputClass}
                     placeholder="123"
@@ -2587,26 +2600,14 @@ export default function CheckoutPage() {
 
                                 <div className="shrink-0 text-right">
                                   {(() => {
-                                    const optionBenefitCents =
-                                      hasFreeShipping
-                                        ? option.priceCents ===
-                                          cheapestShippingCents
-                                          ? option.priceCents
-                                          : Math.round(
-                                              cheapestShippingCents *
-                                                0.5
-                                            )
-                                        : Math.round(
-                                            option.priceCents *
-                                              0.25
-                                          );
-
-                                    const optionCustomerCents =
-                                      Math.max(
-                                        0,
-                                        option.priceCents -
-                                          optionBenefitCents
-                                      );
+                                    // A mesma conta do total e do servidor (shipping-b2c.ts).
+                                    const { benefitCents: optionBenefitCents, customerCents: optionCustomerCents } =
+                                      computeB2CShipping({
+                                        subtotalCents: shippingBaseCents,
+                                        optionCostCents: option.priceCents,
+                                        cheapestCostCents: cheapestShippingCents,
+                                        uf: ufFromCep(calculatedCep),
+                                      });
 
                                     return (
                                       <>
@@ -3204,7 +3205,7 @@ export default function CheckoutPage() {
               <div
 
                 id="bio-payment-pending-state"
-                className="mt-6 rounded-2xl border border-[#46644f]/20 bg-[#f5f7f2] p-5"
+                className="mt-6 scroll-mt-6 rounded-2xl border border-[#46644f]/20 bg-[#f5f7f2] p-5"
               >
                 <div className="flex items-start gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#46644f] text-sm text-white">
@@ -3357,11 +3358,20 @@ export default function CheckoutPage() {
           className="fixed inset-x-0 bottom-0 z-[65] border-t border-[#26352c]/10 bg-white/95 px-4 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-6px_24px_rgba(38,53,44,0.12)] backdrop-blur lg:hidden"
           data-testid="barra-checkout-fixa"
         >
+          {fixedBarAlert ? (
+            <p
+              role="alert"
+              data-testid="erro-barra-fixa"
+              className="mx-auto mb-2 max-w-[560px] rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold leading-5 text-red-900"
+            >
+              {fixedBarAlert}
+            </p>
+          ) : null}
           <div className="mx-auto flex max-w-[560px] items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#26352c]/50">Total</p>
               <p className="text-lg font-semibold leading-tight">{quote ? formatMoney(checkoutTotalCents) : loading ? "..." : "—"}</p>
-              {submitHint ? <p className="truncate text-[11px] font-semibold text-[#8a5a12]">{submitHint}</p> : null}
+              {submitHint && !fixedBarAlert ? <p className="truncate text-[11px] font-semibold text-[#8a5a12]">{submitHint}</p> : null}
             </div>
             <button
               type="submit"
