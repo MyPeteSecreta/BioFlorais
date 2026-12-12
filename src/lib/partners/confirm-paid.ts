@@ -11,6 +11,9 @@ import {
 import { partnerRefundBaseCents, partnerRefundOccurrenceId } from "@/lib/partners/refund-base";
 import { enqueueStoreCredit } from "@/lib/partners/store-credit";
 
+import { getAppSqlRunner } from "@/lib/b2b/ownership";
+import { enqueueSampleCancelled, enqueueSamplePaid } from "@/lib/samples/order-events";
+
 const BRAND = "bio-florais";
 
 /**
@@ -27,6 +30,9 @@ export const PARTNER_EVENT_PARKED_UNTIL = new Date("2999-01-01T00:00:00.000Z");
 export async function enqueuePartnerCancelled(orderId: string, occurredAt = new Date().toISOString()) {
   // Crédito +25% da Academia (10/12): pedido cancelado sem pagar devolve o código à criadora. Sem código: nada. Nunca lança.
   await enqueueStoreCredit(orderId, "soltar");
+
+  // Amostra de criadora (11/12): libera a cota e, se já tinha sido paga, avisa a Academia. Não é amostra: nada. Nunca lança.
+  if (await enqueueSampleCancelled(getAppSqlRunner(), orderId, true)) await dispatchPartnerOutbox(10).catch(() => null);
 
   try {
     const [order] = await db
@@ -73,6 +79,9 @@ export async function enqueuePartnerRefunded(
   orderId: string,
   refund: { occurrenceId: string; occurredAt?: string; partial?: boolean; amountCents?: number }
 ) {
+  // Amostra de criadora: só devolução TOTAL avisa a Academia, e a cota não volta.
+  if (!refund.partial && (await enqueueSampleCancelled(getAppSqlRunner(), orderId, false))) await dispatchPartnerOutbox(10).catch(() => null);
+
   try {
     const occurrenceId = partnerRefundOccurrenceId(refund.occurrenceId);
 
@@ -152,6 +161,11 @@ export async function confirmPartnerPaid(
   // com cupom de criadora, então vem antes do retorno abaixo. Nunca lança: falha fica na fila.
   if (order && order.creditCents > 0) {
     await enqueueStoreCredit(orderId, "baixar");
+  }
+
+  // Amostra de criadora: sem cupom, sairia no retorno abaixo. Só confirma a compra na Academia; nunca gera prêmio.
+  if (order && !order.partnerCouponId && (await enqueueSamplePaid(getAppSqlRunner(), orderId, payment.paidAt))) {
+    await dispatchPartnerOutbox(10).catch(() => null);
   }
 
   if (!order?.partnerCouponId) {

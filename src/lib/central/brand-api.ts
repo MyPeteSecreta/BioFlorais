@@ -10,6 +10,7 @@ import { andNotArchived } from "@/lib/b2b/archive";
 import { effectiveOmieVendor } from "@/lib/b2b/omie-vendor";
 import { omieComplementOverflowLine, omieNoteLine, splitComplementForOmie } from "@/lib/order-note";
 import { SHOWCASE_ORIGIN } from "@/lib/b2b/showcase";
+import { SAMPLE_ORIGIN } from "@/lib/samples/state";
 import { displayByKey, displayOmieObservation } from "@/lib/b2b/displays";
 import { B2B_RESPONSIBLE_TYPES, buildInviteMessage, buildWhatsAppUrl } from "@/lib/b2b/invite-links";
 import type { SqlRunner } from "@/lib/b2b/ownership";
@@ -155,6 +156,8 @@ export async function listBrandOrders(run: SqlRunner, stage: OrderStage): Promis
     const observations: string[] = [];
 
     if (showcase) observations.push(`PEDIDO DE MOSTRUÁRIO – vendedor ${seller ?? ""}`.trim());
+
+    if (row.origin === SAMPLE_ORIGIN) observations.push("AMOSTRA DE CRIADORA");
 
     try {
       const adjustments = row.adjustments ? (JSON.parse(String(row.adjustments)) as { displays?: Array<{ key?: string; count?: number }> }) : null;

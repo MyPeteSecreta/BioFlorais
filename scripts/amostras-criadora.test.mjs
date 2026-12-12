@@ -105,3 +105,72 @@ test("Academia: recusa volta com motivo; 404 repete, 409 para", async (t) => {
   reply(404, { retryable: true });
   await assert.rejects(runSampleOutboxEvent({ action: "cancelado", externalOrderId: "o" }));
 });
+
+const { createSampleOrder } = await import("../src/lib/samples/create-order.ts");
+const { enqueueSamplePaid, enqueueSampleCancelled, verifySampleOrderAccess } = await import("../src/lib/samples/order-events.ts");
+const { SAMPLE_ORIGIN } = await import("../src/lib/samples/state.ts");
+const txOf = (db) => (queries) => db.transaction(async (t) => {
+  const out = [];
+  for (const [text, params] of queries) out.push((await t.query(text, params)).rows);
+  return out;
+});
+const orderInput = (seenOrders, extra = {}) => ({
+  passId: "passe-1", partnerId: "parceira-1", seenOrders, buyer: { name: "Teste", email: "t@exemplo.com", phone: "11999999999", cpf: CPF },
+  address: { cep: "01001000", street: "Rua", number: "1", complement: null, district: "Centro", city: "São Paulo", state: "SP" },
+  lines: [{ productId: P1, qty: 2, unitPriceCents: 790, name: "Teste A" }], subtotalCents: 1580, shipping: { serviceName: "PAC", priceCents: 2387 },
+  paymentMethod: "pix", installments: 1, ...extra,
+});
+async function dbWithOutbox() {
+  const { db, run } = await makeDb();
+  await db.exec(`CREATE TABLE partner_event_outbox(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), event_id text UNIQUE, event_type text, brand text, external_order_id text, partner_coupon_id text, payload jsonb, status text)`);
+  await open(db, 1);
+  return { db, run };
+}
+
+test("pedido: grava tudo junto, sem desconto; dois ao mesmo tempo, só um entra; cota por criadora e por CPF", async () => {
+  const { db, run } = await dbWithOutbox();
+  const state = await loadSampleState(run, who);
+  const ids = await Promise.all([createSampleOrder(txOf(db), orderInput(state.seenOrders)), createSampleOrder(txOf(db), orderInput(state.seenOrders))]);
+  assert.equal(ids.filter(Boolean).length, 1);
+  const [order] = await run("SELECT o.*, (SELECT count(*)::int FROM customers) AS clientes, (SELECT count(*)::int FROM order_items) AS itens FROM orders o");
+  assert.deepEqual([order.origin, order.discount_cents, order.total_cents, order.partner_coupon_id, order.clientes, order.itens], [SAMPLE_ORIGIN, 0, 3967, null, 1, 1]);
+  for (const other of [{ partnerId: "outra", cpf: CPF }, { partnerId: "parceira-1", cpf: "11144477735" }]) {
+    const after = await loadSampleState(run, { ...other, salesRuleOk: true });
+    assert.equal([...after.quotas.values()][0].remaining, 0);
+  }
+  // Item inválido no meio desfaz tudo.
+  const now = await loadSampleState(run, who);
+  await assert.rejects(createSampleOrder(txOf(db), orderInput(now.seenOrders, { lines: [{ productId: "x", qty: 1, unitPriceCents: 1, name: "" }] })));
+  assert.equal((await run("SELECT count(*)::int AS n FROM customers"))[0].n, 1);
+});
+
+test("avisos: um pago sem frete; cancelado só depois do pago; cancelar libera a cota e devolver não", async () => {
+  const { db, run } = await dbWithOutbox();
+  const id = await createSampleOrder(txOf(db), orderInput(0));
+  assert.equal(await enqueueSampleCancelled(run, id, false), false);
+  await enqueueSamplePaid(run, id, "2026-12-11T00:00:00Z");
+  await enqueueSamplePaid(run, id, "2026-12-11T00:05:00Z");
+  await run("UPDATE orders SET status = 'paid'");
+  assert.equal(await enqueueSampleCancelled(run, id, false), true);
+  const events = await run("SELECT event_type, payload FROM partner_event_outbox ORDER BY event_type");
+  assert.deepEqual(events.map((event) => event.event_type), ["creator_sample_cancelado", "creator_sample_pago"]);
+  assert.equal(events[1].payload.paidCents, 1580);
+  assert.equal([...(await loadSampleState(run, who)).quotas.values()][0].remaining, 0);
+  await enqueueSampleCancelled(run, id, true);
+  assert.equal([...(await loadSampleState(run, who)).quotas.values()][0].remaining, 2);
+  const [common] = await run("INSERT INTO orders (status, subtotal_cents) VALUES ('paid', 100) RETURNING id");
+  assert.equal(await enqueueSamplePaid(run, common.id, "x"), false);
+});
+
+test("pagamento: só a dona do pedido, com cookie válido e dentro do prazo", async () => {
+  const { db, run } = await dbWithOutbox();
+  const id = await createSampleOrder(txOf(db), orderInput(0));
+  const cookie = (partnerId) => createSampleSession({ passId: "passe-1", partnerId, salesRuleOk: true });
+  assert.equal((await verifySampleOrderAccess(run, id, cookie("parceira-1"))).ok, true);
+  assert.equal((await verifySampleOrderAccess(run, id, cookie("outra"))).status, 403);
+  assert.equal((await verifySampleOrderAccess(run, id, undefined)).status, 401);
+  await run("UPDATE creator_sample_orders SET created_at = now() - interval '2 hours'");
+  assert.equal((await verifySampleOrderAccess(run, id, cookie("parceira-1"))).status, 409);
+  const [common] = await run("INSERT INTO orders (status, origin) VALUES ('pending', 'mostruario') RETURNING id");
+  assert.equal(await verifySampleOrderAccess(run, common.id, undefined), null);
+});

@@ -105,7 +105,7 @@ export async function sendAdsServerPurchase(
           AND oppref IS NOT NULL
           AND status IN ('paid', 'approved')
           AND payment_method IS DISTINCT FROM 'boleto'
-          AND COALESCE(to_jsonb(orders) ->> 'origin', '') NOT IN ('vendedor', 'mostruario')
+          AND COALESCE(to_jsonb(orders) ->> 'origin', '') NOT IN ('vendedor', 'mostruario', 'amostra_criadora')
           AND total_cents > 0${notArchived}
       RETURNING ads_event_id::text AS event_id, total_cents, oppref`,
       [orderId]

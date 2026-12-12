@@ -22,7 +22,7 @@ export async function loadPurchasePayload(run: SqlRunner, orderId: string): Prom
         WHERE o.id = $1::uuid
           AND o.status IN ('paid', 'approved')
           AND o.payment_method IS DISTINCT FROM 'boleto'
-          AND COALESCE(to_jsonb(o) ->> 'origin', '') NOT IN ('vendedor', 'mostruario')
+          AND COALESCE(to_jsonb(o) ->> 'origin', '') NOT IN ('vendedor', 'mostruario', 'amostra_criadora')
           AND o.total_cents > 0${notArchived}`,
       [orderId]
     );

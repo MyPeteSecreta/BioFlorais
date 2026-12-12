@@ -318,7 +318,7 @@ export async function notifyOrderProgress(run: SqlRunner, orderId: string, deps:
 
   if (!shouldSendStage(stage, await sentStages(run, orderId))) return { sent: false, stage, reason: "already_sent" };
 
-  const [customer] = await run(`SELECT c.email, c.name FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.id = $1`, [orderId]);
+  const [customer] = await run(`SELECT c.email, c.name, to_jsonb(o) ->> 'origin' AS origin FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.id = $1`, [orderId]);
   const email = String(customer?.email ?? "").trim();
 
   if (!EMAIL_RE.test(email)) return { sent: false, stage, reason: "no_email" };
@@ -336,7 +336,7 @@ export async function notifyOrderProgress(run: SqlRunner, orderId: string, deps:
   const ctx: OrderEmailContext = {
     name: String(customer?.name ?? ""),
     trackUrl: token ? `${site}${BRAND.trackPath}/${token}` : `${site}${BRAND.trackSearchPath}`,
-    payUrl: !view.isB2B && stage === "received" ? resumeUrl(site, orderId) : null,
+    payUrl: !view.isB2B && customer?.origin !== "amostra_criadora" && stage === "received" ? resumeUrl(site, orderId) : null,
     supportUrl: `${site}${BRAND.supportPath}`,
   };
 

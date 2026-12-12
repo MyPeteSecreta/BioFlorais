@@ -12,6 +12,8 @@ import { getAppSqlRunner } from "@/lib/b2b/ownership";
 import { verifyB2BOrderOfferToken } from "@/lib/b2b/public-offer-context";
 import { B2B_SESSION_COOKIE } from "@/lib/b2b/responsible-session";
 import { verifyShowcaseOrderAccess } from "@/lib/b2b/showcase-order-access";
+import { verifySampleOrderAccess } from "@/lib/samples/order-events";
+import { SAMPLE_COOKIE } from "@/lib/samples/session";
 
 export async function verifyB2BOrderPaymentAccess(
   request: NextRequest,
@@ -21,6 +23,11 @@ export async function verifyB2BOrderPaymentAccess(
   if (order.b2bOfferId) {
     return verifyB2BOrderOfferToken(order.b2bOfferId, rawToken);
   }
+
+  // Amostra de criadora: autorizada pelo cookie da criadora dona do pedido. null = não é amostra.
+  const sample = await verifySampleOrderAccess(getAppSqlRunner(), order.id, request.cookies.get(SAMPLE_COOKIE)?.value);
+
+  if (sample) return sample;
 
   return verifyShowcaseOrderAccess(getAppSqlRunner(), order.id, request.cookies.get(B2B_SESSION_COOKIE)?.value);
 }

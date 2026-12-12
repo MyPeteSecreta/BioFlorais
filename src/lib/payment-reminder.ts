@@ -54,6 +54,7 @@ export async function findReminderCandidates(run: SqlRunner, now = new Date(), l
         AND o.payment_reminder_sent_at IS NULL
         AND o.created_at < $2::timestamp AND o.created_at > $3::timestamp
         AND o.b2b_offer_id IS NULL AND o.b2b_client_id IS NULL
+        AND COALESCE(to_jsonb(o) ->> 'origin', '') <> 'amostra_criadora'
         AND COALESCE(to_jsonb(o) ->> 'archived_at', '') = ''
         AND COALESCE(btrim(c.email), '') <> ''
         AND NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.id AND p.status IN ('paid', 'approved', 'authorized'))

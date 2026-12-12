@@ -22,6 +22,11 @@ import {
   type StoreCreditOutboxPayload,
 } from "@/lib/partners/store-credit-api";
 
+import {
+  runSampleOutboxEvent,
+  type SampleOutboxPayload,
+} from "@/lib/partners/samples-api";
+
 const MAX_ATTEMPTS = 10;
 
 export async function dispatchPartnerOutbox(
@@ -92,11 +97,19 @@ export async function dispatchPartnerOutbox(
     try {
       // Crédito +25% da Academia (10/12): mesma fila, outra rota. Recusa de negócio (código já usado, pedido diferente,
       // vencido) não melhora tentando de novo: vai direto para dead_letter com o motivo, para conferência.
-      if (event.eventType.startsWith("store_credit_")) {
+      // Amostra de criadora (11/12): mesmo tratamento; 409 para e fica para a equipe.
+      const isSample =
+        event.eventType.startsWith("creator_sample_");
+
+      if (isSample || event.eventType.startsWith("store_credit_")) {
         const refusal =
-          await runStoreCreditOutboxEvent(
-            event.payload as StoreCreditOutboxPayload
-          );
+          isSample
+            ? await runSampleOutboxEvent(
+                event.payload as SampleOutboxPayload
+              )
+            : await runStoreCreditOutboxEvent(
+                event.payload as StoreCreditOutboxPayload
+              );
 
         await db
           .update(partnerEventOutbox)
@@ -108,7 +121,7 @@ export async function dispatchPartnerOutbox(
             nextAttemptAt:
               null,
             lastErrorCode:
-              refusal ? `store_credit:${refusal}`.slice(0, 120) : null,
+              refusal ? `${isSample ? "creator_sample" : "store_credit"}:${refusal}`.slice(0, 120) : null,
           })
           .where(
             eq(

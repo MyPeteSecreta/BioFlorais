@@ -68,6 +68,7 @@ export async function findReviewCandidates(run: SqlRunner, now = new Date(), lim
       WHERE o.fulfillment_status = 'delivered'
         AND o.status IN ('paid', 'approved')
         AND o.b2b_offer_id IS NULL AND o.b2b_client_id IS NULL
+        AND COALESCE(to_jsonb(o) ->> 'origin', '') <> 'amostra_criadora'
         AND COALESCE(to_jsonb(o) ->> 'archived_at', '') = ''
         AND d.at < $1::timestamp AND d.at > $2::timestamp
         AND COALESCE(btrim(c.email), '') <> ''

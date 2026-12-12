@@ -90,6 +90,7 @@ export async function findRecoveryCandidates(run: SqlRunner, now = new Date(), l
       WHERE o.status = ANY($1::text[])
         AND o.created_at < $2::timestamp AND o.created_at > $3::timestamp
         AND o.b2b_offer_id IS NULL AND o.b2b_client_id IS NULL
+        AND COALESCE(to_jsonb(o) ->> 'origin', '') <> 'amostra_criadora'
         AND COALESCE(to_jsonb(o) ->> 'archived_at', '') = ''
         AND COALESCE(btrim(c.email), '') <> ''
         AND COALESCE(o.coupon_code, '') NOT LIKE 'VOLTA-%'
