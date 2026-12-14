@@ -26,11 +26,13 @@ interface Props {
   priceCents?: number | null;
   badges?: TrustBadge[];
   howToUse?: string | null;
+  /** false = sem o quadro "Leve N e ganhe frete grátis" (Flormed e florais). */
+  showKit?: boolean;
 }
 
 const brl = (cents: number) => `R$ ${(cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
 
-export default function ProductPurchaseActions({ product, priceCents = null, badges = [], howToUse = null }: Props) {
+export default function ProductPurchaseActions({ product, priceCents = null, badges = [], howToUse = null, showKit = true }: Props) {
   const { addProduct } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState<"single" | "kit" | null>(null);
@@ -38,7 +40,7 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
   // Esquenta/Black: preço com desconto na tela; o frete grátis (R$ 70) e a quantidade do combo seguem o preço PRATICADO (Luis, 22/11).
   const phase = useCampaign();
   const salePriceCents = priceCents ? campaignUnitPriceCents(priceCents, phase, product.productSlug) : null;
-  const kit = freeShippingKitDisplay(priceCents, salePriceCents);
+  const kit = showKit ? freeShippingKitDisplay(priceCents, salePriceCents) : null;
   const pix = pixPrice(salePriceCents);
 
   function addMany(count: number) {

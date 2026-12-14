@@ -15,6 +15,21 @@ export const PIX_PROVIDER_TIMEOUT_MS = 20_000;
 export const PIX_TIMEOUT_MESSAGE =
   "O Pix demorou demais para ser gerado. Toque em \"Tentar gerar Pix novamente\" ou, se preferir, pague com cartão.";
 
+/** Criar o pedido e cotar o frete (12/12): sem tempo-limite, a tela ficava em "Criando pedido..." ou "Calculando o frete..." sem fim. */
+export const ORDER_SCREEN_TIMEOUT_MS = 45_000;
+export const SHIPPING_SCREEN_TIMEOUT_MS = 25_000;
+/** A rota pode ter criado o pedido mesmo sem a resposta chegar: criar pedido não cobra, por isso a frase diz só o que é certo. */
+export const ORDER_NO_ANSWER_MESSAGE =
+  "Não recebemos a resposta do pedido. Nada foi cobrado. Confira sua internet e toque em continuar de novo. Se repetir, fale com a gente no WhatsApp (21) 3955-3713.";
+export const SHIPPING_NO_ANSWER_MESSAGE =
+  "Não foi possível calcular o frete agora. Confira sua internet e digite o CEP de novo.";
+
+/** Frase para a cliente: tempo-limite e queda de rede (TypeError do fetch) viram `noAnswer`; o resto mantém a mensagem da loja. */
+export function requestErrorMessage(error: unknown, noAnswer: string): string {
+  if (isTimeoutError(error) || error instanceof TypeError) return noAnswer;
+  return error instanceof Error && error.message ? error.message : noAnswer;
+}
+
 /** A falha foi por tempo-limite (AbortController/AbortSignal.timeout)? */
 export function isTimeoutError(error: unknown): boolean {
   const name = error && typeof error === "object" && "name" in error ? String((error as { name?: unknown }).name) : "";
