@@ -266,3 +266,13 @@ test("passe fora das etiquetas de anúncio e do endereço das visitas", () => {
   assert.equal(isPixelPath("/"), true);
   assert.equal(sanitizeAnalyticsUrl("https://x.com/amostras-criadora?passe=SEGREDO"), "https://x.com/amostras-criadora");
 });
+
+test("admin: Salvar criadoras mostra o aviso ao lado do botão (Luis, 16/12: \"nada acontece\")", () => {
+  const tab = readFileSync("src/components/admin/b2b/ShowcaseTab.tsx", "utf8");
+  const form = tab.slice(tab.indexOf("function CreatorForm"), tab.indexOf("export default function ShowcaseTab"));
+  assert.ok(form.includes('data-testid="creator-status"') && form.includes("setStatus(await onSave(group, draft))"));
+  assert.ok(form.includes("disabled={busy}") && form.includes("Salvando..."));
+  assert.ok(form.includes("Sem resposta do servidor"));
+  const save = tab.slice(tab.indexOf("async function saveCreator"), tab.indexOf("async function remove"));
+  assert.ok(save.includes("return { ok, text }") && save.includes("status === 401"));
+});

@@ -69,13 +69,34 @@ const toGroup = (group: ApiGroup): Group => ({
 });
 
 /** Amostras da criadora (Academia), por grupo. Vazio = o mesmo limite e período do vendedor. */
-function CreatorForm({ group, onSave }: { group: Group; onSave: (group: Group, creator: Record<string, unknown>) => void }) {
+function CreatorForm({
+  group,
+  onSave,
+}: {
+  group: Group;
+  onSave: (group: Group, creator: Record<string, unknown>) => Promise<{ ok: boolean; text: string }>;
+}) {
   const [draft, setDraft] = useState({
     enabled: group.creator?.enabled ?? false,
     limitQty: String(group.creator?.limitQty ?? ""),
     windowDays: String(group.creator?.windowDays ?? ""),
     requiresSale: group.creator?.requiresSale ?? false,
   });
+  // Aviso AO LADO do botão: o aviso geral fica no alto da aba, fora da tela (Luis, 16/12: "nada acontece").
+  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function save() {
+    setBusy(true);
+    setStatus(null);
+    try {
+      setStatus(await onSave(group, draft));
+    } catch {
+      setStatus({ ok: false, text: "Sem resposta do servidor. Confira a internet e clique de novo." });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <div className="mt-3 rounded-xl bg-sky-50 p-3 text-xs" data-testid="creator-form">
@@ -96,10 +117,15 @@ function CreatorForm({ group, onSave }: { group: Group; onSave: (group: Group, c
           <input type="checkbox" checked={draft.requiresSale} onChange={(e) => setDraft({ ...draft, requiresSale: e.target.checked })} />
           Só com venda no mês anterior
         </label>
-        <button type="button" onClick={() => onSave(group, draft)} className="rounded-full bg-sky-800 px-4 py-2 font-extrabold text-white">
-          Salvar criadoras
+        <button type="button" onClick={save} disabled={busy} className="rounded-full bg-sky-800 px-4 py-2 font-extrabold text-white disabled:opacity-60">
+          {busy ? "Salvando..." : "Salvar criadoras"}
         </button>
       </div>
+      {status && (
+        <p role="status" data-testid="creator-status" className={`mt-2 rounded-lg p-2 text-sm font-bold ${status.ok ? "bg-emerald-100 text-emerald-900" : "bg-red-100 text-red-900"}`}>
+          {status.text}
+        </p>
+      )}
       {draft.enabled && !group.active && <p className="mt-2 font-bold text-amber-900">Este grupo está desativado: ative o grupo para aparecer às criadoras.</p>}
     </div>
   );
@@ -195,9 +221,15 @@ export default function ShowcaseTab() {
   }
 
   async function saveCreator(group: Group, creator: Record<string, unknown>) {
-    const { ok, data } = await api("/api/admin/b2b/showcase", { method: "POST", body: { action: "save_group_creator", id: group.id, ...creator } });
-    setMessage(ok ? `Amostras da criadora salvas em "${group.name}".` : data.error ?? "Erro ao salvar.");
+    const { ok, status, data } = await api("/api/admin/b2b/showcase", { method: "POST", body: { action: "save_group_creator", id: group.id, ...creator } });
+    const text = ok
+      ? `Amostras da criadora salvas em "${group.name}".`
+      : status === 401
+        ? "Sessão do admin expirou: entre de novo e salve outra vez."
+        : data.error ?? `Erro ao salvar (código ${status}).`;
+    setMessage(text);
     if (ok) void load();
+    return { ok, text };
   }
 
   async function remove(group: Group) {
