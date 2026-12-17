@@ -1,6 +1,6 @@
 /*
- * Prazo de entrega de Natal (Luis, 10/12/2026): 18–22/12 +10 dias; 23–25/12 +7; 26–30/12 +4;
- * 31/12 e 01/01 +3 (Luis, 11/12); fora disso (a partir de 02/01), normal.
+ * Prazo de entrega de fim de ano (Luis, 17/12/2026; substitui 10/12 e 11/12): 30/12, 31/12 e 01/01 = +3 dias;
+ * 02/01 e 03/01 = +1; qualquer outro dia (inclusive 18 a 29/12) = normal.
  * Horário de São Paulo (UTC-3): "17/12 23h59 em SP" = 18/12 02h59 UTC.
  */
 import { test } from "node:test";
@@ -10,45 +10,45 @@ import { diasExtrasNatal, prazoComNatal, diaEmSaoPaulo, NATAL_FAIXAS } from "../
 
 const sp = (iso) => new Date(`${iso}-03:00`); // hora de São Paulo
 
-test("limites de cada faixa, no horário de São Paulo", () => {
+test("viradas de cada faixa, no horário de São Paulo", () => {
   assert.equal(diasExtrasNatal(sp("2026-12-17T23:59:59")), 0);
-  assert.equal(diasExtrasNatal(sp("2026-12-18T00:00:00")), 10);
-  assert.equal(diasExtrasNatal(sp("2026-12-22T23:59:59")), 10);
-  assert.equal(diasExtrasNatal(sp("2026-12-23T00:00:00")), 7);
-  assert.equal(diasExtrasNatal(sp("2026-12-25T23:59:59")), 7);
-  assert.equal(diasExtrasNatal(sp("2026-12-26T00:00:00")), 4);
-  assert.equal(diasExtrasNatal(sp("2026-12-30T23:59:59")), 4);
-  assert.equal(diasExtrasNatal(sp("2026-12-31T00:00:00")), 3);
-  assert.equal(diasExtrasNatal(sp("2026-12-31T23:59:59")), 3);
-  assert.equal(diasExtrasNatal(sp("2027-01-01T00:00:00")), 3); // a faixa atravessa a virada do ano
-  assert.equal(diasExtrasNatal(sp("2027-01-01T23:59:59")), 3);
-  assert.equal(diasExtrasNatal(sp("2027-01-02T00:00:00")), 0);
+  assert.equal(diasExtrasNatal(sp("2026-12-18T00:00:00")), 0); // os +10 de 10/12 não existem mais
+  assert.equal(diasExtrasNatal(sp("2026-12-24T12:00:00")), 0);
+  assert.equal(diasExtrasNatal(sp("2026-12-29T23:59:59")), 0);
+  assert.equal(diasExtrasNatal(sp("2026-12-30T00:00:00")), 3);
+  assert.equal(diasExtrasNatal(sp("2026-12-31T12:00:00")), 3);
+  assert.equal(diasExtrasNatal(sp("2027-01-01T23:59:59")), 3); // a faixa atravessa a virada do ano
+  assert.equal(diasExtrasNatal(sp("2027-01-02T00:00:00")), 1);
+  assert.equal(diasExtrasNatal(sp("2027-01-03T23:59:59")), 1);
+  assert.equal(diasExtrasNatal(sp("2027-01-04T00:00:00")), 0);
 });
 
 test("o fuso é o de São Paulo, não o do servidor (UTC)", () => {
-  // 18/12 01h UTC ainda é 17/12 22h em SP: sem acréscimo.
-  assert.equal(diaEmSaoPaulo(new Date("2026-12-18T01:00:00Z")), "2026-12-17");
-  assert.equal(diasExtrasNatal(new Date("2026-12-18T01:00:00Z")), 0);
-  // 31/12 02h UTC ainda é 30/12 23h em SP: +4.
-  assert.equal(diasExtrasNatal(new Date("2026-12-31T02:00:00Z")), 4);
-  // 02/01 02h UTC ainda é 01/01 23h em SP: +3; 02/01 03h UTC já é 02/01 00h em SP: normal.
-  assert.equal(diasExtrasNatal(new Date("2027-01-02T02:00:00Z")), 3);
-  assert.equal(diasExtrasNatal(new Date("2027-01-02T03:00:00Z")), 0);
+  // 30/12 02h UTC ainda é 29/12 23h em SP: normal; 30/12 03h UTC já é 30/12 00h em SP: +3.
+  assert.equal(diaEmSaoPaulo(new Date("2026-12-30T02:00:00Z")), "2026-12-29");
+  assert.equal(diasExtrasNatal(new Date("2026-12-30T02:00:00Z")), 0);
+  assert.equal(diasExtrasNatal(new Date("2026-12-30T03:00:00Z")), 3);
+  // 04/01 02h UTC ainda é 03/01 23h em SP: +1; 04/01 03h UTC já é 04/01 00h em SP: normal.
+  assert.equal(diasExtrasNatal(new Date("2027-01-04T02:00:00Z")), 1);
+  assert.equal(diasExtrasNatal(new Date("2027-01-04T03:00:00Z")), 0);
 });
 
-test("fora do Natal o prazo fica igual; dentro, soma", () => {
-  assert.equal(prazoComNatal(5, sp("2026-12-10T12:00:00")), 5);
-  assert.equal(prazoComNatal(5, sp("2026-12-19T12:00:00")), 15);
-  assert.equal(prazoComNatal(5, sp("2026-12-24T12:00:00")), 12);
-  assert.equal(prazoComNatal(5, sp("2026-12-28T12:00:00")), 9);
-  assert.equal(prazoComNatal(5, sp("2026-12-31T12:00:00")), 8);
+test("fora das faixas o prazo fica igual; dentro, soma", () => {
+  assert.equal(prazoComNatal(5, sp("2026-12-19T12:00:00")), 5);
+  assert.equal(prazoComNatal(5, sp("2026-12-28T12:00:00")), 5);
+  assert.equal(prazoComNatal(5, sp("2026-12-30T12:00:00")), 8);
   assert.equal(prazoComNatal(5, sp("2027-01-01T12:00:00")), 8);
-  assert.equal(prazoComNatal(5, sp("2027-01-02T12:00:00")), 5);
-  assert.equal(prazoComNatal(0, sp("2026-12-19T12:00:00")), 0); // prazo desconhecido não vira 10
+  assert.equal(prazoComNatal(5, sp("2027-01-02T12:00:00")), 6);
+  assert.equal(prazoComNatal(5, sp("2027-01-03T12:00:00")), 6);
+  assert.equal(prazoComNatal(5, sp("2027-01-04T12:00:00")), 5);
+  assert.equal(prazoComNatal(0, sp("2026-12-31T12:00:00")), 0); // prazo desconhecido não vira 3
 });
 
 test("datas num lugar só e a cotação do Melhor Envio usa a regra", () => {
-  assert.equal(NATAL_FAIXAS.length, 4);
+  assert.deepEqual(NATAL_FAIXAS, [
+    { de: "2026-12-30", ate: "2027-01-01", diasExtras: 3 },
+    { de: "2027-01-02", ate: "2027-01-03", diasExtras: 1 },
+  ]);
   const me = fs.readFileSync("src/lib/shipping/melhorenvio.ts", "utf8");
   assert.match(me, /etaDays: prazoComNatal\(/);
 });
