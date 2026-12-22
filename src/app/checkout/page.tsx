@@ -2396,6 +2396,8 @@ export default function CheckoutPage() {
                   />
                 </label>
 
+                {/* Lembrete da sacola (Luis 22/12, LGPD): caixa de aceite DESMARCADA logo abaixo do e-mail (src/lib/cart-recovery.ts). */}
+                <CartReminderOptIn items={reminderItems} />
 
                 <label className="text-sm font-medium">
                   Telefone
@@ -3331,9 +3333,6 @@ export default function CheckoutPage() {
             >
               {submitLabel}
             </button>
-
-            {/* Lembrete da sacola (22/11): sem caixa e sem frase (decisão do Luis); só acompanha a sacola (src/lib/cart-recovery.ts). */}
-            <CartReminderOptIn items={reminderItems} />
 
             {submitHint ? (
               <p className="mt-2 text-center text-xs font-semibold text-[#8a5a12]" data-testid="motivo-botao-apagado">

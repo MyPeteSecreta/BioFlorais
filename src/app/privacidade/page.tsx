@@ -258,12 +258,13 @@ export default function Page() {
               9.4. Lembrete da sua sacola por e-mail
             </h2>
             <p>
-              Se você informar o seu e-mail no checkout, podemos guardar a sua sacola (e-mail, primeiro nome
-              e os produtos escolhidos) e, se você não concluir o pedido, enviar <strong>até 2 e-mails de lembrete</strong>: um poucas horas
-              depois e, em alguns casos, um segundo, alguns dias depois. Não enviamos lembrete a quem já comprou. Em <strong>todo e-mail</strong>
-              há o link <strong>&quot;Não quero mais receber&quot;</strong>: ao clicar e confirmar, a sua sacola é apagada e você não recebe mais
-              nada. Guardamos a sacola por no máximo 30 dias. A base é o seu pedido de compra em andamento e estes termos;
-              para exercer seus direitos, escreva para <strong>sac@angelblanc.com</strong>.
+              Só se você <strong>marcar a caixa</strong> &quot;Quero receber um lembrete por e-mail se eu não terminar a compra&quot; no
+              checkout (ela vem desmarcada), guardamos a sua sacola (e-mail, primeiro nome e os produtos escolhidos) e, se você não concluir o
+              pedido, enviamos <strong>até 2 e-mails de lembrete</strong>: um poucas horas depois e, em alguns casos, um segundo, alguns dias
+              depois. Sem a caixa marcada, nada é guardado. Se desmarcar a caixa, a sacola é apagada na hora. Não enviamos lembrete a quem já
+              comprou. Em <strong>todo e-mail</strong> há o link <strong>&quot;Não quero mais receber&quot;</strong>: ao clicar e confirmar, a
+              sua sacola é apagada e você não recebe mais nada. Guardamos a sacola por no máximo 30 dias. A base é o seu consentimento, que você
+              pode retirar quando quiser; para exercer seus direitos, escreva para <strong>sac@angelblanc.com</strong>.
             </p>
           </section>
 

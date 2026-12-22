@@ -150,16 +150,22 @@ test("relatório e fiação: checkout com caixa DESMARCADA e só com o recurso l
   await save("maria@example.com", 3);
   assert.deepEqual(await lib.loadCartRecoveryReport(run, NOW), { active: 1, reminders30: 0, offers30: 0, converted30: 0, couponsUsed: 0 });
 
-  // 22/11 (decisão do Luis): SEM caixa de marcar e SEM frase no checkout; só com o recurso ligado.
+  // 22/12 (Luis, "vamos mudar a LGPD"): volta a caixa DESMARCADA; grava só marcada; desmarcar apaga; só com o recurso ligado.
   const optIn = read("src/components/cart/CartReminderOptIn.tsx");
-  assert.ok(optIn.includes("if (!enabled) return;") && optIn.includes("data.enabled === true"), "só com o recurso ligado");
-  assert.ok(!/type="checkbox"/.test(optIn) && !optIn.includes("Quero receber um lembrete"), "sem caixa de marcar");
-  assert.ok(!optIn.includes("Ao finalizar") && !optIn.includes("<p") && optIn.includes("return null;"), "nenhuma frase nova no checkout (decisão do Luis)");
-  assert.ok(!/name="/.test(optIn), "a frase não vai no pedido");
+  assert.ok(optIn.includes("if (!enabled) return null;") && optIn.includes("data.enabled === true"), "só com o recurso ligado");
+  assert.ok(/type="checkbox"/.test(optIn) && optIn.includes("const [checked, setChecked] = useState(false);"), "caixa desmarcada por padrão");
+  assert.ok(optIn.includes("Quero receber um lembrete por e-mail se eu não terminar a compra"), "frase da caixa");
+  assert.ok(optIn.includes("if (!enabled || !checked) return;"), "sem a caixa marcada nada é gravado");
+  assert.equal((optIn.match(/consent: true/g) ?? []).length, 1, "um só envio com aceite");
+  assert.ok(/if \(!next\) \{[\s\S]*?removeSaved\(\);/.test(optIn) && optIn.includes("consent: false"), "desmarcar apaga");
+  assert.ok(!/name="/.test(optIn), "a caixa não vai no pedido");
   const checkout = read("src/app/checkout/page.tsx");
-  assert.ok(checkout.includes("<CartReminderOptIn items={reminderItems} />"));
+  const boxAt = checkout.indexOf("<CartReminderOptIn items={reminderItems} />");
+  assert.ok(boxAt > checkout.indexOf('placeholder="voce@email.com"') && boxAt < checkout.indexOf('name="phone"'), "logo abaixo do e-mail (visível também no celular)");
+  assert.equal(checkout.split("<CartReminderOptIn").length, 2, "uma caixa só");
   const privacy = read("src/app/privacidade/page.tsx");
   assert.ok(privacy.includes("9.4. Lembrete da sua sacola por e-mail") && privacy.includes("até 2 e-mails de lembrete") && privacy.includes("Não quero mais receber"));
+  assert.ok(privacy.includes("marcar a caixa") && privacy.includes("Sem a caixa marcada, nada é guardado") && privacy.includes("seu consentimento"), "política fala da caixa");
   const mailSrc = read("src/lib/cart-recovery.ts");
   assert.ok(mailSrc.includes("Não quero mais receber") && mailSrc.includes("/sacola/sair/"), "todo e-mail leva o link de saída");
   const cron = read("src/app/api/cron/remind-unpaid-orders/route.ts");
