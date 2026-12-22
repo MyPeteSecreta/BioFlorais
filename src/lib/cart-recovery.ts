@@ -216,6 +216,15 @@ const parseItems = (raw: unknown): CartItem[] => {
   }
 };
 
+/**
+ * Quem já tem pedido B2C pago não recebe lembrete nem cupom de sacola (mesma regra da My Pet).
+ * Na Bio o pedido pago fica com status 'paid' ou 'approved'; enviado/entregue vai em fulfillment_status.
+ */
+const PAID_B2C_ORDER_EXISTS = (emailRef: string) =>
+  `EXISTS (SELECT 1 FROM orders po JOIN customers pc ON pc.id = po.customer_id
+           WHERE lower(pc.email) = lower(${emailRef}) AND po.status IN ('paid', 'approved')
+             AND po.b2b_offer_id IS NULL AND po.b2b_client_id IS NULL)`;
+
 /** Marca como convertida a sacola de quem fez pedido B2C depois de mexer nela (30 min de folga). */
 async function markConverted(run: SqlRunner, now: Date) {
   await run(
@@ -270,6 +279,7 @@ export async function runCartRecovery(
     run,
     `SELECT id, email, first_name, items_json FROM cart_recoveries
       WHERE converted_at IS NULL AND reminder_sent_at IS NULL
+        AND NOT ${PAID_B2C_ORDER_EXISTS("cart_recoveries.email")}
         AND updated_at < $1::timestamp AND updated_at > $2::timestamp
       ORDER BY updated_at LIMIT $3`,
     [ts(new Date(now.getTime() - CART_REMINDER_MIN_AGE_MS)), ts(new Date(now.getTime() - CART_OFFER_MIN_AGE_MS)), CART_BATCH]
@@ -297,6 +307,7 @@ export async function runCartRecovery(
     run,
     `SELECT cr.id, cr.email, cr.first_name, cr.items_json FROM cart_recoveries cr
       WHERE cr.converted_at IS NULL AND cr.reminder_sent_at IS NOT NULL
+        AND NOT ${PAID_B2C_ORDER_EXISTS("cr.email")}
         AND (cr.offer_sent_at IS NULL OR cr.offer_sent_at < $3::timestamp)
         AND cr.updated_at < $1::timestamp AND cr.updated_at > $2::timestamp
         AND NOT EXISTS (

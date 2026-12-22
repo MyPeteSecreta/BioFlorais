@@ -4,7 +4,8 @@
  *
  * GET protegido por Authorization: Bearer ${CRON_SECRET} (a Vercel envia o header nos crons quando CRON_SECRET existe).
  * Agendado em vercel.json a cada 15 minutos. Sem RESEND_API_KEY/MAIL_FROM não faz nada (503, nada é marcado como enviado).
- * Sem a coluna payment_reminder_sent_at (SQL 55b) também não faz nada (503): nunca envia sem poder registrar o envio.
+ * Sem a coluna payment_reminder_sent_at (SQL 55b) não manda lembrete de pedido (nunca envia sem poder registrar o envio); a sacola
+ * abandonada roda antes e mesmo assim (22/12).
  */
 
 import { dispatchPartnerOutbox } from "@/lib/partners/outbox";
@@ -55,20 +56,26 @@ export async function GET(request: NextRequest) {
   const run = getAppSqlRunner();
 
   try {
+    // Carrinho abandonado (só com aceite; SQL 56b): roda antes e com proteção própria (22/12), para que a falta do SQL 55b ou um erro
+    // no lembrete de pedido não pago nunca a impeça; e falha aqui nunca derruba os lembretes.
+    const carts = await runCartRecovery(run, { send: (mail) => sendEmail(mail), siteUrl: getSiteUrl() }).catch((error) => {
+      console.error("[cron/remind-unpaid-orders] sacola", error instanceof Error ? error.message : error);
+      return null;
+    });
+
     const [column] = await run(`SELECT 1 AS ok FROM information_schema.columns WHERE table_name = 'orders' AND column_name = 'payment_reminder_sent_at'`);
 
-    if (!column) return NextResponse.json({ error: "Aplique o SQL 55b (coluna payment_reminder_sent_at) antes." }, { status: 503 });
+    // Sem a coluna do SQL 55b: nada de pedido não pago (nunca envia sem poder registrar o envio), mas a sacola acima já rodou.
+    if (!column) {
+      console.log("[cron/remind-unpaid-orders] sem SQL 55b", carts, partners);
+
+      return NextResponse.json({ ok: true, paymentReminders: "Aplique o SQL 55b (coluna payment_reminder_sent_at) antes.", carts, partners });
+    }
 
     const summary = await runPaymentReminders(run, { send: (mail) => sendEmail(mail), siteUrl: getSiteUrl() });
     // Oferta de 2 dias: falha aqui nunca derruba os lembretes.
     const recovery = await runRecoveryOffers(run, { send: (mail) => sendEmail(mail), siteUrl: getSiteUrl() }).catch((error) => {
       console.error("[cron/remind-unpaid-orders] oferta", error instanceof Error ? error.message : error);
-      return null;
-    });
-
-    // Carrinho abandonado (só com aceite; SQL 56b): falha aqui nunca derruba os lembretes.
-    const carts = await runCartRecovery(run, { send: (mail) => sendEmail(mail), siteUrl: getSiteUrl() }).catch((error) => {
-      console.error("[cron/remind-unpaid-orders] sacola", error instanceof Error ? error.message : error);
       return null;
     });
 

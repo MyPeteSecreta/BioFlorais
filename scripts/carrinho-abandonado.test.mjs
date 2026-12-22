@@ -170,3 +170,43 @@ test("relatório e fiação: checkout com caixa DESMARCADA e só com o recurso l
   const sql = read("sql/b2b/56b_carrinho_abandonado.sql");
   assert.ok(/CREATE TABLE IF NOT EXISTS cart_recoveries/.test(sql) && !/\b(UPDATE|DELETE|DROP)\b/.test(sql.replace(/--.*$/gm, "")), "só aditivo");
 });
+
+test("22/12: quem já tem pedido B2C pago (paid/approved) não recebe lembrete nem cupom; pendente ou só B2B pago recebe", async () => {
+  const { run, sent, deps, save } = await makeDb();
+  await lib.saveCartRecoveryEnabled(run, true);
+  const customer = async (email, status, b2b = false) => {
+    const [c] = await run(`INSERT INTO customers (name, email) VALUES ('X', $1) RETURNING id`, [email.toUpperCase()]);
+    // Pedido antigo (antes da sacola): não conta como conversão da sacola, só como "já comprou".
+    await run(`INSERT INTO orders (customer_id, status, total_cents, created_at, b2b_offer_id) VALUES ($1, $2, 5000, $3, $4)`, [c.id, status, ago(24 * 20), b2b ? "00000000-0000-0000-0000-000000000001" : null]);
+  };
+  await customer("pago@example.com", "paid");
+  await customer("aprovado@example.com", "approved");
+  await customer("pendente@example.com", "pending");
+  await customer("b2b@example.com", "paid", true);
+  for (const email of ["pago@example.com", "aprovado@example.com", "pendente@example.com", "b2b@example.com", "nova@example.com"]) await save(email, 3);
+
+  const result = await lib.runCartRecovery(run, deps());
+  assert.deepEqual(sent.map((m) => m.to).sort(), ["b2b@example.com", "nova@example.com", "pendente@example.com"]);
+  assert.equal(result.reminders, 3);
+
+  // Cupom (2 dias): quem já tem pedido pago também não recebe; quem não tem, recebe.
+  await offerLib.saveRecoverySettings(run, { enabled: true, percent: 10 });
+  sent.length = 0;
+  // Como se o lembrete tivesse saído para todos (ex.: pagaram depois): o cupom tem de barrar quem já pagou.
+  await run(`UPDATE cart_recoveries SET reminder_sent_at = $1::timestamp WHERE reminder_sent_at IS NULL`, [NOW.toISOString()]);
+  const later = new Date(NOW.getTime() + 50 * 3600_000);
+  const offers = await lib.runCartRecovery(run, deps(later));
+  assert.ok(offers.offers >= 1, "quem não comprou recebe o cupom");
+  assert.ok(sent.every((m) => !["pago@example.com", "aprovado@example.com"].includes(m.to)), "quem pagou não recebe cupom");
+  const src = read("src/lib/cart-recovery.ts");
+  assert.equal((src.match(/AND NOT \$\{PAID_B2C_ORDER_EXISTS\(/g) ?? []).length, 2, "regra no lembrete e no cupom");
+});
+
+test("22/12: sem o SQL 55b a sacola roda mesmo assim (vem antes da conferência da coluna)", () => {
+  const cron = read("src/app/api/cron/remind-unpaid-orders/route.ts");
+  const cartAt = cron.indexOf("runCartRecovery(run,");
+  const columnAt = cron.indexOf("column_name = 'payment_reminder_sent_at'");
+  assert.ok(cartAt > 0 && columnAt > cartAt, "sacola antes da coluna 55b");
+  assert.ok(cron.slice(cartAt, cartAt + 300).includes(".catch("), "erro na sacola não derruba o resto");
+  assert.ok(!/if \(!column\) return NextResponse\.json\(\{ error/.test(cron), "sem 55b não devolve erro 503 antes da sacola");
+});
