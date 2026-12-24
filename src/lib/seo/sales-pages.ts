@@ -1,0 +1,143 @@
+/**
+ * Páginas de venda com texto de busca próprio (SEO Bio, lote 2, 24/12/2026: itens 1 a 3 de OPORTUNIDADES_E_PAUTAS_BIO_24_12).
+ * Título e descrição de busca, abertura e perguntas frequentes de produtos que já aparecem no Google; abertura e guias da Linha Pet.
+ *
+ * Regras: sem promessa de saúde ou cura, sem a palavra "calmante"; gotas e composição iguais ao rótulo/cadastro
+ * (product-content.ts); nenhum preço escrito aqui (o preço vem sempre do catálogo). Fica fora das páginas para mexer pouco nelas.
+ */
+
+export type SalesFaq = { question: string; answer: string };
+export type SalesLink = { label: string; path: string; about: string };
+
+export type ProductSalesSeo = {
+  /** <title> completo (já com "| Bio Florais"), até 65 caracteres. */
+  title: string;
+  /** meta description, até 160 caracteres. */
+  description: string;
+  /** Abertura logo abaixo do nome do produto. */
+  intro: string;
+  faq: SalesFaq[];
+  links: SalesLink[];
+};
+
+const GUIA_ALCOOL: SalesLink = {
+  label: "Florais e álcool",
+  path: "/guia/florais-e-alcool",
+  about: "quais produtos da Bio Florais têm álcool e quais não têm",
+};
+
+export const PRODUCT_SALES_SEO: Record<string, ProductSalesSeo> = {
+  "pet-floral-em-gotas-ansiedade": {
+    title: "Floral Ansiedade Pet para cães e gatos, 31 ml | Bio Florais",
+    description:
+      "Floral Ansiedade Pet em gotas, sem álcool, para cães e gatos agitados na rotina. Frasco de 31 ml. Veja quantas gotas dar por porte.",
+    intro:
+      "Para o cão ou o gato que fica agitado, inquieto ou não consegue relaxar com a rotina e as novidades da casa. O Floral Ansiedade Pet é um dos mais pedidos da linha Pet da Bio Florais: vem em gotas, sem álcool, em frasco de 31 ml, e pode ser dado direto na boca ou no bebedouro.",
+    faq: [
+      {
+        question: "Quantas gotas do Floral Ansiedade dar ao cachorro ou ao gato?",
+        answer:
+          "Pelo modo de uso da embalagem: pequeno porte, 2 gotas 3 vezes ao dia; médio porte, 4 gotas 3 vezes ao dia; grande porte, 6 gotas 3 vezes ao dia, direto na boca.",
+      },
+      {
+        question: "Posso colocar no bebedouro?",
+        answer:
+          "Pode. Use 10 gotas (pequeno porte), 20 gotas (médio porte) ou 30 gotas (grande porte) em 300 ml de água e troque a água 2 vezes ao dia.",
+      },
+      {
+        question: "Serve para gatos?",
+        answer: "Sim. A embalagem indica o floral para cães e gatos.",
+      },
+      {
+        question: "O Floral Ansiedade Pet tem álcool?",
+        answer:
+          "Não. A composição é: 3 ppm de essências florais líquidas, ácido ascórbico, benzoato de sódio, flavorizante de baunilha, sorbitol e água.",
+      },
+      {
+        question: "Tem em petisco?",
+        answer: "Tem. O Snack Floral Ansiedade, em pacote de 40 g, faz parte da mesma linha Pet.",
+      },
+      {
+        question: "O floral substitui o veterinário?",
+        answer:
+          "Não. Floral não é medicamento. Se a mudança de comportamento continuar ou o pet mostrar sinais de sofrimento, leve-o ao veterinário.",
+      },
+    ],
+    links: [
+      { label: "Snack Floral Ansiedade", path: "/produto/pet-snack-floral-ansiedade", about: "a mesma proposta em petisco, 40 g" },
+      { label: "Carência e Abandono Pet", path: "/guia/floral-carencia-pet", about: "para o pet que sofre quando fica sozinho" },
+      { label: "Latido Excessivo Pet", path: "/guia/floral-latido-excessivo-pet", about: "para o cão que late muito" },
+      { label: "Todos os florais Pet", path: "/linha/pet", about: "escolha pela situação do seu pet" },
+    ],
+  },
+
+  "adulto-floral-em-gotas-sensacao-de-ansiedade": {
+    title: "Floral Sensação de Ansiedade em gotas, sem álcool | Bio Florais",
+    description:
+      "Floral Sensação de Ansiedade Bio Florais: gotas sem álcool, 31 ml, para dias de tensão e pressa. Veja como tomar e as dúvidas mais comuns.",
+    intro:
+      "Para os dias em que a cabeça não desliga dos afazeres e a tensão aparece sem motivo claro. O Floral Sensação de Ansiedade reúne 3 essências florais brasileiras (Genái, Nivus e Alba) em gotas, sem álcool, em frasco de 31 ml. O nome fala de um sentimento do dia a dia, e não da doença: floral não é medicamento e não substitui acompanhamento médico ou psicológico.",
+    faq: [
+      {
+        question: "Como tomar o Floral Sensação de Ansiedade?",
+        answer:
+          "4 gotas, três vezes ao dia. Pode pingar embaixo da língua ou em um pouco de água, se quiser atenuar o gosto.",
+      },
+      {
+        question: "Tem álcool?",
+        answer:
+          "Não. A composição é: 3 ppm de essências florais líquidas, ácido ascórbico, benzoato de sódio, flavorizante de baunilha, sorbitol e água.",
+      },
+      {
+        question: "É um remédio para ansiedade?",
+        answer:
+          "Não. O nome fala de um estado de espírito, e não da doença ansiedade. O floral não é ansiolítico, não é medicamento e não substitui acompanhamento médico ou psicológico. Se a ansiedade atrapalha a sua vida, procure um profissional de saúde.",
+      },
+      {
+        question: "Quais flores fazem parte do composto?",
+        answer: "Genái (Ixora coccinea), Nivus (Rhododendron x simsii) e Alba (Catharanthus roseus).",
+      },
+      {
+        question: "Qual a diferença para o Dose Única Ansiedade?",
+        answer:
+          "O Dose Única Ansiedade vem em 7 ml, para levar na bolsa, e contém álcool. O Sensação de Ansiedade em gotas tem 31 ml e não tem álcool.",
+      },
+      {
+        question: "Tem versão para crianças?",
+        answer: "Tem. Há o Floral Infantil Ansiedade e o Floral Kids Ansiedade, ambos em frasco de 31 ml.",
+      },
+    ],
+    links: [
+      { label: "Dose Única Ansiedade", path: "/produto/dose-unica-floral-dose-unica-ansiedade", about: "7 ml para levar na bolsa (contém álcool)" },
+      { label: "Floral Kids Ansiedade", path: "/produto/kids-floral-em-gotas-ansiedade", about: "versão da linha Kids, 31 ml" },
+      GUIA_ALCOOL,
+      { label: "Bio Florais e Florais de Bach", path: "/guia/bio-florais-e-florais-de-bach", about: "o que muda entre os dois" },
+    ],
+  },
+};
+
+export const productSalesSeo = (slug: string): ProductSalesSeo | null => PRODUCT_SALES_SEO[slug] ?? null;
+
+export type LineSalesSeo = {
+  /** Abertura logo abaixo da descrição curta da linha. */
+  intro: string;
+  /** Mostrar nome e preço em texto nos cartões (a arte do cartão é só imagem). */
+  cardNameAndPrice: boolean;
+  guides: SalesLink[];
+};
+
+export const LINE_SALES_SEO: Record<string, LineSalesSeo> = {
+  pet: {
+    intro:
+      "Florais Bio Florais Pet para cães e gatos, em gotas e sem álcool. Cada frasco de 31 ml tem o nome da situação do dia a dia: Ansiedade, Medo, Carência e Síndrome do Abandono, Latido Excessivo, Viagens, Adaptação a um Novo Lar e outros. Dá para pingar direto na boca ou no bebedouro, com as gotas pelo porte que estão na embalagem. Também há o Snack Floral, em petisco de 40 g. Floral não é medicamento e não substitui o veterinário.",
+    cardNameAndPrice: true,
+    guides: [
+      { label: "Carência e Abandono Pet: o pet que fica sozinho", path: "/guia/floral-carencia-pet", about: "o que observar e qual floral escolher" },
+      { label: "Latido Excessivo Pet: o que observar no seu cão", path: "/guia/floral-latido-excessivo-pet", about: "como usar e perguntas frequentes" },
+      { label: "Floral Medo: adulto, infantil ou pet?", path: "/guia/floral-medo", about: "as versões do floral Medo, lado a lado" },
+      GUIA_ALCOOL,
+    ],
+  },
+};
+
+export const lineSalesSeo = (slug: string): LineSalesSeo | null => LINE_SALES_SEO[slug] ?? null;
