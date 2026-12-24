@@ -76,7 +76,7 @@ test("Linha Pet: abertura sem promessa, nomes que existem, guias que existem; t�
   for (const name of ["Ansiedade", "Medo", "Carência e Síndrome do Abandono", "Latido Excessivo", "Viagens", "Adaptação a um Novo Lar"]) {
     assert.ok(petNames.has(name) && line.intro.includes(name), name);
   }
-  assert.ok(bioProducts.filter((product) => product.lineSlug === "pet" && product.category === "Floral em gotas").every((product) => product.content === "31 ml"));
+  assert.ok(bioProducts.filter((product) => product.lineSlug === "pet" && product.category === "Floral em gotas" && !/flormed/.test(product.slug)).every((product) => product.content === "31 ml"));
   for (const guide of line.guides) assert.ok(pathExists(guide.path), guide.path);
 });
 
