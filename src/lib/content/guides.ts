@@ -519,6 +519,128 @@ export const GUIDES: readonly Guide[] = [
     ],
     updatedAt: "2026-12-01"
   },
+  {
+    slug: "floral-carencia-pet",
+    productSlug: "pet-floral-em-gotas-carencia-e-sindrome-do-abandono",
+    title: "Carência e Abandono Pet: o pet que fica sozinho",
+    description: "Floral Carência e Síndrome do Abandono para cães e gatos que ficam sós em casa: para que rotina é, gotas por porte e quando ir ao veterinário.",
+    answer:
+      "O Carência e Síndrome do Abandono é um floral em gotas da linha Pet da Bio Florais, sem álcool, em frasco de 31 ml, pensado para cães e gatos carentes, que sentem a falta do tutor quando ficam sós. Não é medicamento e não substitui o veterinário.",
+    image: {
+      src: "/products/floral-pet/carencia-e-sindrome-do-abandono/01-carencia-e-sindrome-do-abandono.jpg",
+      alt: "Frasco do floral Carência e Síndrome do Abandono Bio Florais, linha Pet, 31 ml, com desenho de cachorro no rótulo",
+      width: 900,
+      height: 900,
+    },
+    facts: [
+      { label: "Produto", value: "Floral em gotas Carência e Síndrome do Abandono, linha Pet" },
+      { label: "Apresentação", value: "Frasco de 31 ml com conta-gotas" },
+      { label: "Álcool", value: "Sem álcool" },
+      { label: "Uso", value: "Veterinário: cães e gatos, com gotas conforme o porte" },
+      { label: "Marca", value: "Bio Florais, desde 1997" },
+    ],
+    howToUse:
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte : 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
+    ingredients:
+      "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Buquê : Acalento, Tilândia, Lítzia, Sunaia, Coração Róseo, Sutani, Amel.",
+    labelNotice: "Uso veterinário.",
+    faq: [
+      {
+        question: "O que quer dizer Síndrome do Abandono no nome?",
+        answer: "É o nome dado à euforia de alguns animais quando o tutor chega em casa, depois de horas sozinhos. O floral foi pensado para esses pets que pedem atenção o tempo todo e sentem muito a falta da família.",
+      },
+      {
+        question: "Em que situações do dia a dia ele é usado?",
+        answer: "Pelo cadastro da Bio Florais, para o pet que fica só durante o trabalho do tutor, faz xixi fora do lugar ou estraga objetos do dono quando está sozinho. Escolha pela situação mais comum na sua casa.",
+      },
+      {
+        question: "Como dar as gotas ao meu cão ou gato?",
+        answer: "Siga o porte indicado no rótulo: 2, 4 ou 6 gotas, três vezes ao dia, direto na boca. Outra forma é pingar no bebedouro com 300 ml de água, que deve ser trocada duas vezes por dia, de manhã e à noite.",
+      },
+      {
+        question: "O que ajuda na rotina de quem fica sozinho em casa?",
+        answer: "Passeio ou brincadeira antes de sair, água fresca, um brinquedo seguro e saídas e chegadas sem festa exagerada. Aumentar o tempo longe aos poucos também costuma facilitar a adaptação do animal.",
+      },
+      {
+        question: "Posso usar o floral adulto no meu pet?",
+        answer: "Não. A linha Pet tem rótulo, uso e gotas próprios para cães e gatos. Use sempre o produto da linha Pet e guarde os frascos de casa longe do alcance dos animais.",
+      },
+      {
+        question: "Quando é melhor procurar o veterinário?",
+        answer: "Se o pet tremer, desmaiar, perder o controle, se machucar ou parar de comer quando fica sozinho, leve ao veterinário. Xixi fora do lugar também pode ter causa clínica, e o floral não substitui essa consulta.",
+      },
+    ],
+    related: [
+      { label: "Comprar o Carência e Síndrome do Abandono", path: "/produto/pet-floral-em-gotas-carencia-e-sindrome-do-abandono", about: "gotas para cães e gatos" },
+      { label: "Adaptação a um Novo Lar", path: "/produto/pet-floral-em-gotas-adaptacao-a-um-novo-lar", about: "linha Pet, 31 ml" },
+      { label: "Floral Stress Pet", path: "/produto/pet-floral-em-gotas-stress", about: "linha Pet, 31 ml" },
+      { label: "Guia do Latido Excessivo", path: "/guia/floral-latido-excessivo-pet", about: "para o cão que late muito" },
+      { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
+      { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
+    ],
+    updatedAt: "2026-12-24",
+  },
+  {
+    slug: "floral-latido-excessivo-pet",
+    productSlug: "pet-floral-em-gotas-latido-excessivo",
+    title: "Latido Excessivo Pet: o que observar no seu cão",
+    description: "Floral Latido Excessivo para cães que latem muito: para que é, como dar as gotas por porte, o que observar em casa e quando ir ao veterinário.",
+    answer:
+      "O Latido Excessivo é um floral em gotas da linha Pet da Bio Florais, sem álcool, em frasco de 31 ml, pensado para cães que latem muito para chamar atenção ou diante do que estranham. Não é medicamento e não substitui o veterinário nem o adestrador.",
+    image: {
+      src: "/products/floral-pet/latido-excessivo/01-latido-excessivo.jpg",
+      alt: "Frasco do floral Latido Excessivo Bio Florais, linha Pet, 31 ml, com desenho de cachorro latindo no rótulo",
+      width: 900,
+      height: 900,
+    },
+    facts: [
+      { label: "Produto", value: "Floral em gotas Latido Excessivo, linha Pet" },
+      { label: "Apresentação", value: "Frasco de 31 ml com conta-gotas" },
+      { label: "Álcool", value: "Sem álcool" },
+      { label: "Uso", value: "Veterinário: gotas conforme o porte do animal" },
+      { label: "Marca", value: "Bio Florais, desde 1997" },
+    ],
+    howToUse:
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
+    ingredients:
+      "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. Buquê: Lenae, Granatta, Mabella, Pérola Azul,Pétala Igran, Giaguanto, Amel.",
+    labelNotice: "Uso veterinário.",
+    faq: [
+      {
+        question: "Para que tipo de latido o floral foi pensado?",
+        answer: "Pelo cadastro da Bio Florais, para o cão que late para chamar a atenção da família ou por receio de coisas que não oferecem perigo, como barulhos comuns da rua ou visitas. Latir faz parte da comunicação do cão.",
+      },
+      {
+        question: "O que vale observar antes de escolher?",
+        answer: "Anote quando o latido acontece: sozinho em casa, na campainha, à noite ou para pedir comida. Se ele late mais quando fica só, veja também o guia de Carência e Abandono. Isso ajuda a escolher e a conversar com o veterinário.",
+      },
+      {
+        question: "Quantas gotas para um cão pequeno, médio ou grande?",
+        answer: "Pelo rótulo: pequeno porte, 2 gotas; médio, 4; grande, 6, três vezes ao dia, direto na boca. No bebedouro, são 10, 20 ou 30 gotas em 300 ml de água, trocada duas vezes por dia.",
+      },
+      {
+        question: "O floral faz o cachorro parar de latir?",
+        answer: "Não há essa promessa. O floral é um composto de essências em gotas para acompanhar a rotina. Passeios, brincadeiras e treino com reforço positivo, com um adestrador se preciso, continuam sendo parte do caminho.",
+      },
+      {
+        question: "Serve também para gatos?",
+        answer: "O rótulo traz a orientação por porte do animal, sem separar espécies, mas o nome fala do latido, que é do cão. Para o gato que mia muito ou pede atenção, veja os outros florais da linha Pet e leia cada rótulo.",
+      },
+      {
+        question: "Quando o latido pede uma consulta?",
+        answer: "Se o latido mudou de repente, vem com uivo de dor, falta de apetite, coceira ou desorientação, ou se o cão é idoso, procure o veterinário. Pode haver uma causa física por trás do comportamento.",
+      },
+    ],
+    related: [
+      { label: "Comprar o Latido Excessivo", path: "/produto/pet-floral-em-gotas-latido-excessivo", about: "gotas para cães" },
+      { label: "Hiperatividade Pet", path: "/produto/pet-floral-em-gotas-hiperatividade", about: "linha Pet, 31 ml" },
+      { label: "Indisciplina Pet", path: "/produto/pet-floral-em-gotas-indisciplina", about: "linha Pet, 31 ml" },
+      { label: "Guia da Carência e Abandono", path: "/guia/floral-carencia-pet", about: "para o pet que fica sozinho" },
+      { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
+      { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
+    ],
+    updatedAt: "2026-12-24",
+  },
 ];
 
 export const findGuide = (slug: string) => GUIDES.find((guide) => guide.slug === slug) ?? null;
