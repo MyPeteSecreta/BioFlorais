@@ -282,7 +282,7 @@ test("Black por produto (Luis, 15/11): 25% em tudo, Virtudes Divinas 35%, Florme
   assert.equal(campaignUnitPriceCents(3590, black, adulto.slug), 2693);
   for (const p of bioProducts.filter((p) => p.lineSlug === "virtudes-divinas")) assert.equal(campaignPercentFor(black, p.slug), 35, p.slug);
   const flormed = bioProducts.filter((p) => /(^|-)flormed(-|$)/.test(p.slug));
-  assert.equal(flormed.length, 6, "Flormed Adulto (3) e Baby (3) no catálogo (15/11)");
+  assert.equal(flormed.length, 17, "Flormed Adulto (3) e Baby (3) no catálogo (15/11) + Flormed Pet (11, 24/12)");
   for (const p of flormed) assert.equal(campaignPercentFor(black, p.slug), 30, p.slug);
   assert.equal(campaignUnitPriceCents(3290, black, "adulto-flormed-sono"), 2303);
   assert.equal(bioProducts.filter((p) => p.lineSlug !== "virtudes-divinas" && !flormed.includes(p) && campaignPercentFor(black, p.slug) !== 25).length, 0, "o resto: 25%");

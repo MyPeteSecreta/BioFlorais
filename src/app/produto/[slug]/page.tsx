@@ -17,6 +17,7 @@ import ViewContentEvent from "@/components/measurement/ViewContentEvent";
 import { guideForProduct } from "@/lib/content/guides";
 import { getProductEditorialContent } from "@/lib/content/product-content";
 import Link from "next/link";
+import { flormedPetCounterpart } from "@/lib/catalog/flormed-pet-pairs";
 import { notFound, redirect } from "next/navigation";
 
 import {
@@ -669,15 +670,23 @@ export default async function ProductPage({
       product.slug
     );
 
+  // Floral Pet em gotas <-> Flormed Pet (24/12): a outra versão aparece no topo e primeiro nas sugestões.
+  const counterpartSlug = flormedPetCounterpart(product.slug);
+  const counterpart = counterpartSlug ? getProduct(counterpartSlug) ?? null : null;
+
   const related =
-    bioProducts
-      .filter(
+    [
+      ...(counterpart ? [counterpart] : []),
+      ...bioProducts.filter(
         (candidate) =>
           candidate.lineSlug ===
             product.lineSlug &&
           candidate.name !==
-            product.name
-      )
+            product.name &&
+          candidate.slug !==
+            counterpart?.slug
+      ),
+    ]
       .slice(
         0,
         4
@@ -866,6 +875,18 @@ export default async function ProductPage({
           {guideForProduct(product.slug) && (
             <Link href={`/guia/${guideForProduct(product.slug)!.slug}`} className="mt-2 text-sm font-bold text-[#63326d] underline underline-offset-4" data-testid="link-guia">
               Como usar e perguntas frequentes
+            </Link>
+          )}
+
+          {counterpart && (
+            <Link
+              href={`/produto/${counterpart.slug}`}
+              className="mt-3 inline-flex w-fit items-center gap-2 rounded-full border border-[#d9c7cf] bg-[#faf5ef] px-4 py-2 text-sm font-bold text-[#63326d] hover:bg-[#f3e9e1]"
+              data-testid="link-outra-versao-pet"
+            >
+              {/flormed/.test(counterpart.slug)
+                ? `Também em Flormed: bisnaga de 31 g, sem álcool (${counterpart.name})`
+                : `Também em gotas: frasco de 31 ml (Floral Pet ${counterpart.name})`}
             </Link>
           )}
 

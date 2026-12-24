@@ -411,6 +411,18 @@ const explicitProductCards: Record<string, string> = {
   "baby-flormed-ninar": "/cardprodutos/baby/flormed-ninar.jpg",
   "baby-flormed-ninni-chorim": "/cardprodutos/baby/flormed-ninni-chorim.jpg",
   "baby-flormed-kolin-k": "/cardprodutos/baby/flormed-kolin-k.jpg",
+  // FLORMED PET (24/12): capa da embalagem com o nome.
+  "pet-flormed-agressividade": "/cardprodutos/floralpet/flormed-pet-agressividade.webp",
+  "pet-flormed-ansiedade": "/cardprodutos/floralpet/flormed-pet-ansiedade.webp",
+  "pet-flormed-carencia-e-sindrome-do-abandono": "/cardprodutos/floralpet/flormed-pet-carencia-e-sindrome-do-abandono.webp",
+  "pet-flormed-coprofagia": "/cardprodutos/floralpet/flormed-pet-coprofagia.webp",
+  "pet-flormed-filhotes": "/cardprodutos/floralpet/flormed-pet-filhotes.webp",
+  "pet-flormed-hiperatividade": "/cardprodutos/floralpet/flormed-pet-hiperatividade.webp",
+  "pet-flormed-lambedura": "/cardprodutos/floralpet/flormed-pet-lambedura.webp",
+  "pet-flormed-latido-excessivo": "/cardprodutos/floralpet/flormed-pet-latido-excessivo.webp",
+  "pet-flormed-medo": "/cardprodutos/floralpet/flormed-pet-medo.webp",
+  "pet-flormed-rescue": "/cardprodutos/floralpet/flormed-pet-rescue.webp",
+  "pet-flormed-stress": "/cardprodutos/floralpet/flormed-pet-stress.webp",
   // ADULTO
   "adulto-floral-em-gotas-fase-da-adolescencia": "/cardprodutos/floraladulto/adolescencia.png",
   "adulto-floral-em-gotas-autoestima": "/cardprodutos/floraladulto/autoestima.png",

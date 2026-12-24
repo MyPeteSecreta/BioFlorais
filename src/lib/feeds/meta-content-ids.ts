@@ -262,4 +262,16 @@ export const META_CONTENT_IDS: Readonly<Record<string, string>> = {
   "baby-flormed-ninar": "BF0254",
   "baby-flormed-ninni-chorim": "BF0255",
   "baby-flormed-kolin-k": "BF0256",
+  // 24/12: Flormed Pet (próximos números)
+  "pet-flormed-agressividade": "BF0257",
+  "pet-flormed-ansiedade": "BF0258",
+  "pet-flormed-carencia-e-sindrome-do-abandono": "BF0259",
+  "pet-flormed-coprofagia": "BF0260",
+  "pet-flormed-filhotes": "BF0261",
+  "pet-flormed-hiperatividade": "BF0262",
+  "pet-flormed-lambedura": "BF0263",
+  "pet-flormed-latido-excessivo": "BF0264",
+  "pet-flormed-medo": "BF0265",
+  "pet-flormed-rescue": "BF0266",
+  "pet-flormed-stress": "BF0267",
 };

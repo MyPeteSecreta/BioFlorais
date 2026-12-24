@@ -213,6 +213,7 @@ test("feeds: etiqueta custom_label_0 marca as categorias sensíveis nos dois fee
     "kids-floral-momento-reequilibrio-alimentar",
     "pet-floral-em-gotas-lambedura-e-automutilacao",
     "pet-floral-em-gotas-reequilibrio-alimentar",
+    "pet-flormed-lambedura",
     "teen-floral-em-gotas-controle-alimentar",
   ]);
   assert.ok(items.every((item) => item.adLabel === FEED_AD_LABEL_EXCLUDED || item.adLabel === FEED_AD_LABEL_ALLOWED));

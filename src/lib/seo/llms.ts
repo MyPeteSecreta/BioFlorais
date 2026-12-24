@@ -23,6 +23,7 @@ export function buildLlmsTxt(siteUrl: string, guides: ReadonlyArray<{ slug: stri
     "",
     "## Informações práticas",
     "- Florais em gotas: frasco de 31 ml (Virtudes Divinas: 15 ml). O modo de uso é o do rótulo de cada produto.",
+    "- Flormed: as mesmas essências em bisnaga de 31 g, sem álcool, nas linhas Adulto, Baby e Pet (Flormed Pet, uso veterinário).",
     "- Dose Única: frascos de 7 ml que contêm álcool (conservados em brandy).",
     `- Entrega em todo o Brasil; frete grátis a partir de ${freeShipping} em produtos, na modalidade indicada no checkout.`,
     "- Pagamento: Pix ou cartão de crédito.",
