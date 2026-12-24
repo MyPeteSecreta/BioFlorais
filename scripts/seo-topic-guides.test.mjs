@@ -92,3 +92,47 @@ test("guias por assunto: perguntas e textos próprios (nada repetido dos outros 
     }
   }
 });
+
+test("guias Pet (como dar e gatos): gotas iguais ao rótulo, gatos só onde o cadastro cita gatos, sem calmante nem fogos", () => {
+  const howTo = findTopicGuide("como-dar-floral-ao-pet");
+  const cats = findTopicGuide("florais-para-gatos");
+  assert.ok(howTo && cats);
+  const content = (slug) => productEditorialContent[slug] ?? {};
+  const drops = bioProducts.filter((product) => product.slug.startsWith("pet-floral-em-gotas"));
+  assert.ok(drops.length >= 20);
+  // Todo floral Pet em gotas tem 31 ml e o rótulo com 2/4/6 gotas 3x ao dia ou 10/20/30 gotas em 300 ml.
+  for (const product of drops) {
+    assert.equal(product.content, "31 ml", product.slug);
+    const use = (content(product.slug).howToUse ?? "").replace(/\s+/g, " ");
+    assert.match(use, /pequeno porte ?: 2 gotas,? 3 ?(x|vezes) ao dia.*10 gotas.*300 ml.*2 ?(x|vezes)/i, product.slug);
+    assert.match(use, /M[ée]dio porte ?: 4 gotas.*20 gotas/i, product.slug);
+    assert.match(use, /Grande porte ?: 6 gotas.*30 gotas/i, product.slug);
+  }
+  assert.deepEqual(howTo.table.rows.map((row) => row.join(" | ")), [
+    "Pequeno | 2 gotas, 3 vezes ao dia | 10 gotas, água trocada 2 vezes ao dia",
+    "Médio | 4 gotas, 3 vezes ao dia | 20 gotas, água trocada 2 vezes ao dia",
+    "Grande | 6 gotas, 3 vezes ao dia | 30 gotas, água trocada 2 vezes ao dia",
+  ]);
+  // Gatos: cada versão citada (tabela e links de produto) tem "gatos" no cadastro.
+  const byName = (name) => drops.find((product) => product.name === name);
+  for (const [name] of cats.table.rows) {
+    const product = byName(name);
+    assert.ok(product, name);
+    assert.match(content(product.slug).indication ?? "", /c[ãa]es e gatos/i, name);
+  }
+  for (const item of cats.related.filter((link) => link.path.startsWith("/produto/"))) {
+    assert.match(content(item.path.split("/")[2]).indication ?? "", /c[ãa]es e gatos/i, item.path);
+  }
+  // Versões do texto: só nomes da tabela (nada de produto que não cita gatos).
+  const names = new Set(cats.table.rows.map((row) => row[0]));
+  for (const product of drops.filter((product) => !names.has(product.name))) {
+    assert.ok(!cats.answer.includes(product.name + ",") && !JSON.stringify(cats.sections).includes(product.name + ":"), product.name);
+  }
+  assert.match(content("pet-floral-em-gotas-fase-do-cio").importantNote ?? "", /não interrompe o cio, não é contraceptivo/);
+  for (const guide of [howTo, cats]) {
+    const all = text(guide);
+    assert.ok(!/calmante|acalm|fogos|fim de ano|r[ée]veillon|natal\b|ano novo|R\$|%/i.test(all), guide.slug);
+    assert.ok(/não substitui o veterinário/.test(guide.answer), guide.slug);
+    assert.ok(guide.related.some((item) => item.path === "/linha/pet") && guide.cta.path === "/linha/pet", guide.slug);
+  }
+});

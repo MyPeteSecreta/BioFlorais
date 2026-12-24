@@ -187,6 +187,186 @@ export const TOPIC_GUIDES: readonly TopicGuide[] = [
     ],
     updatedAt: "2026-12-24",
   },
+  {
+    slug: "como-dar-floral-ao-pet",
+    title: "Como dar floral ao pet: gotas por porte e no bebedouro",
+    description: "Como dar o floral em gotas ao cão ou ao gato: quantas gotas por porte, direto na boca ou no bebedouro, como diz o rótulo da linha Pet Bio Florais.",
+    answer:
+      "Pelo rótulo dos florais em gotas da linha Pet da Bio Florais: 2 gotas (porte pequeno), 4 (médio) ou 6 (grande), 3 vezes ao dia, direto na boca; ou 10, 20 ou 30 gotas no bebedouro com 300 ml de água, trocada 2 vezes ao dia. Não é medicamento e não substitui o veterinário.",
+    cta: { label: "Ver os florais da linha Pet", path: "/linha/pet" },
+    sections: [
+      {
+        heading: "Quantas gotas: quem decide é o porte",
+        paragraphs: [
+          "Todos os florais em gotas da linha Pet trazem a mesma orientação no rótulo. A quantidade muda conforme o porte do animal (pequeno, médio ou grande), e não conforme a versão escolhida.",
+          "São frascos de 31 ml com conta-gotas, sem álcool, de uso veterinário. Se você não sabe em que porte o seu pet se encaixa, pergunte ao veterinário na próxima consulta.",
+        ],
+      },
+      {
+        heading: "Direto na boca",
+        paragraphs: [
+          "É a primeira forma do rótulo: 2, 4 ou 6 gotas, três vezes ao dia, conforme o porte.",
+          "Escolha um momento tranquilo da rotina, como depois do passeio ou da refeição, e faça um carinho em seguida. Assim o momento das gotas vira parte do dia, sem disputa. Depois de usar, feche bem o frasco.",
+        ],
+      },
+      {
+        heading: "No bebedouro, para quem não aceita as gotas na boca",
+        paragraphs: [
+          "A segunda forma do rótulo é pingar o floral na água: 10 gotas para porte pequeno, 20 para médio e 30 para grande, sempre em 300 ml de água. Essa água deve ser trocada duas vezes por dia.",
+          "Se mais de um animal bebe da mesma vasilha, todos vão tomar a água com floral. Para dar só a um deles, as gotas na boca são o caminho mais simples.",
+        ],
+      },
+      {
+        heading: "Como escolher a versão",
+        paragraphs: [
+          "Na linha Pet, cada frasco tem o nome de uma situação do dia a dia, como Viagens, Filhotes, Adaptação a um Novo Lar, Aceitando um Novo Animal e Aversão a Banho. Escolha pela situação mais presente na casa.",
+          "Floral não é medicamento. Se o comportamento do animal mudou de repente ou vem com outros sinais, como falta de apetite, procure primeiro o veterinário.",
+        ],
+      },
+    ],
+    table: {
+      caption: "Gotas por porte, pelo rótulo",
+      head: ["Porte do animal", "Direto na boca", "No bebedouro (300 ml de água)"],
+      rows: [
+        ["Pequeno", "2 gotas, 3 vezes ao dia", "10 gotas, água trocada 2 vezes ao dia"],
+        ["Médio", "4 gotas, 3 vezes ao dia", "20 gotas, água trocada 2 vezes ao dia"],
+        ["Grande", "6 gotas, 3 vezes ao dia", "30 gotas, água trocada 2 vezes ao dia"],
+      ],
+    },
+    faq: [
+      {
+        question: "Quantas gotas de floral dou ao meu pet?",
+        answer: "Depende do porte. Pelo rótulo da linha Pet: 2 gotas para pequeno, 4 para médio e 6 para grande, três vezes ao dia. A quantidade é igual em todas as versões em gotas da linha.",
+      },
+      {
+        question: "Posso pingar o floral na ração ou no petisco?",
+        answer: "O rótulo indica duas formas: direto na boca ou na água do bebedouro. Ele não fala em ração nem em petisco, então use uma dessas duas formas.",
+      },
+      {
+        question: "Preciso trocar a água do bebedouro com floral?",
+        answer: "Sim. O rótulo pede a troca duas vezes por dia. A cada troca, coloque água limpa e pingue de novo 10, 20 ou 30 gotas, conforme o porte do animal.",
+      },
+      {
+        question: "O floral da linha Pet tem álcool?",
+        answer: "Não. Os florais em gotas da linha Pet são sem álcool, em frasco de 31 ml. No rótulo, a composição traz as essências florais, sorbitol e flavorizante de baunilha, entre outros itens.",
+      },
+      {
+        question: "Por quanto tempo dou o floral ao pet?",
+        answer: "O rótulo traz a quantidade e quantas vezes por dia, sem um prazo fixo. Observe a rotina do animal e converse com o veterinário sobre o acompanhamento.",
+      },
+      {
+        question: "O floral Pet substitui a consulta?",
+        answer: "Não. Floral não é medicamento e não substitui o veterinário. Vacinas, alimentação e consultas continuam como o veterinário orientar; o floral entra como parte da rotina.",
+      },
+      {
+        question: "A mesma dose vale para cães e gatos?",
+        answer: "O rótulo da linha Pet dá a dose pelo porte do animal, sem separar espécies. Várias versões citam cães e gatos no cadastro, como Filhotes, Viagens e S.O.S.; veja o guia de florais para gatos.",
+      },
+    ],
+    related: [
+      { label: "Linha Pet", path: "/linha/pet", about: "todos os florais em gotas para pets" },
+      { label: "Floral Viagens Pet", path: "/produto/pet-floral-em-gotas-viagens", about: "linha Pet, 31 ml" },
+      { label: "Floral Filhotes Pet", path: "/produto/pet-floral-em-gotas-filhotes", about: "linha Pet, 31 ml" },
+      { label: "Florais para gatos", path: "/guia/florais-para-gatos", about: "versões cujo cadastro cita gatos" },
+      { label: "Guia de Carência e Abandono", path: "/guia/floral-carencia-pet", about: "o pet que fica sozinho" },
+      { label: "Florais e álcool", path: "/guia/florais-e-alcool", about: "quais produtos têm e quais não têm" },
+      { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
+    ],
+    updatedAt: "2026-12-24",
+  },
+  {
+    slug: "florais-para-gatos",
+    title: "Florais para gatos: versões em gotas da linha Pet",
+    description: "Florais em gotas da linha Pet Bio Florais indicados para cães e gatos: Filhotes, Viagens, Aversão a Banho, S.O.S. e outros. Como dar e quando ir ao veterinário.",
+    answer:
+      "Na linha Pet da Bio Florais, florais em gotas como Filhotes, Viagens, Aversão a Banho, Adestramento, Fase do Cio e S.O.S. são indicados no cadastro para cães e gatos. São frascos de 31 ml, sem álcool, de uso veterinário. Não é medicamento e não substitui o veterinário.",
+    cta: { label: "Ver a linha Pet", path: "/linha/pet" },
+    sections: [
+      {
+        heading: "Qual floral para cada momento do gato",
+        paragraphs: [
+          "Filhotes: para gatos filhotes, nos períodos de adaptação, socialização e mudanças das primeiras fases da vida. Viagens: para o desconforto, a inquietação ou a dificuldade de adaptação em viagens e deslocamentos.",
+          "Aversão a Banho: para resistência, medo ou agitação diante do banho e de outros momentos de higiene. Adestramento: para fases de educação e de aprendizado de novas rotinas.",
+          "Fase do Cio: apoio floral aos aspectos emocionais desse período; não interrompe o cio e não é contraceptivo. S.O.S.: para situações inesperadas e mudanças repentinas. Agressividade e Hiperatividade também citam gatos no cadastro.",
+        ],
+      },
+      {
+        heading: "Como dar as gotas ao gato",
+        paragraphs: [
+          "A dose segue o porte do animal, como está no rótulo: 2 gotas (pequeno), 4 (médio) ou 6 (grande), três vezes ao dia, direto na boca. Na dúvida sobre o porte do seu gato, pergunte ao veterinário.",
+          "Se ele não aceita as gotas na boca, o rótulo traz a opção do bebedouro: 10, 20 ou 30 gotas em 300 ml de água, trocada duas vezes por dia. O passo a passo está no guia de como dar floral ao pet.",
+        ],
+      },
+      {
+        heading: "Rotina que ajuda o gato",
+        paragraphs: [
+          "Gatos gostam de previsibilidade: horários parecidos para comer e brincar, caixa de areia limpa em lugar sossegado e um canto alto ou escondido para ficar quando a casa está movimentada.",
+          "Antes de uma viagem, deixar a caixa de transporte aberta em casa, com um pano conhecido dentro, ajuda o gato a se acostumar com ela aos poucos.",
+        ],
+      },
+      {
+        heading: "Quando procurar o veterinário",
+        paragraphs: [
+          "Gato que para de comer, se esconde por dias, faz xixi fora da caixa de repente ou muda de comportamento sem motivo claro precisa de consulta. Essas mudanças podem ter causa física.",
+          "Floral não é medicamento e não substitui o veterinário. Ele acompanha a rotina do animal.",
+        ],
+      },
+    ],
+    table: {
+      caption: "Florais em gotas cujo cadastro cita gatos",
+      head: ["Floral em gotas (linha Pet)", "Momento indicado no cadastro", "Frasco"],
+      rows: [
+        ["Filhotes", "Gatos filhotes: adaptação, socialização e primeiras fases da vida", "31 ml, sem álcool"],
+        ["Viagens", "Desconforto e inquietação em viagens e deslocamentos", "31 ml, sem álcool"],
+        ["Aversão a Banho", "Resistência ou medo diante do banho e da higiene", "31 ml, sem álcool"],
+        ["Adestramento", "Educação e aprendizado de novas rotinas", "31 ml, sem álcool"],
+        ["Fase do Cio", "Aspectos emocionais do período do cio", "31 ml, sem álcool"],
+        ["S.O.S.", "Situações inesperadas e mudanças repentinas", "31 ml, sem álcool"],
+        ["Agressividade", "Dificuldade de aceitar limites e forte defesa de território, alimento e objetos", "31 ml, sem álcool"],
+        ["Hiperatividade", "Gatos muito agitados, com dificuldade de relaxar", "31 ml, sem álcool"],
+      ],
+    },
+    faq: [
+      {
+        question: "Existe floral para gato?",
+        answer: "Sim. Na linha Pet da Bio Florais, várias versões em gotas são indicadas no cadastro para cães e gatos, como Filhotes, Viagens, Aversão a Banho e S.O.S. Leia o rótulo da versão escolhida.",
+      },
+      {
+        question: "Quantas gotas dou ao meu gato?",
+        answer: "O rótulo orienta pelo porte: 2 gotas para pequeno, 4 para médio e 6 para grande, três vezes ao dia, direto na boca. Se tiver dúvida sobre o porte, confirme com o veterinário.",
+      },
+      {
+        question: "Meu gato não deixa pingar na boca. E agora?",
+        answer: "Use a outra forma do rótulo: as gotas na água do bebedouro, em 300 ml, com a água trocada duas vezes por dia. Se outros animais dividem a vasilha, eles também vão beber essa água.",
+      },
+      {
+        question: "Qual floral para o gato que vai viajar?",
+        answer: "O Viagens é indicado no cadastro para cães e gatos em viagens e deslocamentos. Ele não substitui a caixa de transporte adequada nem a consulta, se o gato enjoar ou ficar muito assustado.",
+      },
+      {
+        question: "Todos os florais da linha Pet citam gatos?",
+        answer: "Não. Alguns cadastros falam só do cão ou do pet em geral. Aqui estão versões que citam gatos; para as outras, leia o rótulo de cada uma antes de escolher.",
+      },
+      {
+        question: "O floral Fase do Cio evita a gravidez da gata?",
+        answer: "Não. Pelo cadastro, ele não interrompe o cio, não é contraceptivo e não altera a função reprodutiva. Castração e reprodução são assuntos para conversar com o veterinário.",
+      },
+      {
+        question: "Gato escondido ou sem comer: o floral resolve?",
+        answer: "Não há essa promessa. Ficar sem comer ou escondido por dias pede consulta com o veterinário, porque pode haver causa física. O floral não é medicamento e só acompanha a rotina.",
+      },
+    ],
+    related: [
+      { label: "Linha Pet", path: "/linha/pet", about: "todos os florais em gotas para pets" },
+      { label: "Floral Viagens Pet", path: "/produto/pet-floral-em-gotas-viagens", about: "para cães e gatos" },
+      { label: "Floral Filhotes Pet", path: "/produto/pet-floral-em-gotas-filhotes", about: "para cães e gatos filhotes" },
+      { label: "Floral Aversão a Banho Pet", path: "/produto/pet-floral-em-gotas-aversao-a-banho", about: "para cães e gatos" },
+      { label: "Floral S.O.S. Pet", path: "/produto/pet-floral-em-gotas-s-o-s", about: "para cães e gatos" },
+      { label: "Como dar floral ao pet", path: "/guia/como-dar-floral-ao-pet", about: "gotas por porte e no bebedouro" },
+      { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
+    ],
+    updatedAt: "2026-12-24",
+  },
 ];
 
 export const findTopicGuide = (slug: string) => TOPIC_GUIDES.find((guide) => guide.slug === slug) ?? null;
