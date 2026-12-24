@@ -165,8 +165,17 @@ test("feeds: itens do catálogo, sem Rescue e sem Depressão, sem promessa de sa
     assert.ok(!file.startsWith("/cardprodutos/"), "sem artes de marketing");
   }
 
-  // linhas de fora: Snack (arte com frases) e Home Care
-  assert.ok(!items.some((item) => /snack/i.test(item.id)) && !items.some((item) => item.id.startsWith("home-care")));
+  // Snack (arte com frases) fora; da Home Care só os 5 aromatizadores (24/12): os sabonetes repetidos de Cosméticos seguem fora
+  assert.ok(!items.some((item) => /snack/i.test(item.id)));
+  const homeCare = items.filter((item) => item.id.startsWith("home-care"));
+  assert.equal(homeCare.length, 5, homeCare.map((item) => item.id).join(", "));
+  for (const item of homeCare) {
+    assert.ok(/aromatizador/.test(item.id), item.id);
+    assert.equal(item.price, "35.90 BRL");
+    assert.equal(item.adLabel, "liberado");
+    assert.equal(item.productType, "Bio Florais > Home Care");
+    assert.ok(item.gtin && /^789\d{10}$/.test(item.gtin), `${item.id} sem EAN`);
+  }
   assert.ok(items.some((item) => item.id === "adulto-floral-em-gotas-sono") && items.some((item) => item.id.startsWith("pet-floral")));
   assert.ok(!items.some((item) => item.id === "adulto-floral-em-gotas-rescue" || item.id === "adulto-floral-em-gotas-tristeza-estado-depressivo"));
 });
@@ -253,13 +262,13 @@ test("feeds: cada item de Cosméticos Pet usa a foto do próprio tipo (shampoo, 
   assert.ok(feedImageFor(byId.get("cosmeticos-pet-shampoo-agressividade")).includes("/cosmeticos-pet/shampoo/agressividade/"), "fonte da versão 800×800 é a foto do shampoo");
 });
 
-test("feeds: id com até 50 caracteres (limite do Google); só os 10 longos mudam, de forma fixa; eventos usam o mesmo id", () => {
+test("feeds: id com até 50 caracteres (limite do Google); só os 11 longos mudam, de forma fixa; eventos usam o mesmo id", () => {
   const items = loadFeedItems();
   const ids = items.map((item) => item.id);
 
   assert.ok(ids.every((id) => id.length <= FEED_ID_MAX_LENGTH), ids.filter((id) => id.length > FEED_ID_MAX_LENGTH).join(", "));
   assert.equal(new Set(ids).size, ids.length, "ids únicos");
-  assert.equal(Object.keys(FEED_SHORT_IDS).length, 10);
+  assert.equal(Object.keys(FEED_SHORT_IDS).length, 11);
 
   // quem já passava fica igual; o id curto não pode colidir com outro slug
   const slugs = new Set(bioProducts.map((product) => product.slug));

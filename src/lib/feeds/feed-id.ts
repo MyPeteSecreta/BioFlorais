@@ -17,6 +17,8 @@ export const FEED_SHORT_IDS: Readonly<Record<string, string>> = {
   "cosmeticos-pet-condicionador-ansiedade-pelos-claros-5l": "cosmeticos-pet-cond-ansiedade-pelos-claros-5l",
   "cosmeticos-pet-condicionador-ansiedade-pelos-escuros-5l": "cosmeticos-pet-cond-ansiedade-pelos-escuros-5l",
   "cosmeticos-pet-higiene-oral-spray-para-halito-menta": "cosmeticos-pet-spray-para-halito-menta",
+  // 24/12: aromatizadores entram no feed; este é o único deles com mais de 50 caracteres
+  "home-care-aromatizador-spray-reequilibrio-do-ambiente": "home-care-aromatizador-reequilibrio-do-ambiente",
 };
 
 export const feedItemId = (slug: string) => FEED_SHORT_IDS[slug] ?? slug;

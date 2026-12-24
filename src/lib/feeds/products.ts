@@ -15,8 +15,16 @@ import { META_CONTENT_IDS } from "@/lib/feeds/meta-content-ids";
 
 export const FEED_BRAND = "Bio Florais";
 
-/** Linhas cujas fotos de produto são frasco limpo (Adulto usa o recorte de public/feeds/adulto; Snack e Home Care ficam de fora). */
+/** Linhas cujas fotos de produto são frasco limpo (Adulto usa o recorte de public/feeds/adulto; Snack fica de fora). */
 export const FEED_LINES: readonly string[] = ["adulto", "pet", "infantil", "baby", "kids", "teen", "virtudes-divinas", "dose-unica", "cosmeticos", "cosmeticos-pet"];
+
+/**
+ * Linhas que entram só com algumas categorias (24/12): da Home Care, só os 5 Aromatizadores Spray (foto de frasco limpo). Os
+ * sabonetes líquidos da Home Care são cópias dos de Cosméticos (que já estão no feed) e seguem de fora, para não repetir produto.
+ */
+export const FEED_PARTIAL_LINES: Readonly<Record<string, readonly string[]>> = {
+  "home-care": ["Aromatizador Spray"],
+};
 
 /** Nomes que nunca vão para os feeds: "Rescue" (usar S.O.S.; o rótulo da foto ainda traz RESCUE) e "Depressão" (termo de saúde). */
 export const FEED_EXCLUDED_NAME_PATTERNS: readonly RegExp[] = [/rescue/i, /depress/i];
@@ -55,6 +63,7 @@ const LINE_NAMES: Record<string, string> = {
   "virtudes-divinas": "Virtudes Divinas",
   cosmeticos: "Cosméticos",
   "cosmeticos-pet": "Cosméticos Pet",
+  "home-care": "Home Care",
 };
 
 const TYPE_SHORT: Record<string, string> = {
@@ -85,7 +94,8 @@ export type FeedItem = {
 };
 
 export function isFeedEligible(product: Pick<BioProduct, "name" | "slug" | "category" | "lineSlug" | "priceCents">): boolean {
-  if (!FEED_LINES.includes(product.lineSlug)) return false;
+  const partial = FEED_PARTIAL_LINES[product.lineSlug];
+  if (!FEED_LINES.includes(product.lineSlug) && !partial?.includes(product.category)) return false;
   if (FEED_EXCLUDED_CATEGORIES.includes(product.category)) return false;
   if (!product.priceCents || product.priceCents <= 0) return false;
 

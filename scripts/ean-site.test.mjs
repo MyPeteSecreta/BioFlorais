@@ -101,7 +101,7 @@ test("o código não depende da coluna: o schema do Drizzle NÃO ganhou ean/ncm 
   assert.doesNotMatch(read("src/lib/db/schema.ts"), /\bean\b|"ncm"|ncm:/);
 });
 
-test("feeds: o EAN novo vale sobre a planilha antiga, sem GTIN repetido no feed do Google, Home Care fora do feed", () => {
+test("feeds: o EAN novo vale sobre a planilha antiga, sem GTIN repetido no feed do Google, da Home Care só os aromatizadores", () => {
   assert.equal(FEED_GTIN["cosmeticos-sabonete-liquido-refrescante"], "7898919558629"); // antes 7898919558179
   assert.equal(FEED_GTIN["cosmeticos-sabonete-liquido-relaxante"], "7898919558636"); // antes 7898919558193
   assert.equal(FEED_GTIN["cosmeticos-pet-shampoo-rescue-sos"], "7898552630782");
@@ -112,7 +112,10 @@ test("feeds: o EAN novo vale sobre a planilha antiga, sem GTIN repetido no feed 
   const gtins = items.map((i) => i.gtin).filter(Boolean);
 
   assert.equal(new Set(gtins).size, gtins.length, "GTIN repetido no feed");
-  assert.ok(items.every((i) => !/home-care/.test(i.link)), "Home Care não vai ao feed");
+  // 24/12: os 5 aromatizadores entram (EAN próprio); os sabonetes da Home Care (cópias de Cosméticos, mesmo EAN) seguem fora
+  const homeCare = items.filter((i) => /\/produto\/home-care-/.test(i.link));
+  assert.equal(homeCare.length, 5);
+  assert.ok(homeCare.every((i) => /aromatizador-spray/.test(i.link)), "da Home Care só os aromatizadores vão ao feed");
   assert.ok(gtins.every(isValidGtin13));
 
   const kolin = items.find((i) => i.link.endsWith("/baby-flormed-kolin-k"));
