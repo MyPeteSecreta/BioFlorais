@@ -672,17 +672,6 @@ export default async function ProductPage({
       product.slug
     );
 
-  // Abertura e perguntas frequentes das páginas de venda (SEO Bio, 24/12).
-  const sales = productSalesSeo(product.slug);
-  const faqLd = sales
-    ? {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        inLanguage: "pt-BR",
-        mainEntity: sales.faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
-      }
-    : null;
-
   const related =
     bioProducts
       .filter(
@@ -728,6 +717,17 @@ export default async function ProductPage({
         }
       : {}),
   };
+
+  // Abertura e perguntas frequentes das páginas de venda (SEO Bio, 24/12).
+  const sales = productSalesSeo(product.slug);
+  const faqLd = sales
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        inLanguage: "pt-BR",
+        mainEntity: sales.faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
+      }
+    : null;
 
   const breadcrumbLd = breadcrumbJsonLd(siteUrl, [
     { name: "Início", path: "/" },
@@ -878,16 +878,16 @@ export default async function ProductPage({
             }
           </h1>
 
-          {guideForProduct(product.slug) && (
-            <Link href={`/guia/${guideForProduct(product.slug)!.slug}`} className="mt-2 text-sm font-bold text-[#63326d] underline underline-offset-4" data-testid="link-guia">
-              Como usar e perguntas frequentes
-            </Link>
-          )}
-
           {sales && (
             <p className="mt-3 max-w-[620px] text-base leading-7 text-[#5f4f5d]" data-testid="abertura-venda">
               {sales.intro}
             </p>
+          )}
+
+          {guideForProduct(product.slug) && (
+            <Link href={`/guia/${guideForProduct(product.slug)!.slug}`} className="mt-2 text-sm font-bold text-[#63326d] underline underline-offset-4" data-testid="link-guia">
+              Como usar e perguntas frequentes
+            </Link>
           )}
 
           {!isPair && (
