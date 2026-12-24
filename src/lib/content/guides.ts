@@ -641,6 +641,308 @@ export const GUIDES: readonly Guide[] = [
     ],
     updatedAt: "2026-12-24",
   },
+  {
+    slug: "floral-stress-pet",
+    productSlug: "pet-floral-em-gotas-stress",
+    title: "Stress Pet: floral para o pet em fase de mudanças",
+    description: "Floral Stress da linha Pet para o animal que estranha situações novas: o que diz o cadastro, gotas por porte e sinais que pedem o veterinário.",
+    answer:
+      "O Stress da linha Pet da Bio Florais é um floral em gotas sem álcool, frasco de 31 ml, para o animal que sente as situações novas e muda o jeito de ser, ficando bravo, apático ou triste. Não é medicamento e não substitui o veterinário.",
+    image: {
+      src: "/products/floral-pet/stress/01-stress.jpg",
+      alt: "Frasco do floral Stress Bio Florais, linha Pet, 31 ml; a frente do rótulo diz Estresse e traz desenho de cachorro",
+      width: 900,
+      height: 900,
+    },
+    facts: [
+      { label: "Produto", value: "Floral em gotas Stress, linha Pet" },
+      { label: "Apresentação", value: "Frasco de 31 ml com conta-gotas" },
+      { label: "Álcool", value: "Sem álcool" },
+      { label: "Uso", value: "Veterinário: gotas conforme o porte do animal" },
+      { label: "Marca", value: "Bio Florais, desde 1997" },
+    ],
+    howToUse:
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
+    ingredients: null,
+    labelNotice: "Uso veterinário.",
+    faq: [
+      {
+        question: "Que situações novas costumam mexer com o pet?",
+        answer: "Móveis trocados de lugar, obra no prédio, hóspede que fica dias, mudança no horário da família ou de quem cuida dele. Pelo cadastro da Bio Florais, o Stress Pet foi pensado para o animal que tem dificuldade com esse tipo de novidade.",
+      },
+      {
+        question: "Como perceber que o meu animal está estressado?",
+        answer: "Cada bicho mostra de um jeito. O cadastro cita três sinais: ficar agressivo, apático ou triste. Compare com o comportamento de sempre e anote quando a mudança começou; isso ajuda na conversa com o veterinário.",
+      },
+      {
+        question: "Qual a dose do Stress para cada porte?",
+        answer: "O rótulo indica 2 gotas para pequeno porte, 4 para médio e 6 para grande, três vezes ao dia, direto na boca. Quem prefere o bebedouro usa 10, 20 ou 30 gotas em 300 ml de água, trocada duas vezes ao dia.",
+      },
+      {
+        question: "O Stress Pet é o mesmo Stress da linha Adulto?",
+        answer: "Não. São produtos diferentes. O Stress Pet tem rótulo de uso veterinário e gotas pelo porte do animal. Para as pessoas da casa, existe o Stress da linha Adulto, com rótulo e modo de uso próprios.",
+      },
+      {
+        question: "O que ajuda o pet a atravessar uma fase de mudança?",
+        answer: "Manter o que dá para manter: horário de comida e de passeio, a mesma caminha, a mesma vasilha. Um canto sossegado, longe do movimento, também dá ao animal um lugar para se recolher quando quiser.",
+      },
+      {
+        question: "Quando a mudança de comportamento pede consulta?",
+        answer: "Apatia que dura dias, falta de apetite, vômito ou agressividade que surge do nada pedem o veterinário, como lembra o próprio cadastro. Pode haver causa física, e o floral não substitui essa avaliação.",
+      },
+    ],
+    related: [
+      { label: "Comprar o Stress Pet", path: "/produto/pet-floral-em-gotas-stress", about: "gotas para o pet, 31 ml" },
+      { label: "Guia da Adaptação a um Novo Lar", path: "/guia/floral-adaptacao-novo-lar-pet", about: "para o pet na casa nova" },
+      { label: "Guia do Medo Pet", path: "/guia/floral-medo-pet", about: "para o animal assustadiço" },
+      { label: "Floral Stress (adulto)", path: "/guia/floral-stress", about: "para as pessoas da casa" },
+      { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
+      { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
+    ],
+    updatedAt: "2026-12-24",
+  },
+  {
+    slug: "floral-medo-pet",
+    productSlug: "pet-floral-em-gotas-medo",
+    title: "Medo Pet: floral para o animal assustadiço",
+    description: "Floral Medo da linha Pet para o animal que se assusta com barulhos altos ou com outros bichos: gotas por porte, o que fazer em casa e quando ir ao veterinário.",
+    answer:
+      "O Medo da linha Pet da Bio Florais vem em gotas, sem álcool, em frasco de 31 ml. Pelo cadastro, é para o animal assustadiço, que se encolhe com barulhos altos, como trovões, ou fica receoso no convívio em grupo. Não é medicamento e não substitui o veterinário.",
+    image: {
+      src: "/products/floral-pet/medo/01-medo.jpg",
+      alt: "Frasco do floral Medo Bio Florais, linha Pet, 31 ml, com desenho de cachorro de olhos arregalados no rótulo",
+      width: 900,
+      height: 900,
+    },
+    facts: [
+      { label: "Produto", value: "Floral em gotas Medo, linha Pet" },
+      { label: "Apresentação", value: "Frasco de 31 ml com conta-gotas" },
+      { label: "Álcool", value: "Sem álcool" },
+      { label: "Uso", value: "Veterinário: gotas conforme o porte do animal" },
+      { label: "Marca", value: "Bio Florais, desde 1997" },
+    ],
+    howToUse:
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
+    ingredients:
+      "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água. Buquê: Amarila, Pérola Azul, Granatta, Peregrina, Amel.",
+    labelNotice: "Uso veterinário.",
+    faq: [
+      {
+        question: "Meu cachorro se assusta com qualquer barulho. Serve o Medo Pet?",
+        answer: "O cadastro cita animais assustadiços, com medo de barulhos altos, como trovões. Se esse é o retrato da sua casa, ele é a versão pensada para isso. Leia o rótulo antes de usar.",
+      },
+      {
+        question: "E o pet que tem receio de outros cães ou de lugares cheios?",
+        answer: "O cadastro também fala do animal receoso no convívio em grupo, como no parque, na creche ou com visitas. Se a questão é a chegada de um bicho novo em casa, veja o guia Aceitando um Novo Animal.",
+      },
+      {
+        question: "Como dar o floral Medo ao animal assustado?",
+        answer: "Siga o porte do rótulo: 2, 4 ou 6 gotas, três vezes por dia, direto na boca. Se ele foge do conta-gotas, use o bebedouro, com 10, 20 ou 30 gotas em 300 ml de água e troca duas vezes ao dia.",
+      },
+      {
+        question: "O que fazer na hora do susto?",
+        answer: "Ficar por perto, com voz tranquila, sem forçar o animal a sair do esconderijo. Fechar portas e janelas e oferecer um canto abrigado, com a caminha dele, costuma ser melhor do que puxar para o colo à força.",
+      },
+      {
+        question: "Posso dar ao pet o floral Medo da linha Adulto?",
+        answer: "Não. Os produtos de gente e de pet têm rótulos diferentes. Para o animal, use o Medo da linha Pet, de uso veterinário, com as gotas indicadas para o porte dele.",
+      },
+      {
+        question: "Quando o medo passa do ponto?",
+        answer: "Se o animal treme por muito tempo, se machuca tentando fugir, faz xixi de medo com frequência ou para de comer, procure o veterinário. Ele avalia a saúde e indica, se preciso, um profissional de comportamento.",
+      },
+    ],
+    related: [
+      { label: "Comprar o Medo Pet", path: "/produto/pet-floral-em-gotas-medo", about: "gotas para o pet, 31 ml" },
+      { label: "Guia do Aceitando um Novo Animal", path: "/guia/floral-novo-animal-pet", about: "quando chega outro bicho" },
+      { label: "Guia do Latido Excessivo", path: "/guia/floral-latido-excessivo-pet", about: "o cão que late para o que estranha" },
+      { label: "Floral Medo (adulto)", path: "/guia/floral-medo", about: "para as pessoas da casa" },
+      { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
+      { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
+    ],
+    updatedAt: "2026-12-24",
+  },
+  {
+    slug: "floral-novo-animal-pet",
+    productSlug: "pet-floral-em-gotas-aceitando-um-novo-animal",
+    title: "Aceitando um Novo Animal: a chegada de outro pet",
+    description: "Floral Aceitando um Novo Animal, da linha Pet, para a casa que recebe mais um bicho: como apresentar os dois, gotas por porte e quando pedir ajuda.",
+    answer:
+      "O Aceitando um Novo Animal é um floral em gotas da linha Pet da Bio Florais (31 ml, sem álcool) para a fase em que um bicho novo chega e a convivência ainda incomoda, tanto o que já morava ali quanto o recém-chegado. Não é medicamento e não substitui o veterinário.",
+    image: {
+      src: "/products/floral-pet/aceitando-um-novo-animal/01-aceitando-um-novo-animal.jpg",
+      alt: "Frasco do floral Aceitando um Novo Animal Bio Florais, linha Pet, 31 ml, com desenho de cachorro e gato juntos no rótulo",
+      width: 900,
+      height: 900,
+    },
+    facts: [
+      { label: "Produto", value: "Floral em gotas Aceitando um Novo Animal, linha Pet" },
+      { label: "Apresentação", value: "Frasco de 31 ml com conta-gotas" },
+      { label: "Álcool", value: "Sem álcool" },
+      { label: "Uso", value: "Veterinário: gotas conforme o porte do animal" },
+      { label: "Marca", value: "Bio Florais, desde 1997" },
+    ],
+    howToUse:
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
+    ingredients: null,
+    labelNotice: "Uso veterinário.",
+    faq: [
+      {
+        question: "Para qual dos dois animais eu dou o floral?",
+        answer: "O cadastro fala do desconforto dos dois lados: do novo e do que já estava no local. O floral pode ir para o que mais estranha a situação ou para os dois, cada um com as gotas do seu porte.",
+      },
+      {
+        question: "Serve quando um é cão e o outro é gato?",
+        answer: "O rótulo dá as gotas pelo porte, sem separar espécies, e a frente do frasco mostra um cão e um gato juntos. Leia o rótulo e observe como cada um reage à presença do outro.",
+      },
+      {
+        question: "Como apresentar o bicho novo ao que já mora em casa?",
+        answer: "Aos poucos. Nos primeiros dias, cada um com seu espaço, sua vasilha e sua caminha; depois, encontros curtos e com alguém olhando. Trocar paninhos entre os dois deixa que conheçam o cheiro do outro antes do contato.",
+      },
+      {
+        question: "Os dois dividem a vasilha de água. Posso usar o bebedouro?",
+        answer: "Pode, como diz o rótulo: 10, 20 ou 30 gotas em 300 ml de água, conforme o porte, com troca duas vezes por dia. Só que os dois vão beber a mesma água; para dar quantidades diferentes, prefira as gotas direto na boca.",
+      },
+      {
+        question: "Quanto tempo leva para os dois se entenderem?",
+        answer: "Não há prazo certo: cada animal tem seu tempo. Ciúme, rosnados e disputa por comida são comuns no começo. Respeitar o ritmo de cada um e não deixar os dois sozinhos juntos nas primeiras semanas evita brigas.",
+      },
+      {
+        question: "E se houver briga de verdade?",
+        answer: "Separe os animais com segurança, sem pôr a mão entre eles, e procure o veterinário se houver ferimento. Brigas repetidas pedem a ajuda de um adestrador ou de um profissional de comportamento animal.",
+      },
+    ],
+    related: [
+      { label: "Comprar o Aceitando um Novo Animal", path: "/produto/pet-floral-em-gotas-aceitando-um-novo-animal", about: "gotas para o pet, 31 ml" },
+      { label: "Guia da Adaptação a um Novo Lar", path: "/guia/floral-adaptacao-novo-lar-pet", about: "quando quem chega é o seu pet" },
+      { label: "Agressividade Pet", path: "/produto/pet-floral-em-gotas-agressividade", about: "linha Pet, 31 ml" },
+      { label: "O Bebê Chegou Pet", path: "/produto/pet-floral-em-gotas-o-bebe-chegou", about: "quando a novidade é um bebê" },
+      { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
+      { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
+    ],
+    updatedAt: "2026-12-24",
+  },
+  {
+    slug: "floral-adaptacao-novo-lar-pet",
+    productSlug: "pet-floral-em-gotas-adaptacao-a-um-novo-lar",
+    title: "Adaptação a um Novo Lar: o pet na casa nova",
+    description: "Floral Adaptação a um Novo Lar, da linha Pet, para o animal adotado ou que mudou de casa: primeiros dias, gotas por porte e quando ir ao veterinário.",
+    answer:
+      "O Adaptação a um Novo Lar é um floral em gotas da linha Pet da Bio Florais, sem álcool, em frasco de 31 ml. O cadastro o descreve para o pet que estranha a casa nova, principalmente o que foi adotado depois de viver um tempo em outro lugar. Não é medicamento e não substitui o veterinário.",
+    image: {
+      src: "/products/floral-pet/adaptacao-a-um-novo-lar/01-adaptacao-a-um-novo-lar.jpg",
+      alt: "Frasco do floral Adaptação a um Novo Lar Bio Florais, linha Pet, 31 ml, com desenho de cachorro sentado no rótulo",
+      width: 900,
+      height: 900,
+    },
+    facts: [
+      { label: "Produto", value: "Floral em gotas Adaptação a um Novo Lar, linha Pet" },
+      { label: "Apresentação", value: "Frasco de 31 ml com conta-gotas" },
+      { label: "Álcool", value: "Sem álcool" },
+      { label: "Uso", value: "Veterinário: gotas conforme o porte do animal" },
+      { label: "Marca", value: "Bio Florais, desde 1997" },
+    ],
+    howToUse:
+      "Animais de pequeno porte: 2 gotas 3x ao dia diretamente na boca ou 10 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de médio porte: 4 gotas 3x ao dia diretamente na boca ou 20 gotas no bebedouro com 300 ml de água, trocar 2x/dia. Animais de grande porte: 6 gotas, 3x ao dia diretamente na boca ou 30 gotas no bebedouro com 300 ml de água, trocar 2x/dia.",
+    ingredients:
+      "3 ppm de essências florais líquidas, Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Buquê: Nigrum, Coração Róseo, Acalento, Genai, Amel, Luz Lilás.",
+    labelNotice: "Uso veterinário.",
+    faq: [
+      {
+        question: "Adotei um cachorro adulto. Esse floral é para ele?",
+        answer: "O cadastro cita justamente o animal doado para outra casa depois de ter vivido um período em outro ambiente. O nome fala de novo lar, o que inclui a mudança de endereço com a família. Leia o rótulo antes de usar.",
+      },
+      {
+        question: "Como preparar a casa para o pet que acabou de chegar?",
+        answer: "Antes da chegada, separe água, comida, caminha e, para gatos, a caixa de areia num cômodo mais calmo. Nos primeiros dias, deixe que ele explore aos poucos, sem visitas e sem muita gente em volta.",
+      },
+      {
+        question: "Quantas gotas do Adaptação a um Novo Lar devo usar?",
+        answer: "Pelo rótulo, a quantidade segue o porte: 2 gotas (pequeno), 4 (médio) ou 6 (grande), três vezes ao dia, na boca. A outra opção é o bebedouro, com 10, 20 ou 30 gotas em 300 ml de água, trocada duas vezes por dia.",
+      },
+      {
+        question: "Na mudança, o que levar da casa antiga para o pet?",
+        answer: "Objetos com o cheiro de casa: a caminha, a manta, os brinquedos e as vasilhas de sempre. Evite lavar tudo logo antes da mudança e mantenha horários parecidos com os da casa antiga.",
+      },
+      {
+        question: "Qual a diferença para o Aceitando um Novo Animal?",
+        answer: "O Adaptação a um Novo Lar fala do pet diante de um ambiente novo. O Aceitando um Novo Animal fala da chegada de outro bicho à casa. Se as duas coisas acontecem juntas, leia os dois rótulos e escolha pela situação mais forte.",
+      },
+      {
+        question: "Quando a adaptação pede o veterinário?",
+        answer: "Animal recém-adotado deve passar por consulta de qualquer forma, para vacinas e avaliação geral. Procure antes se ele ficar dias sem comer, se esconder o tempo todo ou mostrar sinais de dor.",
+      },
+    ],
+    related: [
+      { label: "Comprar o Adaptação a um Novo Lar", path: "/produto/pet-floral-em-gotas-adaptacao-a-um-novo-lar", about: "gotas para o pet, 31 ml" },
+      { label: "Guia do Aceitando um Novo Animal", path: "/guia/floral-novo-animal-pet", about: "quando chega outro bicho" },
+      { label: "Guia de Carência e Abandono", path: "/guia/floral-carencia-pet", about: "o pet que fica sozinho" },
+      { label: "Guia do Stress Pet", path: "/guia/floral-stress-pet", about: "fases de mudança" },
+      { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
+      { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
+    ],
+    updatedAt: "2026-12-24",
+  },
+  {
+    slug: "floral-hiperatividade-pet",
+    productSlug: "pet-floral-em-gotas-hiperatividade",
+    title: "Hiperatividade Pet: floral para cão ou gato agitado",
+    description: "Floral Hiperatividade da linha Pet para cães e gatos muito agitados, que custam a relaxar: gotas por porte, gasto de energia e quando ir ao veterinário.",
+    answer:
+      "O Hiperatividade é um floral em gotas da linha Pet da Bio Florais, sem álcool, frasco de 31 ml. O cadastro o indica para cães e gatos muito agitados, com dificuldade de relaxar; o nome descreve um comportamento, não um diagnóstico. Não é medicamento e não substitui o veterinário.",
+    image: {
+      src: "/products/floral-pet/hiperatividade/01-hiperatividade.jpg",
+      alt: "Frasco do floral Hiperatividade Bio Florais, linha Pet, 31 ml, com desenho de cachorro correndo no rótulo",
+      width: 900,
+      height: 900,
+    },
+    facts: [
+      { label: "Produto", value: "Floral em gotas Hiperatividade, linha Pet" },
+      { label: "Apresentação", value: "Frasco de 31 ml com conta-gotas" },
+      { label: "Álcool", value: "Sem álcool" },
+      { label: "Uso", value: "Veterinário: cães e gatos, com gotas conforme o porte" },
+      { label: "Marca", value: "Bio Florais, desde 1997" },
+    ],
+    howToUse:
+      "Animais de pequeno porte: 2 gotas, 3 vezes ao dia diretamente na boca, ou 10 gotas em 300 ml de água no bebedouro, trocando a água 2 vezes ao dia. Médio porte: 4 gotas, 3 vezes ao dia, ou 20 gotas no bebedouro. Grande porte: 6 gotas, 3 vezes ao dia, ou 30 gotas no bebedouro.",
+    ingredients: null,
+    labelNotice: "Uso veterinário. Este produto não é medicamento e não substitui avaliação veterinária ou comportamental.",
+    faq: [
+      {
+        question: "Meu cachorro não para quieto. É hiperatividade?",
+        answer: "Só o veterinário pode avaliar. Cães jovens e de raças muito ativas costumam ter energia de sobra, e isso é normal. Aqui, a palavra descreve o animal muito agitado, que custa a relaxar, como diz o cadastro.",
+      },
+      {
+        question: "O floral Hiperatividade serve para gatos?",
+        answer: "Sim, pelo cadastro: ele é indicado para cães e gatos muito agitados. A quantidade de gotas segue o porte do animal, como está no rótulo.",
+      },
+      {
+        question: "Como dar as gotas a um animal que não para?",
+        answer: "Aproveite um momento mais calmo, como depois de brincar. Pelo rótulo: 2, 4 ou 6 gotas, três vezes ao dia, conforme o porte; ou 10, 20 ou 30 gotas no bebedouro com 300 ml de água, trocada duas vezes ao dia.",
+      },
+      {
+        question: "O que ajuda o pet agitado a gastar energia?",
+        answer: "Passeios diários com tempo para farejar, brincadeiras de buscar, brinquedos que soltam petisco e, para gatos, varinhas e arranhadores. Ter hora para brincar e hora para descansar também ajuda o animal a se organizar.",
+      },
+      {
+        question: "O floral deixa o animal sonolento?",
+        answer: "Não é essa a proposta: o floral não é sedativo nem medicamento. Pelo cadastro, a ideia é favorecer equilíbrio, bem-estar e um comportamento mais sereno no dia a dia.",
+      },
+      {
+        question: "Quando a agitação pede consulta?",
+        answer: "Se a agitação começou de repente, vem com coceira, perda de peso ou sede demais, ou se o animal não consegue descansar, procure o veterinário. Pode haver causa física, e o próprio cadastro lembra que o floral não substitui essa avaliação.",
+      },
+    ],
+    related: [
+      { label: "Comprar o Hiperatividade Pet", path: "/produto/pet-floral-em-gotas-hiperatividade", about: "gotas para cães e gatos, 31 ml" },
+      { label: "Guia do Latido Excessivo", path: "/guia/floral-latido-excessivo-pet", about: "para o cão que late muito" },
+      { label: "Adestramento Pet", path: "/produto/pet-floral-em-gotas-adestramento", about: "fases de educação, 31 ml" },
+      { label: "Guia do Stress Pet", path: "/guia/floral-stress-pet", about: "fases de mudança" },
+      { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
+      { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
+    ],
+    updatedAt: "2026-12-24",
+  },
 ];
 
 export const findGuide = (slug: string) => GUIDES.find((guide) => guide.slug === slug) ?? null;

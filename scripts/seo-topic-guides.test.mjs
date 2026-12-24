@@ -136,3 +136,31 @@ test("guias Pet (como dar e gatos): gotas iguais ao rótulo, gatos só onde o ca
     assert.ok(guide.related.some((item) => item.path === "/linha/pet") && guide.cta.path === "/linha/pet", guide.slug);
   }
 });
+
+test("guias Pet de produto (Stress, Medo, Novo Animal, Novo Lar, Hiperatividade): produto ativo, espécie só do cadastro, sem fogos nem calmante", () => {
+  const content = (slug) => productEditorialContent[slug] ?? {};
+  const expected = {
+    "floral-stress-pet": "pet-floral-em-gotas-stress",
+    "floral-medo-pet": "pet-floral-em-gotas-medo",
+    "floral-novo-animal-pet": "pet-floral-em-gotas-aceitando-um-novo-animal",
+    "floral-adaptacao-novo-lar-pet": "pet-floral-em-gotas-adaptacao-a-um-novo-lar",
+    "floral-hiperatividade-pet": "pet-floral-em-gotas-hiperatividade",
+  };
+  for (const [slug, productSlug] of Object.entries(expected)) {
+    const guide = GUIDES.find((item) => item.slug === slug);
+    assert.ok(guide && guide.productSlug === productSlug, slug);
+    const product = bioProducts.find((item) => item.slug === productSlug);
+    assert.ok(product && product.lineSlug === "pet" && product.content === "31 ml" && product.priceCents > 0, productSlug);
+    const all = JSON.stringify([guide.title, guide.description, guide.answer, guide.faq, guide.related, guide.image.alt]);
+    assert.ok(!/calmante|acalm|fogos|rojõ|fim de ano|r[ée]veillon|natal\b|ano novo|R\$|%/i.test(all), slug);
+    assert.ok(/não substitui o veterinário/.test(guide.answer), slug);
+    assert.ok(guide.related.some((item) => item.path === "/linha/pet") && guide.related[0].path === `/produto/${productSlug}`, slug);
+    assert.ok(!guide.related.some((item) => /medo-de-fogos/.test(item.path)), slug);
+    // "Cães e gatos" só onde o cadastro diz isso.
+    if (/c[ãa]es e gatos/i.test(all)) assert.match(content(productSlug).indication ?? "", /c[ãa]es e gatos/i, slug);
+  }
+  // Composição fora da página onde a frente do frasco tem outra grafia; se o cadastro for corrigido, este teste avisa.
+  assert.match(content("pet-floral-em-gotas-stress").ingredients, /Rágia/);
+  assert.match(content("pet-floral-em-gotas-aceitando-um-novo-animal").ingredients, /Genais/);
+  assert.match(content("pet-floral-em-gotas-hiperatividade").ingredients, /Calinda,/);
+});
