@@ -4,18 +4,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { findGuide, GUIDES } from "@/lib/content/guides";
+import { findTopicGuide, TOPIC_GUIDES } from "@/lib/content/topic-guides";
 import { HEALTH_NOTICE } from "@/lib/seo/llms";
 import { getSiteUrl } from "@/lib/seo/site-url";
 import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo/structured-data";
 
+import { TopicGuideView } from "./topic-view";
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return GUIDES.map((guide) => ({ slug: guide.slug }));
+  return [...GUIDES, ...TOPIC_GUIDES].map((guide) => ({ slug: guide.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const guide = findGuide((await params).slug);
+  const slug = (await params).slug;
+  const guide = findGuide(slug) ?? findTopicGuide(slug);
 
   if (!guide) return {};
 
@@ -23,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${guide.title} | Bio Florais`,
     description: guide.description,
     alternates: { canonical: `/guia/${guide.slug}` },
-    openGraph: { title: guide.title, description: guide.description, type: "article", images: [{ url: "/og/og-adulto.jpg", alt: guide.image.alt }] },
+    openGraph: { title: guide.title, description: guide.description, type: "article", images: [{ url: "/og/og-adulto.jpg", alt: "image" in guide ? guide.image.alt : guide.title }] },
   };
 }
 
@@ -31,7 +35,12 @@ const h2 = "font-serif text-2xl font-semibold text-[#422347]";
 
 /** Guia de produto (item 64): a resposta vem primeiro; o resto é ficha, rótulo, perguntas e links. */
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
-  const guide = findGuide((await params).slug);
+  const slug = (await params).slug;
+  const topic = findTopicGuide(slug);
+
+  if (topic) return <TopicGuideView guide={topic} />;
+
+  const guide = findGuide(slug);
 
   if (!guide) notFound();
 
