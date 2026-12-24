@@ -1904,7 +1904,7 @@ export const bioProducts: BioProduct[] = [
     category: "Aromatizador Spray",
     name: "Bem Estar",
     content: "240 ml",
-    priceCents: 2990,
+    priceCents: 3590,
     image: "/assets/products/home-care/home-care-aromatizador-spray-bem-estar.webp",
   },
 {
@@ -1914,7 +1914,7 @@ export const bioProducts: BioProduct[] = [
     category: "Aromatizador Spray",
     name: "Harmonia",
     content: "240 ml",
-    priceCents: 2990,
+    priceCents: 3590,
     image: "/assets/products/home-care/home-care-aromatizador-spray-harmonia.webp",
   },
 {
@@ -1924,7 +1924,7 @@ export const bioProducts: BioProduct[] = [
     category: "Aromatizador Spray",
     name: "Limpeza e Proteção",
     content: "240 ml",
-    priceCents: 2990,
+    priceCents: 3590,
     image: "/assets/products/home-care/home-care-aromatizador-spray-limpeza-e-protecao.webp",
   },
 {
@@ -1934,7 +1934,7 @@ export const bioProducts: BioProduct[] = [
     category: "Aromatizador Spray",
     name: "Reequilíbrio do Ambiente",
     content: "240 ml",
-    priceCents: 2990,
+    priceCents: 3590,
     image: "/assets/products/home-care/home-care-aromatizador-spray-reequilibrio-do-ambiente.webp",
   },
 {
@@ -1944,7 +1944,7 @@ export const bioProducts: BioProduct[] = [
     category: "Aromatizador Spray",
     name: "Serenidade",
     content: "240 ml",
-    priceCents: 2990,
+    priceCents: 3590,
     image: "/assets/products/home-care/home-care-aromatizador-spray-serenidade.webp",
   },
 {

@@ -116,7 +116,7 @@ export async function GET(request: NextRequest) {
           slug: product.slug,
           name: b2bProductLabel({ slug: product.slug, name: product.name, category: product.category }).full,
           image: catalogProduct ? getProductMainImage(catalogProduct) || null : null,
-          priceCents: quoted ? quoted.listUnitPriceCents : resolveB2BUnitPriceCents(product.b2cPriceCents, product.category),
+          priceCents: quoted ? quoted.listUnitPriceCents : resolveB2BUnitPriceCents(product.b2cPriceCents, product.category, product.slug),
           discountPercent: quoted ? quoted.discountPercent : null,
           qty: item.qty,
         };

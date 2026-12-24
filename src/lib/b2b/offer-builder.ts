@@ -167,12 +167,12 @@ export async function loadBuilderLines(
 
   // Preço B2B por unidade (menor e maior) de cada linha, para a conta pronta das promoções.
   const lineProductRows = await db
-    .select({ groupId: b2bCommercialGroupProducts.commercialGroupId, priceCents: products.priceCents, category: products.category })
+    .select({ groupId: b2bCommercialGroupProducts.commercialGroupId, slug: products.slug, priceCents: products.priceCents, category: products.category })
     .from(b2bCommercialGroupProducts)
     .innerJoin(products, eq(products.id, b2bCommercialGroupProducts.productId))
     .where(and(inArray(b2bCommercialGroupProducts.commercialGroupId, groups.map((group) => group.id)), eq(products.active, true)));
   const rangeOf = (prices: number[]): PriceRange | null => (prices.length > 0 ? { min: Math.min(...prices), max: Math.max(...prices) } : null);
-  const b2bPrice = (row: { priceCents: number; category: string | null }) => resolveB2BUnitPriceCents(row.priceCents, row.category);
+  const b2bPrice = (row: { slug: string; priceCents: number; category: string | null }) => resolveB2BUnitPriceCents(row.priceCents, row.category, row.slug);
 
   const run = getAppSqlRunner();
   const [purchases, months] = clientId

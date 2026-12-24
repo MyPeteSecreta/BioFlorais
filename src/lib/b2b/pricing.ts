@@ -60,16 +60,44 @@ export function roundB2BUnitPriceCents(rawCents: number): number {
   return wholeReais * 100 + 90;
 }
 
+/**
+ * Produtos cujo preço B2C subiu SEM mudar o preço do lojista: o B2B
+ * (lojista, mostruário, displays, PDF, cotação, admin) continua calculado
+ * sobre a base antiga. Aromatizadores Home Care 240 ml: B2C R$ 29,90 ->
+ * R$ 35,90 (Luis/Mestre, 24/12/2026, opção A); lojista segue no preço de
+ * hoje (R$ 16,90; R$ 19,90 se a categoria no banco for floral).
+ */
+export const B2B_FROZEN_BASE_B2C_PRICE_CENTS: Readonly<Record<string, number>> = {
+  "home-care-aromatizador-spray-bem-estar": 2990,
+  "home-care-aromatizador-spray-harmonia": 2990,
+  "home-care-aromatizador-spray-limpeza-e-protecao": 2990,
+  "home-care-aromatizador-spray-reequilibrio-do-ambiente": 2990,
+  "home-care-aromatizador-spray-serenidade": 2990,
+};
+
+/** Preço B2C usado como BASE das contas do B2B (o real, salvo os travados acima). */
+export function b2bBaseB2CPriceCents(b2cPriceCents: number, slug: string | null | undefined): number {
+  const frozen = slug ? B2B_FROZEN_BASE_B2C_PRICE_CENTS[slug] : undefined;
+  return frozen ?? b2cPriceCents;
+}
+
+/**
+ * `slug` é obrigatório de propósito: toda chamada precisa dizer o produto,
+ * para a base travada (B2B_FROZEN_BASE_B2C_PRICE_CENTS) valer em todo o B2B.
+ */
 export function resolveB2BUnitPriceCents(
   b2cPriceCents: number,
-  category: string | null | undefined
+  category: string | null | undefined,
+  slug: string | null | undefined
 ): number {
   if (isB2BFloralCategory(category)) {
     return B2B_FLORAL_FIXED_PRICE_CENTS;
   }
 
+  const base = b2bBaseB2CPriceCents(b2cPriceCents, slug);
+
   // 55% em aritmética inteira (x * 11 / 20) para evitar erro de float.
-  return roundB2BUnitPriceCents((b2cPriceCents * 11) / 20);
+  return roundB2BUnitPriceCents((base * 11) / 20);
 }
 
 // ---------------------------------------------------------------------------

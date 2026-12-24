@@ -49,7 +49,7 @@ function toCatalogProduct(
     fullName: label.full,
     content: label.volume || b2bProductContent(catalogProduct),
     image: catalogProduct ? getProductMainImage(catalogProduct) || null : null,
-    priceCents: resolveB2BUnitPriceCents(product.b2cPriceCents, product.category),
+    priceCents: resolveB2BUnitPriceCents(product.b2cPriceCents, product.category, product.slug),
     promotionText,
     promotion,
   };

@@ -12,7 +12,7 @@
  * Este arquivo é puro + consultas sobre SqlRunner (testável em PGlite, sem Next/db).
  */
 
-import { roundB2BUnitPriceCents } from "@/lib/b2b/pricing";
+import { b2bBaseB2CPriceCents, roundB2BUnitPriceCents } from "@/lib/b2b/pricing";
 import type { SqlRunner } from "@/lib/b2b/ownership";
 
 /** Valor de orders.origin (SQL 37b) que marca o pedido de mostruário. */
@@ -81,10 +81,14 @@ export function parseShowcaseWindowDays(value: unknown): number | null {
   return number;
 }
 
-/** Preço de mostruário: % do B2C, arredondado com a regra "reais + 0,90" do preço B2B. */
-export function showcasePriceCents(b2cPriceCents: number, percent: number): number {
+/**
+ * Preço de mostruário: % do B2C, arredondado com a regra "reais + 0,90" do preço B2B.
+ * Produtos com base B2B travada (b2bBaseB2CPriceCents) usam a base antiga.
+ */
+export function showcasePriceCents(b2cPriceCents: number, percent: number, slug?: string | null): number {
   const hundredths = Math.round(percent * 100); // 15% -> 1500
-  return roundB2BUnitPriceCents((Math.max(0, b2cPriceCents) * hundredths) / 10_000);
+  const base = b2bBaseB2CPriceCents(b2cPriceCents, slug);
+  return roundB2BUnitPriceCents((Math.max(0, base) * hundredths) / 10_000);
 }
 
 /** Condicionador está FORA de tudo (inclusive combo shampoo + condicionador). */
@@ -175,7 +179,7 @@ export function buildShowcaseCatalog(
       group,
       key: group.perLine ? `${group.id}:${strip(product.lineSlug)}` : group.id,
       lineSlug: product.lineSlug,
-      priceCents: group.fixedPriceCents !== null && group.fixedPriceCents > 0 ? group.fixedPriceCents : showcasePriceCents(product.b2cPriceCents, percent),
+      priceCents: group.fixedPriceCents !== null && group.fixedPriceCents > 0 ? group.fixedPriceCents : showcasePriceCents(product.b2cPriceCents, percent, product.slug),
     });
   }
 

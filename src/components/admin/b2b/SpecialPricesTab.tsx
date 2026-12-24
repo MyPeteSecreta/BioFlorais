@@ -15,7 +15,7 @@ import { useAdminApi } from "./useAdminApi";
 
 type Client = { id: string; displayName: string; document: string | null; city: string | null; state: string | null; responsible: string | null };
 type Group = { id: string; name: string; active: boolean; productIds: string[] };
-type Product = { id: string; name: string; category: string | null; priceCents: number; active: boolean };
+type Product = { id: string; slug: string; name: string; category: string | null; priceCents: number; active: boolean };
 type Rule = {
   id: string;
   commercialGroupId: string | null;
@@ -98,7 +98,7 @@ export default function SpecialPricesTab() {
   const listPrice = useCallback(
     (productId: string) => {
       const product = productsById.get(productId);
-      return product ? resolveB2BUnitPriceCents(product.priceCents, product.category) : null;
+      return product ? resolveB2BUnitPriceCents(product.priceCents, product.category, product.slug) : null;
     },
     [productsById]
   );
@@ -285,7 +285,7 @@ export default function SpecialPricesTab() {
                   <option value="">Escolha o produto</option>
                   {filteredProducts.map((product) => (
                     <option key={product.id} value={product.id}>
-                      {product.name} — lojista {brl(resolveB2BUnitPriceCents(product.priceCents, product.category))}
+                      {product.name} — lojista {brl(resolveB2BUnitPriceCents(product.priceCents, product.category, product.slug))}
                     </option>
                   ))}
                 </select>

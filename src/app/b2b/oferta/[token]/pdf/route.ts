@@ -57,7 +57,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ toke
   const lines: OfferPdfLine[] = context.commercialGroups
     .map((group) => {
       const products = context.products.filter((product) => product.commercialGroupIds.includes(group.id));
-      const b2b = minMax(products.map((product) => resolveB2BUnitPriceCents(product.b2cPriceCents, product.category)));
+      const b2b = minMax(products.map((product) => resolveB2BUnitPriceCents(product.b2cPriceCents, product.category, product.slug)));
       const consumer = minMax(products.map((product) => product.b2cPriceCents));
       const notice = notices.find((item) => item.commercialGroupId === group.id) ?? null;
       const covered = notice && notice.productIds.length > 0 ? products.filter((product) => notice.productIds.includes(product.id)) : products;
@@ -84,7 +84,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ toke
                 scopeText: notice.productIds.length > 0 ? describeScope(covered) : null,
                 // promoção de UM produto: nome e foto dele no card (como no PDF modelo)
                 ...(notice.productIds.length > 0 && covered.length === 1 ? singleProduct(covered[0].slug, covered[0].name) : { versions: offerVersions(covered) }),
-                b2bMinCents: Math.min(...covered.map((product) => resolveB2BUnitPriceCents(product.b2cPriceCents, product.category))),
+                b2bMinCents: Math.min(...covered.map((product) => resolveB2BUnitPriceCents(product.b2cPriceCents, product.category, product.slug))),
                 consumerMinCents: Math.min(...covered.map((product) => product.b2cPriceCents)),
               }
             : null,

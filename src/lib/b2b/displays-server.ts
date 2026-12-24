@@ -77,7 +77,7 @@ function optionOf(display: DisplayDef, bySlug: ReadonlyMap<string, LineProduct>)
       slug: product.slug,
       name: b2bProductLabel({ slug: product.slug, name: product.name, category: product.category }).full,
       image: catalog ? getProductMainImage(catalog) || null : null,
-      priceCents: resolveB2BUnitPriceCents(product.b2cPriceCents, product.category),
+      priceCents: resolveB2BUnitPriceCents(product.b2cPriceCents, product.category, product.slug),
       qty: item.qty,
     });
   }
