@@ -141,3 +141,19 @@ test("Meta 3: os 11 EAN do Flormed Pet (os da caixa) no feed, válidos e sem rep
     assert.equal(all.filter((other) => other === ean).length, 1, ean);
   }
 });
+
+test("Celular (375 px): fotos em cima, nome/preço/economia embaixo na largura toda; botões fáceis de tocar; contas iguais", () => {
+  const src = readFileSync(new URL("../src/components/product/ComboSuggestionsV42.tsx", import.meta.url), "utf8");
+  // cartão empilha no celular e fica em linha a partir de sm
+  assert.match(src, /flex min-h-\[56px\] w-full flex-col gap-2[^"]*sm:flex-row/);
+  // preço visível no celular embaixo do nome e o bloco lateral só no computador
+  assert.match(src, /data-testid="combo-v42-preco-celular"/);
+  assert.match(src, /hidden shrink-0 text-right sm:block/);
+  // letra legível no celular (nada menor que 13 px nas linhas do combo)
+  assert.match(src, /text-\[15px\] font-extrabold leading-snug/);
+  assert.match(src, /text-\[13px\] font-bold text-\[#774716\]/);
+  // áreas de toque: Ver, Trocar versões, Voltar ao avulso e a troca com pelo menos 40-44 px
+  assert.ok((src.match(/min-h-\[4[04]px\]/g) ?? []).length >= 4);
+  // a conta da tela segue a do servidor
+  assert.match(src, /comboV42PriceCents\(regularCents, percent\)/);
+});

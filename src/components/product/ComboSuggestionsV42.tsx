@@ -95,30 +95,45 @@ export default function ComboSuggestionsV42({ combos, items, picked, choices, on
         type="button"
         onClick={() => onPick(selected ? null : index)}
         aria-pressed={selected}
-        className={`flex w-full items-center gap-3 rounded-2xl border px-3 py-3 text-left transition ${selected ? "border-[#63326d] bg-[#f7eff8] ring-2 ring-[#63326d]/30" : "border-[#e4d6df] bg-white hover:border-[#a0742b]"}`}
+        className={`flex min-h-[56px] w-full flex-col gap-2 rounded-2xl border px-3 py-3 text-left transition sm:flex-row sm:items-center sm:gap-3 ${selected ? "border-[#63326d] bg-[#f7eff8] ring-2 ring-[#63326d]/30" : "border-[#e4d6df] bg-white hover:border-[#a0742b]"}`}
         data-testid={`combo-v42-${combo.code}`}
       >
-        <span className="flex shrink-0 -space-x-3">
-          {slugs.map((slug, i) =>
-            items[slug]?.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={`${slug}-${i}`} src={items[slug].image!} alt="" className="h-11 w-11 rounded-full border-2 border-white bg-[#f6efe6] object-cover" loading="lazy" />
-            ) : (
-              <span key={`${slug}-${i}`} className="h-11 w-11 rounded-full border-2 border-white bg-[#f6efe6]" />
-            )
-          )}
+        {/* Celular: fotos em cima (com o selo de escolha à direita); nome, preço e economia embaixo, na largura toda. Computador: em linha. */}
+        <span className="flex w-full items-center justify-between gap-2 sm:w-auto sm:shrink-0">
+          <span className="flex shrink-0 -space-x-2">
+            {slugs.map((slug, i) =>
+              items[slug]?.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={`${slug}-${i}`} src={items[slug].image!} alt="" className="h-10 w-10 rounded-full border-2 border-white bg-[#f6efe6] object-cover sm:h-11 sm:w-11" loading="lazy" />
+              ) : (
+                <span key={`${slug}-${i}`} className="h-10 w-10 rounded-full border-2 border-white bg-[#f6efe6] sm:h-11 sm:w-11" />
+              )
+            )}
+          </span>
+          <span
+            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-extrabold sm:hidden ${selected ? "bg-[#63326d] text-white" : "border border-[#c39745] text-[#8b6524]"}`}
+            aria-hidden="true"
+          >
+            {selected ? "✓ Escolhido" : "Escolher"}
+          </span>
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-extrabold text-[#422347]">
-            {selected ? "✓ " : ""}
+        <span className="block w-full min-w-0 sm:flex-1">
+          <span className="block text-[15px] font-extrabold leading-snug text-[#422347] sm:text-sm">
+            {selected ? <span className="hidden sm:inline">✓ </span> : null}
             {combo.title}
           </span>
-          <span className="block text-xs text-[#6c5b69]">{slugs.map((slug) => items[slug]?.label ?? slug).join(" + ")}</span>
-          <span className="mt-0.5 block text-xs font-bold text-[#774716]" data-testid="combo-v42-economia">
+          <span className="block text-[13px] leading-snug text-[#5d465b] sm:text-xs sm:text-[#6c5b69]">{slugs.map((slug) => items[slug]?.label ?? slug).join(" + ")}</span>
+          <span className="mt-1 flex flex-wrap items-baseline gap-x-2 sm:hidden">
+            <s className="text-[13px] font-bold text-[#8d7789]">{brl(regularCents)}</s>
+            <span className="text-lg font-extrabold text-[#55245f]" data-testid="combo-v42-preco-celular">
+              {brl(priceCents)}
+            </span>
+          </span>
+          <span className="mt-0.5 block text-[13px] font-bold text-[#774716] sm:text-xs" data-testid="combo-v42-economia">
             −{combo.percent}% · Economize {brl(savingCents)} <span className="font-extrabold text-[#57315c]">+ frete grátis</span>
           </span>
         </span>
-        <span className="shrink-0 text-right">
+        <span className="hidden shrink-0 text-right sm:block">
           <s className="block text-xs font-bold text-[#8d7789]">{brl(regularCents)}</s>
           <span className="block text-base font-extrabold text-[#55245f]" data-testid="combo-v42-preco">
             {brl(priceCents)}
@@ -150,7 +165,7 @@ export default function ComboSuggestionsV42({ combos, items, picked, choices, on
       {presentation === "A" ? (
         <button type="button" onClick={() => setOpen((current) => !current)} aria-expanded={open} className="flex w-full items-center justify-between gap-3 text-left" data-testid="combos-v42-abrir">
           {title}
-          <span className="shrink-0 rounded-full border border-[#c39745] px-3 py-1.5 text-xs font-extrabold text-[#8b6524]">{open ? "Fechar" : "Ver ›"}</span>
+          <span className="inline-flex min-h-[40px] shrink-0 items-center rounded-full border border-[#c39745] px-4 py-2 text-sm font-extrabold text-[#8b6524]">{open ? "Fechar" : "Ver ›"}</span>
         </button>
       ) : (
         title
@@ -161,7 +176,7 @@ export default function ComboSuggestionsV42({ combos, items, picked, choices, on
       {chosen && picked !== null ? (
         <div className="mt-3 rounded-2xl bg-white p-3 text-sm" data-testid="combo-v42-escolhido">
           <details>
-            <summary className="cursor-pointer font-bold text-[#63326d] underline">Trocar versões</summary>
+            <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-bold text-[#63326d] underline">Trocar versões</summary>
             <div className="mt-2 grid gap-2">
               {chosen.swaps.map((options, slot) =>
                 slot === 0 || options.length < 2 ? null : (
@@ -170,7 +185,7 @@ export default function ComboSuggestionsV42({ combos, items, picked, choices, on
                     <select
                       value={(choices[picked] ?? chosen.slugs)[slot]}
                       onChange={(event) => onSwap(picked, slot, event.target.value)}
-                      className="rounded-xl border border-[#d9c7dc] bg-white px-3 py-2 text-sm font-semibold text-[#422347]"
+                      className="min-h-[44px] rounded-xl border border-[#d9c7dc] bg-white px-3 py-2 text-base font-semibold text-[#422347] sm:text-sm"
                       data-testid={`combo-v42-troca-${slot}`}
                     >
                       {options.map((slug) => (
@@ -184,7 +199,7 @@ export default function ComboSuggestionsV42({ combos, items, picked, choices, on
               )}
             </div>
           </details>
-          <button type="button" onClick={() => onPick(null)} className="mt-2 text-xs font-bold text-[#63326d] underline" data-testid="combo-v42-avulso">
+          <button type="button" onClick={() => onPick(null)} className="mt-1 inline-flex min-h-[44px] items-center text-sm font-bold text-[#63326d] underline" data-testid="combo-v42-avulso">
             Voltar ao avulso
           </button>
         </div>
