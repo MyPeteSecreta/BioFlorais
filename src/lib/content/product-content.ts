@@ -97,7 +97,7 @@ export const productEditorialContent:
       "Para pets que rosnam, reagem com intensidade a pessoas, outros animais ou mudanças no ambiente, ou ficam impacientes e tensos.",
 
     howToUse:
-      "Dar 4 gotas três vezes ao dia, direto na boca do animal ou diluídas na água.",
+      "Pelo porte, 3 vezes ao dia: gatos e cães pequenos, 2 gotas; cães médios, 4 gotas; cães grandes, 6 gotas. Dar direto na boca ou pingar onde o pet possa lamber: na parte de cima da pata do gato ou nas costas da sua mão. Se preferir o pote de água limpa e fresca: 4 gotas para gatos e cães pequenos, 8 para médios e 12 para grandes, trocando a água 2 vezes ao dia.",
 
     ingredients:
       "Essências florais Bio Florais (nesta versão, Agressividade) em base sem álcool. Composição completa no rótulo da embalagem.",
@@ -113,7 +113,7 @@ export const productEditorialContent:
       "Para pets inquietos, agitados, muito apegados ao tutor ou que estranham ficar sozinhos, barulhos, viagens e mudanças.",
 
     howToUse:
-      "Dar 4 gotas três vezes ao dia, direto na boca do animal ou diluídas na água.",
+      "Pelo porte, 3 vezes ao dia: gatos e cães pequenos, 2 gotas; cães médios, 4 gotas; cães grandes, 6 gotas. Dar direto na boca ou pingar onde o pet possa lamber: na parte de cima da pata do gato ou nas costas da sua mão. Se preferir o pote de água limpa e fresca: 4 gotas para gatos e cães pequenos, 8 para médios e 12 para grandes, trocando a água 2 vezes ao dia.",
 
     ingredients:
       "Essências florais Bio Florais (nesta versão, Ansiedade) em base sem álcool. Composição completa no rótulo da embalagem.",
@@ -129,7 +129,7 @@ export const productEditorialContent:
       "Para pets que choram ou chamam quando ficam sozinhos, seguem o tutor pela casa ou estranham a ausência dele.",
 
     howToUse:
-      "Dar 4 gotas três vezes ao dia, direto na boca do animal ou diluídas na água.",
+      "Pelo porte, 3 vezes ao dia: gatos e cães pequenos, 2 gotas; cães médios, 4 gotas; cães grandes, 6 gotas. Dar direto na boca ou pingar onde o pet possa lamber: na parte de cima da pata do gato ou nas costas da sua mão. Se preferir o pote de água limpa e fresca: 4 gotas para gatos e cães pequenos, 8 para médios e 12 para grandes, trocando a água 2 vezes ao dia.",
 
     ingredients:
       "Essências florais Bio Florais (nesta versão, Carência e Síndrome do Abandono) em base sem álcool. Composição completa no rótulo da embalagem.",
@@ -145,7 +145,7 @@ export const productEditorialContent:
       "Para cães que têm o hábito da coprofagia, principalmente em fases de tédio, insegurança ou mudança na rotina.",
 
     howToUse:
-      "Dar 4 gotas três vezes ao dia, direto na boca do animal ou diluídas na água.",
+      "Pelo porte, 3 vezes ao dia: gatos e cães pequenos, 2 gotas; cães médios, 4 gotas; cães grandes, 6 gotas. Dar direto na boca ou pingar onde o pet possa lamber: na parte de cima da pata do gato ou nas costas da sua mão. Se preferir o pote de água limpa e fresca: 4 gotas para gatos e cães pequenos, 8 para médios e 12 para grandes, trocando a água 2 vezes ao dia.",
 
     ingredients:
       "Essências florais Bio Florais (nesta versão, Coprofagia) em base sem álcool. Composição completa no rótulo da embalagem.",
@@ -161,7 +161,7 @@ export const productEditorialContent:
       "Para filhotes na chegada ao novo lar, no desmame, na separação da mãe e dos irmãos, nos primeiros passeios e nas novidades da rotina.",
 
     howToUse:
-      "Dar 4 gotas três vezes ao dia, direto na boca do animal ou diluídas na água.",
+      "Pelo porte, 3 vezes ao dia: gatos e cães pequenos, 2 gotas; cães médios, 4 gotas; cães grandes, 6 gotas. Dar direto na boca ou pingar onde o pet possa lamber: na parte de cima da pata do gato ou nas costas da sua mão. Se preferir o pote de água limpa e fresca: 4 gotas para gatos e cães pequenos, 8 para médios e 12 para grandes, trocando a água 2 vezes ao dia.",
 
     ingredients:
       "Essências florais Bio Florais (nesta versão, Filhotes) em base sem álcool. Composição completa no rótulo da embalagem.",
@@ -177,7 +177,7 @@ export const productEditorialContent:
       "Para pets com energia que não acaba, que custam a se acalmar ou a manter a atenção nos treinos e comandos.",
 
     howToUse:
-      "Dar 4 gotas três vezes ao dia, direto na boca do animal ou diluídas na água.",
+      "Pelo porte, 3 vezes ao dia: gatos e cães pequenos, 2 gotas; cães médios, 4 gotas; cães grandes, 6 gotas. Dar direto na boca ou pingar onde o pet possa lamber: na parte de cima da pata do gato ou nas costas da sua mão. Se preferir o pote de água limpa e fresca: 4 gotas para gatos e cães pequenos, 8 para médios e 12 para grandes, trocando a água 2 vezes ao dia.",
 
     ingredients:
       "Essências florais Bio Florais (nesta versão, Hiperatividade) em base sem álcool. Composição completa no rótulo da embalagem.",
@@ -193,7 +193,7 @@ export const productEditorialContent:
       "Para pets que lambem as patas ou outras partes do corpo com frequência, em fases de tédio, insegurança ou mudança na rotina.",
 
     howToUse:
-      "Dar 4 gotas três vezes ao dia, direto na boca do animal ou diluídas na água.",
+      "Pelo porte, 3 vezes ao dia: gatos e cães pequenos, 2 gotas; cães médios, 4 gotas; cães grandes, 6 gotas. Dar direto na boca ou pingar onde o pet possa lamber: na parte de cima da pata do gato ou nas costas da sua mão. Se preferir o pote de água limpa e fresca: 4 gotas para gatos e cães pequenos, 8 para médios e 12 para grandes, trocando a água 2 vezes ao dia.",
 
     ingredients:
       "Essências florais Bio Florais (nesta versão, Lambedura) em base sem álcool. Composição completa no rótulo da embalagem.",
@@ -209,7 +209,7 @@ export const productEditorialContent:
       "Para cães que latem sem parar para pessoas, outros animais, barulhos ou quando o tutor sai.",
 
     howToUse:
-      "Dar 4 gotas três vezes ao dia, direto na boca do animal ou diluídas na água.",
+      "Pelo porte, 3 vezes ao dia: gatos e cães pequenos, 2 gotas; cães médios, 4 gotas; cães grandes, 6 gotas. Dar direto na boca ou pingar onde o pet possa lamber: na parte de cima da pata do gato ou nas costas da sua mão. Se preferir o pote de água limpa e fresca: 4 gotas para gatos e cães pequenos, 8 para médios e 12 para grandes, trocando a água 2 vezes ao dia.",
 
     ingredients:
       "Essências florais Bio Florais (nesta versão, Latido Excessivo) em base sem álcool. Composição completa no rótulo da embalagem.",
@@ -225,7 +225,7 @@ export const productEditorialContent:
       "Para pets que se escondem ou tremem com fogos, trovões, visitas, outros animais, viagens ou idas ao veterinário.",
 
     howToUse:
-      "Dar 4 gotas três vezes ao dia, direto na boca do animal ou diluídas na água.",
+      "Pelo porte, 3 vezes ao dia: gatos e cães pequenos, 2 gotas; cães médios, 4 gotas; cães grandes, 6 gotas. Dar direto na boca ou pingar onde o pet possa lamber: na parte de cima da pata do gato ou nas costas da sua mão. Se preferir o pote de água limpa e fresca: 4 gotas para gatos e cães pequenos, 8 para médios e 12 para grandes, trocando a água 2 vezes ao dia.",
 
     ingredients:
       "Essências florais Bio Florais (nesta versão, Medo) em base sem álcool. Composição completa no rótulo da embalagem.",
@@ -241,7 +241,7 @@ export const productEditorialContent:
       "Para momentos pontuais e inesperados: viagens, tempestades, fogos de artifício, visitas ao veterinário e mudanças repentinas.",
 
     howToUse:
-      "Dar 4 gotas três vezes ao dia, direto na boca do animal ou diluídas na água.",
+      "Pelo porte, 3 vezes ao dia: gatos e cães pequenos, 2 gotas; cães médios, 4 gotas; cães grandes, 6 gotas. Dar direto na boca ou pingar onde o pet possa lamber: na parte de cima da pata do gato ou nas costas da sua mão. Se preferir o pote de água limpa e fresca: 4 gotas para gatos e cães pequenos, 8 para médios e 12 para grandes, trocando a água 2 vezes ao dia.",
 
     ingredients:
       "Essências florais Bio Florais (nesta versão, Rescue) em base sem álcool. Composição completa no rótulo da embalagem.",
@@ -257,7 +257,7 @@ export const productEditorialContent:
       "Para pets que ficam tensos ou agitados com visitas, viagens, idas ao veterinário, casa nova ou a chegada de outro animal.",
 
     howToUse:
-      "Dar 4 gotas três vezes ao dia, direto na boca do animal ou diluídas na água.",
+      "Pelo porte, 3 vezes ao dia: gatos e cães pequenos, 2 gotas; cães médios, 4 gotas; cães grandes, 6 gotas. Dar direto na boca ou pingar onde o pet possa lamber: na parte de cima da pata do gato ou nas costas da sua mão. Se preferir o pote de água limpa e fresca: 4 gotas para gatos e cães pequenos, 8 para médios e 12 para grandes, trocando a água 2 vezes ao dia.",
 
     ingredients:
       "Essências florais Bio Florais (nesta versão, Stress) em base sem álcool. Composição completa no rótulo da embalagem.",
