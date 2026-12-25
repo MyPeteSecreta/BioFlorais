@@ -256,7 +256,8 @@ test("Omie: a Central calcula o desconto por subtotal + frete − total; o pedid
 
   // a rota grava exatamente esses campos (um insert só para Pix e cartão)
   const route = read("src/app/api/orders/create/route.ts");
-  assert.ok(route.includes("const offerResult =\n      calculateSelectedOffers(\n        offerLines(false),"), "subtotal pelo preço do site");
+  // cupom × combo (25/12): offerResult virou let (o cupom vencedor troca pela sacola sem combo; o subtotal bruto é o mesmo)
+  assert.ok(/(const|let) offerResult =\n      calculateSelectedOffers\(\n        offerLines\(false\),/.test(route), "subtotal pelo preço do site");
   assert.ok(/const subtotalCents =\s*offerResult\s*\.grossSubtotalCents;/.test(route));
   assert.ok(/const discountCents =\s*offerDiscountCents \+\s*promotionDiscountCents \+\s*couponDiscountCents \+\s*partnerCouponDiscountCents \+\s*creditCents \+\s*paymentMethodDiscountCents;/.test(route));
   // sem crédito: produtos − descontos − Pix + frete; com o crédito +25% da Academia (10/12) o total vem de splitStoreCredit
