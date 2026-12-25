@@ -17,7 +17,7 @@ export const productEditorialContent:
    */
   "adulto-flormed-ansiedade": {
     about:
-      "Flormed Bio Florais Adulto Ansiedade: as essências florais Bio Florais Ansiedade em bisnaga de 31 g, com sabor suave de baunilha e sem álcool. Um cuidado floral para o dia a dia, suave e natural.",
+      "Flormed Bio Florais Adulto Ansiedade: as essências florais Bio Florais Ansiedade em bisnaga de 31 g, com sabor suave de baunilha e sem álcool. Um cuidado floral para o dia a dia, suave e natural. São os seus florais de Bach em gotas.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
@@ -30,7 +30,7 @@ export const productEditorialContent:
   },
   "adulto-flormed-sono": {
     about:
-      "Flormed Bio Florais Adulto Sono: as essências florais Bio Florais Sono em bisnaga de 31 g, com sabor suave de baunilha e sem álcool. Um cuidado floral para a rotina da noite, suave e natural.",
+      "Flormed Bio Florais Adulto Sono: as essências florais Bio Florais Sono em bisnaga de 31 g, com sabor suave de baunilha e sem álcool. Um cuidado floral para a rotina da noite, suave e natural. São os seus florais de Bach em gotas.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
@@ -43,7 +43,7 @@ export const productEditorialContent:
   },
   "adulto-flormed-stress": {
     about:
-      "Flormed Bio Florais Adulto Stress: as essências florais Bio Florais Stress em bisnaga de 31 g, com sabor suave de baunilha e sem álcool. Um cuidado floral para os dias corridos, suave e natural.",
+      "Flormed Bio Florais Adulto Stress: as essências florais Bio Florais Stress em bisnaga de 31 g, com sabor suave de baunilha e sem álcool. Um cuidado floral para os dias corridos, suave e natural. São os seus florais de Bach em gotas.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
@@ -56,7 +56,7 @@ export const productEditorialContent:
   },
   "baby-flormed-ninar": {
     about:
-      "Flormed Bio Florais Baby Ninar, da linha Primeiros Sentires: essência floral infantil desenvolvida para apoiar o relaxamento e a transição para o sono, com suavidade e acolhimento. Bisnaga de 31 g, sabor morango, sem álcool.",
+      "Flormed Bio Florais Baby Ninar, da linha Primeiros Sentires: essência floral infantil desenvolvida para apoiar o relaxamento e a transição para o sono, com suavidade e acolhimento. Bisnaga de 31 g, sabor morango, sem álcool. São os seus florais de Bach em gotas.",
 
     indication:
       "Agitação antes de dormir, dificuldade de desacelerar e mudanças na rotina do sono.",
@@ -72,7 +72,7 @@ export const productEditorialContent:
   },
   "baby-flormed-ninni-chorim": {
     about:
-      "Flormed Bio Florais Baby Ninnì Chorim, da linha Primeiros Sentires: essência floral infantil desenvolvida para acolher o choro e trazer a emoção de volta ao colo. Bisnaga de 31 g, sabor morango, sem álcool.",
+      "Flormed Bio Florais Baby Ninnì Chorim, da linha Primeiros Sentires: essência floral infantil desenvolvida para acolher o choro e trazer a emoção de volta ao colo. Bisnaga de 31 g, sabor morango, sem álcool. São os seus florais de Bach em gotas.",
 
     indication:
       "Choros frequentes, irritabilidade e sensibilidade aumentada.",
@@ -91,7 +91,7 @@ export const productEditorialContent:
    */
   "pet-flormed-agressividade": {
     about:
-      "Flormed Pet Agressividade Bio Florais: as essências florais Bio Florais Agressividade em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet.",
+      "Flormed Pet Agressividade Bio Florais: as essências florais Bio Florais Agressividade em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet. São os seus florais de Bach em gotas.",
 
     indication:
       "Para pets que rosnam, reagem com intensidade a pessoas, outros animais ou mudanças no ambiente, ou ficam impacientes e tensos.",
@@ -107,7 +107,7 @@ export const productEditorialContent:
   },
   "pet-flormed-ansiedade": {
     about:
-      "Flormed Pet Ansiedade Bio Florais: as essências florais Bio Florais Ansiedade em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet.",
+      "Flormed Pet Ansiedade Bio Florais: as essências florais Bio Florais Ansiedade em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet. São os seus florais de Bach em gotas.",
 
     indication:
       "Para pets inquietos, agitados, muito apegados ao tutor ou que estranham ficar sozinhos, barulhos, viagens e mudanças.",
@@ -123,7 +123,7 @@ export const productEditorialContent:
   },
   "pet-flormed-carencia-e-sindrome-do-abandono": {
     about:
-      "Flormed Pet Carência e Síndrome do Abandono Bio Florais: as essências florais Bio Florais Carência e Síndrome do Abandono em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet.",
+      "Flormed Pet Carência e Síndrome do Abandono Bio Florais: as essências florais Bio Florais Carência e Síndrome do Abandono em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet. São os seus florais de Bach em gotas.",
 
     indication:
       "Para pets que choram ou chamam quando ficam sozinhos, seguem o tutor pela casa ou estranham a ausência dele.",
@@ -139,7 +139,7 @@ export const productEditorialContent:
   },
   "pet-flormed-coprofagia": {
     about:
-      "Flormed Pet Coprofagia Bio Florais: as essências florais Bio Florais Coprofagia em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet.",
+      "Flormed Pet Coprofagia Bio Florais: as essências florais Bio Florais Coprofagia em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet. São os seus florais de Bach em gotas.",
 
     indication:
       "Para cães que têm o hábito da coprofagia, principalmente em fases de tédio, insegurança ou mudança na rotina.",
@@ -155,7 +155,7 @@ export const productEditorialContent:
   },
   "pet-flormed-filhotes": {
     about:
-      "Flormed Pet Filhotes Bio Florais: as essências florais Bio Florais Filhotes em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet.",
+      "Flormed Pet Filhotes Bio Florais: as essências florais Bio Florais Filhotes em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet. São os seus florais de Bach em gotas.",
 
     indication:
       "Para filhotes na chegada ao novo lar, no desmame, na separação da mãe e dos irmãos, nos primeiros passeios e nas novidades da rotina.",
@@ -171,7 +171,7 @@ export const productEditorialContent:
   },
   "pet-flormed-hiperatividade": {
     about:
-      "Flormed Pet Hiperatividade Bio Florais: as essências florais Bio Florais Hiperatividade em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet.",
+      "Flormed Pet Hiperatividade Bio Florais: as essências florais Bio Florais Hiperatividade em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet. São os seus florais de Bach em gotas.",
 
     indication:
       "Para pets com energia que não acaba, que custam a se acalmar ou a manter a atenção nos treinos e comandos.",
@@ -187,7 +187,7 @@ export const productEditorialContent:
   },
   "pet-flormed-lambedura": {
     about:
-      "Flormed Pet Lambedura Bio Florais: as essências florais Bio Florais Lambedura em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet.",
+      "Flormed Pet Lambedura Bio Florais: as essências florais Bio Florais Lambedura em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet. São os seus florais de Bach em gotas.",
 
     indication:
       "Para pets que lambem as patas ou outras partes do corpo com frequência, em fases de tédio, insegurança ou mudança na rotina.",
@@ -203,7 +203,7 @@ export const productEditorialContent:
   },
   "pet-flormed-latido-excessivo": {
     about:
-      "Flormed Pet Latido Excessivo Bio Florais: as essências florais Bio Florais Latido Excessivo em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet.",
+      "Flormed Pet Latido Excessivo Bio Florais: as essências florais Bio Florais Latido Excessivo em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet. São os seus florais de Bach em gotas.",
 
     indication:
       "Para cães que latem sem parar para pessoas, outros animais, barulhos ou quando o tutor sai.",
@@ -219,7 +219,7 @@ export const productEditorialContent:
   },
   "pet-flormed-medo": {
     about:
-      "Flormed Pet Medo Bio Florais: as essências florais Bio Florais Medo em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet.",
+      "Flormed Pet Medo Bio Florais: as essências florais Bio Florais Medo em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet. São os seus florais de Bach em gotas.",
 
     indication:
       "Para pets que se escondem ou tremem com fogos, trovões, visitas, outros animais, viagens ou idas ao veterinário.",
@@ -235,7 +235,7 @@ export const productEditorialContent:
   },
   "pet-flormed-rescue": {
     about:
-      "Flormed Pet Rescue Bio Florais: as essências florais Bio Florais Rescue em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet.",
+      "Flormed Pet Rescue Bio Florais: as essências florais Bio Florais Rescue em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet. São os seus florais de Bach em gotas.",
 
     indication:
       "Para momentos pontuais e inesperados: viagens, tempestades, fogos de artifício, visitas ao veterinário e mudanças repentinas.",
@@ -251,7 +251,7 @@ export const productEditorialContent:
   },
   "pet-flormed-stress": {
     about:
-      "Flormed Pet Stress Bio Florais: as essências florais Bio Florais Stress em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet.",
+      "Flormed Pet Stress Bio Florais: as essências florais Bio Florais Stress em bisnaga de 31 g, sem álcool, feitas com flores frescas brasileiras. Uso veterinário, para cães, gatos e outros animais. Um cuidado floral suave e natural para a rotina do seu pet. São os seus florais de Bach em gotas.",
 
     indication:
       "Para pets que ficam tensos ou agitados com visitas, viagens, idas ao veterinário, casa nova ou a chegada de outro animal.",
@@ -267,7 +267,7 @@ export const productEditorialContent:
   },
   "baby-flormed-kolin-k": {
     about:
-      "Flormed Bio Florais Baby Kolin K, da linha Primeiros Sentires: essência floral infantil desenvolvida para harmonizar a energia nos momentos de desconforto, quando o corpinho pede colo e acalento. Bisnaga de 31 g, sabor morango, sem álcool.",
+      "Flormed Bio Florais Baby Kolin K, da linha Primeiros Sentires: essência floral infantil desenvolvida para harmonizar a energia nos momentos de desconforto, quando o corpinho pede colo e acalento. Bisnaga de 31 g, sabor morango, sem álcool. São os seus florais de Bach em gotas.",
 
     indication:
       "Momentos de maior desconforto e necessidade extra de colo e acalento.",
