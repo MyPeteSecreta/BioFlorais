@@ -104,7 +104,8 @@ export function safePageLocation(href: string): string {
   return sanitizeAnalyticsUrl(href);
 }
 
-export type PurchaseItem = { id: string; quantity: number; priceCents: number };
+/** Item da compra. name/category/line (25/12) vão só para o GA4 (item_name, item_category Humano/Pet, item_category2 linha); a Meta segue só com o código neutro. */
+export type PurchaseItem = { id: string; quantity: number; priceCents: number; name?: string; category?: string; line?: string };
 
 /** Segmento da venda (23/11): compra do site (b2c) ou do lojista (b2b). Vai igual no navegador e na CAPI, para as conversões "Compra B2C" e "Compra B2B". */
 export type PurchaseSegment = "b2b" | "b2c";
@@ -127,7 +128,14 @@ export function googlePurchaseEvent(order: PurchasePayload) {
       value: toValue(order.valueCents),
       currency: CURRENCY,
       segment: order.segment ?? "b2c",
-      items: order.items.map((item) => ({ item_id: feedItemId(item.id), quantity: item.quantity, price: toValue(item.priceCents) })),
+      items: order.items.map((item) => ({
+        item_id: feedItemId(item.id),
+        ...(item.name ? { item_name: item.name } : {}),
+        ...(item.category ? { item_category: item.category } : {}),
+        ...(item.line ? { item_category2: item.line } : {}),
+        quantity: item.quantity,
+        price: toValue(item.priceCents),
+      })),
     },
   };
 }
