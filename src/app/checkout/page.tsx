@@ -85,6 +85,9 @@ interface AppliedCoupon {
 interface Quote {
   items: QuoteItem[];
   grossSubtotalCents: number;
+  /** Combos V4.2: frete econômico grátis próprio e cupom que não soma. */
+  comboFreeShipping?: boolean;
+  comboNoCoupon?: boolean;
   offerDiscountCents: number;
   promotionDiscountCents: number;
   couponDiscountCents: number;
@@ -1713,7 +1716,9 @@ export default function CheckoutPage() {
     quote ? couponBaseOf(quote) : 0;
 
   // Base do frete grátis e das faixas (Luis, 22/11): o preço PRATICADO, já com o Esquenta/Black; o servidor usa a mesma conta.
-  const shippingBaseCents = quote ? freeShippingBaseOf(quote.grossSubtotalCents, quote.promotionDiscountCents ?? 0) : 0;
+  const shippingBaseCents = quote ? freeShippingBaseOf(quote.grossSubtotalCents, quote.promotionDiscountCents ?? 0, Boolean(quote.comboFreeShipping)) : 0;
+  // Combos V4.2: cupom não soma (a mesma conta do servidor, que descarta o cupom).
+  const couponsBlockedByCombo = Boolean(quote?.comboNoCoupon);
 
   const freeShippingThresholdCents = B2C_FREE_SHIPPING_THRESHOLD_CENTS;
 
@@ -1794,17 +1799,17 @@ export default function CheckoutPage() {
         siteOfferDiscountCents: 0,
         campaignSubtotalCents: quote.campaign ? quote.totalCents : null,
         campaignOfferDiscountCents: quote.campaign ? 0 : null,
-        commercial: appliedCoupon,
-        partnerDiscountPercent: appliedPartnerCoupon ? appliedPartnerCoupon.discountValue : null,
+        commercial: couponsBlockedByCombo ? null : appliedCoupon,
+        partnerDiscountPercent: appliedPartnerCoupon && !couponsBlockedByCombo ? appliedPartnerCoupon.discountValue : null,
       })
     : null;
 
   const campaignWins = Boolean(couponDecision?.campaignApplied);
   const campaignSavingsCents = campaignWins ? couponDecision?.promotionDiscountCents ?? 0 : 0;
 
-  const couponDiscountCents = appliedCoupon ? couponDecision?.commercialCouponCents ?? 0 : 0;
+  const couponDiscountCents = appliedCoupon && !couponsBlockedByCombo ? couponDecision?.commercialCouponCents ?? 0 : 0;
 
-  const partnerCouponDiscountCents = appliedPartnerCoupon ? couponDecision?.partnerCouponCents ?? 0 : 0;
+  const partnerCouponDiscountCents = appliedPartnerCoupon && !couponsBlockedByCombo ? couponDecision?.partnerCouponCents ?? 0 : 0;
 
   const merchandiseAfterCouponsCents = couponDecision?.merchandiseCents ?? 0;
 

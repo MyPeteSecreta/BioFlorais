@@ -141,7 +141,7 @@ test("pedido (servidor) e checkout: a mesma função (decideCampaignCoupons); co
   assert.ok(/const partnerCommissionCents =\s*partnerCoupon &&/.test(order), "comissão continua quando há cupom da criadora");
   assert.ok(order.includes("campaign: campaignApplied && campaign ?"), "registro no pedido");
   // Luis, 22/11: o frete grátis (R$ 70) olha o preço PRATICADO (com a campanha), antes de cupons e Pix
-  assert.ok(order.includes("subtotalCents: campaign && campaignOfferResult ? campaignOfferResult.grossSubtotalCents : subtotalCents,"));
+  assert.ok(order.includes("subtotalCents: freeShippingBaseCents(campaign && campaignOfferResult ? campaignOfferResult.grossSubtotalCents : subtotalCents, 0, comboFreeShipping),"));
   // Pix sobre o valor com desconto
   assert.ok(order.includes("subtotalCents - offerDiscountCents - promotionDiscountCents - couponDiscountCents - partnerCouponDiscountCents"));
 

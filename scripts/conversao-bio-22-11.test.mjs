@@ -22,7 +22,7 @@ test("parcelamento: regra real do checkout (máx. 3x, parcela mínima R$ 50), se
 });
 
 test("parcelamento aparece no produto e na sacola", () => {
-  assert.ok(read("src/components/product/ProductPurchaseActions.tsx").includes("installmentsHint(salePriceCents * quantity)"));
+  assert.ok(read("src/components/product/ProductPurchaseActions.tsx").includes("installmentsHint((shownUnitCents ?? salePriceCents) * quantity)"));
   assert.ok(read("src/app/carrinho/page.tsx").includes("installmentsHint(quote.totalCents"));
 });
 

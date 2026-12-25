@@ -246,6 +246,9 @@ export async function POST(
         : null,
       offerBreakdown:
         offerResult.breakdown ?? [],
+      // Combos V4.2: frete econômico grátis próprio e cupom que não soma (a mesma conta do pedido).
+      comboFreeShipping: Boolean(offerResult.comboFreeShipping),
+      comboNoCoupon: Boolean(offerResult.comboNoCoupon),
     });
   } catch (error) {
     console.error(

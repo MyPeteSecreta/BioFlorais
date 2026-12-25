@@ -32,7 +32,7 @@ import { enqueueStoreCreditEvent } from "@/lib/partners/store-credit";
 import { isStoreCreditCode, normalizeStoreCreditCode, splitStoreCredit } from "@/lib/checkout/store-credit-math";
 import { finalizeMercadoPagoPaid } from "@/lib/payments/finalize-mercadopago-paid";
 import { randomUUID } from "node:crypto";
-import { computeB2CShipping, ufFromCep } from "@/lib/checkout/shipping-b2c";
+import { computeB2CShipping, freeShippingBaseCents, ufFromCep } from "@/lib/checkout/shipping-b2c";
 
 import {
   melhorEnvioProvider,
@@ -678,6 +678,14 @@ export async function POST(
 
     // Combo × campanha: vale o maior (offerBeatsCampaign); o combo que não vence fica de fora do preço da campanha.
     const campaignOfferResult = campaign ? calculateSelectedOffers(offerLines(true), campaignSelectedOffers(selectedOffers, campaign)) : null;
+    // Combos V4.2 (25/12): frete econômico grátis próprio e cupom que NÃO soma (prévia, até decisão do Luis).
+    const comboV42Result = campaign ? campaignOfferResult : offerResult;
+    const comboFreeShipping = Boolean(comboV42Result?.comboFreeShipping);
+
+    if (comboV42Result?.comboNoCoupon) {
+      body.couponCode = null;
+      body.partnerCouponCode = null;
+    }
 
     /*
      * SUBTOTAL Ã‰ SEMPRE BRUTO.
@@ -932,7 +940,7 @@ export async function POST(
      * (com o desconto do Esquenta/Black; Luis, 22/11).
      */
     const b2cShipping = computeB2CShipping({
-      subtotalCents: campaign && campaignOfferResult ? campaignOfferResult.grossSubtotalCents : subtotalCents,
+      subtotalCents: freeShippingBaseCents(campaign && campaignOfferResult ? campaignOfferResult.grossSubtotalCents : subtotalCents, 0, comboFreeShipping),
       optionCostCents: shippingCostCents,
       cheapestCostCents: cheapestShippingCents,
       uf: ufFromCep(cep) ?? state,

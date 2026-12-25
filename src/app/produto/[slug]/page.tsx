@@ -10,6 +10,7 @@ import Image from "next/image";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import ProductGallery from "@/components/product/ProductGallery";
 import ProductPurchaseActions from "@/components/product/ProductPurchaseActions";
+import { comboV42ViewFor } from "@/lib/commerce/combos-v42-view.server";
 import CampaignPrice, { CampaignKitPriceInline, CampaignPriceInline } from "@/components/campaign/CampaignPrice";
 import { bioOffers } from "@/lib/commerce/offers";
 import { shortHowToUse, showsFreeShippingKit, trustBadges } from "@/lib/product-conversion";
@@ -1663,6 +1664,7 @@ export default async function ProductPage({
               badges={trustBadges({ lineSlug: product.lineSlug, category: product.category })}
               howToUse={shortHowToUse(editorial?.howToUse)}
               showKit={showsFreeShippingKit(product)}
+              combosV42={comboV42ViewFor(product.slug)}
               product={{
                 productSlug:
                   product.slug,

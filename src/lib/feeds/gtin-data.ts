@@ -130,4 +130,18 @@ export const GTIN_BY_SLUG: Readonly<Record<string, string>> = {
   "adulto-floral-em-gotas-fase-da-melhor-idade": "7898919557974",
   "adulto-floral-em-gotas-perfeccionismo": "7898919557066",
   "cosmeticos-pet-spray-spray-desembaracante": "7898552631000",
+  // Flormed Pet (31 g), acrescentados à mão em 25/12/2026 (V4.2): EAN impresso nas 11 caixas (provas da gráfica de 09/02/2026),
+  // o mesmo produto da My Pet. Fonte: MANUAL\00_VICE_BIO\FLORMED_PET_DESTRAVAR_25_12.md, seção 2. Dígito verificador conferido.
+  // Stress: o 7898552630112 da tabela da fábrica é inválido; vale o da caixa. Os 280xx do Omie têm OUTROS EAN: não usar.
+  "pet-flormed-ansiedade": "7898552637064",
+  "pet-flormed-lambedura": "7898552637057",
+  "pet-flormed-coprofagia": "7898552637095",
+  "pet-flormed-medo": "7898552639136",
+  "pet-flormed-stress": "7898552639112",
+  "pet-flormed-hiperatividade": "7898552637071",
+  "pet-flormed-agressividade": "7898552639105",
+  "pet-flormed-rescue": "7898552639099",
+  "pet-flormed-carencia-e-sindrome-do-abandono": "7898552639082",
+  "pet-flormed-latido-excessivo": "7898552638047",
+  "pet-flormed-filhotes": "7898552638030",
 };

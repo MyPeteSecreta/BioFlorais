@@ -1,8 +1,10 @@
 ﻿import { combosActive, findCombo, matchComboVersion, type ComboCode } from "@/lib/commerce/combos";
+import { comboV42Needs, comboV42PriceCents, findComboV42, validComboV42Slugs, type ComboV42Code } from "@/lib/commerce/combos-v42";
 
 export type BioOfferCode =
   | "BIO_SHAMPOO_CONDICIONADOR_10"
-  | ComboCode;
+  | ComboCode
+  | ComboV42Code;
 
 export interface OfferInputLine {
   productSlug: string;
@@ -25,6 +27,9 @@ export interface OfferBreakdown {
   productSlugs: string[];
   regularCents: number;
   discountCents: number;
+  /** Combos V4.2: frete econômico grátis próprio do combo e cupom que não soma. */
+  freeShipping?: boolean;
+  noCoupon?: boolean;
 }
 
 export interface OfferResult {
@@ -32,6 +37,10 @@ export interface OfferResult {
   offerDiscountCents: number;
   subtotalAfterOffersCents: number;
   breakdown: OfferBreakdown[];
+  /** Algum combo V4.2 aplicado: frete econômico grátis mesmo abaixo de R$ 70. */
+  comboFreeShipping: boolean;
+  /** Algum combo V4.2 aplicado: cupom não soma (prévia, até decisão do Luis). */
+  comboNoCoupon: boolean;
 }
 
 function normalize(
@@ -98,6 +107,44 @@ export function calculateSelectedOffers(
     );
 
   for (const selected of selectedOffers) {
+
+    const comboV42 = findComboV42(selected.code);
+
+    if (comboV42) {
+      // Combo V4.2: % sobre os preços efetivos; o mesmo produto pode entrar 2 vezes (2 Flormed). Cada unidade entra num combo só.
+      const slugs = selected.productSlugs ?? [];
+
+      if (!validComboV42Slugs(comboV42, slugs)) continue;
+
+      const needs = comboV42Needs(slugs);
+      const unit = new Map(lines.map((line) => [line.productSlug, line.unitPriceCents]));
+
+      if ([...needs.keys()].some((slug) => !unit.has(slug))) continue;
+
+      const sets = Math.min(positiveInteger(selected.qty), ...[...needs].map(([slug, need]) => Math.floor((remainingQty.get(slug) ?? 0) / need)));
+
+      if (sets <= 0) continue;
+
+      const regularPerSet = slugs.reduce((sum, slug) => sum + (unit.get(slug) ?? 0), 0);
+      const discountPerSet = regularPerSet - comboV42PriceCents(regularPerSet, comboV42.percent);
+
+      if (discountPerSet <= 0) continue;
+
+      breakdown.push({
+        code: comboV42.code,
+        label: comboV42.title,
+        qty: sets,
+        productSlugs: [...slugs],
+        regularCents: regularPerSet * sets,
+        discountCents: discountPerSet * sets,
+        freeShipping: true,
+        noCoupon: true,
+      });
+
+      for (const [slug, need] of needs) remainingQty.set(slug, (remainingQty.get(slug) ?? 0) - need * sets);
+
+      continue;
+    }
 
     const combo = findCombo(selected.code);
 
@@ -302,5 +349,7 @@ export function calculateSelectedOffers(
       ),
 
     breakdown,
+    comboFreeShipping: breakdown.some((offer) => offer.freeShipping),
+    comboNoCoupon: breakdown.some((offer) => offer.noCoupon),
   };
 }
