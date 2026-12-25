@@ -17,7 +17,7 @@ const access = await import("../src/lib/b2b/access-link.ts");
 const mail = await import("../src/lib/mail.ts");
 const css = await import("../src/lib/b2b/print-css.ts");
 
-const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), "utf8");
+const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
 test("impressão: o CSS vive fora de módulo 'use client' (constante de módulo cliente chega ao servidor como referência e quebra a página)", () => {
   const cssSource = read("src/lib/b2b/print-css.ts");
