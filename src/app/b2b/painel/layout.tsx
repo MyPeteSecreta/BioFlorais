@@ -73,6 +73,12 @@ export default async function B2BPanelLayout({ children }: { children: ReactNode
                     <Link href="/b2b/painel/lancar-pedido" className="font-bold text-[#63326d] underline underline-offset-4">
                       Lançar pedido
                     </Link>
+                    <Link href="/b2b/painel/orcamentos" className="font-bold text-[#63326d] underline underline-offset-4" data-testid="menu-orcamentos">
+                      Meus orçamentos
+                    </Link>
+                    <Link href="/b2b/painel/pedidos" className="font-bold text-[#63326d] underline underline-offset-4" data-testid="menu-pedidos">
+                      Meus pedidos
+                    </Link>
                     <Link href="/b2b/painel/mostruario" className="font-bold text-[#63326d] underline underline-offset-4">
                       Mostruário
                     </Link>

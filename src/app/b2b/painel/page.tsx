@@ -143,6 +143,15 @@ export default async function B2BPanelPage() {
           >
             Lançar pedido
           </Link>
+          {/* Itens 34 e 35: as listas de todos os clientes. */}
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:max-w-[420px]">
+            <Link href="/b2b/painel/orcamentos" className="flex min-h-[48px] items-center justify-center rounded-full border-2 border-[#55245f] px-4 text-center text-sm font-extrabold text-[#55245f]" data-testid="meus-orcamentos-botao">
+              Meus orçamentos
+            </Link>
+            <Link href="/b2b/painel/pedidos" className="flex min-h-[48px] items-center justify-center rounded-full border-2 border-[#55245f] px-4 text-center text-sm font-extrabold text-[#55245f]" data-testid="meus-pedidos-botao">
+              Meus pedidos
+            </Link>
+          </div>
         </section>
       )}
 
