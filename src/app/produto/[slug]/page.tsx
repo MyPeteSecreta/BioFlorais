@@ -516,7 +516,8 @@ export default async function ProductPage({
     ) &&
     slug.endsWith("-500ml")
   ) {
-    redirect(forwardQuery(`/produto/${slug.slice(0, -6)}`, query));
+    // 25/12: abre a página já no tamanho de 500 ml (o preço da vitrine do Google e da Meta é o do 500 ml).
+    redirect(forwardQuery(`/produto/${slug.slice(0, -6)}`, { ...query, tamanho: "500ml" }));
   }
 
   const product =
@@ -558,6 +559,10 @@ export default async function ProductPage({
             `${product.slug}-500ml`
         )
       : undefined;
+
+  // Tamanho aberto: com ?tamanho=500ml, volume, preço do topo, dados estruturados e medição são os do 500 ml.
+  const shown = perfume500 && query.tamanho === "500ml" ? perfume500 : product;
+  const shownPath = `/produto/${product.slug}${shown === product ? "" : "?tamanho=500ml"}`;
 
   const pairProducts =
     isPair
@@ -701,23 +706,23 @@ export default async function ProductPage({
     "@type": "Product",
     name: product.name,
     description: productDescription(
-      { name: product.name, content: product.content, line: product.line, category: product.category },
+      { name: product.name, content: shown.content, line: product.line, category: product.category },
       editorial?.about
     ),
-    sku: product.slug,
-    url: `${siteUrl}/produto/${product.slug}`,
+    sku: shown.slug,
+    url: `${siteUrl}${shownPath}`,
     brand: { "@type": "Brand", name: "Bio Florais" },
     ...(jsonLdImages.length > 0 ? { image: jsonLdImages } : {}),
-    ...(product.priceCents && product.priceCents > 0
+    ...(shown.priceCents && shown.priceCents > 0
       ? {
           offers: {
             "@type": "Offer",
-            url: `${siteUrl}/produto/${product.slug}`,
+            url: `${siteUrl}${shownPath}`,
             priceCurrency: "BRL",
-            price: (product.priceCents / 100).toFixed(2),
+            price: (shown.priceCents / 100).toFixed(2),
             availability: "https://schema.org/InStock",
             // Mesmos textos de /frete-e-entrega e /trocas-e-devolucoes (sem prazo de entrega inventado).
-            shippingDetails: shippingDetailsJsonLd(product.priceCents),
+            shippingDetails: shippingDetailsJsonLd(shown.priceCents),
             hasMerchantReturnPolicy: merchantReturnPolicyJsonLd(siteUrl),
           },
         }
@@ -741,7 +746,7 @@ export default async function ProductPage({
         lg:pb-0
       "
     >
-      <ViewContentEvent slug={product.slug} name={product.name} priceCents={product.priceCents} />
+      <ViewContentEvent slug={shown.slug} name={shown.name} priceCents={shown.priceCents} />
       <script
         type="application/ld+json"
         // "<" escapado: o JSON nunca fecha a tag <script>.
@@ -830,6 +835,11 @@ export default async function ProductPage({
               Foto do frasco de 500 ml. O tamanho de 5 L é vendido em galão.
             </p>
           )}
+          {perfume500 && getPetPerfume500Gallery().length === 0 && (
+            <p className="mt-2 text-center text-xs font-bold text-[#746471]" data-testid="aviso-foto-120ml">
+              Foto do frasco de 120 ml.
+            </p>
+          )}
         </div>
 
         <div
@@ -893,7 +903,7 @@ export default async function ProductPage({
           {!isPair && (
             <>
               {
-                product.content &&
+                shown.content &&
                 (
                   <p
                     className="
@@ -905,15 +915,15 @@ export default async function ProductPage({
                     "
                   >
                     {
-                      product.content
+                      shown.content
                     }
                   </p>
                 )
               }
 
               <CampaignPrice
-                priceCents={product.priceCents}
-                slug={product.slug}
+                priceCents={shown.priceCents}
+                slug={shown.slug}
                 withPix
                 testId="preco-produto"
                 className="mt-3 text-4xl font-extrabold text-[#55245f] lg:mt-7"
@@ -1595,13 +1605,7 @@ export default async function ProductPage({
               </div>
 
               <div
-                className="
-                  rounded-[22px]
-                  border
-                  border-[#c99c45]
-                  bg-[#fff8e8]
-                  p-5
-                "
+                className={`rounded-[22px] border border-[#c99c45] bg-[#fff8e8] p-5${shown === perfume500 ? " order-first" : ""}`}
               >
                 <p
                   className="

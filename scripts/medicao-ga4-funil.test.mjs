@@ -47,7 +47,7 @@ test("eventos no formato do GA4: BRL, valor quando há preço e itens com o id d
 test("ligações: produto, sacola (produto, combo e kit) e checkout; tag com endereço sem tokens", () => {
   const view = read("src/components/measurement/ViewContentEvent.tsx");
   assert.ok(view.includes("useGoogleEventOnce(slug, googleViewItemEvent({ slug, name, unitCents: priceCents }))"));
-  assert.ok(read("src/app/produto/[slug]/page.tsx").includes("<ViewContentEvent slug={product.slug} name={product.name} priceCents={product.priceCents} />"));
+  assert.ok(read("src/app/produto/[slug]/page.tsx").includes("<ViewContentEvent slug={shown.slug} name={shown.name} priceCents={shown.priceCents} />"));
 
   const cart = read("src/components/cart/CartProvider.tsx");
   assert.equal(cart.split("trackGoogleFunnel(").length - 1, 3);

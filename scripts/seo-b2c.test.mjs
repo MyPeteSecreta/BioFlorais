@@ -127,10 +127,10 @@ test("SEO-01: sitemap único (sem generateSitemaps/id), com produtos, em www; ro
 test("SEO-04: Product JSON-LD com Offer BRL e InStock; sem offers quando não há preço; \"<\" escapado", () => {
   const page = read("src/app/produto/[slug]/page.tsx");
   assert.ok(page.includes('type="application/ld+json"') && page.includes('"@type": "Product"'));
-  for (const part of ['"@type": "Offer"', 'priceCurrency: "BRL"', "(product.priceCents / 100).toFixed(2)", 'availability: "https://schema.org/InStock"', 'brand: { "@type": "Brand", name: "Bio Florais" }', "sku: product.slug"]) {
+  for (const part of ['"@type": "Offer"', 'priceCurrency: "BRL"', "(shown.priceCents / 100).toFixed(2)", 'availability: "https://schema.org/InStock"', 'brand: { "@type": "Brand", name: "Bio Florais" }', "sku: shown.slug"]) {
     assert.ok(page.includes(part), part);
   }
-  assert.ok(page.includes("product.priceCents && product.priceCents > 0"), "sem preço = sem Offer");
+  assert.ok(page.includes("shown.priceCents && shown.priceCents > 0"), "sem preço = sem Offer");
   assert.ok(page.includes("jsonLdString(productJsonLd)") && read("src/lib/seo/structured-data.ts").includes("u003c"), "\"<\" escapado via jsonLdString");
   assert.ok(page.includes("gallery.slice(0, 5).map(absolute)"), "imagem da galeria real, absoluta");
 });
