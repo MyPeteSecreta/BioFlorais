@@ -1,60 +1,132 @@
 "use client";
 
 /**
- * "Frete e prazo para o seu CEP", junto da compra: usa a mesma cotação do carrinho (/api/shipping/quote) para UMA unidade e mostra a
- * opção mais barata e a mais rápida. Se falhar, não atrapalha: o frete continua sendo calculado no carrinho e no checkout.
+ * "Frete e prazo para o seu CEP", junto da compra: usa a mesma cotação da sacola (/api/shipping/quote) e a MESMA regra do checkout
+ * (src/lib/checkout/shipping-b2c.ts). Mostra o que o cliente paga de verdade, nunca a cotação cheia (V4.2, 25/12: a página mostrava
+ * R$ 10,45 e a sacola cobrava R$ 6,79 no mesmo CEP). A conta é a da compra real: a quantidade escolhida MAIS o que já está na sacola
+ * (peso do frete e base dos R$ 70 pelo /api/cart/quote, a mesma conta da sacola). Mudou a quantidade ou a sacola: recalcula sozinho.
+ * Se falhar, não atrapalha: o frete continua sendo calculado na sacola e no checkout.
  */
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-type Option = { serviceName: string; priceCents: number; etaDays: number };
+import { useCart } from "@/components/cart/CartProvider";
+import { B2C_FREE_SHIPPING_THRESHOLD_CENTS } from "@/lib/checkout/benefits";
+import { freeShippingBaseCents } from "@/lib/checkout/shipping-b2c";
+import { mergeWithCart, productShippingView, showTakeTwoFree, type ProductShippingOption } from "@/lib/checkout/product-shipping-view";
+import { formatCep, onlyCepDigits, readCepFromCheckoutDraft, saveCepToCheckoutDraft } from "@/lib/checkout-draft-cep";
 
 const brl = (cents: number) => `R$ ${(cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
 
-export default function ProductShippingEstimate({ productSlug }: { productSlug: string }) {
+type Props = {
+  productSlug: string;
+  /** Preço praticado de 1 unidade (com campanha), o mesmo que conta para o frete grátis de R$ 70. */
+  unitPriceCents: number | null;
+  qty: number;
+};
+
+type Result = { cep: string; list: ProductShippingOption[]; baseCents: number; withCart: boolean };
+
+export default function ProductShippingEstimate({ productSlug, unitPriceCents, qty }: Props) {
+  const { items: cartItems, offers } = useCart();
   const [cep, setCep] = useState("");
   const [busy, setBusy] = useState(false);
-  const [options, setOptions] = useState<Option[] | null>(null);
+  const [options, setOptions] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const lastCep = useRef<string | null>(null);
+  const requestId = useRef(0);
+  const cartKey = JSON.stringify(cartItems.map((item) => [item.productSlug, item.qty]));
+
+  // CEP já digitado na sacola ou no checkout: vem preenchido.
+  useEffect(() => {
+    try {
+      const saved = readCepFromCheckoutDraft(window.sessionStorage);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (saved.length === 8) setCep(formatCep(saved));
+    } catch {
+      // sem armazenamento
+    }
+  }, []);
 
   function onChange(value: string) {
-    const digits = value.replace(/\D/g, "").slice(0, 8);
-
-    setCep(digits.length > 5 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : digits);
+    setCep(formatCep(onlyCepDigits(value)));
   }
 
-  async function calculate() {
-    const digits = cep.replace(/\D/g, "");
+  async function calculate(cepDigits?: string) {
+    const digits = cepDigits ?? onlyCepDigits(cep);
 
     if (digits.length !== 8) {
       setError("Informe o CEP com 8 números.");
       return;
     }
 
+    const id = ++requestId.current;
     setBusy(true);
     setError(null);
     setOptions(null);
 
     try {
-      const response = await fetch("/api/shipping/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cepDestino: digits, items: [{ productSlug, qty: 1 }] }) });
+      let items = [{ productSlug, qty }];
+      let baseCents = (unitPriceCents ?? 0) * qty;
+      let withCart = false;
+
+      if (cartItems.some((item) => item.qty > 0)) {
+        const merged = mergeWithCart(cartItems, productSlug, qty);
+        const quoteResponse = await fetch("/api/cart/quote", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: merged, offers: offers.map((offer) => ({ code: offer.code, productSlugs: offer.productSlugs, qty: offer.qty })) }),
+        });
+        const quote = await quoteResponse.json().catch(() => ({}));
+
+        // Sem a conta da sacola, fica a do produto sozinho (nunca promete frete grátis que a sacola não dá).
+        if (quoteResponse.ok && Number.isFinite(quote.grossSubtotalCents)) {
+          items = merged;
+          baseCents = freeShippingBaseCents(quote.grossSubtotalCents, quote.promotionDiscountCents ?? 0);
+          withCart = true;
+        }
+      }
+
+      const response = await fetch("/api/shipping/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cepDestino: digits, items }) });
       const data = await response.json().catch(() => ({}));
+
+      if (id !== requestId.current) return;
 
       if (!response.ok || !Array.isArray(data.options) || data.options.length === 0) {
         setError("Não conseguimos calcular agora. Você vê o frete e o prazo no carrinho.");
         return;
       }
 
-      setOptions(data.options as Option[]);
+      lastCep.current = digits;
+      setOptions({ cep: digits, list: data.options as ProductShippingOption[], baseCents, withCart });
+
+      try {
+        saveCepToCheckoutDraft(window.sessionStorage, digits);
+      } catch {
+        // sem armazenamento: a sacola pede o CEP de novo
+      }
     } catch {
-      setError("Sem conexão. Você vê o frete e o prazo no carrinho.");
+      if (id === requestId.current) setError("Sem conexão. Você vê o frete e o prazo no carrinho.");
     } finally {
-      setBusy(false);
+      if (id === requestId.current) setBusy(false);
     }
   }
 
-  const cheapest = options ? [...options].sort((a, b) => a.priceCents - b.priceCents)[0] : null;
-  const fastest = options ? [...options].sort((a, b) => a.etaDays - b.etaDays || a.priceCents - b.priceCents)[0] : null;
+  // Mudou a quantidade, o produto ou a sacola: a cotação antiga não vale mais; se já havia CEP, recalcula sozinho.
+  useEffect(() => {
+    if (lastCep.current) {
+      void calculate(lastCep.current);
+    } else {
+      setOptions(null);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productSlug, qty, cartKey]);
+
+  const view = options ? productShippingView({ options: options.list, cep: options.cep, subtotalCents: options.baseCents }) : null;
+  // Só a conta com 2 unidades (nunca 3), pelo valor real: no Flormed, 2 não chegam a R$ 70 e a frase não aparece.
+  const twoAreFree = options ? showTakeTwoFree({ baseCents: options.baseCents, unitPriceCents, qty, thresholdCents: B2C_FREE_SHIPPING_THRESHOLD_CENTS, otherItemsInCart: cartItems.some((item) => item.productSlug !== productSlug && item.qty > 0) }) : false;
   const days = (n: number) => (n === 1 ? "1 dia útil" : `${n} dias úteis`);
+
 
   return (
     <div className="mt-4 rounded-2xl border border-[#eadfd9] bg-white p-4" data-testid="frete-prazo">
@@ -63,6 +135,12 @@ export default function ProductShippingEstimate({ productSlug }: { productSlug: 
         <input
           value={cep}
           onChange={(event) => onChange(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              void calculate();
+            }
+          }}
           inputMode="numeric"
           autoComplete="postal-code"
           placeholder="00000-000"
@@ -70,7 +148,7 @@ export default function ProductShippingEstimate({ productSlug }: { productSlug: 
           className="min-w-0 flex-1 rounded-xl border border-[#d9c7dc] bg-[#fffdf9] px-3 py-3 text-base"
           data-testid="frete-cep"
         />
-        <button type="button" onClick={calculate} disabled={busy} className="rounded-xl bg-[#63326d] px-5 text-sm font-extrabold text-white disabled:opacity-60" data-testid="frete-calcular">
+        <button type="button" onClick={() => void calculate()} disabled={busy} className="rounded-xl bg-[#63326d] px-5 text-sm font-extrabold text-white disabled:opacity-60" data-testid="frete-calcular">
           {busy ? "…" : "Calcular"}
         </button>
       </div>
@@ -79,17 +157,24 @@ export default function ProductShippingEstimate({ productSlug }: { productSlug: 
           {error}
         </p>
       )}
-      {cheapest && fastest && (
+      {view && (
         <ul className="mt-3 grid gap-1 text-sm text-[#422347]" data-testid="frete-resultado">
           <li>
-            <strong>{brl(cheapest.priceCents)}</strong> · {cheapest.serviceName}, entrega em até {days(cheapest.etaDays)}
+            <strong>{view.cheapest.free ? "Frete grátis" : brl(view.cheapest.customerCents)}</strong> · {view.cheapest.serviceName}, entrega em até {days(view.cheapest.etaDays)}
           </li>
-          {fastest.serviceName !== cheapest.serviceName && (
+          {view.fastest && (
             <li>
-              <strong>{brl(fastest.priceCents)}</strong> · {fastest.serviceName}, mais rápido: até {days(fastest.etaDays)}
+              <strong>{brl(view.fastest.customerCents)}</strong> · {view.fastest.serviceName}, mais rápido: até {days(view.fastest.etaDays)}
             </li>
           )}
-          <li className="text-xs text-[#746471]">Frete grátis nas compras a partir de R$ 70 (modalidade econômica). O prazo conta depois da confirmação do pagamento.</li>
+          {!view.cheapest.free && twoAreFree && (
+            <li className="font-extrabold text-[#2f6b3a]" data-testid="frete-gratis-levando">
+              Levando 2: frete grátis (modalidade econômica)
+            </li>
+          )}
+          <li className="text-xs text-[#746471]">
+            Valor para {qty} {qty === 1 ? "unidade" : "unidades"}{options?.withCart ? " junto com o que já está na sua sacola" : ""}. Frete grátis nas compras a partir de R$ 70 (modalidade econômica). O prazo conta depois da confirmação do pagamento.
+          </li>
         </ul>
       )}
     </div>
