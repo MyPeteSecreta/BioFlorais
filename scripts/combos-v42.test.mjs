@@ -154,6 +154,8 @@ test("Celular (375 px): fotos em cima, nome/preço/economia embaixo na largura t
   assert.match(src, /text-\[13px\] font-bold text-\[#774716\]/);
   // áreas de toque: Ver, Trocar versões, Voltar ao avulso e a troca com pelo menos 40-44 px
   assert.ok((src.match(/min-h-\[4[04]px\]/g) ?? []).length >= 4);
+  // botão flutuante do carrinho não cobre o "+ frete grátis": espaço à direita só no celular e só com itens na sacola
+  assert.match(src, /itemCount > 0 \? "pl-3 pr-\[88px\] sm:px-3" : "px-3"/);
   // a conta da tela segue a do servidor
   assert.match(src, /comboV42PriceCents\(regularCents, percent\)/);
 });

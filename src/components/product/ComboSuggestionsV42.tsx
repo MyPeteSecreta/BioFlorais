@@ -8,6 +8,7 @@
 
 import { useEffect, useState } from "react";
 
+import { useCart } from "@/components/cart/CartProvider";
 import { COMBOS_V42_PRESENTATIONS, COMBOS_V42_TESTE_ABC_ON, comboV42PriceCents, type ComboV42Presentation } from "@/lib/commerce/combos-v42";
 
 export type ComboV42Item = { slug: string; label: string; image: string | null; priceCents: number };
@@ -72,6 +73,10 @@ type Props = {
 export default function ComboSuggestionsV42({ combos, items, picked, choices, onPick, onSwap }: Props) {
   const presentation = usePresentation();
   const [open, setOpen] = useState(false);
+  // Celular: com itens na sacola, o botão flutuante do carrinho (GlobalCartButton, fixo à direita, ~88 px de largura) passa por cima da
+  // ponta direita dos cartões ao rolar e cobria o "+ frete grátis". Só aqui, só no celular e só com o botão na tela: espaço à direita.
+  const { itemCount } = useCart();
+  const cartButtonSpace = itemCount > 0 ? "pl-3 pr-[88px] sm:px-3" : "px-3";
   const [tab, setTab] = useState(0);
   const maxPercent = Math.max(...combos.map((combo) => combo.percent));
   const count = combos.length;
@@ -95,7 +100,7 @@ export default function ComboSuggestionsV42({ combos, items, picked, choices, on
         type="button"
         onClick={() => onPick(selected ? null : index)}
         aria-pressed={selected}
-        className={`flex min-h-[56px] w-full flex-col gap-2 rounded-2xl border px-3 py-3 text-left transition sm:flex-row sm:items-center sm:gap-3 ${selected ? "border-[#63326d] bg-[#f7eff8] ring-2 ring-[#63326d]/30" : "border-[#e4d6df] bg-white hover:border-[#a0742b]"}`}
+        className={`flex min-h-[56px] w-full flex-col gap-2 rounded-2xl border ${cartButtonSpace} py-3 text-left transition sm:flex-row sm:items-center sm:gap-3 ${selected ? "border-[#63326d] bg-[#f7eff8] ring-2 ring-[#63326d]/30" : "border-[#e4d6df] bg-white hover:border-[#a0742b]"}`}
         data-testid={`combo-v42-${combo.code}`}
       >
         {/* Celular: fotos em cima (com o selo de escolha à direita); nome, preço e economia embaixo, na largura toda. Computador: em linha. */}
