@@ -145,7 +145,7 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
 
       <WhatsAppHelp message={productWhatsappMessage(product.name)} testId="whatsapp-produto" className="mt-4 w-full sm:w-auto" />
 
-      <ProductShippingEstimate productSlug={product.productSlug} />
+      <ProductShippingEstimate productSlug={product.productSlug} unitPriceCents={salePriceCents} qty={quantity} />
 
       {/* Celular: barra fixa com preço e o botão principal sempre à vista. */}
       <div

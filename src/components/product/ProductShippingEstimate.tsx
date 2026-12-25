@@ -1,21 +1,37 @@
 "use client";
 
 /**
- * "Frete e prazo para o seu CEP", junto da compra: usa a mesma cotação do carrinho (/api/shipping/quote) para UMA unidade e mostra a
- * opção mais barata e a mais rápida. Se falhar, não atrapalha: o frete continua sendo calculado no carrinho e no checkout.
+ * "Frete e prazo para o seu CEP", junto da compra: usa a mesma cotação da sacola (/api/shipping/quote), para a QUANTIDADE escolhida,
+ * e a MESMA regra do checkout (src/lib/checkout/shipping-b2c.ts). Mostra o que o cliente paga de verdade, nunca a cotação cheia
+ * (V4.2, 25/12: a página mostrava R$ 10,45 e a sacola cobrava R$ 6,79 no mesmo CEP). Se falhar, não atrapalha: o frete continua
+ * sendo calculado na sacola e no checkout.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-type Option = { serviceName: string; priceCents: number; etaDays: number };
+import { B2C_FREE_SHIPPING_THRESHOLD_CENTS } from "@/lib/checkout/benefits";
+import { productShippingView, type ProductShippingOption } from "@/lib/checkout/product-shipping-view";
 
 const brl = (cents: number) => `R$ ${(cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
 
-export default function ProductShippingEstimate({ productSlug }: { productSlug: string }) {
+type Props = {
+  productSlug: string;
+  /** Preço praticado de 1 unidade (com campanha), o mesmo que conta para o frete grátis de R$ 70. */
+  unitPriceCents: number | null;
+  qty: number;
+};
+
+export default function ProductShippingEstimate({ productSlug, unitPriceCents, qty }: Props) {
   const [cep, setCep] = useState("");
   const [busy, setBusy] = useState(false);
-  const [options, setOptions] = useState<Option[] | null>(null);
+  const [options, setOptions] = useState<{ cep: string; list: ProductShippingOption[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // Mudou a quantidade ou o produto: a cotação antiga não vale mais.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOptions(null);
+  }, [productSlug, qty]);
 
   function onChange(value: string) {
     const digits = value.replace(/\D/g, "").slice(0, 8);
@@ -36,7 +52,7 @@ export default function ProductShippingEstimate({ productSlug }: { productSlug: 
     setOptions(null);
 
     try {
-      const response = await fetch("/api/shipping/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cepDestino: digits, items: [{ productSlug, qty: 1 }] }) });
+      const response = await fetch("/api/shipping/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cepDestino: digits, items: [{ productSlug, qty }] }) });
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok || !Array.isArray(data.options) || data.options.length === 0) {
@@ -44,7 +60,7 @@ export default function ProductShippingEstimate({ productSlug }: { productSlug: 
         return;
       }
 
-      setOptions(data.options as Option[]);
+      setOptions({ cep: digits, list: data.options as ProductShippingOption[] });
     } catch {
       setError("Sem conexão. Você vê o frete e o prazo no carrinho.");
     } finally {
@@ -52,8 +68,9 @@ export default function ProductShippingEstimate({ productSlug }: { productSlug: 
     }
   }
 
-  const cheapest = options ? [...options].sort((a, b) => a.priceCents - b.priceCents)[0] : null;
-  const fastest = options ? [...options].sort((a, b) => a.etaDays - b.etaDays || a.priceCents - b.priceCents)[0] : null;
+  const view = options ? productShippingView({ options: options.list, cep: options.cep, subtotalCents: (unitPriceCents ?? 0) * qty }) : null;
+  // Só a conta com 2 unidades (nunca 3): no Flormed, 2 não chegam a R$ 70 e a frase não aparece.
+  const twoAreFree = qty === 1 && (unitPriceCents ?? 0) * 2 >= B2C_FREE_SHIPPING_THRESHOLD_CENTS;
   const days = (n: number) => (n === 1 ? "1 dia útil" : `${n} dias úteis`);
 
   return (
@@ -79,17 +96,24 @@ export default function ProductShippingEstimate({ productSlug }: { productSlug: 
           {error}
         </p>
       )}
-      {cheapest && fastest && (
+      {view && (
         <ul className="mt-3 grid gap-1 text-sm text-[#422347]" data-testid="frete-resultado">
           <li>
-            <strong>{brl(cheapest.priceCents)}</strong> · {cheapest.serviceName}, entrega em até {days(cheapest.etaDays)}
+            <strong>{view.cheapest.free ? "Frete grátis" : brl(view.cheapest.customerCents)}</strong> · {view.cheapest.serviceName}, entrega em até {days(view.cheapest.etaDays)}
           </li>
-          {fastest.serviceName !== cheapest.serviceName && (
+          {view.fastest && (
             <li>
-              <strong>{brl(fastest.priceCents)}</strong> · {fastest.serviceName}, mais rápido: até {days(fastest.etaDays)}
+              <strong>{brl(view.fastest.customerCents)}</strong> · {view.fastest.serviceName}, mais rápido: até {days(view.fastest.etaDays)}
             </li>
           )}
-          <li className="text-xs text-[#746471]">Frete grátis nas compras a partir de R$ 70 (modalidade econômica). O prazo conta depois da confirmação do pagamento.</li>
+          {!view.cheapest.free && twoAreFree && (
+            <li className="font-extrabold text-[#2f6b3a]" data-testid="frete-gratis-levando">
+              Levando 2: frete grátis (modalidade econômica)
+            </li>
+          )}
+          <li className="text-xs text-[#746471]">
+            Valor para {qty} {qty === 1 ? "unidade" : "unidades"}. Frete grátis nas compras a partir de R$ 70 (modalidade econômica). O prazo conta depois da confirmação do pagamento.
+          </li>
         </ul>
       )}
     </div>
