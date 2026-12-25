@@ -7,6 +7,7 @@
  */
 
 import { useEffect, useState } from "react";
+import { COMBO_COUPON_FIXED_TEXT } from "@/lib/commerce/combo-vs-coupon";
 
 import { useCart } from "@/components/cart/CartProvider";
 import { COMBOS_V42_PRESENTATIONS, COMBOS_V42_TESTE_ABC_ON, comboV42PriceCents, type ComboV42Presentation } from "@/lib/commerce/combos-v42";
@@ -64,13 +65,15 @@ type Props = {
   items: Readonly<Record<string, ComboV42Item>>;
   /** Índice do combo escolhido (null = avulso). */
   picked: number | null;
+  /** Mostra a frase de combos e cupons não cumulativos (chave cupom × combo). */
+  couponNote?: boolean;
   /** Produtos escolhidos em cada combo (depois de trocar versões). */
   choices: string[][];
   onPick: (index: number | null) => void;
   onSwap: (comboIndex: number, slotIndex: number, slug: string) => void;
 };
 
-export default function ComboSuggestionsV42({ combos, items, picked, choices, onPick, onSwap }: Props) {
+export default function ComboSuggestionsV42({ combos, items, picked, choices, onPick, onSwap, couponNote = false }: Props) {
   const presentation = usePresentation();
   const [open, setOpen] = useState(false);
   // Celular: com itens na sacola, o botão flutuante do carrinho (GlobalCartButton, fixo à direita, ~88 px de largura) passa por cima da
@@ -209,6 +212,8 @@ export default function ComboSuggestionsV42({ combos, items, picked, choices, on
           </button>
         </div>
       ) : null}
+      {/* Complemento V4.3 (COM-012): discreto, abaixo das sugestões; só com a comparação cupom × combo ligada. */}
+      {couponNote ? <p className="mt-2 text-[11px] leading-4 text-[#422347]/60" data-testid="combos-v42-nao-cumulativo">{COMBO_COUPON_FIXED_TEXT}</p> : null}
     </div>
   );
 }

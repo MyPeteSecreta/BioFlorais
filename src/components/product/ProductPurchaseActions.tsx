@@ -30,7 +30,7 @@ interface Props {
   /** false = sem o quadro "Leve N e ganhe frete grátis" (Flormed e florais). */
   showKit?: boolean;
   /** Combos V4.2 da página ("Veja mais 3 sugestões"); null = a página não tem. */
-  combosV42?: { combos: ComboV42View[]; items: Record<string, ComboV42Item> } | null;
+  combosV42?: { combos: ComboV42View[]; items: Record<string, ComboV42Item>; couponNote?: boolean } | null;
 }
 
 const brl = (cents: number) => `R$ ${(cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
@@ -102,7 +102,7 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
   return (
     <div className="mt-5 lg:mt-8">
       {combosV42 && combosV42.combos.length > 0 ? (
-        <ComboSuggestionsV42 combos={combosV42.combos} items={combosV42.items} picked={picked} choices={choices} onPick={pickCombo} onSwap={swapCombo} />
+        <ComboSuggestionsV42 combos={combosV42.combos} items={combosV42.items} picked={picked} choices={choices} onPick={pickCombo} onSwap={swapCombo} couponNote={Boolean(combosV42.couponNote)} />
       ) : null}
 
       <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" data-testid="frete-gratis-linha">

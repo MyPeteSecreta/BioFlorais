@@ -2,6 +2,8 @@ import { recoveryCouponOwnerError } from "@/lib/recovery-offer";
 import { scheduleOrderEmail } from "@/lib/order-emails-server";
 import { activeCampaign, campaignUnitPriceCents, decideCampaignCoupons, creatorCouponBaseCents } from "@/lib/campaign/esquenta-black";
 import { campaignSelectedOffers } from "@/lib/campaign/campaign-offers";
+import { cupomXComboOn, decideComboVsCoupon, scenarioTotals, withoutComboV42, type ScenarioInput } from "@/lib/commerce/combo-vs-coupon";
+import type { OfferInputLine, OfferResult } from "@/lib/commerce/offers";
 import { pixDiscountCents } from "@/lib/checkout/benefits";
 import { isValidCnpj, isValidCpf } from "@/lib/checkout/document";
 import {
@@ -341,6 +343,107 @@ async function resolvePartnerCoupon(
   };
 }
 
+/**
+ * Cupom × combo (COM-011 a 014): os dois lados com o seu frete, o Pix e os outros itens; vale o menor valor final.
+ * Cupom inválido ou esgotado: o combo fica (o cupom não derruba o pedido). Criadora UGC: identificada quando o combo vence,
+ * SEM desconto e SEM comissão calculada (regra não escrita: pendente para a Mestre; nada vai à Academia).
+ */
+async function decideComboVsCouponForOrder(input: {
+  selectedOffers: SelectedOfferInput[];
+  offerLines: (withCampaign: boolean) => OfferInputLine[];
+  campaign: ReturnType<typeof activeCampaign>;
+  subtotalCents: number;
+  offerResult: OfferResult;
+  campaignOfferResult: OfferResult | null;
+  email: string;
+  informedCouponCode: string | null;
+  informedPartnerCouponCode: string | null;
+  shipping: NonNullable<ScenarioInput["shipping"]>;
+  paymentMethod: string;
+}) {
+  const { campaign, subtotalCents } = input;
+  const plainOffers = withoutComboV42(input.selectedOffers);
+  const plainResult = calculateSelectedOffers(input.offerLines(false), plainOffers);
+  const plainCampaignResult = campaign ? calculateSelectedOffers(input.offerLines(true), campaignSelectedOffers(plainOffers, campaign)) : null;
+
+  const side = (
+    result: OfferResult,
+    campaignResult: OfferResult | null,
+    comboFreeShipping: boolean,
+    commercial: ScenarioInput["commercial"],
+    partnerDiscountPercent: number | null
+  ) =>
+    scenarioTotals({
+      grossSubtotalCents: campaign && campaignResult ? campaignResult.grossSubtotalCents : subtotalCents,
+      promotionDiscountCents: 0,
+      comboFreeShipping,
+      siteSubtotalCents: subtotalCents,
+      siteOfferDiscountCents: result.offerDiscountCents,
+      campaignSubtotalCents: campaign && campaignResult ? campaignResult.grossSubtotalCents : null,
+      campaignOfferDiscountCents: campaign && campaignResult ? campaignResult.offerDiscountCents : null,
+      commercial,
+      partnerDiscountPercent,
+      shipping: input.shipping,
+      paymentMethod: input.paymentMethod,
+    });
+
+  const comboSide = side(input.offerResult, input.campaignOfferResult, true, null, null);
+  const baseOf = (result: OfferResult, campaignResult: OfferResult | null) =>
+    campaign && campaignResult
+      ? Math.max(0, campaignResult.grossSubtotalCents - campaignResult.offerDiscountCents)
+      : Math.max(0, subtotalCents - result.offerDiscountCents);
+
+  let couponSide: ReturnType<typeof scenarioTotals> | null = null;
+  let couponRefused: string | null = null;
+
+  try {
+    const plainBase = baseOf(plainResult, plainCampaignResult);
+    const commercial = await resolveCoupon(input.informedCouponCode, plainBase, input.email);
+    const partner = await resolvePartnerCoupon(input.informedPartnerCouponCode, creatorCouponBaseCents(plainBase, commercial));
+
+    couponSide = side(plainResult, plainCampaignResult, false, commercial, partner ? partner.discountPercent : null);
+  } catch (error) {
+    couponRefused = error instanceof Error ? error.message : "cupom recusado";
+  }
+
+  const decision = couponSide ? decideComboVsCoupon(comboSide, couponSide) : null;
+  const couponWins = decision?.status === "decided" && decision.winner === "coupon";
+
+  // Combo venceu e havia cupom de criadora: ela continua identificada no pedido (sem desconto, comissão pendente de regra).
+  let creator: Record<string, unknown> | null = null;
+
+  if (!couponWins && input.informedPartnerCouponCode) {
+    try {
+      const partner = await resolvePartnerCoupon(input.informedPartnerCouponCode, baseOf(input.offerResult, input.campaignOfferResult));
+
+      if (partner) {
+        creator = {
+          code: partner.code,
+          partnerId: partner.partnerId,
+          partnerCouponId: partner.partnerCouponId,
+          discountApplied: false,
+          commission: "PENDENTE_REGRA_MESTRE",
+        };
+      }
+    } catch {
+      creator = null;
+    }
+  }
+
+  return {
+    couponWins,
+    plainResult,
+    plainCampaignResult,
+    record: {
+      winner: couponWins ? "coupon" : "combo",
+      comboTotalCents: comboSide.totalCents,
+      couponTotalCents: couponSide?.totalCents ?? null,
+      couponRefused,
+      creatorIdentified: creator,
+    },
+  };
+}
+
 export async function POST(
   request: NextRequest
 ) {
@@ -669,7 +772,7 @@ export async function POST(
         unitPriceCents: withCampaign ? campaignUnitPriceCents(product.priceCents, campaign, product.slug) : product.priceCents,
       }));
 
-    const offerResult =
+    let offerResult =
       calculateSelectedOffers(
         offerLines(false),
 
@@ -677,10 +780,16 @@ export async function POST(
       );
 
     // Combo × campanha: vale o maior (offerBeatsCampaign); o combo que não vence fica de fora do preço da campanha.
-    const campaignOfferResult = campaign ? calculateSelectedOffers(offerLines(true), campaignSelectedOffers(selectedOffers, campaign)) : null;
+    let campaignOfferResult = campaign ? calculateSelectedOffers(offerLines(true), campaignSelectedOffers(selectedOffers, campaign)) : null;
     // Combos V4.2 (25/12): frete econômico grátis próprio e cupom que NÃO soma (prévia, até decisão do Luis).
     const comboV42Result = campaign ? campaignOfferResult : offerResult;
-    const comboFreeShipping = Boolean(comboV42Result?.comboFreeShipping);
+    let comboFreeShipping = Boolean(comboV42Result?.comboFreeShipping);
+    // Cupom × combo (COM-011, chave cupomXComboOn): com cupom informado, o servidor compara os dois lados quando houver frete (abaixo).
+    const informedCouponCode = body.couponCode ?? null;
+    const informedPartnerCouponCode = body.partnerCouponCode ?? null;
+    const compareComboVsCoupon =
+      cupomXComboOn() && Boolean(comboV42Result?.comboNoCoupon) && Boolean(clean(informedCouponCode) || clean(informedPartnerCouponCode));
+    let comboVsCoupon: Record<string, unknown> | null = null;
 
     if (comboV42Result?.comboNoCoupon) {
       body.couponCode = null;
@@ -939,6 +1048,27 @@ export async function POST(
      * dos cupons e do Pix, mas AGORA ao preço PRATICADO
      * (com o desconto do Esquenta/Black; Luis, 22/11).
      */
+    if (compareComboVsCoupon) {
+      const result = await decideComboVsCouponForOrder({
+        selectedOffers, offerLines, campaign, subtotalCents, offerResult, campaignOfferResult, email,
+        informedCouponCode, informedPartnerCouponCode,
+        shipping: { optionCostCents: shippingCostCents, cheapestCostCents: cheapestShippingCents, uf: ufFromCep(cep) ?? state },
+        paymentMethod: String((body as { paymentMethod?: unknown }).paymentMethod ?? ""),
+      });
+
+      comboVsCoupon = result.record;
+
+      if (result.couponWins) {
+        // O cupom vence: a sacola segue SEM os combos V4.2 (frete pela regra geral) e com os cupons informados.
+        offerResult = result.plainResult;
+        campaignOfferResult = result.plainCampaignResult;
+        comboFreeShipping = false;
+        offerDiscountCents = result.plainResult.offerDiscountCents;
+        body.couponCode = informedCouponCode;
+        body.partnerCouponCode = informedPartnerCouponCode;
+      }
+    }
+
     const b2cShipping = computeB2CShipping({
       subtotalCents: freeShippingBaseCents(campaign && campaignOfferResult ? campaignOfferResult.grossSubtotalCents : subtotalCents, 0, comboFreeShipping),
       optionCostCents: shippingCostCents,
@@ -1110,6 +1240,9 @@ const commercialAdjustmentsJson =
 
         offers:
           (campaignApplied && campaignOfferResult ? campaignOfferResult : offerResult).breakdown,
+
+        // Cupom × combo (COM-011/014): lado vencedor, os dois totais e a criadora identificada quando o combo vence.
+        comboVsCoupon,
 
         promotionDiscountCents,
 
