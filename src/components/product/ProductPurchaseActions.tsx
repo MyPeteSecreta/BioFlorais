@@ -12,6 +12,8 @@ import { useCampaign } from "@/components/campaign/useCampaign";
 import { useCart } from "@/components/cart/CartProvider";
 import ProductShippingEstimate from "@/components/product/ProductShippingEstimate";
 import ComboSuggestionsV42, { comboV42Numbers, type ComboV42Item, type ComboV42View } from "@/components/product/ComboSuggestionsV42";
+import TwoFloralsHighlight from "@/components/product/TwoFloralsHighlight";
+import { COMBO_V42_DOIS_FLORAIS } from "@/lib/commerce/combos-v42";
 import WhatsAppHelp from "@/components/layout/WhatsAppHelp";
 import { productWhatsappMessage } from "@/lib/whatsapp";
 import { installmentsHint } from "@/lib/checkout/installments";
@@ -42,7 +44,7 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
   const [picked, setPicked] = useState<number | null>(null);
   const [choices, setChoices] = useState<string[][]>(() => (combosV42?.combos ?? []).map((combo) => [...combo.slugs]));
   const [quantity, setQuantity] = useState(1);
-  const [added, setAdded] = useState<"single" | "kit" | null>(null);
+  const [added, setAdded] = useState<"single" | "kit" | "dois" | null>(null);
 
   // Esquenta/Black: preço com desconto na tela; o frete grátis (R$ 70) e a quantidade do combo seguem o preço PRATICADO (Luis, 22/11).
   const phase = useCampaign();
@@ -54,6 +56,11 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
   // Preço do botão fixo e do celular: o do combo (x quantidade) quando há combo; senão o do frasco.
   const shownUnitCents = comboNumbers ? comboNumbers.priceCents : salePriceCents;
   const pix = pixPrice(comboNumbers ? comboNumbers.priceCents * quantity : salePriceCents);
+
+  // "Dois florais" em destaque (BIO-2602): fica fora da lista "Veja mais sugestões"; a lista usa os índices dos outros combos.
+  const allCombos = combosV42?.combos ?? [];
+  const duoIndex = allCombos.findIndex((combo) => combo.code === COMBO_V42_DOIS_FLORAIS);
+  const restIndexes = allCombos.map((_, index) => index).filter((index) => index !== duoIndex);
 
   function pickCombo(index: number | null) {
     setPicked(index);
@@ -68,7 +75,7 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
     addProduct(product, count);
   }
 
-  function flash(kind: "single" | "kit") {
+  function flash(kind: "single" | "kit" | "dois") {
     setAdded(kind);
     window.setTimeout(() => setAdded(null), 1400);
   }
@@ -93,6 +100,16 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
     window.location.href = "/checkout";
   }
 
+  function handleTwoFlorals() {
+    if (!combosV42 || duoIndex < 0) return;
+
+    const duo = combosV42.combos[duoIndex];
+    const slugs = choices[duoIndex] ?? duo.slugs;
+    const products = slugs.map((slug) => ({ productSlug: slug, name: combosV42.items[slug]?.label ?? slug, image: combosV42.items[slug]?.image ?? null }));
+    addBundle({ code: duo.code, products });
+    flash("dois");
+  }
+
   function handleKit() {
     if (!kit) return;
 
@@ -102,12 +119,31 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
 
   return (
     <div className="mt-5 lg:mt-8">
-      {combosV42 && combosV42.combos.length > 0 ? (
-        <ComboSuggestionsV42 combos={combosV42.combos} items={combosV42.items} picked={picked} choices={choices} onPick={pickCombo} onSwap={swapCombo} couponNote={Boolean(combosV42.couponNote)} />
+      {combosV42 && duoIndex >= 0 ? (
+        <TwoFloralsHighlight
+          combo={combosV42.combos[duoIndex]}
+          items={combosV42.items}
+          slugs={choices[duoIndex] ?? combosV42.combos[duoIndex].slugs}
+          added={added === "dois"}
+          onSwap={(slot, slug) => swapCombo(duoIndex, slot, slug)}
+          onTake={handleTwoFlorals}
+        />
+      ) : null}
+
+      {combosV42 && restIndexes.length > 0 ? (
+        <ComboSuggestionsV42
+          combos={restIndexes.map((index) => combosV42.combos[index])}
+          items={combosV42.items}
+          picked={picked !== null && restIndexes.includes(picked) ? restIndexes.indexOf(picked) : null}
+          choices={restIndexes.map((index) => choices[index] ?? combosV42.combos[index].slugs)}
+          onPick={(index) => pickCombo(index === null ? null : restIndexes[index])}
+          onSwap={(index, slot, slug) => swapCombo(restIndexes[index], slot, slug)}
+          couponNote={Boolean(combosV42.couponNote)}
+        />
       ) : null}
 
       <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" data-testid="frete-gratis-linha">
-        <span className="font-semibold text-[#8b6524]">{chosenCombo ? "Frete grátis no combo" : (twoFloralsShippingLine(product.productSlug, priceCents) ?? "Frete grátis a partir de R$ 70")}</span>
+        <span className="font-semibold text-[#8b6524]">{chosenCombo ? "Frete grátis no combo" : ((duoIndex < 0 ? twoFloralsShippingLine(product.productSlug, priceCents) : null) ?? "Frete grátis a partir de R$ 70")}</span>
         <span className="text-[#6c5b69]">· na modalidade econômica</span>
       </div>
 

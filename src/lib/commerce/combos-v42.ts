@@ -66,6 +66,9 @@ export const COMBOS_V42: readonly Definition[] = [
   { code: "BIO_V42_FLORMED_TRIO", title: "2 Flormed Pet + aromatizador", percent: 8, slots: [FLORMED_PET_V42, FLORMED_PET_V42, AROMAS_V42], distinct: false },
 ];
 
+/** "Dois florais" (BIO-2602, 26/12): na página fica em destaque, fora de "Veja mais sugestões". */
+export const COMBO_V42_DOIS_FLORAIS: ComboV42Code = "BIO_V42_ADULTO_DUPLA";
+
 export const findComboV42 = (code: string) => COMBOS_V42.find((combo) => combo.code === code) ?? null;
 
 /** Preço do combo: soma dos preços efetivos menos o %, arredondado ao centavo (99,084 -> 99,08; 60,536 -> 60,54). */

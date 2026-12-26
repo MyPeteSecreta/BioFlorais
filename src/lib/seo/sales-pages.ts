@@ -79,7 +79,7 @@ export const PRODUCT_SALES_SEO: Record<string, ProductSalesSeo> = {
     description:
       "Floral Sensação de Ansiedade Bio Florais: gotas sem álcool, 31 ml, para dias de tensão e pressa. Veja como tomar e as dúvidas mais comuns.",
     intro:
-      "Para os dias em que a cabeça não desliga dos afazeres e a tensão aparece sem motivo claro. O Floral Sensação de Ansiedade reúne 3 essências florais brasileiras (Genái, Nivus e Alba) em gotas, sem álcool, em frasco de 31 ml.",
+      "O Floral Sensação de Ansiedade reúne 3 essências florais brasileiras (Genái, Nivus e Alba) em gotas, sem álcool, em frasco de 31 ml.",
     faq: [
       {
         question: "Como tomar o Floral Sensação de Ansiedade?",
