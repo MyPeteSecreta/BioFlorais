@@ -2267,6 +2267,14 @@ export default async function LinePage({
           </ul>
         </section>
       )}
+
+      {sales?.notice && (
+        <section className="mx-auto max-w-[1440px] px-5 pb-12 lg:px-10" data-testid="aviso-linha">
+          <p className="max-w-[760px] rounded-2xl bg-[#faf6ee] px-5 py-4 text-[15px] leading-6 text-[#5f4f5d]">
+            <strong className="text-[#422347]">Importante:</strong> {sales.notice}
+          </p>
+        </section>
+      )}
     </main>
   );
 }

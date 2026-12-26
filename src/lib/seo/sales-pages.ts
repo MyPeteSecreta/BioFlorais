@@ -124,6 +124,8 @@ export const productSalesSeo = (slug: string): ProductSalesSeo | null => PRODUCT
 export type LineSalesSeo = {
   /** Abertura logo abaixo da descrição curta da linha (sem abertura, a linha mostra só os guias). */
   intro?: string;
+  /** Aviso no FIM da página da linha, legível (BIO-2603, Luis 26/12: fora do destaque do alto, nunca apagado). */
+  notice?: string;
   /** Mostrar nome e preço em texto nos cartões (a arte do cartão é só imagem). */
   cardNameAndPrice: boolean;
   guides: SalesLink[];
@@ -132,7 +134,8 @@ export type LineSalesSeo = {
 export const LINE_SALES_SEO: Record<string, LineSalesSeo> = {
   pet: {
     intro:
-      "Florais Bio Florais Pet para cães e gatos, sem álcool. Os florais em gotas vêm em frasco de 31 ml, cada um com o nome da situação do dia a dia: Ansiedade, Medo, Carência e Síndrome do Abandono, Latido Excessivo, Viagens, Adaptação a um Novo Lar e outros. Dá para pingar direto na boca ou no bebedouro, com as gotas pelo porte que estão na embalagem. Também há o Snack Floral, em petisco de 40 g. Floral não é medicamento e não substitui o veterinário.",
+      "Florais Bio Florais Pet para cães e gatos, sem álcool. Os florais em gotas vêm em frasco de 31 ml, cada um com o nome da situação do dia a dia: Ansiedade, Medo, Carência e Síndrome do Abandono, Latido Excessivo, Viagens, Adaptação a um Novo Lar e outros. Dá para pingar direto na boca ou no bebedouro, com as gotas pelo porte que estão na embalagem. Também há o Snack Floral, em petisco de 40 g.",
+    notice: "Floral não é medicamento e não substitui o veterinário.",
     cardNameAndPrice: true,
     guides: [
       { label: "Carência e Abandono Pet: o pet que fica sozinho", path: "/guia/floral-carencia-pet", about: "o que observar e qual floral escolher" },

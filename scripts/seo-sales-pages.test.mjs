@@ -75,6 +75,11 @@ test("Linha Pet: abertura sem promessa, nomes que existem, guias que existem; t�
   assert.ok(line.cardNameAndPrice);
   assert.ok(!PROMISE.test(JSON.stringify(line)) && !/R\$\s?\d/.test(line.intro));
   assert.ok(!/fogos/i.test(line.intro), "sem fogos (Luis 24/12)");
+  // BIO-2603 (Luis 26/12): aviso fora da abertura, no fim da mesma página, legível.
+  assert.ok(!/medicamento|não substitui/i.test(line.intro), "aviso voltou para a abertura");
+  assert.equal(line.notice, "Floral não é medicamento e não substitui o veterinário.");
+  const linePage = read("src/app/linha/[slug]/page.tsx");
+  assert.ok(linePage.indexOf('data-testid="aviso-linha"') > linePage.indexOf('data-testid="guias-linha"'), "aviso embaixo, depois dos guias");
   const petNames = new Set(bioProducts.filter((product) => product.lineSlug === "pet").map((product) => product.name));
   for (const name of ["Ansiedade", "Medo", "Carência e Síndrome do Abandono", "Latido Excessivo", "Viagens", "Adaptação a um Novo Lar"]) {
     assert.ok(petNames.has(name) && line.intro.includes(name), name);
