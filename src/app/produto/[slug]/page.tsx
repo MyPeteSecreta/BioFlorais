@@ -16,6 +16,7 @@ import { shortHowToUse, showsFreeShippingKit, trustBadges } from "@/lib/product-
 import ViewContentEvent from "@/components/measurement/ViewContentEvent";
 import { guideForProduct } from "@/lib/content/guides";
 import { getProductEditorialContent } from "@/lib/content/product-content";
+import { productSalesSeo } from "@/lib/seo/sales-pages";
 import Link from "next/link";
 import { flormedPetCounterpart } from "@/lib/catalog/flormed-pet-pairs";
 import { siteGtinFor } from "@/lib/catalog/ean";
@@ -463,8 +464,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const prefix = /^floral/i.test(product.category) ? "Floral" : product.category;
   const base = `${prefix} ${product.name}`;
   // Não repete a linha quando o nome já a contém (ex.: Virtudes Divinas Amor).
-  const title = base.toLowerCase().includes(product.line.toLowerCase()) ? `${base} | Bio Florais` : `${base} · ${product.line} | Bio Florais`;
-  const description = productDescription(
+  // Páginas de venda com título e descrição de busca próprios (SEO Bio, 24/12): src/lib/seo/sales-pages.ts.
+  const sales = productSalesSeo(product.slug);
+  const title = sales?.title ?? (base.toLowerCase().includes(product.line.toLowerCase()) ? `${base} | Bio Florais` : `${base} · ${product.line} | Bio Florais`);
+  const description = sales?.description ?? productDescription(
     { name: product.name, content: product.content, line: product.line, category: product.category },
     getProductEditorialContent(product.slug)?.about
   );
@@ -732,6 +735,17 @@ export default async function ProductPage({
       : {}),
   };
 
+  // Abertura e perguntas frequentes das páginas de venda (SEO Bio, 24/12).
+  const sales = productSalesSeo(product.slug);
+  const faqLd = sales
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        inLanguage: "pt-BR",
+        mainEntity: sales.faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
+      }
+    : null;
+
   const breadcrumbLd = breadcrumbJsonLd(siteUrl, [
     { name: "Início", path: "/" },
     { name: product.line, path: `/linha/${product.lineSlug}` },
@@ -756,6 +770,7 @@ export default async function ProductPage({
         dangerouslySetInnerHTML={{ __html: jsonLdString(productJsonLd) }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqLd) }} />}
       <header
         className="
           border-b
@@ -884,6 +899,12 @@ export default async function ProductPage({
               product.name
             }
           </h1>
+
+          {sales && (
+            <p className="mt-3 max-w-[620px] text-base leading-7 text-[#5f4f5d]" data-testid="abertura-venda">
+              {sales.intro}
+            </p>
+          )}
 
           {guideForProduct(product.slug) && (
             <Link href={`/guia/${guideForProduct(product.slug)!.slug}`} className="mt-2 text-sm font-bold text-[#63326d] underline underline-offset-4" data-testid="link-guia">
@@ -1907,6 +1928,31 @@ export default async function ProductPage({
           )}
         </div>
       </section>
+
+      {sales && (
+        <section className="mx-auto max-w-[920px] px-5 py-12 lg:px-10" data-testid="perguntas-venda">
+          <h2 className="font-serif text-3xl font-semibold text-[#422347]">Perguntas frequentes</h2>
+          <div className="mt-5 space-y-5">
+            {sales.faq.map((item) => (
+              <div key={item.question}>
+                <h3 className="text-lg font-extrabold text-[#422347]">{item.question}</h3>
+                <p className="mt-1 leading-7 text-[#756674]">{item.answer}</p>
+              </div>
+            ))}
+          </div>
+          <h2 className="mt-10 font-serif text-2xl font-semibold text-[#422347]">Veja também</h2>
+          <ul className="mt-3 space-y-2">
+            {sales.links.map((item) => (
+              <li key={item.path}>
+                <Link href={item.path} className="font-bold text-[#63326d] underline underline-offset-4">
+                  {item.label}
+                </Link>
+                <span className="text-[#746471]">: {item.about}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
 
       {related.length >

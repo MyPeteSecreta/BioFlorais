@@ -44,8 +44,9 @@ test("guias: resposta no começo, rótulo sem reescrever, aviso, links que exist
     const label = productEditorialContent[guide.productSlug];
     const letters = (value) => value.toLowerCase().replace(/[^a-zà-ú0-9]/g, "");
     assert.ok(letters(guide.howToUse) === letters(label.howToUse), "modo de uso igual ao cadastro");
-    // Sem composição só onde a grafia do cadastro diverge (Medo: Granatta/Grannata; Autoestima: Melmava).
-    if (guide.ingredients === null) assert.ok(["floral-medo", "floral-autoestima"].includes(guide.slug), guide.slug);
+    // Sem composição só onde a grafia do cadastro diverge (Medo: Granatta/Grannata; Autoestima: Melmava;
+    // Pet, frente do frasco x cadastro: Stress Régia/Rágia, Aceitando um Novo Animal Genai/Genais, Hiperatividade Calindra/Calinda).
+    if (guide.ingredients === null) assert.ok(["floral-medo", "floral-autoestima", "floral-stress-pet", "floral-novo-animal-pet", "floral-hiperatividade-pet"].includes(guide.slug), guide.slug);
     else assert.ok(letters(guide.ingredients) === letters(label.ingredients), "composição igual ao cadastro");
 
     const everything = JSON.stringify([guide.title, guide.description, guide.answer, guide.faq, guide.related]);

@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { LINE_SEO, OG_IMAGES, OG_IMAGE_SIZE } from "@/lib/seo/metadata";
 import { getSiteUrl } from "@/lib/seo/site-url";
 import { breadcrumbJsonLd, imageAlt, jsonLdString } from "@/lib/seo/structured-data";
+import { lineSalesSeo } from "@/lib/seo/sales-pages";
+import { CampaignPriceInline } from "@/components/campaign/CampaignPrice";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -1688,6 +1690,9 @@ export default async function LinePage({
   const visual =
     lineVisuals[slug];
 
+  // Linha Pet (SEO Bio, 24/12): abertura, nome e preço em texto nos cartões e guias. src/lib/seo/sales-pages.ts.
+  const sales = lineSalesSeo(slug);
+
   const marketingImages =
     getMarketingCardImages(slug);
 
@@ -1925,6 +1930,12 @@ export default async function LinePage({
           >
             {visual?.description ?? "Conheça os produtos, versões e cuidados desta linha."}
           </p>
+
+          {sales && (
+            <p className="mt-3 max-w-[760px] text-[15px] leading-6 text-[#5f4f5d] lg:text-base" data-testid="abertura-linha">
+              {sales.intro}
+            </p>
+          )}
         </div>
       </section>
 
@@ -2098,8 +2109,11 @@ export default async function LinePage({
                       </span>
                     </div>
                   )}
-
-
+                  {sales?.cardNameAndPrice && (
+                    <span className="absolute bottom-3 right-3 rounded-full bg-white/95 px-3 py-1 text-sm font-extrabold text-[#422347] shadow" data-testid="cartao-nome-preco">
+                      {(/snack/i.test(card.product.category) ? "Snack " : "") + card.title} · <CampaignPriceInline priceCents={card.product.priceCents} slug={card.product.slug} />
+                    </span>
+                  )}
                 </Link>
               );
             }
@@ -2217,6 +2231,22 @@ export default async function LinePage({
           )}
         </div>
       </section>
+
+      {sales && sales.guides.length > 0 && (
+        <section className="mx-auto max-w-[1440px] px-5 pb-12 lg:px-10" data-testid="guias-linha">
+          <h2 className="font-serif text-3xl font-semibold text-[#422347]">Guias para escolher</h2>
+          <ul className="mt-4 space-y-2">
+            {sales.guides.map((item) => (
+              <li key={item.path}>
+                <Link href={item.path} className="font-bold text-[#63326d] underline underline-offset-4">
+                  {item.label}
+                </Link>
+                <span className="text-[#746471]">: {item.about}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }
