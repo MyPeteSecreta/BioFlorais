@@ -39,7 +39,10 @@ test("guias: resposta no começo, rótulo sem reescrever, aviso, links que exist
   const slugs = new Set(bioProducts.map((product) => product.slug));
   for (const guide of GUIDES) {
     assert.ok(slugs.has(guide.productSlug) && guideForProduct(guide.productSlug) === guide);
-    assert.ok(guide.answer.length <= 320 && guide.answer.includes("Não é medicamento"), "resposta curta com o aviso");
+    // Luis 26/12: sem destaque de "não é medicamento" na abertura e na descrição; a frase do rótulo fica uma vez, discreta, no fim.
+    assert.ok(guide.answer.length <= 320, "resposta curta");
+    assert.ok(!/n[aã]o [ée] (um )?medicamento|estado de esp[ií]rito/i.test(guide.answer + " " + guide.description), guide.slug + ": aviso na abertura ou na descrição");
+    assert.ok(guide.labelNotice.length > 0, guide.slug + ": frase do rótulo");
     assert.ok(guide.faq.length >= 6);
 
     const label = productEditorialContent[guide.productSlug];
@@ -64,7 +67,11 @@ test("guias: resposta no começo, rótulo sem reescrever, aviso, links que exist
     }
   }
   const page = read("src/app/guia/[slug]/page.tsx");
-  assert.ok(page.indexOf('data-testid="resposta-curta"') < page.indexOf("Como usar, conforme o rótulo") && page.includes("HEALTH_NOTICE") && page.includes('"FAQPage"'));
+  assert.ok(page.indexOf('data-testid="resposta-curta"') < page.indexOf("Como usar, conforme o rótulo") && page.includes('"FAQPage"'));
+  // Sem caixa amarela; a frase do rótulo aparece uma vez, pequena e cinza, depois das perguntas.
+  assert.ok(!/amber|role="note"|HEALTH_NOTICE/.test(page), "caixa de destaque voltou");
+  assert.ok(page.indexOf('data-testid="aviso-rotulo"') > page.indexOf("Perguntas frequentes") && page.split("No rótulo:").length === 2);
+  assert.ok(/data-testid="aviso-rotulo"/.test(page) && !/font-bold[^"]*" data-testid="aviso-rotulo"|aviso-rotulo"[^>]*(bg-|border )/.test(page));
   assert.ok(read("src/app/sitemap.ts").includes("/guia/${guide.slug}"));
   assert.ok(buildLlmsTxt(SITE, GUIDES).includes(`${SITE}/guia/floral-sono`));
 });

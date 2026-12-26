@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 
 import { findGuide, GUIDES } from "@/lib/content/guides";
 import { findTopicGuide, TOPIC_GUIDES } from "@/lib/content/topic-guides";
-import { HEALTH_NOTICE } from "@/lib/seo/llms";
 import { getSiteUrl } from "@/lib/seo/site-url";
 import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo/structured-data";
 
@@ -45,6 +44,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   if (!guide) notFound();
 
   const siteUrl = getSiteUrl();
+  // Guias Pet: o rótulo diz só "Uso veterinário."; o aviso do veterinário fica junto, no mesmo formato discreto.
+  const vetNote = guide.labelNotice.startsWith("Uso veterinário") && !/veterinária/.test(guide.labelNotice) ? " Não substitui o veterinário." : "";
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -108,10 +109,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <p className="mt-3 leading-7">{guide.ingredients ?? "Leia a composição completa no rótulo do frasco antes de usar."}</p>
         </section>
 
-        <p role="note" className="mt-8 rounded-[20px] border border-amber-300 bg-amber-50 p-5 text-sm font-bold leading-6 text-amber-950">
-          {HEALTH_NOTICE} No rótulo: “{guide.labelNotice}”
-        </p>
-
         <section className="mt-10">
           <h2 className={h2}>Perguntas frequentes</h2>
           <div className="mt-4 space-y-5">
@@ -138,7 +135,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </ul>
         </section>
 
-        <p className="mt-10 border-t border-[#eadfd9] pt-4 text-xs text-[#8a7886]">
+        <p className="mt-10 text-xs leading-5 text-[#8a7886]" data-testid="aviso-rotulo">
+          No rótulo: {guide.labelNotice}
+          {vetNote}
+        </p>
+
+        <p className="mt-4 border-t border-[#eadfd9] pt-4 text-xs text-[#8a7886]">
           Texto da equipe Bio Florais, atualizado em {guide.updatedAt.split("-").reverse().join("/")}. Dúvidas:{" "}
           <a href="https://wa.me/552139553713" className="font-bold underline">
             WhatsApp (21) 3955-3713

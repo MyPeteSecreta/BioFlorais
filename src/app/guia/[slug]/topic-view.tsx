@@ -83,10 +83,6 @@ export function TopicGuideView({ guide }: { guide: TopicGuide }) {
           </section>
         ) : null}
 
-        <p role="note" className="mt-8 rounded-[20px] border border-amber-300 bg-amber-50 p-5 text-sm font-bold leading-6 text-amber-950">
-          {HEALTH_NOTICE}
-        </p>
-
         <section className="mt-10">
           <h2 className={h2}>Perguntas frequentes</h2>
           <div className="mt-4 space-y-5">
@@ -113,7 +109,11 @@ export function TopicGuideView({ guide }: { guide: TopicGuide }) {
           </ul>
         </section>
 
-        <p className="mt-10 border-t border-[#eadfd9] pt-4 text-xs text-[#8a7886]">
+        <p className="mt-10 text-xs leading-5 text-[#8a7886]" data-testid="aviso-rotulo">
+          {HEALTH_NOTICE}
+        </p>
+
+        <p className="mt-4 border-t border-[#eadfd9] pt-4 text-xs text-[#8a7886]">
           Texto da equipe Bio Florais, atualizado em {guide.updatedAt.split("-").reverse().join("/")}. Dúvidas:{" "}
           <a href="https://wa.me/552139553713" className="font-bold underline">
             WhatsApp (21) 3955-3713

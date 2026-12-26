@@ -1,7 +1,7 @@
 /**
  * Guias explicativos por produto (item 64): resposta no começo, uso conforme o rótulo, perguntas frequentes e links.
  * Regras: sem promessa de saúde ou cura, sem estudo, matéria ou depoimento inventado, sem marca de terceiros, sempre
- * com o aviso de que floral não é medicamento. Um guia por entrada; página em /guia/<slug>.
+ * com a frase do rótulo uma vez, discreta, no fim da página (Luis 26/12: sem destaque de "não é medicamento"). Um guia por entrada; página em /guia/<slug>.
  */
 
 export type GuideLink = { label: string; path: string; about: string };
@@ -32,9 +32,9 @@ export const GUIDES: readonly Guide[] = [
     slug: "floral-sono",
     productSlug: "adulto-floral-em-gotas-sono",
     title: "Floral Sono Bio Florais: o que é e como usar",
-    description: "O que é o Floral Sono Bio Florais, como tomar conforme o rótulo, composição e perguntas frequentes. Sem álcool. Não é medicamento.",
+    description: "O que é o Floral Sono Bio Florais, como tomar conforme o rótulo, composição e perguntas frequentes. Sem álcool.",
     answer:
-      "O Floral Sono Bio Florais é um composto de essências florais brasileiras em gotas, sem álcool, em frasco de 31 ml, de uso adulto, para acompanhar a rotina da noite. Pelo rótulo, tomam-se 4 gotas, três vezes ao dia, sob a língua ou diluídas em água. Não é medicamento nem calmante.",
+      "O Floral Sono Bio Florais é um composto de essências florais brasileiras em gotas, sem álcool, em frasco de 31 ml, de uso adulto, para acompanhar a rotina da noite. Pelo rótulo, tomam-se 4 gotas, três vezes ao dia, sob a língua ou diluídas em água.",
     // Foto ambientada do produto, inteira (Luis, 29/11): usada quando não há frasco recortado.
     image: { src: "/products/floral-adulto/sono/sono.png", alt: "Floral Sono Bio Florais, linha Adulto, sobre a mesa", width: 1023, height: 1537 },
     facts: [
@@ -74,8 +74,8 @@ export const GUIDES: readonly Guide[] = [
     slug: "floral-stress",
     productSlug: "adulto-floral-em-gotas-stress",
     title: "Floral Stress: gotas, Flormed ou Dose Única?",
-    description: "Compare o Floral Stress em gotas com o Flormed e a Dose Única: tamanho, álcool, composição e modo de uso. Não é medicamento.",
-    answer: "O Floral Stress Bio Florais é um composto de essências florais em gotas, sem álcool, de uso adulto, em frasco de 31 ml, para acompanhar dias corridos. O Flormed Stress é outra opção, em bisnaga de 31 g. Não é medicamento nem calmante.",
+    description: "Compare o Floral Stress em gotas com o Flormed e a Dose Única: tamanho, álcool, composição e modo de uso.",
+    answer: "O Floral Stress Bio Florais é um composto de essências florais em gotas, sem álcool, de uso adulto, em frasco de 31 ml, para acompanhar dias corridos. O Flormed Stress é outra opção, em bisnaga de 31 g.",
     image: {
       src: "/products/floral-adulto/stress/01-stress.png",
       alt: "Floral Stress Bio Florais, linha Adulto, sobre a mesa",
@@ -176,8 +176,8 @@ export const GUIDES: readonly Guide[] = [
     slug: "floral-medo",
     productSlug: "adulto-floral-em-gotas-medo",
     title: "Floral Medo: adulto, infantil ou pet?",
-    description: "Veja qual Floral Medo é de uso adulto e quais produtos são para crianças e pets, com o modo de uso da versão adulta. Não é medicamento.",
-    answer: "O Floral Medo Bio Florais da linha Adulto é um composto de essências florais em gotas, sem álcool, em frasco de 31 ml. Crianças e pets têm outros produtos, cada um com o seu rótulo. Não é medicamento nem substitui ajuda profissional.",
+    description: "Veja qual Floral Medo é de uso adulto e quais produtos são para crianças e pets, com o modo de uso da versão adulta.",
+    answer: "O Floral Medo Bio Florais da linha Adulto é um composto de essências florais em gotas, sem álcool, em frasco de 31 ml. Crianças e pets têm outros produtos, cada um com o seu rótulo.",
     image: {
       src: "/products/floral-adulto/medo/01-medo.png",
       alt: "Floral Medo Bio Florais, linha Adulto, sobre uma pedra clara",
@@ -273,8 +273,8 @@ export const GUIDES: readonly Guide[] = [
     slug: "floral-momento-do-estudante",
     productSlug: "adulto-floral-em-gotas-momento-do-estudante",
     title: "Momento do Estudante: para quem é este floral?",
-    description: "Conheça o Floral Momento do Estudante: público, modo de uso e essências. Sem promessa de nota ou aprovação. Não é medicamento.",
-    answer: "O Momento do Estudante é um floral em gotas da Bio Florais, sem álcool, de uso adulto e com 31 ml, para acompanhar a rotina de quem estuda. Ele não promete nota nem aprovação. Não é medicamento e não substitui aulas, descanso ou apoio profissional.",
+    description: "Conheça o Floral Momento do Estudante: público, modo de uso e essências. Sem promessa de nota ou aprovação.",
+    answer: "O Momento do Estudante é um floral em gotas da Bio Florais, sem álcool, de uso adulto e com 31 ml, para acompanhar a rotina de quem estuda. Ele não promete nota nem aprovação. Não substitui aulas, descanso ou apoio profissional.",
     image: {
       src: "/products/floral-adulto/momento-do-estudante/momento do estudante.png",
       alt: "Floral Momento do Estudante Bio Florais, linha Adulto, entre livros e cadernos",
@@ -360,8 +360,8 @@ export const GUIDES: readonly Guide[] = [
     slug: "floral-reequilibrio-dos-chakras",
     productSlug: "adulto-floral-em-gotas-reequilibrio-dos-chakras",
     title: "Reequilíbrio dos Chakras: floral, creme ou sabonete?",
-    description: "Entenda a diferença entre o floral em gotas, o creme e o sabonete Reequilíbrio dos Chakras e como usar o floral. Não é medicamento.",
-    answer: "Reequilíbrio dos Chakras é o nome de um floral em gotas, sem álcool, de uso adulto e com 31 ml. O creme e o sabonete de mesmo nome são só para a pele. “Chakras” é uma referência simbólica, sem promessa de efeito no corpo. Não é medicamento.",
+    description: "Entenda a diferença entre o floral em gotas, o creme e o sabonete Reequilíbrio dos Chakras e como usar o floral.",
+    answer: "Reequilíbrio dos Chakras é o nome de um floral em gotas, sem álcool, de uso adulto e com 31 ml. O creme e o sabonete de mesmo nome são só para a pele. “Chakras” é uma referência simbólica, sem promessa de efeito no corpo.",
     image: {
       src: "/products/floral-adulto/reequilibrio-dos-chakras/01-reequilibrio-chackras.png",
       alt: "Floral Reequilíbrio dos Chakras Bio Florais, linha Adulto, com pedras e vela na decoração",
@@ -452,8 +452,8 @@ export const GUIDES: readonly Guide[] = [
     slug: "floral-autoestima",
     productSlug: "adulto-floral-em-gotas-autoestima",
     title: "Floral Autoestima: o que o nome quer dizer?",
-    description: "Saiba o que é o Floral Autoestima, como usar e como ele difere da Autoconfiança, da linha Virtudes Divinas. Não é medicamento.",
-    answer: "Autoestima é uma versão dos florais Bio Florais para adultos: um composto em gotas, sem álcool, em frasco de 31 ml. O nome identifica o produto e não garante mudança na aparência nem no que você sente. Não é medicamento.",
+    description: "Saiba o que é o Floral Autoestima, como usar e como ele difere da Autoconfiança, da linha Virtudes Divinas.",
+    answer: "Autoestima é uma versão dos florais Bio Florais para adultos: um composto em gotas, sem álcool, em frasco de 31 ml. O nome identifica o produto e não garante mudança na aparência nem no que você sente.",
     image: {
       src: "/products/floral-adulto/autoestima/01- autoestima.png",
       alt: "Floral Autoestima Bio Florais, linha Adulto, entre flores roxas",
@@ -551,7 +551,7 @@ export const GUIDES: readonly Guide[] = [
     title: "Carência e Abandono Pet: o pet que fica sozinho",
     description: "Floral Carência e Síndrome do Abandono para cães e gatos que ficam sós em casa: para que rotina é, gotas por porte e quando ir ao veterinário.",
     answer:
-      "O Carência e Síndrome do Abandono é um floral em gotas da linha Pet da Bio Florais, sem álcool, em frasco de 31 ml, pensado para cães e gatos carentes, que sentem a falta do tutor quando ficam sós. Não é medicamento e não substitui o veterinário.",
+      "O Carência e Síndrome do Abandono é um floral em gotas da linha Pet da Bio Florais, sem álcool, em frasco de 31 ml, pensado para cães e gatos carentes, que sentem a falta do tutor quando ficam sós.",
     image: {
       src: "/products/floral-pet/carencia-e-sindrome-do-abandono/01-carencia-e-sindrome-do-abandono.jpg",
       alt: "Frasco do floral Carência e Síndrome do Abandono Bio Florais, linha Pet, 31 ml, com desenho de cachorro no rótulo",
@@ -613,7 +613,7 @@ export const GUIDES: readonly Guide[] = [
     title: "Latido Excessivo Pet: o que observar no seu cão",
     description: "Floral Latido Excessivo para cães que latem muito: para que é, como dar as gotas por porte, o que observar em casa e quando ir ao veterinário.",
     answer:
-      "O Latido Excessivo é um floral em gotas da linha Pet da Bio Florais, sem álcool, em frasco de 31 ml, pensado para cães que latem muito para chamar atenção ou diante do que estranham. Não é medicamento e não substitui o veterinário nem o adestrador.",
+      "O Latido Excessivo é um floral em gotas da linha Pet da Bio Florais, sem álcool, em frasco de 31 ml, pensado para cães que latem muito para chamar atenção ou diante do que estranham. Não substitui o adestrador.",
     image: {
       src: "/products/floral-pet/latido-excessivo/01-latido-excessivo.jpg",
       alt: "Frasco do floral Latido Excessivo Bio Florais, linha Pet, 31 ml, com desenho de cachorro latindo no rótulo",
@@ -675,7 +675,7 @@ export const GUIDES: readonly Guide[] = [
     title: "Stress Pet: floral para o pet em fase de mudanças",
     description: "Floral Stress da linha Pet para o animal que estranha situações novas: o que diz o cadastro, gotas por porte e sinais que pedem o veterinário.",
     answer:
-      "O Stress da linha Pet da Bio Florais é um floral em gotas sem álcool, frasco de 31 ml, para o animal que sente as situações novas e muda o jeito de ser, ficando bravo, apático ou triste. Não é medicamento e não substitui o veterinário.",
+      "O Stress da linha Pet da Bio Florais é um floral em gotas sem álcool, frasco de 31 ml, para o animal que sente as situações novas e muda o jeito de ser, ficando bravo, apático ou triste.",
     image: {
       src: "/products/floral-pet/stress/01-stress.jpg",
       alt: "Frasco do floral Stress Bio Florais, linha Pet, 31 ml; a frente do rótulo diz Estresse e traz desenho de cachorro",
@@ -737,7 +737,7 @@ export const GUIDES: readonly Guide[] = [
     title: "Medo Pet: floral para o animal assustadiço",
     description: "Floral Medo da linha Pet para o animal que se assusta com barulhos altos ou com outros bichos: gotas por porte, o que fazer em casa e quando ir ao veterinário.",
     answer:
-      "O Medo da linha Pet da Bio Florais vem em gotas, sem álcool, em frasco de 31 ml. Pelo cadastro, é para o animal assustadiço, que se encolhe com barulhos altos, como trovões, ou fica receoso no convívio em grupo. Não é medicamento e não substitui o veterinário.",
+      "O Medo da linha Pet da Bio Florais vem em gotas, sem álcool, em frasco de 31 ml. Pelo cadastro, é para o animal assustadiço, que se encolhe com barulhos altos, como trovões, ou fica receoso no convívio em grupo.",
     image: {
       src: "/products/floral-pet/medo/01-medo.jpg",
       alt: "Frasco do floral Medo Bio Florais, linha Pet, 31 ml, com desenho de cachorro de olhos arregalados no rótulo",
@@ -799,7 +799,7 @@ export const GUIDES: readonly Guide[] = [
     title: "Aceitando um Novo Animal: a chegada de outro pet",
     description: "Floral Aceitando um Novo Animal, da linha Pet, para a casa que recebe mais um bicho: como apresentar os dois, gotas por porte e quando pedir ajuda.",
     answer:
-      "O Aceitando um Novo Animal é um floral em gotas da linha Pet da Bio Florais (31 ml, sem álcool) para a fase em que um bicho novo chega e a convivência ainda incomoda, tanto o que já morava ali quanto o recém-chegado. Não é medicamento e não substitui o veterinário.",
+      "O Aceitando um Novo Animal é um floral em gotas da linha Pet da Bio Florais (31 ml, sem álcool) para a fase em que um bicho novo chega e a convivência ainda incomoda, tanto o que já morava ali quanto o recém-chegado.",
     image: {
       src: "/products/floral-pet/aceitando-um-novo-animal/01-aceitando-um-novo-animal.jpg",
       alt: "Frasco do floral Aceitando um Novo Animal Bio Florais, linha Pet, 31 ml, com desenho de cachorro e gato juntos no rótulo",
@@ -859,7 +859,7 @@ export const GUIDES: readonly Guide[] = [
     title: "Adaptação a um Novo Lar: o pet na casa nova",
     description: "Floral Adaptação a um Novo Lar, da linha Pet, para o animal adotado ou que mudou de casa: primeiros dias, gotas por porte e quando ir ao veterinário.",
     answer:
-      "O Adaptação a um Novo Lar é um floral em gotas da linha Pet da Bio Florais, sem álcool, em frasco de 31 ml. O cadastro o descreve para o pet que estranha a casa nova, principalmente o que foi adotado depois de viver um tempo em outro lugar. Não é medicamento e não substitui o veterinário.",
+      "O Adaptação a um Novo Lar é um floral em gotas da linha Pet da Bio Florais, sem álcool, em frasco de 31 ml. O cadastro o descreve para o pet que estranha a casa nova, principalmente o que foi adotado depois de viver um tempo em outro lugar.",
     image: {
       src: "/products/floral-pet/adaptacao-a-um-novo-lar/01-adaptacao-a-um-novo-lar.jpg",
       alt: "Frasco do floral Adaptação a um Novo Lar Bio Florais, linha Pet, 31 ml, com desenho de cachorro sentado no rótulo",
@@ -920,7 +920,7 @@ export const GUIDES: readonly Guide[] = [
     title: "Hiperatividade Pet: floral para cão ou gato agitado",
     description: "Floral Hiperatividade da linha Pet para cães e gatos muito agitados, que custam a relaxar: gotas por porte, gasto de energia e quando ir ao veterinário.",
     answer:
-      "O Hiperatividade é um floral em gotas da linha Pet da Bio Florais, sem álcool, frasco de 31 ml. O cadastro o indica para cães e gatos muito agitados, com dificuldade de relaxar; o nome descreve um comportamento, não um diagnóstico. Não é medicamento e não substitui o veterinário.",
+      "O Hiperatividade é um floral em gotas da linha Pet da Bio Florais, sem álcool, frasco de 31 ml. O cadastro o indica para cães e gatos muito agitados, com dificuldade de relaxar; o nome descreve um comportamento, não um diagnóstico.",
     image: {
       src: "/products/floral-pet/hiperatividade/01-hiperatividade.jpg",
       alt: "Frasco do floral Hiperatividade Bio Florais, linha Pet, 31 ml, com desenho de cachorro correndo no rótulo",
@@ -981,9 +981,9 @@ export const GUIDES: readonly Guide[] = [
     slug: "floral-sensacao-de-ansiedade",
     productSlug: "adulto-floral-em-gotas-sensacao-de-ansiedade",
     title: "Floral Sensação de Ansiedade: o que é e como tomar",
-    description: "Para que serve o Floral Sensação de Ansiedade Bio Florais, como tomar pelo rótulo, as flores do composto e as outras versões. Sem álcool. Não é medicamento.",
+    description: "Para que serve o Floral Sensação de Ansiedade Bio Florais, como tomar pelo rótulo, as flores do composto e as outras versões. Sem álcool.",
     answer:
-      "É o composto Bio Florais em gotas para os dias de cabeça presa nos afazeres e tensão sem motivo claro. Frasco de 31 ml, sem álcool, uso adulto: 4 gotas, três vezes ao dia. O nome fala de um estado de espírito, não da doença. Não é medicamento.",
+      "É o composto Bio Florais em gotas para os dias de cabeça presa nos afazeres e tensão sem motivo claro. Frasco de 31 ml, sem álcool, uso adulto: 4 gotas, três vezes ao dia.",
     image: { src: "/products/floral-adulto/sensacao-de-ansiedade/01-ansiedade.png", alt: "Floral Sensação de Ansiedade Bio Florais, linha Adulto, frasco de 31 ml", width: 1023, height: 1537 },
     facts: [
       { label: "Produto", value: "Floral em gotas Sensação de Ansiedade, linha Adulto" },
@@ -1020,9 +1020,9 @@ export const GUIDES: readonly Guide[] = [
     slug: "floral-rescue",
     productSlug: "adulto-floral-em-gotas-rescue",
     title: "Floral Rescue Bio Florais: para que serve e como usar",
-    description: "O Floral Rescue Bio Florais em gotas: para que momentos é pensado, como tomar pelo rótulo e as versões infantil, kids, teen e dose única. Não é medicamento.",
+    description: "O Floral Rescue Bio Florais em gotas: para que momentos é pensado, como tomar pelo rótulo e as versões infantil, kids, teen e dose única.",
     answer:
-      "O Rescue da Bio Florais é um composto floral em gotas para ter por perto em momentos difíceis ou marcantes, de forte impacto emocional. Vem em frasco de 31 ml, sem álcool, de uso adulto; o rótulo indica 4 gotas, três vezes ao dia. Não é medicamento.",
+      "O Rescue da Bio Florais é um composto floral em gotas para ter por perto em momentos difíceis ou marcantes, de forte impacto emocional. Vem em frasco de 31 ml, sem álcool, de uso adulto; o rótulo indica 4 gotas, três vezes ao dia.",
     image: { src: "/products/floral-adulto/rescue/01-rescue.png", alt: "Floral Rescue Bio Florais, linha Adulto, frasco de 31 ml", width: 1023, height: 1537 },
     facts: [
       { label: "Produto", value: "Floral em gotas Rescue, linha Adulto" },
@@ -1057,9 +1057,9 @@ export const GUIDES: readonly Guide[] = [
     slug: "floral-reducao-de-peso",
     productSlug: "adulto-floral-em-gotas-reducao-de-peso",
     title: "Floral Redução de Peso Bio Florais: o que é e como usar",
-    description: "O que é o Floral Redução de Peso Bio Florais, como tomar pelo rótulo, composição e o que ele não faz. Sem álcool, 31 ml. Não é medicamento.",
+    description: "O que é o Floral Redução de Peso Bio Florais, como tomar pelo rótulo, composição e o que ele não faz. Sem álcool, 31 ml.",
     answer:
-      "O Floral Redução de Peso é um composto Bio Florais em gotas para a fase de buscar mais autocontrole na relação com a comida. Frasco de 31 ml, sem álcool, uso adulto: 4 gotas, três vezes ao dia. Não emagrece sozinho e não substitui dieta. Não é medicamento.",
+      "O Floral Redução de Peso é um composto Bio Florais em gotas para a fase de buscar mais autocontrole na relação com a comida. Frasco de 31 ml, sem álcool, uso adulto: 4 gotas, três vezes ao dia. Não emagrece sozinho e não substitui dieta.",
     image: { src: "/products/floral-adulto/reducao-de-peso/01-reducaopeso.png", alt: "Floral Redução de Peso Bio Florais, linha Adulto, frasco de 31 ml", width: 1023, height: 1537 },
     facts: [
       { label: "Produto", value: "Floral em gotas Redução de Peso, linha Adulto" },

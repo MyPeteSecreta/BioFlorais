@@ -21,7 +21,7 @@ test("guias por assunto: resposta curta com aviso, tamanhos, links que existem e
   for (const guide of TOPIC_GUIDES) {
     assert.equal(findTopicGuide(guide.slug), guide);
     assert.ok(!GUIDES.some((other) => other.slug === guide.slug), "slug repetido com guia de produto");
-    assert.ok(guide.answer.length <= 320 && guide.answer.includes("Não é medicamento"), guide.slug + " resposta");
+    assert.ok(guide.answer.length <= 320 && !/n[aã]o [ée] (um )?medicamento|estado de esp[ií]rito/i.test(guide.answer + " " + guide.description), guide.slug + " resposta sem destaque de medicamento (Luis 26/12)");
     assert.ok(guide.title.length <= 60 && guide.description.length <= 160, guide.slug + " título ou descrição longos");
     assert.ok(guide.faq.length >= 6, guide.slug);
     const all = text(guide);
@@ -41,6 +41,7 @@ test("guias por assunto: resposta curta com aviso, tamanhos, links que existem e
   assert.ok(page.includes("...TOPIC_GUIDES") && page.includes("TopicGuideView"));
   const view = read("src/app/guia/[slug]/topic-view.tsx");
   assert.ok(view.indexOf('data-testid="resposta-curta"') < view.indexOf("guide.sections") && view.includes("HEALTH_NOTICE") && view.includes('"FAQPage"') && view.includes("552139553713"));
+  assert.ok(!/amber|role="note"/.test(view) && view.indexOf('data-testid="aviso-rotulo"') > view.indexOf("Perguntas frequentes") && view.split("{HEALTH_NOTICE}").length === 2, "aviso uma vez, discreto, depois das perguntas");
 });
 
 test("Florais e álcool: cada linha da tabela bate com o cadastro", () => {
@@ -132,7 +133,8 @@ test("guias Pet (como dar e gatos): gotas iguais ao rótulo, gatos só onde o ca
   for (const guide of [howTo, cats]) {
     const all = text(guide);
     assert.ok(!/calmante|acalm|fogos|fim de ano|r[ée]veillon|natal\b|ano novo|R\$|%/i.test(all), guide.slug);
-    assert.ok(/não substitui o veterinário/.test(guide.answer), guide.slug);
+    // Luis 26/12: o aviso do veterinário sai da abertura e fica no rodapé discreto (HEALTH_NOTICE cita o veterinário).
+    assert.ok(/veterinário/.test(read("src/lib/seo/llms.ts").match(/HEALTH_NOTICE = "([^"]+)"/)[1]) && /veterinário/.test(JSON.stringify(guide.sections)), guide.slug);
     assert.ok(guide.related.some((item) => item.path === "/linha/pet") && guide.cta.path === "/linha/pet", guide.slug);
   }
 });
@@ -153,7 +155,8 @@ test("guias Pet de produto (Stress, Medo, Novo Animal, Novo Lar, Hiperatividade)
     assert.ok(product && product.lineSlug === "pet" && product.content === "31 ml" && product.priceCents > 0, productSlug);
     const all = JSON.stringify([guide.title, guide.description, guide.answer, guide.faq, guide.related, guide.image.alt]);
     assert.ok(!/calmante|acalm|fogos|rojõ|fim de ano|r[ée]veillon|natal\b|ano novo|R\$|%/i.test(all), slug);
-    assert.ok(/não substitui o veterinário/.test(guide.answer), slug);
+    // Luis 26/12: o aviso do veterinário fica no rodapé discreto: rótulo "Uso veterinário." + "Não substitui o veterinário." (ou o rótulo já o diz).
+    assert.ok(/^Uso veterinário\./.test(guide.labelNotice) && (/veterinária/.test(guide.labelNotice) || read("src/app/guia/[slug]/page.tsx").includes(" Não substitui o veterinário.")), slug);
     assert.ok(guide.related.some((item) => item.path === "/linha/pet") && guide.related[0].path === `/produto/${productSlug}`, slug);
     assert.ok(!guide.related.some((item) => /medo-de-fogos/.test(item.path)), slug);
     // "Cães e gatos" só onde o cadastro diz isso.

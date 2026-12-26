@@ -1,7 +1,7 @@
 /**
  * Guias por assunto (item 64, lote 2): páginas que respondem a uma dúvida que vale para várias linhas, não para um produto só.
  * Mesmas regras dos guias de produto: resposta no começo, nada inventado, sem promessa de saúde ou cura, sem superioridade
- * terapêutica, sem marca de terceiros, sem identificar o fundador e sempre com o aviso de que floral não é medicamento.
+ * terapêutica, sem marca de terceiros, sem identificar o fundador e com o aviso de saúde uma vez, discreto, no fim da página (Luis 26/12).
  * Página em /guia/<slug> (a mesma rota dos guias de produto).
  */
 
@@ -30,7 +30,7 @@ export const TOPIC_GUIDES: readonly TopicGuide[] = [
     title: "Bio Florais e Florais de Bach: qual a diferença?",
     description: "Florais de Bach é o sistema criado por Edward Bach. Bio Florais é uma marca brasileira, desde 1997, de florais prontos para uso. Veja o que muda.",
     answer:
-      "Florais de Bach é o nome do sistema de essências florais criado pelo médico inglês Edward Bach. A Bio Florais é uma marca brasileira, desde 1997, inspirada nessa filosofia, com essências de flores frescas brasileiras em fórmulas prontas para uso. Não é medicamento.",
+      "Florais de Bach é o nome do sistema de essências florais criado pelo médico inglês Edward Bach. A Bio Florais é uma marca brasileira, desde 1997, inspirada nessa filosofia, com essências de flores frescas brasileiras em fórmulas prontas para uso.",
     cta: { label: "Conhecer os florais Bio Florais", path: "/linha/adulto" },
     sections: [
       {
@@ -112,7 +112,7 @@ export const TOPIC_GUIDES: readonly TopicGuide[] = [
     title: "Florais e álcool: quais têm e quais não têm",
     description: "Os florais Bio Florais em gotas são sem álcool. A Dose Única contém álcool (brandy). Veja produto a produto e como ler o rótulo.",
     answer:
-      "Os florais Bio Florais em gotas (Adulto, Teen, Kids, Infantil, Baby e Pet) e os Flormed em bisnaga são sem álcool. A exceção é a Dose Única, de 7 ml, conservada em brandy. Alguns sprays e cosméticos também levam álcool. Não é medicamento.",
+      "Os florais Bio Florais em gotas (Adulto, Teen, Kids, Infantil, Baby e Pet) e os Flormed em bisnaga são sem álcool. A exceção é a Dose Única, de 7 ml, conservada em brandy. Alguns sprays e cosméticos também levam álcool.",
     cta: { label: "Ver os florais em gotas", path: "/linha/adulto" },
     sections: [
       {
@@ -192,7 +192,7 @@ export const TOPIC_GUIDES: readonly TopicGuide[] = [
     title: "Como dar floral ao pet: gotas por porte e no bebedouro",
     description: "Como dar o floral em gotas ao cão ou ao gato: quantas gotas por porte, direto na boca ou no bebedouro, como diz o rótulo da linha Pet Bio Florais.",
     answer:
-      "Pelo rótulo dos florais em gotas da linha Pet da Bio Florais: 2 gotas (porte pequeno), 4 (médio) ou 6 (grande), 3 vezes ao dia, direto na boca; ou 10, 20 ou 30 gotas no bebedouro com 300 ml de água, trocada 2 vezes ao dia. Não é medicamento e não substitui o veterinário.",
+      "Pelo rótulo dos florais em gotas da linha Pet da Bio Florais: 2 gotas (porte pequeno), 4 (médio) ou 6 (grande), 3 vezes ao dia, direto na boca; ou 10, 20 ou 30 gotas no bebedouro com 300 ml de água, trocada 2 vezes ao dia.",
     cta: { label: "Ver os florais da linha Pet", path: "/linha/pet" },
     sections: [
       {
@@ -279,7 +279,7 @@ export const TOPIC_GUIDES: readonly TopicGuide[] = [
     title: "Florais para gatos: versões em gotas da linha Pet",
     description: "Florais em gotas da linha Pet Bio Florais indicados para cães e gatos: Filhotes, Viagens, Aversão a Banho, S.O.S. e outros. Como dar e quando ir ao veterinário.",
     answer:
-      "Na linha Pet da Bio Florais, florais em gotas como Filhotes, Viagens, Aversão a Banho, Adestramento, Fase do Cio e S.O.S. são indicados no cadastro para cães e gatos. São frascos de 31 ml, sem álcool, de uso veterinário. Não é medicamento e não substitui o veterinário.",
+      "Na linha Pet da Bio Florais, florais em gotas como Filhotes, Viagens, Aversão a Banho, Adestramento, Fase do Cio e S.O.S. são indicados no cadastro para cães e gatos. São frascos de 31 ml, sem álcool, de uso veterinário.",
     cta: { label: "Ver a linha Pet", path: "/linha/pet" },
     sections: [
       {
