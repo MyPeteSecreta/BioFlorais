@@ -9,9 +9,14 @@ import { LINE_SEO } from "@/lib/seo/metadata";
 
 export const HEALTH_NOTICE = "Florais não são medicamento e não substituem avaliação ou acompanhamento médico, psicológico ou veterinário.";
 
+/** Guia da linha Pet: slug termina em "-pet", "ao-pet" ou fala de gatos. */
+export const isPetGuide = (slug: string) => /(-pet$|-ao-pet$|gatos)/.test(slug);
+
 export function buildLlmsTxt(siteUrl: string, guides: ReadonlyArray<{ slug: string; title: string; description: string }> = []): string {
   const base = siteUrl.replace(/\/+$/, "");
   const link = (title: string, path: string, about: string) => `- [${title}](${base}${path}): ${about}`;
+  const guideSection = (heading: string, list: ReadonlyArray<{ slug: string; title: string; description: string }>) =>
+    list.length ? [heading, ...list.map((guide) => link(guide.title, `/guia/${guide.slug}`, guide.description)), ""] : [];
   const freeShipping = `R$ ${(B2C_FREE_SHIPPING_THRESHOLD_CENTS / 100).toFixed(2).replace(".", ",")}`;
 
   return [
@@ -30,7 +35,9 @@ export function buildLlmsTxt(siteUrl: string, guides: ReadonlyArray<{ slug: stri
     "- Atendimento: WhatsApp (21) 3955-3713 e sac@angelblanc.com.",
     "- Operado por Pharma e Natural Distribuidora Ltda., CNPJ 27.707.550/0001-00.",
     "",
-    ...(guides.length ? ["## Guias", ...guides.map((guide) => link(guide.title, `/guia/${guide.slug}`, guide.description)), ""] : []),
+    // 26/12: guias separados entre pessoas e pets, para a IA não misturar um floral Pet com o de uso adulto.
+    ...guideSection("## Guias: florais para pessoas", guides.filter((guide) => !isPetGuide(guide.slug))),
+    ...guideSection("## Guias: florais para pets (cães e gatos)", guides.filter((guide) => isPetGuide(guide.slug))),
     "## Páginas principais",
     link("Terapia floral", "/terapia-floral", "o que é e o que não é"),
     link("Sobre a Bio Florais", "/sobre", "a marca"),

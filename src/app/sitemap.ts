@@ -37,10 +37,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((product) => !product.slug.endsWith("-5l") && !product.slug.endsWith("-500ml"))
     .map((product) => ({ path: `/produto/${product.slug}`, priority: 0.6 }));
 
-  const guideRoutes = [...GUIDES, ...TOPIC_GUIDES].map((guide) => ({ path: `/guia/${guide.slug}`, priority: 0.7 }));
+  // 26/12: os guias levam a data da última revisão do texto (updatedAt), para o Google saber o que é novo.
+  const guideRoutes = [...GUIDES, ...TOPIC_GUIDES].map((guide) => ({ path: `/guia/${guide.slug}`, priority: 0.7, lastModified: guide.updatedAt as string | undefined }));
 
-  return [...institutionalRoutes, ...lineRoutes, ...guideRoutes, ...productRoutes].map((route) => ({
+  const routes: Array<{ path: string; priority: number; lastModified?: string }> = [...institutionalRoutes, ...lineRoutes, ...guideRoutes, ...productRoutes];
+  return routes.map((route) => ({
     url: `${siteUrl}${route.path}`,
     priority: route.priority,
+    ...(route.lastModified ? { lastModified: route.lastModified } : {}),
   }));
 }
