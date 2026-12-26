@@ -39,7 +39,7 @@ test("enqueuePartnerRefunded: evento refunded, uma vez por ocorrência, com a ba
   assert.ok(body.includes("`${BRAND}:${orderId}:refunded:${occurrenceId}`"), "eventId por ocorrência");
   assert.ok(body.includes("occurrenceId,"), "manda o occurrenceId");
   assert.ok(body.includes("commissionBaseReversalCents: partnerRefundBaseCents(order)"), "manda a base");
-  assert.ok(body.includes("if (!order?.partnerCouponId) return { partner: false as const };"), "sem criadora: nada");
+  assert.ok(body.includes("if (!order || (!order.partnerCouponId && !comboWon)) return { partner: false as const };"), "sem criadora (nem combo vencedor, COM-2607): nada");
   assert.ok(body.includes(".onConflictDoNothing({ target: partnerEventOutbox.eventId })"), "não duplica");
   assert.ok(body.includes("} catch (error) {"), "nunca lança");
   assert.ok(!/shipping/i.test(body), "frete não entra na base");

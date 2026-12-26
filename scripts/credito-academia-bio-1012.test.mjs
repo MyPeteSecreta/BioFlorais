@@ -84,7 +84,7 @@ test("pedido 100% pago com crédito: payments 'credito_academia' + finalização
 test("pago → baixar (antes do retorno sem cupom); cancelado → soltar; abandonado 3 dias → soltar no cron", () => {
   const paid = read("src/lib/partners/confirm-paid.ts");
 
-  assert.ok(paid.indexOf('enqueueStoreCredit(orderId, "baixar")') < paid.indexOf("if (!order?.partnerCouponId) {\n    return {"));
+  assert.ok(paid.indexOf('enqueueStoreCredit(orderId, "baixar")') < paid.indexOf("if (!order || (!order.partnerCouponId && !comboWon)) {\n    return {"));
   assert.match(paid, /enqueuePartnerCancelled[\s\S]*?enqueueStoreCredit\(orderId, "soltar"\)/);
 
   const cron = read("src/app/api/cron/remind-unpaid-orders/route.ts");

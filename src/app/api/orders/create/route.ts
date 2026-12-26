@@ -27,6 +27,7 @@ import { validateComplement, validateOrderNote } from "@/lib/order-note";
 import { attachOrderNote } from "@/lib/order-note-server";
 import { db } from "@/lib/db/client";
 import { PARTNER_EVENT_PARKED_UNTIL } from "@/lib/partners/confirm-paid";
+import { comboWonOrderCreatedPayload } from "@/lib/partners/combo-won";
 
 import { validatePartnerCoupon } from "@/lib/partners/academia";
 import { storeCreditRequest, storeCreditRefusalMessage } from "@/lib/partners/store-credit-api";
@@ -1623,6 +1624,36 @@ const orderRows =
           nextAttemptAt:
             isCardCheckout ? PARTNER_EVENT_PARKED_UNTIL : null,
         });
+    } else {
+      // COM-2607 (26/12): combo venceu o cupom digitado -> premiação da criadora pela Academia (chave própria, DESLIGADA).
+      const comboWonPayload = comboWonOrderCreatedPayload({
+        orderId: order.id,
+        creator: (comboVsCoupon?.["creatorIdentified"] as Record<string, unknown> | null | undefined) ?? null,
+        partnerApplied: false,
+        commercial: {
+          subtotalCents,
+          promotionDiscountCents: offerDiscountCents + promotionDiscountCents,
+          commercialCouponDiscountCents: couponDiscountCents,
+          shippingCents,
+        },
+        orderCreatedAt: new Date().toISOString(),
+      });
+
+      if (comboWonPayload) {
+        await db
+          .insert(partnerEventOutbox)
+          .values({
+            eventId: comboWonPayload.eventId,
+            eventType: "order_created",
+            brand: "bio-florais",
+            externalOrderId: order.id,
+            partnerCouponId: comboWonPayload.creatorWhenComboWins.partnerCouponId,
+            payload: comboWonPayload,
+            status: "pending",
+            nextAttemptAt: isCardCheckout ? PARTNER_EVENT_PARKED_UNTIL : null,
+          })
+          .onConflictDoNothing({ target: partnerEventOutbox.eventId });
+      }
     }
     /*
      * Persistencia do uso dos cupons.

@@ -13,8 +13,23 @@ import { enqueueStoreCredit } from "@/lib/partners/store-credit";
 
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
 import { enqueueSampleCancelled, enqueueSamplePaid } from "@/lib/samples/order-events";
+import { comboWonFromOrderCreated } from "@/lib/partners/combo-won";
 
 const BRAND = "bio-florais";
+
+/**
+ * COM-2607 (26/12): pedido sem cupom aplicado mas com o aviso "pedido criado" de combo vencedor na fila (combo-won.ts).
+ * Os avisos seguintes (pago, cancelado, devolvido) saem como num pedido com cupom. Sem esse aviso: null (nada muda).
+ */
+async function comboWonPartner(orderId: string): Promise<{ partnerCouponId: string | null } | null> {
+  const [row] = await db
+    .select({ payload: partnerEventOutbox.payload })
+    .from(partnerEventOutbox)
+    .where(eq(partnerEventOutbox.eventId, `${BRAND}:${orderId}:order_created`))
+    .limit(1);
+
+  return comboWonFromOrderCreated(row?.payload);
+}
 
 /**
  * Item 20 (18/11): o "order_created" de um checkout de CARTÃO fica na fila estacionado (próxima tentativa nesta data; o
@@ -41,7 +56,8 @@ export async function enqueuePartnerCancelled(orderId: string, occurredAt = new 
       .where(eq(orders.id, orderId))
       .limit(1);
 
-    if (!order?.partnerCouponId) return { partner: false as const };
+    const comboWon = order && !order.partnerCouponId ? await comboWonPartner(orderId) : null;
+    if (!order?.partnerCouponId && !comboWon) return { partner: false as const };
 
     const eventId = `${BRAND}:${orderId}:cancelled`;
 
@@ -52,7 +68,7 @@ export async function enqueuePartnerCancelled(orderId: string, occurredAt = new 
         eventType: "cancelled",
         brand: BRAND,
         externalOrderId: orderId,
-        partnerCouponId: order.partnerCouponId,
+        partnerCouponId: order?.partnerCouponId ?? comboWon?.partnerCouponId ?? null,
         payload: { schemaVersion: 1, eventId, eventType: "cancelled", brand: BRAND, externalOrderId: orderId, occurredAt },
         status: "pending",
       })
@@ -101,7 +117,8 @@ export async function enqueuePartnerRefunded(
       .where(eq(orders.id, orderId))
       .limit(1);
 
-    if (!order?.partnerCouponId) return { partner: false as const };
+    const comboWon = order && !order.partnerCouponId ? await comboWonPartner(orderId) : null;
+    if (!order || (!order.partnerCouponId && !comboWon)) return { partner: false as const };
 
     const eventId = `${BRAND}:${orderId}:refunded:${occurrenceId}`;
 
@@ -125,7 +142,7 @@ export async function enqueuePartnerRefunded(
         eventType: "refunded",
         brand: BRAND,
         externalOrderId: orderId,
-        partnerCouponId: order.partnerCouponId,
+        partnerCouponId: order.partnerCouponId ?? comboWon?.partnerCouponId ?? null,
         payload,
         status: "pending",
       })
@@ -168,7 +185,9 @@ export async function confirmPartnerPaid(
     await dispatchPartnerOutbox(10).catch(() => null);
   }
 
-  if (!order?.partnerCouponId) {
+  const comboWon = order && !order.partnerCouponId ? await comboWonPartner(orderId) : null;
+
+  if (!order || (!order.partnerCouponId && !comboWon)) {
     return {
       partner: false,
       reason: "no_partner_coupon",
@@ -219,7 +238,7 @@ export async function confirmPartnerPaid(
       brand: BRAND,
       externalOrderId: orderId,
       partnerCouponId:
-        order.partnerCouponId,
+        order.partnerCouponId ?? comboWon?.partnerCouponId ?? null,
       payload,
       status: "pending",
     })
