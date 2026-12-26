@@ -142,8 +142,8 @@ test("cupom de criadora: entra na conta; quando o combo vence ela continua ident
   const route = readFileSync("src/app/api/orders/create/route.ts", "utf8");
 
   assert.match(route, /creatorIdentified: creator/);
-  assert.match(route, /commission: "PENDENTE_REGRA_MESTRE"/);
-  assert.match(route, /discountApplied: false/);
+  assert.match(route, /creatorRecordWhenComboWins\(\{ typedCode: input\.informedPartnerCouponCode/);
+  assert.doesNotMatch(route, /commissionPaid: true/);
 });
 
 test("pedido misto: o cupom vale sobre todos os avulsos e os outros itens entram nos dois lados", () => {
@@ -203,4 +203,29 @@ test("B2B intacto: nada do B2B usa a comparação cupom × combo", () => {
 
   assert.ok(files.length > 0);
   for (const file of files) assert.doesNotMatch(readFileSync(file, "utf8"), /combo-vs-coupon|cupomXCombo/, file);
+});
+
+// 26/12 (item 4 do pedido da Mestre): código digitado e motivo ficam no pedido para a Academia; comissão não é paga.
+import { creatorDropReason, creatorRecordWhenComboWins } from "@/lib/commerce/combo-vs-coupon";
+
+test("combo vence: guarda o código digitado e o motivo, mesmo se o código não for achado; comissão não paga", () => {
+  const decided = { status: "decided", winner: "combo", comboTotalCents: 5681, couponTotalCents: 5980, differenceCents: 299 };
+  const found = creatorRecordWhenComboWins({ typedCode: " ANA20 ", partner: { code: "ANA20", partnerId: "p1", partnerCouponId: "c1" }, lookupFailed: false, decision: decided, couponRefused: null });
+  assert.equal(found.typedCode, "ANA20");
+  assert.equal(found.reason, "COMBO_MENOR_VALOR");
+  assert.equal(found.found, true);
+  assert.equal(found.partnerId, "p1");
+  assert.equal(found.commission, "PENDENTE_REGRA_MESTRE");
+  assert.equal(found.commissionPaid, false);
+  assert.equal(found.discountApplied, false);
+
+  const missing = creatorRecordWhenComboWins({ typedCode: "XYZ", partner: null, lookupFailed: true, decision: null, couponRefused: "cupom recusado" });
+  assert.equal(missing.typedCode, "XYZ");
+  assert.equal(missing.found, false);
+  assert.equal(missing.lookupFailed, true);
+  assert.equal(missing.reason, "CUPOM_RECUSADO");
+
+  assert.equal(creatorRecordWhenComboWins({ typedCode: "  ", partner: null, lookupFailed: false, decision: null, couponRefused: null }), null);
+  assert.equal(creatorDropReason({ ...decided, differenceCents: 0 }, null), "EMPATE_VALE_COMBO");
+  assert.equal(creatorDropReason({ status: "needs-shipping", winner: "combo" }, null), "SEM_CEP_VALE_COMBO");
 });

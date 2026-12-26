@@ -2,7 +2,7 @@ import { recoveryCouponOwnerError } from "@/lib/recovery-offer";
 import { scheduleOrderEmail } from "@/lib/order-emails-server";
 import { activeCampaign, campaignUnitPriceCents, decideCampaignCoupons, creatorCouponBaseCents } from "@/lib/campaign/esquenta-black";
 import { campaignSelectedOffers } from "@/lib/campaign/campaign-offers";
-import { cupomXComboOn, decideComboVsCoupon, scenarioTotals, withoutComboV42, type ScenarioInput } from "@/lib/commerce/combo-vs-coupon";
+import { creatorRecordWhenComboWins, cupomXComboOn, decideComboVsCoupon, scenarioTotals, withoutComboV42, type ScenarioInput } from "@/lib/commerce/combo-vs-coupon";
 import type { OfferInputLine, OfferResult } from "@/lib/commerce/offers";
 import { pixDiscountCents } from "@/lib/checkout/benefits";
 import { isValidCnpj, isValidCpf } from "@/lib/checkout/document";
@@ -409,25 +409,21 @@ async function decideComboVsCouponForOrder(input: {
   const decision = couponSide ? decideComboVsCoupon(comboSide, couponSide) : null;
   const couponWins = decision?.status === "decided" && decision.winner === "coupon";
 
-  // Combo venceu e havia cupom de criadora: ela continua identificada no pedido (sem desconto, comissão pendente de regra).
+  // Combo venceu e havia cupom de criadora: ela continua identificada no pedido (sem desconto). Guarda o código DIGITADO
+  // e o motivo para a Academia, mesmo se o código não for achado; comissão pendente de decisão do Luis (não é paga aqui).
   let creator: Record<string, unknown> | null = null;
 
   if (!couponWins && input.informedPartnerCouponCode) {
-    try {
-      const partner = await resolvePartnerCoupon(input.informedPartnerCouponCode, baseOf(input.offerResult, input.campaignOfferResult));
+    let partner: Awaited<ReturnType<typeof resolvePartnerCoupon>> = null;
+    let lookupFailed = false;
 
-      if (partner) {
-        creator = {
-          code: partner.code,
-          partnerId: partner.partnerId,
-          partnerCouponId: partner.partnerCouponId,
-          discountApplied: false,
-          commission: "PENDENTE_REGRA_MESTRE",
-        };
-      }
+    try {
+      partner = await resolvePartnerCoupon(input.informedPartnerCouponCode, baseOf(input.offerResult, input.campaignOfferResult));
     } catch {
-      creator = null;
+      lookupFailed = true;
     }
+
+    creator = creatorRecordWhenComboWins({ typedCode: input.informedPartnerCouponCode, partner, lookupFailed, decision, couponRefused });
   }
 
   return {

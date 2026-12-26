@@ -151,3 +151,42 @@ export function comboVsCouponMessage(decision: ComboVsCouponDecision, percents: 
     ],
   };
 }
+
+/** Por que o cupom da criadora saiu do pedido (para a Academia). */
+export type CreatorDropReason = "COMBO_MENOR_VALOR" | "EMPATE_VALE_COMBO" | "SEM_CEP_VALE_COMBO" | "CUPOM_RECUSADO";
+
+export function creatorDropReason(decision: ComboVsCouponDecision | null, couponRefused: string | null): CreatorDropReason {
+  if (!decision) return "CUPOM_RECUSADO";
+  if (decision.status === "needs-shipping") return couponRefused ? "CUPOM_RECUSADO" : "SEM_CEP_VALE_COMBO";
+  return decision.differenceCents === 0 ? "EMPATE_VALE_COMBO" : "COMBO_MENOR_VALOR";
+}
+
+/**
+ * Combo venceu e a cliente digitou cupom de criadora (COM-014/022/2606, 26/12): o pedido guarda o código DIGITADO e o
+ * motivo para a Academia, mesmo quando o código não é achado. A criadora fica identificada; a comissão NÃO é paga aqui
+ * (COM-2604 sem decisão do Luis): commission fica "PENDENTE_REGRA_MESTRE" e commissionPaid false.
+ */
+export function creatorRecordWhenComboWins(input: {
+  typedCode: string | null | undefined;
+  partner: { code: string; partnerId: unknown; partnerCouponId: unknown } | null;
+  lookupFailed: boolean;
+  decision: ComboVsCouponDecision | null;
+  couponRefused: string | null;
+}): Record<string, unknown> | null {
+  const typedCode = String(input.typedCode ?? "").trim().slice(0, 60);
+  if (!typedCode) return null;
+
+  return {
+    typedCode,
+    reason: creatorDropReason(input.decision, input.couponRefused),
+    found: Boolean(input.partner),
+    lookupFailed: input.lookupFailed,
+    code: input.partner?.code ?? null,
+    partnerId: input.partner?.partnerId ?? null,
+    partnerCouponId: input.partner?.partnerCouponId ?? null,
+    discountApplied: false,
+    commission: "PENDENTE_REGRA_MESTRE",
+    commissionPaid: false,
+    forAcademia: true,
+  };
+}
