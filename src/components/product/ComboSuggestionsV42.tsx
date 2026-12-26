@@ -86,8 +86,8 @@ export default function ComboSuggestionsV42({ combos, items, picked, choices, on
 
   const title = (
     <span className="block">
-      <span className="block text-[15px] font-extrabold text-[#422347]">Veja mais {count} sugestões para você</span>
-      <span className="block text-xs font-semibold text-[#6c5b69]">Combos com até {maxPercent}% de desconto e frete econômico grátis</span>
+      <span className="block text-base font-extrabold leading-snug text-[#422347] sm:text-[17px]">Veja mais {count} sugestões para você</span>
+      <span className="block text-[13px] font-semibold leading-snug text-[#6c5b69] sm:text-sm">Combos com até {maxPercent}% de desconto e frete econômico grátis</span>
     </span>
   );
 
@@ -119,31 +119,31 @@ export default function ComboSuggestionsV42({ combos, items, picked, choices, on
             )}
           </span>
           <span
-            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-extrabold sm:hidden ${selected ? "bg-[#63326d] text-white" : "border border-[#c39745] text-[#8b6524]"}`}
+            className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] font-extrabold sm:hidden ${selected ? "bg-[#63326d] text-white" : "border border-[#c39745] text-[#8b6524]"}`}
             aria-hidden="true"
           >
             {selected ? "✓ Escolhido" : "Escolher"}
           </span>
         </span>
         <span className="block w-full min-w-0 sm:flex-1">
-          <span className="block text-[15px] font-extrabold leading-snug text-[#422347] sm:text-sm">
+          <span className="block text-base font-extrabold leading-snug text-[#422347] sm:text-[15px]">
             {selected ? <span className="hidden sm:inline">✓ </span> : null}
             {combo.title}
           </span>
-          <span className="block text-[13px] leading-snug text-[#5d465b] sm:text-xs sm:text-[#6c5b69]">{slugs.map((slug) => items[slug]?.label ?? slug).join(" + ")}</span>
+          <span className="block text-sm leading-snug text-[#5d465b] sm:text-[13px] sm:text-[#6c5b69]">{slugs.map((slug) => items[slug]?.label ?? slug).join(" + ")}</span>
           <span className="mt-1 flex flex-wrap items-baseline gap-x-2 sm:hidden">
-            <s className="text-[13px] font-bold text-[#8d7789]">{brl(regularCents)}</s>
-            <span className="text-lg font-extrabold text-[#55245f]" data-testid="combo-v42-preco-celular">
+            <s className="text-sm font-bold text-[#8d7789]">{brl(regularCents)}</s>
+            <span className="text-xl font-extrabold text-[#55245f]" data-testid="combo-v42-preco-celular">
               {brl(priceCents)}
             </span>
           </span>
-          <span className="mt-0.5 block text-[13px] font-bold text-[#774716] sm:text-xs" data-testid="combo-v42-economia">
+          <span className="mt-0.5 block text-sm font-bold leading-snug text-[#774716] sm:text-[13px]" data-testid="combo-v42-economia">
             −{combo.percent}% · Economize {brl(savingCents)} <span className="font-extrabold text-[#57315c]">+ frete grátis</span>
           </span>
         </span>
         <span className="hidden shrink-0 text-right sm:block">
-          <s className="block text-xs font-bold text-[#8d7789]">{brl(regularCents)}</s>
-          <span className="block text-base font-extrabold text-[#55245f]" data-testid="combo-v42-preco">
+          <s className="block text-[13px] font-bold text-[#8d7789]">{brl(regularCents)}</s>
+          <span className="block text-lg font-extrabold text-[#55245f]" data-testid="combo-v42-preco">
             {brl(priceCents)}
           </span>
         </span>

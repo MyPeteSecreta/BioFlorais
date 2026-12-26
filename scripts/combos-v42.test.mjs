@@ -149,13 +149,23 @@ test("Celular (375 px): fotos em cima, nome/preço/economia embaixo na largura t
   // preço visível no celular embaixo do nome e o bloco lateral só no computador
   assert.match(src, /data-testid="combo-v42-preco-celular"/);
   assert.match(src, /hidden shrink-0 text-right sm:block/);
-  // letra legível no celular (nada menor que 13 px nas linhas do combo)
-  assert.match(src, /text-\[15px\] font-extrabold leading-snug/);
-  assert.match(src, /text-\[13px\] font-bold text-\[#774716\]/);
+  // letra legível no celular (14 a 16 px nas linhas do combo; BIO-2603 subiu um degrau)
+  assert.match(src, /text-base font-extrabold leading-snug/);
+  assert.match(src, /text-sm font-bold leading-snug text-\[#774716\]/);
   // áreas de toque: Ver, Trocar versões, Voltar ao avulso e a troca com pelo menos 40-44 px
   assert.ok((src.match(/min-h-\[4[04]px\]/g) ?? []).length >= 4);
   // botão flutuante do carrinho não cobre o "+ frete grátis": espaço à direita só no celular e só com itens na sacola
   assert.match(src, /itemCount > 0 \? "pl-3 pr-\[88px\] sm:px-3" : "px-3"/);
   // a conta da tela segue a do servidor
   assert.match(src, /comboV42PriceCents\(regularCents, percent\)/);
+});
+
+test("BIO-2603 item B (Luis 26/12): letra das sugestões um degrau maior, celular e computador; nada cortado em 375 px", () => {
+  const ui = readFileSync(new URL("../src/components/product/ComboSuggestionsV42.tsx", import.meta.url), "utf8");
+  assert.ok(ui.includes('text-base font-extrabold leading-snug text-[#422347] sm:text-[17px]">Veja mais'), "título");
+  assert.ok(ui.includes('text-[13px] font-semibold leading-snug text-[#6c5b69] sm:text-sm">Combos com até'), "linha do desconto");
+  assert.ok(ui.includes('text-xl font-extrabold text-[#55245f]" data-testid="combo-v42-preco-celular"'), "preço no celular");
+  assert.ok(ui.includes('text-lg font-extrabold text-[#55245f]" data-testid="combo-v42-preco"'), "preço no computador");
+  assert.ok(ui.includes('text-sm font-bold leading-snug text-[#774716] sm:text-[13px]" data-testid="combo-v42-economia"'), "economia e frete");
+  assert.ok(!/truncate|line-clamp|whitespace-nowrap|text-ellipsis/.test(ui), "nada pode cortar o texto");
 });
