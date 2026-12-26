@@ -163,6 +163,11 @@ export const GUIDES: readonly Guide[] = [
         label: "Guia do Momento do Estudante",
         path: "/guia/floral-momento-do-estudante",
         about: "quando a tensão vem da época de provas"
+      },
+      {
+        label: "Guia do Floral Sensação de Ansiedade",
+        path: "/guia/floral-sensacao-de-ansiedade",
+        about: "para a cabeça que não desliga dos afazeres"
       }
     ],
     updatedAt: "2026-12-01"
@@ -531,6 +536,11 @@ export const GUIDES: readonly Guide[] = [
         label: "Guia do Reequilíbrio dos Chakras",
         path: "/guia/floral-reequilibrio-dos-chakras",
         about: "gotas, creme e sabonete para o ritual de autocuidado"
+      },
+      {
+        label: "Guia do Floral Redução de Peso",
+        path: "/guia/floral-reducao-de-peso",
+        about: "autocontrole na relação com a comida"
       }
     ],
     updatedAt: "2026-12-01"
@@ -964,6 +974,121 @@ export const GUIDES: readonly Guide[] = [
       { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
     ],
     updatedAt: "2026-12-24",
+  },
+
+  // Guias humanos (SEO Bio, 26/12/2026): uso e composição copiados do cadastro (product-content.ts), sem reescrever.
+  {
+    slug: "floral-sensacao-de-ansiedade",
+    productSlug: "adulto-floral-em-gotas-sensacao-de-ansiedade",
+    title: "Floral Sensação de Ansiedade: o que é e como tomar",
+    description: "Para que serve o Floral Sensação de Ansiedade Bio Florais, como tomar pelo rótulo, as flores do composto e as outras versões. Sem álcool. Não é medicamento.",
+    answer:
+      "É o composto Bio Florais em gotas para os dias de cabeça presa nos afazeres e tensão sem motivo claro. Frasco de 31 ml, sem álcool, uso adulto: 4 gotas, três vezes ao dia. O nome fala de um estado de espírito, não da doença. Não é medicamento.",
+    image: { src: "/products/floral-adulto/sensacao-de-ansiedade/01-ansiedade.png", alt: "Floral Sensação de Ansiedade Bio Florais, linha Adulto, frasco de 31 ml", width: 1023, height: 1537 },
+    facts: [
+      { label: "Produto", value: "Floral em gotas Sensação de Ansiedade, linha Adulto" },
+      { label: "Apresentação", value: "Frasco de 31 ml com conta-gotas" },
+      { label: "Álcool", value: "Sem álcool" },
+      { label: "Uso", value: "Adulto" },
+      { label: "Marca", value: "Bio Florais, desde 1997" },
+    ],
+    howToUse: "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
+    ingredients:
+      "3 ppm de essências florais líquidas (Genái – Ixora coccínea, Nivus – Rhododendron x simsii, Alba – Catharanthus roseus), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água",
+    labelNotice: "Este produto não é um medicamento e não substitui os medicamentos alopáticos. Consulte sempre seu médico.",
+    faq: [
+      { question: "Para quem é o Floral Sensação de Ansiedade?", answer: "Pelo cadastro, para quem se sente tenso, não consegue se desligar das tarefas, não se permite os prazeres da vida ou fica aflito sem saber o porquê. As flores buscam tolerância, serenidade e paciência." },
+      { question: "Quantas gotas tomar por dia?", answer: "O rótulo indica 4 gotas, três vezes ao dia: direto sob a língua ou num pouco de água, para suavizar o sabor." },
+      { question: "Quais flores estão no frasco?", answer: "Três essências brasileiras: Genái (Ixora coccínea), Nivus (Rhododendron x simsii) e Alba (Catharanthus roseus)." },
+      { question: "Substitui o acompanhamento de um profissional?", answer: "Não. O floral não é ansiolítico nem remédio e não substitui médico ou psicólogo. Se a tensão atrapalha o seu dia a dia, procure ajuda profissional e não pare nenhum tratamento por conta própria." },
+      { question: "O Floral Sensação de Ansiedade e o Dose Única Ansiedade são iguais?", answer: "Não. O Dose Única vem em frasco de 7 ml, é conservado em brandy e por isso contém álcool. O Sensação de Ansiedade em gotas tem 31 ml e não leva álcool." },
+      { question: "Existe em bisnaga?", answer: "Existe o Flormed Ansiedade, da linha Adulto: as mesmas essências Bio Florais em bisnaga de 31 g, com sabor de baunilha e sem álcool." },
+      { question: "E para crianças ou para o pet?", answer: "Há o Floral Infantil Ansiedade e o Kids Ansiedade, em frasco de 31 ml, e o Floral Pet Ansiedade, para cães e gatos. Cada um tem o seu rótulo e a sua forma de uso." },
+    ],
+    related: [
+      { label: "Comprar o Floral Sensação de Ansiedade", path: "/produto/adulto-floral-em-gotas-sensacao-de-ansiedade", about: "preço e compra" },
+      { label: "Flormed Ansiedade", path: "/produto/adulto-flormed-ansiedade", about: "em bisnaga de 31 g, sem álcool" },
+      { label: "Dose Única Ansiedade", path: "/produto/dose-unica-floral-dose-unica-ansiedade", about: "7 ml, contém álcool (conservado em brandy)" },
+      { label: "Kids Ansiedade", path: "/produto/kids-floral-em-gotas-ansiedade", about: "linha Kids, 31 ml" },
+      { label: "Guia do Floral Rescue", path: "/guia/floral-rescue", about: "para ter por perto nos dias de imprevisto" },
+      { label: "Guia do Floral Stress", path: "/guia/floral-stress", about: "quando o cansaço vem da pressão do dia" },
+      { label: "Linha Adulto", path: "/linha/adulto", about: "todos os florais adultos" },
+    ],
+    updatedAt: "2026-12-26",
+  },
+  {
+    slug: "floral-rescue",
+    productSlug: "adulto-floral-em-gotas-rescue",
+    title: "Floral Rescue Bio Florais: para que serve e como usar",
+    description: "O Floral Rescue Bio Florais em gotas: para que momentos é pensado, como tomar pelo rótulo e as versões infantil, kids, teen e dose única. Não é medicamento.",
+    answer:
+      "O Rescue da Bio Florais é um composto floral em gotas para ter por perto em momentos difíceis ou marcantes, de forte impacto emocional. Vem em frasco de 31 ml, sem álcool, de uso adulto; o rótulo indica 4 gotas, três vezes ao dia. Não é medicamento.",
+    image: { src: "/products/floral-adulto/rescue/01-rescue.png", alt: "Floral Rescue Bio Florais, linha Adulto, frasco de 31 ml", width: 1023, height: 1537 },
+    facts: [
+      { label: "Produto", value: "Floral em gotas Rescue, linha Adulto" },
+      { label: "Apresentação", value: "Frasco de 31 ml com conta-gotas" },
+      { label: "Álcool", value: "Sem álcool" },
+      { label: "Uso", value: "Adulto" },
+      { label: "Marca", value: "Bio Florais, desde 1997" },
+    ],
+    howToUse: "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
+    ingredients: null,
+    labelNotice: "Este produto não é um medicamento e não substitui os medicamentos alopáticos. Consulte sempre seu médico.",
+    faq: [
+      { question: "Em que situações o Rescue é lembrado?", answer: "O cadastro cita ocasiões do dia a dia, como ir ao dentista, fazer uma prova importante ou uma entrevista de emprego, e fases como o luto, o fim de um relacionamento ou a perda do emprego." },
+      { question: "Como se toma o Floral Rescue?", answer: "São 4 gotas, três vezes ao dia, pingadas embaixo da língua ou misturadas em um pouco de água se o gosto incomodar." },
+      { question: "Posso levar na bolsa para o dia da prova ou da entrevista?", answer: "Pode levar o frasco de 31 ml. Quem prefere um frasco menor encontra o Rescue S.O.S. em Dose Única, de 7 ml; ele é conservado em brandy e por isso contém álcool, com uso indicado de um frasco ao dia, de um a sete dias." },
+      { question: "O Rescue resolve uma crise?", answer: "Não. Em uma crise ou em sofrimento intenso, procure um médico ou um serviço de saúde. O floral não é medicamento, não substitui tratamento e não deve fazer ninguém deixar o remédio de lado." },
+      { question: "Tem Rescue para crianças e adolescentes?", answer: "Tem. O Rescue S.O.S. existe nas linhas Infantil, Kids, Teen e Baby, todas em frasco de 31 ml, cada uma com o seu rótulo." },
+      { question: "Onde vejo a composição do Rescue?", answer: "No rótulo do frasco e na página do produto, que traz a lista completa das sete essências florais e dos demais ingredientes." },
+    ],
+    related: [
+      { label: "Comprar o Floral Rescue", path: "/produto/adulto-floral-em-gotas-rescue", about: "preço e compra" },
+      { label: "Rescue S.O.S. Dose Única", path: "/produto/dose-unica-floral-dose-unica-rescue-s-o-s", about: "7 ml, contém álcool (conservado em brandy)" },
+      { label: "Rescue S.O.S. Teen", path: "/produto/teen-floral-em-gotas-rescue-s-o-s", about: "linha Teen, 31 ml" },
+      { label: "Rescue S.O.S. Infantil", path: "/produto/infantil-floral-em-gotas-rescue-s-o-s", about: "linha Infantil, 31 ml" },
+      { label: "Guia do Floral Sensação de Ansiedade", path: "/guia/floral-sensacao-de-ansiedade", about: "para os dias de tensão sem motivo claro" },
+      { label: "Guia do Floral Medo", path: "/guia/floral-medo", about: "as versões do floral Medo, lado a lado" },
+      { label: "Linha Adulto", path: "/linha/adulto", about: "todos os florais adultos" },
+    ],
+    updatedAt: "2026-12-26",
+  },
+  {
+    slug: "floral-reducao-de-peso",
+    productSlug: "adulto-floral-em-gotas-reducao-de-peso",
+    title: "Floral Redução de Peso Bio Florais: o que é e como usar",
+    description: "O que é o Floral Redução de Peso Bio Florais, como tomar pelo rótulo, composição e o que ele não faz. Sem álcool, 31 ml. Não é medicamento.",
+    answer:
+      "O Floral Redução de Peso é um composto Bio Florais em gotas para a fase de buscar mais autocontrole na relação com a comida. Frasco de 31 ml, sem álcool, uso adulto: 4 gotas, três vezes ao dia. Não emagrece sozinho e não substitui dieta. Não é medicamento.",
+    image: { src: "/products/floral-adulto/reducao-de-peso/01-reducaopeso.png", alt: "Floral Redução de Peso Bio Florais, linha Adulto, frasco de 31 ml", width: 1023, height: 1537 },
+    facts: [
+      { label: "Produto", value: "Floral em gotas Redução de Peso, linha Adulto" },
+      { label: "Apresentação", value: "Frasco de 31 ml com conta-gotas" },
+      { label: "Álcool", value: "Sem álcool" },
+      { label: "Uso", value: "Adulto" },
+      { label: "Marca", value: "Bio Florais, desde 1997" },
+    ],
+    howToUse: "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",
+    ingredients:
+      "3 ppm de essências florais líquidas (Belladona – Plumbago capensis, Alba – Catharanthus roseus, Alegria – Russelia equisetiformis), Ácido Ascórbico, Benzoato de Sódio, Flavorizante de Baunilha, Sorbitol, Água.",
+    labelNotice: "Este produto não é um medicamento e não substitui os medicamentos alopáticos. Consulte sempre seu médico.",
+    faq: [
+      { question: "O Floral Redução de Peso emagrece?", answer: "Não. Ele não queima gordura, não tira a fome e não é remédio para emagrecer. Pelo cadastro, a proposta é acompanhar a fase de busca por equilíbrio, autocontrole e autodeterminação diante da comida." },
+      { question: "Qual a forma de uso indicada no rótulo?", answer: "Pingar 4 gotas, três vezes ao dia, sob a língua; se preferir disfarçar o sabor, dilua em água." },
+      { question: "Posso usar junto com dieta ou reeducação alimentar?", answer: "Pode fazer parte da rotina, mas não substitui a orientação de médico ou nutricionista. Não mude a sua alimentação nem pare medicamento sem falar com um profissional." },
+      { question: "Que flores entram na fórmula?", answer: "Belladona (Plumbago capensis), Alba (Catharanthus roseus) e Alegria (Russelia equisetiformis), em essências florais líquidas." },
+      { question: "Qual a diferença para o Dose Única Perda de Peso?", answer: "O Perda de Peso da linha Dose Única vem em frasco de 7 ml e contém álcool, porque é conservado em brandy. O Redução de Peso em gotas tem 31 ml e é sem álcool." },
+      { question: "Quem pode usar o Floral Redução de Peso?", answer: "Esta versão é de uso adulto. Se você faz algum tratamento, converse antes com o seu médico." },
+    ],
+    related: [
+      { label: "Comprar o Floral Redução de Peso", path: "/produto/adulto-floral-em-gotas-reducao-de-peso", about: "preço e compra" },
+      { label: "Perda de Peso Dose Única", path: "/produto/dose-unica-floral-dose-unica-perda-de-peso", about: "7 ml, contém álcool (conservado em brandy)" },
+      { label: "Guia do Floral Autoestima", path: "/guia/floral-autoestima", about: "para a fase de olhar mais para si" },
+      { label: "Guia do Floral Sono", path: "/guia/floral-sono", about: "a rotina da noite" },
+      { label: "Linha Adulto", path: "/linha/adulto", about: "todos os florais adultos" },
+      { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
+    ],
+    updatedAt: "2026-12-26",
   },
 ];
 

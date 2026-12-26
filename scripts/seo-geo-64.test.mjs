@@ -47,10 +47,12 @@ test("guias: resposta no começo, rótulo sem reescrever, aviso, links que exist
     assert.ok(letters(guide.howToUse) === letters(label.howToUse), "modo de uso igual ao cadastro");
     // Sem composição só onde a grafia do cadastro diverge (Medo: Granatta/Grannata; Autoestima: Melmava;
     // Pet, frente do frasco x cadastro: Stress Régia/Rágia, Aceitando um Novo Animal Genai/Genais, Hiperatividade Calindra/Calinda).
-    if (guide.ingredients === null) assert.ok(["floral-medo", "floral-autoestima", "floral-stress-pet", "floral-novo-animal-pet", "floral-hiperatividade-pet"].includes(guide.slug), guide.slug);
+    // Rescue (26/12): o cadastro traz Cinnamomun comphora, gradiflora e Sórbito; a página manda ler a composição no rótulo.
+    if (guide.ingredients === null) assert.ok(["floral-rescue", "floral-medo", "floral-autoestima", "floral-stress-pet", "floral-novo-animal-pet", "floral-hiperatividade-pet"].includes(guide.slug), guide.slug);
     else assert.ok(letters(guide.ingredients) === letters(label.ingredients), "composição igual ao cadastro");
 
-    const everything = JSON.stringify([guide.title, guide.description, guide.answer, guide.faq, guide.related]);
+    // "Ansiedade" só como NOME de produto (Sensação de Ansiedade, Dose Única Ansiedade, Flormed Ansiedade...); a palavra solta segue proibida.
+    const everything = JSON.stringify([guide.title, guide.description, guide.answer, guide.faq, guide.related]).replace(/(Sensação de|Dose Única|Flormed|Infantil|Kids|Pet) Ansiedade|floral-sensacao-de-ansiedade|ansiedade(?=")|-ansiedade"/g, "NOME");
     assert.ok(!/\b(cura|curar|trata\b|alivia|combate|elimina|melhora o sono|ins[oô]nia|ansiedade|depress|comprovad|estudos? (mostr|comprov|indic|cl[ií]nic)|pesquisas? (mostr|comprov|indic)|cient[ií]fic|depoimento|potencializ|brandy puro)/i.test(everything), guide.slug);
 
     for (const item of guide.related) {
