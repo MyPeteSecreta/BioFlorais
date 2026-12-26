@@ -1931,7 +1931,7 @@ export default async function LinePage({
             {visual?.description ?? "Conheça os produtos, versões e cuidados desta linha."}
           </p>
 
-          {sales && (
+          {sales?.intro && (
             <p className="mt-3 max-w-[760px] text-[15px] leading-6 text-[#5f4f5d] lg:text-base" data-testid="abertura-linha">
               {sales.intro}
             </p>

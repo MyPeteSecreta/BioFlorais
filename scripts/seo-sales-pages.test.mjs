@@ -68,7 +68,7 @@ test("Sensação de Ansiedade: dose, flores e aviso iguais ao cadastro; Dose Ún
 test("Linha Pet: abertura sem promessa, nomes que existem, guias que existem; título e descrição da linha intactos", () => {
   const line = LINE_SALES_SEO.pet;
   assert.equal(lineSalesSeo("pet"), line);
-  assert.equal(lineSalesSeo("adulto"), null);
+  assert.equal(lineSalesSeo("infantil"), null);
   assert.ok(line.cardNameAndPrice);
   assert.ok(!PROMISE.test(JSON.stringify(line)) && !/R\$\s?\d/.test(line.intro));
   assert.ok(!/fogos/i.test(line.intro), "sem fogos (Luis 24/12)");
@@ -78,6 +78,17 @@ test("Linha Pet: abertura sem promessa, nomes que existem, guias que existem; t�
   }
   assert.ok(bioProducts.filter((product) => product.lineSlug === "pet" && product.category === "Floral em gotas" && !/flormed/.test(product.slug)).every((product) => product.content === "31 ml"));
   for (const guide of line.guides) assert.ok(pathExists(guide.path), guide.path);
+});
+
+test("Linha Adulto (26/12): só o bloco de guias, sem abertura nova e sem mudar os cartões; todos os guias existem", () => {
+  const line = LINE_SALES_SEO.adulto;
+  assert.equal(lineSalesSeo("adulto"), line);
+  assert.equal(line.intro, undefined);
+  assert.equal(line.cardNameAndPrice, false);
+  assert.ok(!PROMISE.test(JSON.stringify(line)));
+  assert.ok(line.guides.length >= 5);
+  for (const guide of line.guides) assert.ok(pathExists(guide.path), guide.path);
+  assert.ok(read("src/app/linha/[slug]/page.tsx").includes("{sales?.intro && ("), "linha sem abertura não mostra parágrafo vazio");
 });
 
 test("páginas usam os textos: título/descrição, abertura, perguntas com FAQPage, cartões com nome e preço do catálogo", () => {

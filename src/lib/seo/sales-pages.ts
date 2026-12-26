@@ -67,6 +67,8 @@ export const PRODUCT_SALES_SEO: Record<string, ProductSalesSeo> = {
       { label: "Snack Floral Ansiedade", path: "/produto/pet-snack-floral-ansiedade", about: "a mesma proposta em petisco, 40 g" },
       { label: "Carência e Abandono Pet", path: "/guia/floral-carencia-pet", about: "para o pet que sofre quando fica sozinho" },
       { label: "Latido Excessivo Pet", path: "/guia/floral-latido-excessivo-pet", about: "para o cão que late muito" },
+      { label: "Como dar floral ao pet", path: "/guia/como-dar-floral-ao-pet", about: "na boca, no petisco ou no bebedouro, passo a passo" },
+      { label: "Florais para gatos", path: "/guia/florais-para-gatos", about: "quais florais da linha Pet servem para o seu gato" },
       { label: "Todos os florais Pet", path: "/linha/pet", about: "escolha pela situação do seu pet" },
     ],
   },
@@ -119,8 +121,8 @@ export const PRODUCT_SALES_SEO: Record<string, ProductSalesSeo> = {
 export const productSalesSeo = (slug: string): ProductSalesSeo | null => PRODUCT_SALES_SEO[slug] ?? null;
 
 export type LineSalesSeo = {
-  /** Abertura logo abaixo da descrição curta da linha. */
-  intro: string;
+  /** Abertura logo abaixo da descrição curta da linha (sem abertura, a linha mostra só os guias). */
+  intro?: string;
   /** Mostrar nome e preço em texto nos cartões (a arte do cartão é só imagem). */
   cardNameAndPrice: boolean;
   guides: SalesLink[];
@@ -135,6 +137,20 @@ export const LINE_SALES_SEO: Record<string, LineSalesSeo> = {
       { label: "Carência e Abandono Pet: o pet que fica sozinho", path: "/guia/floral-carencia-pet", about: "o que observar e qual floral escolher" },
       { label: "Latido Excessivo Pet: o que observar no seu cão", path: "/guia/floral-latido-excessivo-pet", about: "como usar e perguntas frequentes" },
       { label: "Floral Medo: adulto, infantil ou pet?", path: "/guia/floral-medo", about: "as versões do floral Medo, lado a lado" },
+      { label: "Hiperatividade Pet: o pet que não para", path: "/guia/floral-hiperatividade-pet", about: "como usar e perguntas frequentes" },
+      { label: "Como dar floral ao pet: o passo a passo", path: "/guia/como-dar-floral-ao-pet", about: "na boca, no petisco ou no bebedouro" },
+      { label: "Florais para gatos: quais escolher", path: "/guia/florais-para-gatos", about: "os florais da linha Pet indicados para gatos" },
+      GUIA_ALCOOL,
+    ],
+  },
+  adulto: {
+    cardNameAndPrice: false,
+    guides: [
+      { label: "Floral Sono: como usar na rotina da noite", path: "/guia/floral-sono", about: "o que é, como tomar e perguntas frequentes" },
+      { label: "Floral Stress: para os dias de tensão", path: "/guia/floral-stress", about: "como tomar e as versões em gotas, bisnaga e dose única" },
+      { label: "Floral Autoestima: o que é e como usar", path: "/guia/floral-autoestima", about: "para a fase de olhar mais para si" },
+      { label: "Momento do Estudante: para a época de provas", path: "/guia/floral-momento-do-estudante", about: "como usar na rotina de estudo" },
+      { label: "Reequilíbrio dos Chakras: o floral e o ritual", path: "/guia/floral-reequilibrio-dos-chakras", about: "gotas, creme e sabonete da mesma linha" },
       GUIA_ALCOOL,
     ],
   },

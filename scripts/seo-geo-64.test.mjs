@@ -31,6 +31,7 @@ test("empresa nos dados estruturados e canonical nas páginas institucionais", (
 });
 
 const { GUIDES, guideForProduct } = await import("../src/lib/content/guides.ts");
+const { TOPIC_GUIDES } = await import("../src/lib/content/topic-guides.ts");
 const { bioLines, bioProducts } = await import("../src/lib/catalog/bio-products.ts");
 const { productEditorialContent } = await import("../src/lib/content/product-content.ts");
 
@@ -55,7 +56,7 @@ test("guias: resposta no começo, rótulo sem reescrever, aviso, links que exist
     for (const item of guide.related) {
       const [, kind, slug] = item.path.split("/");
       if (kind === "produto") assert.ok(slugs.has(slug), item.path);
-      else if (kind === "guia") assert.ok(GUIDES.some((other) => other.slug === slug), item.path);
+      else if (kind === "guia") assert.ok([...GUIDES, ...TOPIC_GUIDES].some((other) => other.slug === slug), item.path);
       else if (kind === "linha") assert.ok(bioLines.some((line) => line.slug === slug), item.path);
       else assert.ok(existsSync(new URL(`../src/app/${kind.split("#")[0]}/page.tsx`, import.meta.url)), item.path);
     }

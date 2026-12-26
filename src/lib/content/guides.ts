@@ -65,6 +65,7 @@ export const GUIDES: readonly Guide[] = [
       { label: "Floral Sono Infantil", path: "/produto/infantil-floral-em-gotas-sono", about: "linha Infantil" },
       { label: "Floral Sono Baby", path: "/produto/baby-floral-em-gotas-sono", about: "linha Baby" },
       { label: "Linha Adulto", path: "/linha/adulto", about: "todos os florais adultos" },
+      { label: "Guia do Reequilíbrio dos Chakras", path: "/guia/floral-reequilibrio-dos-chakras", about: "para incluir um ritual de autocuidado na noite" },
       { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
     ],
     updatedAt: "2026-11-29",
@@ -157,6 +158,11 @@ export const GUIDES: readonly Guide[] = [
         label: "Guia do Floral Sono",
         path: "/guia/floral-sono",
         about: "a outra fórmula comparada aqui"
+      },
+      {
+        label: "Guia do Momento do Estudante",
+        path: "/guia/floral-momento-do-estudante",
+        about: "quando a tensão vem da época de provas"
       }
     ],
     updatedAt: "2026-12-01"
@@ -428,6 +434,11 @@ export const GUIDES: readonly Guide[] = [
         label: "Combo com o sabonete",
         path: "/combos#bio-combo-d",
         about: "escolha a versão Reequilíbrio dos Chakras"
+      },
+      {
+        label: "Guia do Floral Autoestima",
+        path: "/guia/floral-autoestima",
+        about: "outro floral para a fase de cuidar de si"
       }
     ],
     updatedAt: "2026-12-01"
@@ -515,6 +526,11 @@ export const GUIDES: readonly Guide[] = [
         label: "Quiz Descubra seu Bio",
         path: "/quiz",
         about: "conheça outras opções"
+      },
+      {
+        label: "Guia do Reequilíbrio dos Chakras",
+        path: "/guia/floral-reequilibrio-dos-chakras",
+        about: "gotas, creme e sabonete para o ritual de autocuidado"
       }
     ],
     updatedAt: "2026-12-01"
@@ -574,6 +590,7 @@ export const GUIDES: readonly Guide[] = [
       { label: "Comprar o Carência e Síndrome do Abandono", path: "/produto/pet-floral-em-gotas-carencia-e-sindrome-do-abandono", about: "gotas para cães e gatos" },
       { label: "Adaptação a um Novo Lar", path: "/produto/pet-floral-em-gotas-adaptacao-a-um-novo-lar", about: "linha Pet, 31 ml" },
       { label: "Floral Stress Pet", path: "/produto/pet-floral-em-gotas-stress", about: "linha Pet, 31 ml" },
+      { label: "Como dar floral ao pet", path: "/guia/como-dar-floral-ao-pet", about: "na boca, no petisco ou no bebedouro" },
       { label: "Guia do Latido Excessivo", path: "/guia/floral-latido-excessivo-pet", about: "para o cão que late muito" },
       { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
       { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
@@ -634,6 +651,7 @@ export const GUIDES: readonly Guide[] = [
     related: [
       { label: "Comprar o Latido Excessivo", path: "/produto/pet-floral-em-gotas-latido-excessivo", about: "gotas para cães" },
       { label: "Hiperatividade Pet", path: "/produto/pet-floral-em-gotas-hiperatividade", about: "linha Pet, 31 ml" },
+      { label: "Guia da Hiperatividade Pet", path: "/guia/floral-hiperatividade-pet", about: "quando a agitação vem junto com o latido" },
       { label: "Indisciplina Pet", path: "/produto/pet-floral-em-gotas-indisciplina", about: "linha Pet, 31 ml" },
       { label: "Guia da Carência e Abandono", path: "/guia/floral-carencia-pet", about: "para o pet que fica sozinho" },
       { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
@@ -695,6 +713,8 @@ export const GUIDES: readonly Guide[] = [
       { label: "Comprar o Stress Pet", path: "/produto/pet-floral-em-gotas-stress", about: "gotas para o pet, 31 ml" },
       { label: "Guia da Adaptação a um Novo Lar", path: "/guia/floral-adaptacao-novo-lar-pet", about: "para o pet na casa nova" },
       { label: "Guia do Medo Pet", path: "/guia/floral-medo-pet", about: "para o animal assustadiço" },
+      { label: "Guia da Hiperatividade Pet", path: "/guia/floral-hiperatividade-pet", about: "o pet que não para quieto" },
+      { label: "Florais para gatos", path: "/guia/florais-para-gatos", about: "o gato também sente as mudanças" },
       { label: "Floral Stress (adulto)", path: "/guia/floral-stress", about: "para as pessoas da casa" },
       { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
       { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
@@ -757,6 +777,7 @@ export const GUIDES: readonly Guide[] = [
       { label: "Guia do Aceitando um Novo Animal", path: "/guia/floral-novo-animal-pet", about: "quando chega outro bicho" },
       { label: "Guia do Latido Excessivo", path: "/guia/floral-latido-excessivo-pet", about: "o cão que late para o que estranha" },
       { label: "Floral Medo (adulto)", path: "/guia/floral-medo", about: "para as pessoas da casa" },
+      { label: "Florais para gatos", path: "/guia/florais-para-gatos", about: "se quem se assusta é o gato" },
       { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
       { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
     ],
@@ -937,6 +958,7 @@ export const GUIDES: readonly Guide[] = [
       { label: "Comprar o Hiperatividade Pet", path: "/produto/pet-floral-em-gotas-hiperatividade", about: "gotas para cães e gatos, 31 ml" },
       { label: "Guia do Latido Excessivo", path: "/guia/floral-latido-excessivo-pet", about: "para o cão que late muito" },
       { label: "Adestramento Pet", path: "/produto/pet-floral-em-gotas-adestramento", about: "fases de educação, 31 ml" },
+      { label: "Como dar floral ao pet", path: "/guia/como-dar-floral-ao-pet", about: "o passo a passo das gotas" },
       { label: "Guia do Stress Pet", path: "/guia/floral-stress-pet", about: "fases de mudança" },
       { label: "Linha Pet", path: "/linha/pet", about: "todos os florais para pets" },
       { label: "O que é terapia floral", path: "/terapia-floral", about: "o que é e o que não é" },
