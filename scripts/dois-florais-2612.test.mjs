@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { calculateSelectedOffers } from "@/lib/commerce/offers";
-import { ADULT_ANCHORS_V42, COMBO_V42_DOIS_FLORAIS, comboV42SuggestionsFor, findComboV42, validComboV42Slugs } from "@/lib/commerce/combos-v42";
+import { ADULT_ANCHORS_V42, ADULT_DUO_ANCHORS_V42, COMBO_V42_DOIS_FLORAIS, comboV42SuggestionsFor, findComboV42, validComboV42Slugs } from "@/lib/commerce/combos-v42";
 import { bioProducts, getProduct } from "@/lib/catalog/bio-products";
 import { pixPrice } from "@/lib/product-conversion";
 
@@ -12,8 +12,9 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 const line = (slug) => ({ productSlug: slug, name: slug, category: null, qty: 1, unitPriceCents: getProduct(slug).priceCents });
 
 test("os florais humanos com o combo aprovado têm o 'Dois florais' e cada 2º floral permitido fecha a conta do servidor", () => {
-  const anchors = Object.keys(ADULT_ANCHORS_V42);
-  assert.deepEqual(anchors.sort(), ["adulto-floral-em-gotas-falta-de-tolerancia", "adulto-floral-em-gotas-sensacao-de-ansiedade"]);
+  assert.deepEqual(Object.keys(ADULT_ANCHORS_V42).sort(), ["adulto-floral-em-gotas-falta-de-tolerancia", "adulto-floral-em-gotas-sensacao-de-ansiedade"], "trio e ambiente seguem só nos 2");
+  const anchors = Object.keys(ADULT_DUO_ANCHORS_V42);
+  assert.equal(anchors.length, 10, "2 de antes + 8 prioritários (COM-2608)");
   const combo = findComboV42(COMBO_V42_DOIS_FLORAIS);
   assert.equal(combo.title, "Dois florais");
 
@@ -21,7 +22,7 @@ test("os florais humanos com o combo aprovado têm o 'Dois florais' e cada 2º f
     const duo = comboV42SuggestionsFor(anchor).find((item) => item.code === COMBO_V42_DOIS_FLORAIS);
     assert.ok(duo, anchor);
     assert.equal(duo.slugs[0], anchor);
-    assert.equal(duo.slugs[1], ADULT_ANCHORS_V42[anchor][0], "sem escolher, vale a sugestão atual");
+    assert.equal(duo.slugs[1], ADULT_DUO_ANCHORS_V42[anchor][0], "sem escolher, vale a sugestão atual");
     assert.ok(duo.swaps[1].length >= 2, "dá para trocar o 2º floral");
 
     for (const second of duo.swaps[1]) {
@@ -68,9 +69,9 @@ test("bloco em destaque: antes do botão, textos pedidos, nada escrito à mão, 
   assert.ok(buy.includes("addBundle({ code: duo.code, products })"), "vai à sacola como combo (o servidor recalcula)");
 });
 
-test("florais humanos fora do destaque: todos sem combo 'Dois florais' aprovado (matriz V3)", () => {
+test("florais humanos fora do destaque: todos sem combo 'Dois florais' aprovado (matriz V3 + prioritários COM-2608)", () => {
   const human = bioProducts.filter((p) => /^(adulto|teen|kids|infantil|baby|dose-unica)-/.test(p.slug) && /floral|flormed/.test(p.slug));
   const out = human.filter((p) => !comboV42SuggestionsFor(p.slug)?.some((item) => item.code === COMBO_V42_DOIS_FLORAIS));
-  assert.equal(human.length - out.length, 2);
+  assert.equal(human.length - out.length, 10);
   assert.ok(out.length > 0);
 });

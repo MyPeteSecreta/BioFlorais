@@ -44,7 +44,27 @@ export const ADULT_ANCHORS_V42: Readonly<Record<string, readonly string[]>> = {
   [adult("sensacao-de-ansiedade")]: [adult("rescue"), adult("stress"), adult("sono"), adult("falta-de-tolerancia")],
   [adult("falta-de-tolerancia")]: [adult("perfeccionismo"), adult("stress"), adult("sono"), adult("rescue")],
 };
+
+/**
+ * "Leve 2 florais" nos adultos prioritários (COM-2608, Mestre 26/12/2026): só o combo "Dois florais" (5%), sem trio nem
+ * "Floral + ambiente". Todos R$ 35,90 e 31 ml (conferido no catálogo); o 1º da lista é o par sugerido, a cliente troca o 2º.
+ * Pares por afinidade de momento do dia a dia, sem promessa de saúde.
+ */
+export const ADULT_DUO_ONLY_ANCHORS_V42: Readonly<Record<string, readonly string[]>> = {
+  [adult("stress")]: [adult("sono"), adult("rescue"), adult("sensacao-de-ansiedade"), adult("medo")],
+  [adult("rescue")]: [adult("sensacao-de-ansiedade"), adult("stress"), adult("sono"), adult("medo")],
+  [adult("sono")]: [adult("stress"), adult("sensacao-de-ansiedade"), adult("rescue"), adult("carencia-de-alegria")],
+  [adult("medo")]: [adult("sensacao-de-ansiedade"), adult("rescue"), adult("stress"), adult("sono")],
+  [adult("carencia-de-alegria")]: [adult("tristeza-estado-depressivo"), adult("sono"), adult("stress"), adult("sensacao-de-ansiedade")],
+  [adult("tristeza-estado-depressivo")]: [adult("carencia-de-alegria"), adult("sono"), adult("stress"), adult("sensacao-de-ansiedade")],
+  [adult("reducao-de-peso")]: [adult("stress"), adult("sono"), adult("sensacao-de-ansiedade"), adult("fase-da-menopausa")],
+  [adult("fase-da-menopausa")]: [adult("sono"), adult("stress"), adult("carencia-de-alegria"), adult("sensacao-de-ansiedade")],
+};
+
+/** Todos os florais com "Dois florais": os do trio/ambiente (acima) e os prioritários só com a dupla. */
+export const ADULT_DUO_ANCHORS_V42: Readonly<Record<string, readonly string[]>> = { ...ADULT_ANCHORS_V42, ...ADULT_DUO_ONLY_ANCHORS_V42 };
 const ADULT_SECONDS = [...new Set(Object.values(ADULT_ANCHORS_V42).flat())];
+const ADULT_DUO_SECONDS = [...new Set(Object.values(ADULT_DUO_ANCHORS_V42).flat())];
 
 type Definition = {
   code: ComboV42Code;
@@ -58,7 +78,7 @@ type Definition = {
 
 export const COMBOS_V42: readonly Definition[] = [
   { code: "BIO_V42_ADULTO_TRIO", title: "Dois florais + ambiente", percent: 8, slots: [Object.keys(ADULT_ANCHORS_V42), ADULT_SECONDS, AROMAS_V42], distinct: true },
-  { code: "BIO_V42_ADULTO_DUPLA", title: "Dois florais", percent: 5, slots: [Object.keys(ADULT_ANCHORS_V42), ADULT_SECONDS], distinct: true },
+  { code: "BIO_V42_ADULTO_DUPLA", title: "Dois florais", percent: 5, slots: [Object.keys(ADULT_DUO_ANCHORS_V42), ADULT_DUO_SECONDS], distinct: true },
   { code: "BIO_V42_ADULTO_AMBIENTE", title: "Floral + ambiente", percent: 8, slots: [Object.keys(ADULT_ANCHORS_V42), AROMAS_V42], distinct: true },
   { code: "BIO_V42_FLORMED_DUPLA", title: "2 Flormed Pet", percent: 5, slots: [FLORMED_PET_V42, FLORMED_PET_V42], distinct: false },
   { code: "BIO_V42_FLORMED_FLORAL", title: "Flormed Pet + floral em gotas", percent: 5, slots: [FLORMED_PET_V42, PET_DROPS_V42], distinct: false },
@@ -122,6 +142,10 @@ export function comboV42SuggestionsFor(slug: string): ComboV42Suggestion[] | nul
       pick("BIO_V42_ADULTO_AMBIENTE", [slug, firstAroma], [[slug], AROMAS_V42]),
     ];
   }
+
+  const duoSeconds = ADULT_DUO_ONLY_ANCHORS_V42[slug];
+
+  if (duoSeconds) return [pick("BIO_V42_ADULTO_DUPLA", [slug, duoSeconds[0]], [[slug], [...duoSeconds]])];
 
   if (FLORMED_PET_V42.includes(slug)) {
     const drops = flormedPetCounterpart(slug) ?? PET_DROPS_V42[0];
