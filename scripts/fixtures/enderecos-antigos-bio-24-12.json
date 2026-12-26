@@ -1,0 +1,2249 @@
+[
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/condicionador-bio-florais-cabelos-cacheados",
+  "hoje": null,
+  "proposto": "/produto/cosmeticos-condicionador-cabelos-cacheados"
+ },
+ {
+  "grupo": "404",
+  "certeza": "sem destino",
+  "endereco": "/condicionador-ph-neutro",
+  "hoje": null,
+  "proposto": null
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/condicionador-premium",
+  "hoje": null,
+  "proposto": "/produto/cosmeticos-condicionador-condicionador-premium"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/cremes/para-as-maos/cremes-para-m-os-cha-verde-e-gengibre.html",
+  "hoje": null,
+  "proposto": "/produto/cosmeticos-creme-maos-cha-verde-e-gengibre"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/cremes/para-o-corpo/creme-corporal-harmonia-interior.html",
+  "hoje": null,
+  "proposto": "/produto/cosmeticos-creme-corpo-harmonia-interior"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/cremes/para-o-corpo/creme-corporal-reequilibrio-dos-chackras.html",
+  "hoje": null,
+  "proposto": "/produto/cosmeticos-creme-corpo-reequilibrio-dos-chakras"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/cremes/para-o-corpo/creme-corporal-rescue-s-o-s.html",
+  "hoje": null,
+  "proposto": "/produto/cosmeticos-creme-corpo-rescue-sos"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/dose-unica-sos-resgate-rescue-retten-sauvatage-salvataggio",
+  "hoje": null,
+  "proposto": "/produto/dose-unica-floral-dose-unica-rescue-s-o-s"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/empresa.asp",
+  "hoje": null,
+  "proposto": "/sobre"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/floral-fase-da-melhor-idade-linha-tradicional",
+  "hoje": null,
+  "proposto": "/produto/adulto-floral-em-gotas-fase-da-melhor-idade"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/floral-infantil-hiperatividade",
+  "hoje": null,
+  "proposto": "/produto/infantil-floral-em-gotas-hiperatividade"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/floral-veterinario.html",
+  "hoje": null,
+  "proposto": "/linha/pet"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/floral-veterinario/tristeza-e-depress-o.html",
+  "hoje": null,
+  "proposto": "/produto/pet-floral-em-gotas-tristeza-e-depressao"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/index.asp",
+  "hoje": null,
+  "proposto": "/"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/pet",
+  "hoje": null,
+  "proposto": "/linha/pet"
+ },
+ {
+  "grupo": "404",
+  "certeza": "provável",
+  "endereco": "/shampoo",
+  "hoje": null,
+  "proposto": "/linha/cosmeticos"
+ },
+ {
+  "grupo": "404",
+  "certeza": "exato",
+  "endereco": "/sobre-nos/",
+  "hoje": null,
+  "proposto": "/sobre"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/categoria-produto/floral/linha-adulta/",
+  "hoje": "/",
+  "proposto": "/linha/adulto"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/categoria-produto/floral/linha-adulta/?add-to-cart=421",
+  "hoje": "/",
+  "proposto": "/linha/adulto"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/categoria-produto/floral/linha-adulta/feed/",
+  "hoje": "/",
+  "proposto": "/linha/adulto"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/categoria-produto/floral/linha-adulta/page/2/",
+  "hoje": "/",
+  "proposto": "/linha/adulto"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/alegria-sabonete-liquido-its-blossom-315ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/produto/cosmeticos-sabonete-liquido-alegria"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/ansiedade-sabonete-liquido-its-blossom-315ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/produto/cosmeticos-sabonete-liquido-ansiedade"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/aversao-a-banho-floral-pet-31ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/pet-floral-em-gotas-aversao-a-banho"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/banho-a-seco-locao-the-cc-300ml/",
+  "hoje": "/linha/pet",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-ansiedade-pelos-claros-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-condicionador-ansiedade-pelos-claros"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-ansiedade-pelos-claros-bio-pet-5l/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-condicionador-ansiedade-pelos-claros"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-ansiedade-pelos-escuros-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-condicionador-ansiedade-pelos-escuros"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-ansiedade-pelos-escuros-bio-pet-5l/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-condicionador-ansiedade-pelos-escuros"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-cabelos-cacheados-bio-florais-300ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/produto/cosmeticos-condicionador-cabelos-cacheados"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-cabelos-danificados-bio-florais-300ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/produto/cosmeticos-condicionador-cabelos-danificados"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-cabelos-secos-bio-florais-300ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/produto/cosmeticos-condicionador-cabelos-secos"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/condicionador-hidratante-desembaracador-eco-beauty-5l/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-lambedura-e-automutilacao-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-condicionador-lambedura"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-lambedura-e-automutilacao-bio-pet-5l/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-condicionador-lambedura"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-sos-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-condicionador-rescue-sos"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-sos-bio-pet-5l/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-condicionador-rescue-sos"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/condicionador-tristeza-e-depressao-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-condicionador-tristeza-e-depressao"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/condicionador-ultra-neutralizador-de-odores-eco-beauty-300ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/energizante-sabonete-liquido-its-blossom-315ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/produto/cosmeticos-sabonete-liquido-energizante"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/floral-de-ambiente-bem-estar-its-blossom-240ml/",
+  "hoje": "/linha/home-care",
+  "proposto": "/produto/home-care-aromatizador-spray-bem-estar"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/floral-de-ambiente-harmonia-its-blossom-240ml/",
+  "hoje": "/linha/home-care",
+  "proposto": "/produto/home-care-aromatizador-spray-harmonia"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/floral-de-ambiente-reequilibrio-do-ambiente-its-blossom-240ml/",
+  "hoje": "/linha/home-care",
+  "proposto": "/produto/home-care-aromatizador-spray-reequilibrio-do-ambiente"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/harmonia-interior-sabonete-liquido-its-blossom-315ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/produto/cosmeticos-sabonete-liquido-harmonia-interior"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/momento-reequilibrio-alimentar-visando-reducao-de-peso-linha-tradicional-31ml/",
+  "hoje": "/linha/pet",
+  "proposto": "/produto/adulto-floral-em-gotas-reducao-de-peso"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/momento-reequilibrio-alimentar-visando-reducao-de-peso-linha-tradicional-31ml/?add-to-cart=407",
+  "hoje": "/linha/pet",
+  "proposto": "/produto/adulto-floral-em-gotas-reducao-de-peso"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/perfume-agressividade-bio-pet-120ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-perfume-spray-agressividade"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/perfume-agressividade-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-perfume-spray-agressividade"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/perfume-ansiedade-bio-pet-120ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-perfume-spray-ansiedade"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/perfume-blue-sky-eco-beauty-120ml/",
+  "hoje": "/",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/perfume-filhotes-bio-pet-120ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-perfume-spray-filhotes"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/perfume-orange-mac-eco-beauty-120ml/",
+  "hoje": "/",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/perfume-orange-mac-eco-beauty-500ml/",
+  "hoje": "/",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/perfume-orient-red-eco-beauty-500ml/",
+  "hoje": "/",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/perfume-sos-bio-pet-120ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-perfume-spray-rescue-sos"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/perfume-sos-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-perfume-spray-rescue-sos"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/perfume-yellow-way-eco-beauty-120ml/",
+  "hoje": "/",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/perfume-yellow-way-eco-beauty-500ml/",
+  "hoje": "/",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/reducao-de-peso-dose-unica-7ml/",
+  "hoje": "/linha/dose-unica",
+  "proposto": "/produto/dose-unica-floral-dose-unica-perda-de-peso"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/reducao-de-peso-dose-unica-7ml/?add-to-cart=413",
+  "hoje": "/linha/dose-unica",
+  "proposto": "/produto/dose-unica-floral-dose-unica-perda-de-peso"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/reequilibrio-dos-chackras-floral-adulto-31ml/",
+  "hoje": "/linha/adulto",
+  "proposto": "/produto/adulto-floral-em-gotas-reequilibrio-dos-chakras"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/refrescante-sabonete-liquido-its-blossom-315ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/produto/cosmeticos-sabonete-liquido-refrescante"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/rescue-floral-infantil-31ml/",
+  "hoje": "/linha/infantil",
+  "proposto": "/produto/infantil-floral-em-gotas-rescue-s-o-s"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/rescue-floral-teen-31ml/",
+  "hoje": "/linha/teen",
+  "proposto": "/produto/teen-floral-em-gotas-rescue-s-o-s"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/rescue-floral-teen-31ml/?srsltid=AfmBOopBZBr7nhibjMqhbzkH4w-2Il9nJ9bDAYmCCLLJ1qBWJIMlRTsT&add-to-cart=431",
+  "hoje": "/linha/teen",
+  "proposto": "/produto/teen-floral-em-gotas-rescue-s-o-s"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/sensacao-de-baixa-auto-estima-floral-adulto-31ml/",
+  "hoje": "/linha/pet",
+  "proposto": "/produto/adulto-floral-em-gotas-autoestima"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/sensacao-de-medo-linha-tradicional-31ml/",
+  "hoje": "/linha/pet",
+  "proposto": "/produto/adulto-floral-em-gotas-medo"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-adestramento-bio-pet-5l/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-shampoo-adestramento"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-ansiedade-pelos-claros-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-shampoo-ansiedade-pelos-claros"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-ansiedade-pelos-claros-bio-pet-5l/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-shampoo-ansiedade-pelos-claros"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-ansiedade-pelos-escuros-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-shampoo-ansiedade-pelos-escuros"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-ansiedade-pelos-escuros-bio-pet-5l/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-shampoo-ansiedade-pelos-escuros"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/shampoo-black-pelos-escuros-eco-beauty-5l/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/shampoo-branqueador-eco-beauty-5l/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-cabelos-danificados-bio-florais-300ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/produto/cosmeticos-shampoo-cabelos-danificados"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-cabelos-normais-bio-florais-300ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/produto/cosmeticos-shampoo-cabelos-normais"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/shampoo-desembaracador-eco-beauty-300ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-filhotes-bio-pet-5l/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-shampoo-filhotes"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-lambedura-e-automutilacao-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-shampoo-lambedura"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/shampoo-pelos-claros-the-cc-250ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/shampoo-pelos-escuros-eco-beauty-300ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/shampoo-ph-neutro-eco-beauty-300ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-sos-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-shampoo-rescue-sos"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-tristeza-e-depressao-bio-pet-500ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-shampoo-tristeza-e-depressao"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/shampoo-tristeza-e-depressao-bio-pet-5l/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": "/produto/cosmeticos-pet-shampoo-tristeza-e-depressao"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/shampoo-ultra-neutralizador-de-odores-eco-beauty-300ml/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "provável",
+  "endereco": "/produto/shampoo-ultra-neutralizador-de-odores-eco-beauty-5l/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": "/linha/cosmeticos-pet"
+ },
+ {
+  "grupo": "melhorar",
+  "certeza": "exato",
+  "endereco": "/produto/silicone-finalizador-bio-pet-60ml/",
+  "hoje": "/linha/pet",
+  "proposto": "/produto/cosmeticos-pet-finalizador-silicone-finalizador"
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/ansiedade-37ml",
+  "hoje": "/produto/pet-floral-em-gotas-ansiedade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/carencia-e-sindrome-do-abandono-37ml",
+  "hoje": "/produto/pet-floral-em-gotas-carencia-e-sindrome-do-abandono",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/cosmetico/linha-humana/sabonete-liquido/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/?srsltid=AfmBOorLPnRu066pxim5GNjbME9IA2kW-BqrSfma1P4GPXb29MoHAklL&add-to-cart=421",
+  "hoje": "/#linhas",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/linha-baby/",
+  "hoje": "/linha/baby",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/linha-infantil",
+  "hoje": "/linha/infantil",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/linha-kids/",
+  "hoje": "/linha/kids",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/linha-pet-floral/?srsltid=AfmBOopp9pQ-9bi-Yk-HpvnXtOrnxDkB96IsTRcruoXS66Nl8zscinLf&add-to-cart=833",
+  "hoje": "/linha/pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/linha-pet-floral/?srsltid=AfmBOooLsWLikdUbUHoOV6W_FYK3sFqEdjv8VbCx4btgJfdcxh1vHcM6&add-to-cart=821",
+  "hoje": "/linha/pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/linha-pet-floral/?add-to-cart=839",
+  "hoje": "/linha/pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/linha-pet-floral/?srsltid=AfmBOopnv_tAZPfLAoboQN1rm5T4X5e0h8UiqnoM9HTANgoq8EJ3O_iK&add-to-cart=827",
+  "hoje": "/linha/pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/linha-teen/",
+  "hoje": "/linha/teen",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/linha-tradicional/feed/",
+  "hoje": "/linha/adulto",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/linha-virtudes/",
+  "hoje": "/linha/virtudes-divinas",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/linha-virtudes/page/2/",
+  "hoje": "/linha/virtudes-divinas",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/page/3/",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/page/5/",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/page/7/",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/page/8/",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/page/8/?add-to-cart=805",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/categoria-produto/floral/page/9/",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/fase-do-cio-37ml",
+  "hoje": "/produto/pet-floral-em-gotas-fase-do-cio",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/floral-infantil-sono",
+  "hoje": "/produto/infantil-floral-em-gotas-sono",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/infantil",
+  "hoje": "/linha/infantil",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/lambedura-e-automutilacao-37ml",
+  "hoje": "/produto/pet-floral-em-gotas-lambedura-e-automutilacao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/medo-37ml",
+  "hoje": "/produto/pet-floral-em-gotas-medo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/adaptacao-escolar-floral-infantil-31ml/",
+  "hoje": "/produto/infantil-floral-em-gotas-adaptacao-escolar",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/adestramento-floral-pet-31ml/",
+  "hoje": "/produto/pet-floral-em-gotas-adestramento",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/adestramento-floral-pet-31ml/?add-to-cart=417",
+  "hoje": "/produto/pet-floral-em-gotas-adestramento",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/adestramento-floral-pet-31ml/?add-to-cart=407",
+  "hoje": "/produto/pet-floral-em-gotas-adestramento",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/agressividade-floral-pet-31ml/?add-to-cart=413",
+  "hoje": "/produto/pet-floral-em-gotas-agressividade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/ansiedade-dose-unica-7ml/",
+  "hoje": "/produto/dose-unica-floral-dose-unica-ansiedade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/ansiedade-floral-infantil-31ml/?srsltid=AfmBOopqkBrSssqngQRPPFPCUCL4Uq0ZYY2l6feMtEZKA61qLENQ4CEg&add-to-cart=417",
+  "hoje": "/produto/infantil-floral-em-gotas-ansiedade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/ansiedade-floral-pet-31ml/?srsltid=AfmBOorJ69C3t0WJbITIh4yZUJSB5FOwEoucLNcMJ-nZ-KnS6eg4NBJf&add-to-cart=411",
+  "hoje": "/produto/pet-floral-em-gotas-ansiedade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/aversao-a-criancas-floral-pet-31ml/",
+  "hoje": "/produto/pet-floral-em-gotas-aversao-a-criancas",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/carencia-e-sindrome-do-abandono-floral-pet-31ml/",
+  "hoje": "/produto/pet-floral-em-gotas-carencia-e-sindrome-do-abandono",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/carencia-e-sindrome-do-abandono-floral-pet-31ml",
+  "hoje": "/produto/pet-floral-em-gotas-carencia-e-sindrome-do-abandono",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/choro-excessivo-floral-infantil-31ml/",
+  "hoje": "/produto/infantil-floral-em-gotas-choro-excessivo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/compaixao-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-compaixao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/compreensao-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-compreensao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/concentracao-floral-kids-31ml/",
+  "hoje": "/produto/kids-floral-em-gotas-concentracao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/concentracao-floral-teen-31ml/",
+  "hoje": "/produto/teen-floral-em-gotas-concentracao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/condicionador-filhotes-eco-beauty-300ml/",
+  "hoje": "/produto/pet-floral-em-gotas-filhotes",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/controle-alimentar-floral-teen-31ml/",
+  "hoje": "/produto/teen-floral-em-gotas-controle-alimentar",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/controle-emocional-floral-teen-31ml/",
+  "hoje": "/produto/teen-floral-em-gotas-controle-emocional",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/coprofagia-floral-pet-31ml/?add-to-cart=431",
+  "hoje": "/produto/pet-floral-em-gotas-coprofagia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/coragem-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-coragem",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/creme-corporal-essencias-cupuacu-cumaru/",
+  "hoje": "/linha/cosmeticos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/das-artes-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-das-artes",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/dedicacao-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-dedicacao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/depressao-dose-unica-7ml/",
+  "hoje": "/produto/dose-unica-floral-dose-unica-depressao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/desapego-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-desapego",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/desapego-floral-virtudes-15ml/?add-to-cart=411",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-desapego",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/desobediencia-floral-infantil-31ml/",
+  "hoje": "/produto/infantil-floral-em-gotas-desobediencia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/determinacao-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-determinacao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/determinacao-floral-virtudes-15ml/?add-to-cart=421",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-determinacao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/discernimento-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-discernimento",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/disciplina-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-disciplina",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/disciplina-floral-virtudes-15ml/?add-to-cart=419",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-disciplina",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/docura-floral-virtudes-15ml/?add-to-cart=427",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-docura",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/docura-floral-virtudes-15ml/?add-to-cart=421",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-docura",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/estabilidade-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-estabilidade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fala-nene-floral-baby-31ml/",
+  "hoje": "/produto/baby-floral-em-gotas-fala-nene",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-da-infancia-floral-adulto-31ml/?add-to-cart=429",
+  "hoje": "/produto/adulto-floral-em-gotas-fase-da-infancia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-da-infancia-floral-adulto-31ml/?add-to-cart=445",
+  "hoje": "/produto/adulto-floral-em-gotas-fase-da-infancia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-da-melhor-idade-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-fase-da-melhor-idade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-da-melhor-idade-floral-adulto-31ml/?add-to-cart=413",
+  "hoje": "/produto/adulto-floral-em-gotas-fase-da-melhor-idade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-da-melhor-idade-floral-adulto-31ml/?add-to-cart=443",
+  "hoje": "/produto/adulto-floral-em-gotas-fase-da-melhor-idade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-da-melhor-idade-floral-adulto-31ml/?add-to-cart=407",
+  "hoje": "/produto/adulto-floral-em-gotas-fase-da-melhor-idade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-da-melhor-idade-floral-adulto-31ml/?add-to-cart=405",
+  "hoje": "/produto/adulto-floral-em-gotas-fase-da-melhor-idade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-da-menopausa-floral-adulto-31ml/?add-to-cart=431",
+  "hoje": "/produto/adulto-floral-em-gotas-fase-da-menopausa",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-da-menopausa-floral-adulto-31ml/?add-to-cart=433",
+  "hoje": "/produto/adulto-floral-em-gotas-fase-da-menopausa",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-da-menopausa-floral-adulto-31ml/?add-to-cart=405",
+  "hoje": "/produto/adulto-floral-em-gotas-fase-da-menopausa",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-da-menopausa-floral-adulto-31ml/?add-to-cart=429",
+  "hoje": "/produto/adulto-floral-em-gotas-fase-da-menopausa",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/fase-do-cio-floral-pet-31ml/?add-to-cart=427",
+  "hoje": "/produto/pet-floral-em-gotas-fase-do-cio",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/flexibilidade-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-flexibilidade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-de-ambiente-adaptacao-ao-novo-lar-eco-beauty-200ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-de-ambiente-adestramento-bio-pet-250ml/",
+  "hoje": "/produto/cosmeticos-pet-floral-de-ambiente-adestramento",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-de-ambiente-agressividade-bio-pet-250ml/",
+  "hoje": "/produto/cosmeticos-pet-floral-de-ambiente-agressividade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-de-ambiente-carencia-e-sindrome-do-abandono-eco-beauty-200ml/",
+  "hoje": "/linha/cosmeticos-pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-de-ambiente-filhotes-bio-pet-250ml/",
+  "hoje": "/produto/cosmeticos-pet-floral-de-ambiente-filhotes",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-de-ambiente-filhotes-eco-beauty-200ml/",
+  "hoje": "/produto/cosmeticos-pet-floral-de-ambiente-filhotes",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-de-ambiente-serenidade-its-blossom-240ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-serenidade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-de-ambiente-sos-bio-pet-250ml/",
+  "hoje": "/produto/cosmeticos-pet-floral-de-ambiente-rescue-sos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-de-ambiente-sos-eco-beauty-200ml/",
+  "hoje": "/produto/cosmeticos-pet-floral-de-ambiente-rescue-sos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-de-ambiente-tristeza-e-depressao-bio-pet-250ml/",
+  "hoje": "/produto/cosmeticos-pet-floral-de-ambiente-tristeza-e-depressao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-infantil-nao-fica-nervoso/",
+  "hoje": "/produto/infantil-floral-em-gotas-nao-fica-nervoso",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/floral-infantil-sono/",
+  "hoje": "/produto/infantil-floral-em-gotas-sono",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/gentileza-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-gentileza",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/gratidao-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-gratidao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/gravidez-psicologica-37ml/",
+  "hoje": "/produto/pet-floral-em-gotas-gravidez-psicologica",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/gravidez-psicologica-floral-pet-31ml/",
+  "hoje": "/produto/pet-floral-em-gotas-gravidez-psicologica",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/hiperatividade-floral-infantil-31ml/",
+  "hoje": "/produto/infantil-floral-em-gotas-hiperatividade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/hiperatividade-floral-pet-31ml/",
+  "hoje": "/produto/pet-floral-em-gotas-hiperatividade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/honestidade-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-honestidade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/honestidade-floral-virtudes-15ml/?add-to-cart=441",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-honestidade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/humildade-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-humildade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/indisciplina-floral-pet-31ml/",
+  "hoje": "/produto/pet-floral-em-gotas-indisciplina",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lambedura-e-automutilacao-floral-pet-31ml/?srsltid=AfmBOor_OSe0iD-P6z6YZZccHnZLxmQXHoaZc7KWxJn1uRozcSdoileL&add-to-cart=425",
+  "hoje": "/produto/pet-floral-em-gotas-lambedura-e-automutilacao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lambedura-e-automutilacao-floral-pet-31ml",
+  "hoje": "/produto/pet-floral-em-gotas-lambedura-e-automutilacao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lambedura-e-automutilacao-floral-pet-31ml/?srsltid=AfmBOor_OSe0iD-P6z6YZZccHnZLxmQXHoaZc7KWxJn1uRozcSdoileL&add-to-cart=407",
+  "hoje": "/produto/pet-floral-em-gotas-lambedura-e-automutilacao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/latido-excessivo-floral-pet-31ml/?add-to-cart=419",
+  "hoje": "/produto/pet-floral-em-gotas-latido-excessivo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lealdade-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-lealdade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lideranca-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-lideranca",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lideranca-floral-adulto-31ml/?add-to-cart=415",
+  "hoje": "/produto/adulto-floral-em-gotas-lideranca",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lideranca-floral-adulto-31ml/?add-to-cart=433",
+  "hoje": "/produto/adulto-floral-em-gotas-lideranca",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lideranca-floral-adulto-31ml/?add-to-cart=413",
+  "hoje": "/produto/adulto-floral-em-gotas-lideranca",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lideranca-floral-adulto-31ml/?add-to-cart=417",
+  "hoje": "/produto/adulto-floral-em-gotas-lideranca",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lideranca-floral-adulto-31ml/?add-to-cart=439",
+  "hoje": "/produto/adulto-floral-em-gotas-lideranca",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lideranca-floral-adulto-31ml/?add-to-cart=429",
+  "hoje": "/produto/adulto-floral-em-gotas-lideranca",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/lideranca-linha-tradicional-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-lideranca",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/mamae-volta-ao-trabalho-floral-baby-31ml/",
+  "hoje": "/produto/baby-floral-em-gotas-mamae-volta-ao-trabalho",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/marcacao-de-territorio-floral-pet-31ml/",
+  "hoje": "/produto/pet-floral-em-gotas-marcacao-de-territorio",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/medo-floral-pet-31ml",
+  "hoje": "/produto/pet-floral-em-gotas-medo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/medos-infantis-e-pesadelos-floral-infantil-31ml/",
+  "hoje": "/produto/infantil-floral-em-gotas-medos-infantis-e-pesadelos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/medos-infantis-floral-kids-31ml/",
+  "hoje": "/produto/kids-floral-em-gotas-medos-infantis",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/meu-lugar-no-mundo-floral-teen-31ml/",
+  "hoje": "/produto/teen-floral-em-gotas-meu-lugar-no-mundo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/meu-lugar-no-mundo-floral-teen-31ml/?add-to-cart=423",
+  "hoje": "/produto/teen-floral-em-gotas-meu-lugar-no-mundo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-de-estudante-linha-tradicional-31ml/?add-to-cart=427",
+  "hoje": "/produto/adulto-floral-em-gotas-momento-do-estudante",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-de-mudancas-na-vida-floral-adulto-31ml/?add-to-cart=427",
+  "hoje": "/produto/adulto-floral-em-gotas-mudancas-na-vida",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-de-mudancas-na-vida-floral-adulto-31ml/?add-to-cart=407",
+  "hoje": "/produto/adulto-floral-em-gotas-mudancas-na-vida",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-de-mudancas-na-vida-floral-adulto-31ml/?add-to-cart=429",
+  "hoje": "/produto/adulto-floral-em-gotas-mudancas-na-vida",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-de-mudancas-na-vida-floral-adulto-31ml/?add-to-cart=411",
+  "hoje": "/produto/adulto-floral-em-gotas-mudancas-na-vida",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-de-mudancas-na-vida-linha-tradicional-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-mudancas-na-vida",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-de-mudancas-na-vida-linha-tradicional-31ml/?add-to-cart=407",
+  "hoje": "/produto/adulto-floral-em-gotas-mudancas-na-vida",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-de-parar-de-fumar-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-parar-de-fumar",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-de-quebra-das-correntes-de-vicios-e-dependencias-floral-adulto-31ml/?add-to-cart=417",
+  "hoje": "/produto/adulto-floral-em-gotas-vicios-e-dependencias",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-de-quebra-das-correntes-de-vicios-e-dependencias-floral-adulto-31ml/?add-to-cart=449",
+  "hoje": "/produto/adulto-floral-em-gotas-vicios-e-dependencias",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-de-quebra-das-correntes-de-vicios-e-dependencias-floral-adulto-31ml/?add-to-cart=407",
+  "hoje": "/produto/adulto-floral-em-gotas-vicios-e-dependencias",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-do-estudante-floral-adulto-31ml/?add-to-cart=423",
+  "hoje": "/produto/adulto-floral-em-gotas-momento-do-estudante",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-reequilibrio-alimentar-floral-kids-31ml/",
+  "hoje": "/produto/kids-floral-em-gotas-momento-reequilibrio-alimentar",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-reequilibrio-alimentar-floral-kids-31ml/?add-to-cart=439",
+  "hoje": "/produto/kids-floral-em-gotas-momento-reequilibrio-alimentar",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-reequilibrio-alimentar-visando-a-reducao-de-peso-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-reducao-de-peso",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-tpm-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-momento-tpm",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/momento-tpm-linha-tradicional-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-momento-tpm",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/nao-fica-nervoso-floral-infantil-31ml/",
+  "hoje": "/produto/infantil-floral-em-gotas-nao-fica-nervoso",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/nao-fica-nervoso-floral-infantil-31ml/?add-to-cart=437",
+  "hoje": "/produto/infantil-floral-em-gotas-nao-fica-nervoso",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/o-bebe-chegou-floral-pet-31ml/?add-to-cart=415",
+  "hoje": "/produto/pet-floral-em-gotas-o-bebe-chegou",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/o-bebe-chegou-floral-pet-31ml/?add-to-cart=409",
+  "hoje": "/produto/pet-floral-em-gotas-o-bebe-chegou",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/organizacao-floral-teen-31ml/",
+  "hoje": "/produto/teen-floral-em-gotas-organizacao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/paciencia-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-paciencia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/parceiro-sexual-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-parceiro-sexual",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/perdao-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-perdao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/pesadelos-floral-kids-31ml/",
+  "hoje": "/produto/kids-floral-em-gotas-pesadelos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/pesadelos-floral-kids-31ml/?add-to-cart=411",
+  "hoje": "/produto/kids-floral-em-gotas-pesadelos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/pesadelos-floral-kids-31ml/?add-to-cart=409",
+  "hoje": "/produto/kids-floral-em-gotas-pesadelos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/pesadelos-floral-kids-31ml/?add-to-cart=431",
+  "hoje": "/produto/kids-floral-em-gotas-pesadelos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/pesadelos-floral-kids-31ml/?add-to-cart=425",
+  "hoje": "/produto/kids-floral-em-gotas-pesadelos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/pesadelos-floral-kids-31ml/?add-to-cart=421",
+  "hoje": "/produto/kids-floral-em-gotas-pesadelos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/pos-vacina-floral-baby-31ml/",
+  "hoje": "/produto/baby-floral-em-gotas-pos-vacina",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/pride-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-pride",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/reequilibrio-alimentar-floral-pet-31ml/",
+  "hoje": "/produto/pet-floral-em-gotas-reequilibrio-alimentar",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/reequilibrio-dos-chakras-linha-tradicional-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-reequilibrio-dos-chakras",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/relacionamentos-floral-teen-31ml/",
+  "hoje": "/produto/teen-floral-em-gotas-relacionamentos",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/rescue-dose-unica-7ml",
+  "hoje": "/produto/dose-unica-floral-dose-unica-rescue-s-o-s",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/rescue-floral-adulto-31ml/?add-to-cart=435",
+  "hoje": "/produto/adulto-floral-em-gotas-rescue",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/rescue-floral-grandes-animais-500ml/",
+  "hoje": "/linha/pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/rescue-floral-pet-31ml/?srsltid=AfmBOoq5PtL2pf6IT4ZmHZhBjygsgXckPirMWKeDhU-U1JwhtBUf0-i9&add-to-cart=415",
+  "hoje": "/produto/pet-floral-em-gotas-s-o-s",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/rescue-floral-pet-31ml/?add-to-cart=447",
+  "hoje": "/produto/pet-floral-em-gotas-s-o-s",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/respeito-floral-virtudes-15ml/?add-to-cart=443",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-respeito",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/responsabilidade-floral-virtudes-15ml/",
+  "hoje": "/produto/virtudes-divinas-virtudes-divinas-responsabilidade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-carencia-de-alegria-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-carencia-de-alegria",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-desanimo-linha-tradicional-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-desanimo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-falta-de-memoria-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-falta-de-memoria",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-falta-de-memoria-linha-tradicional-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-falta-de-memoria",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-falta-de-tolerancia-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-falta-de-tolerancia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-falta-de-tolerancia-floral-adulto-31ml/?add-to-cart=435",
+  "hoje": "/produto/adulto-floral-em-gotas-falta-de-tolerancia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-falta-de-tolerancia-floral-adulto-31ml/?add-to-cart=409",
+  "hoje": "/produto/adulto-floral-em-gotas-falta-de-tolerancia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-falta-de-tolerancia-floral-adulto-31ml/?add-to-cart=437",
+  "hoje": "/produto/adulto-floral-em-gotas-falta-de-tolerancia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-falta-de-tolerancia-floral-adulto-31ml/?add-to-cart=407",
+  "hoje": "/produto/adulto-floral-em-gotas-falta-de-tolerancia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-falta-de-tolerancia-floral-adulto-31ml/?add-to-cart=405",
+  "hoje": "/produto/adulto-floral-em-gotas-falta-de-tolerancia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-inseguranca-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-inseguranca",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-magoa-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-magoa",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-magoa-linha-tradicional-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-magoa",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-medo-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-medo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-medo-floral-adulto-31ml/?add-to-cart=417",
+  "hoje": "/produto/adulto-floral-em-gotas-medo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-medo-floral-adulto-31ml/?add-to-cart=409",
+  "hoje": "/produto/adulto-floral-em-gotas-medo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-panico-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-panico",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-panico-linha-tradicional-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-panico",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-panico-social-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-panico-social",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-perfeccionismo-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-perfeccionismo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sensacao-de-tristeza-e-estado-depressivo-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-tristeza-estado-depressivo",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/separacao-floral-kids-31ml/",
+  "hoje": "/produto/kids-floral-em-gotas-separacao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/shampoo-filhotes-eco-beauty-300ml/",
+  "hoje": "/produto/pet-floral-em-gotas-filhotes",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/shampoo-filhotes-the-cc-250ml/",
+  "hoje": "/produto/pet-floral-em-gotas-filhotes",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sociabilidade/",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sociabilidade-floral-baby-31ml/",
+  "hoje": "/produto/baby-floral-em-gotas-sociabilidade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sociabilidade-floral-kids-31ml/",
+  "hoje": "/produto/kids-floral-em-gotas-sociabilidade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sociabilidade-floral-kids-31ml/?add-to-cart=449",
+  "hoje": "/produto/kids-floral-em-gotas-sociabilidade",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sono-dose-unica-7ml/",
+  "hoje": "/produto/dose-unica-floral-dose-unica-sono",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sono-dose-unica-7ml/?add-to-cart=415",
+  "hoje": "/produto/dose-unica-floral-dose-unica-sono",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sono-floral-baby-31ml/?srsltid=AfmBOopTK7BvNAdW21Yui9qLcECYuSLDBra0dP9IWdP-hsX45MYvxiVF&add-to-cart=413",
+  "hoje": "/produto/baby-floral-em-gotas-sono",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sono-floral-baby-31ml/?add-to-cart=407",
+  "hoje": "/produto/baby-floral-em-gotas-sono",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sono-floral-baby-31ml/?add-to-cart=421",
+  "hoje": "/produto/baby-floral-em-gotas-sono",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sono-floral-infantil-31ml",
+  "hoje": "/produto/infantil-floral-em-gotas-sono",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/spray-desembaracante-bio-pet-250ml/",
+  "hoje": "/produto/cosmeticos-pet-spray-spray-desembaracante",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/stress-dose-unica-7ml/",
+  "hoje": "/produto/dose-unica-floral-dose-unica-stress",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/stress-floral-grandes-animais-500ml/",
+  "hoje": "/linha/pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/stress-floral-grandes-animais-500ml/?add-to-cart=429",
+  "hoje": "/linha/pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/sucesso-financeiro-floral-adulto-31ml/",
+  "hoje": "/produto/adulto-floral-em-gotas-sucesso-financeiro",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/teimosia-floral-grandes-animais-500ml/",
+  "hoje": "/linha/pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/teimosia-floral-kids-31ml/",
+  "hoje": "/produto/kids-floral-em-gotas-teimosia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/teimosia-floral-teen-31ml/",
+  "hoje": "/produto/teen-floral-em-gotas-teimosia",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/tirando-a-fralda-e-a-chupeta-floral-infantil-31ml/",
+  "hoje": "/produto/infantil-floral-em-gotas-tirando-a-fralda-e-a-chupeta",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/tirando-a-fralda-floral-baby-31ml/",
+  "hoje": "/produto/baby-floral-em-gotas-tirando-a-fralda",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/tranquilidade-no-transporte-floral-grandes-animais-500ml/",
+  "hoje": "/linha/pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/tristeza-e-depressao-floral-pet-31ml/?add-to-cart=449",
+  "hoje": "/produto/pet-floral-em-gotas-tristeza-e-depressao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/tristeza-e-depressao-floral-pet-31ml/?add-to-cart=439",
+  "hoje": "/produto/pet-floral-em-gotas-tristeza-e-depressao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/tristeza-e-depressao-floral-pet-31ml/?add-to-cart=431",
+  "hoje": "/produto/pet-floral-em-gotas-tristeza-e-depressao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/produto/tristeza-e-depressao-floral-pet-31ml/?add-to-cart=409",
+  "hoje": "/produto/pet-floral-em-gotas-tristeza-e-depressao",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/resgate-retten-sauvetage-salvataggio-pet-37ml",
+  "hoje": "/linha/pet",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/?srsltid=AfmBOop7nevX6ytbSTNucR5sZqMd5coSkC0maZw7gjZsFi6SeQY36Xi2&add-to-cart=827",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/?add-to-cart=437",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/?add-to-cart=831",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/feed/",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/page/2/",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/page/3/",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/page/5/?srsltid=AfmBOoo5vUsVLvUeRHGRv1NzTQY6W-MT6d77WepMXITWQ2PXbAWcA896",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/page/6/?srsltid=AfmBOoo5vUsVLvUeRHGRv1NzTQY6W-MT6d77WepMXITWQ2PXbAWcA896",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/page/8/?srsltid=AfmBOoo5vUsVLvUeRHGRv1NzTQY6W-MT6d77WepMXITWQ2PXbAWcA896",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/page/9/?add-to-cart=461",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/page/9/?add-to-cart=433",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "ok",
+  "certeza": "",
+  "endereco": "/shop/page/9/?add-to-cart=465",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "fora",
+  "certeza": "fora",
+  "endereco": "/,de",
+  "hoje": null,
+  "proposto": null
+ },
+ {
+  "grupo": "fora",
+  "certeza": "",
+  "endereco": "/",
+  "hoje": "?",
+  "proposto": "ainda dá 404"
+ },
+ {
+  "grupo": "fora",
+  "certeza": "fora",
+  "endereco": "/conta/favorito/138397290/adicionar",
+  "hoje": null,
+  "proposto": null
+ },
+ {
+  "grupo": "fora",
+  "certeza": "fora",
+  "endereco": "/floral-",
+  "hoje": null,
+  "proposto": null
+ },
+ {
+  "grupo": "fora",
+  "certeza": "fora",
+  "endereco": "/produto/floral-de-ambiente-",
+  "hoje": "/linha/home-care",
+  "proposto": null
+ },
+ {
+  "grupo": "fora",
+  "certeza": "fora",
+  "endereco": "/produto/floral-infantil-nao-",
+  "hoje": "/linha/infantil",
+  "proposto": null
+ },
+ {
+  "grupo": "fora",
+  "certeza": "fora",
+  "endereco": "/produto/reequilibrio-",
+  "hoje": "/",
+  "proposto": null
+ },
+ {
+  "grupo": "fora",
+  "certeza": "fora",
+  "endereco": "/search/dose+única/feed/rss2/",
+  "hoje": null,
+  "proposto": null
+ },
+ {
+  "grupo": "fora",
+  "certeza": "fora",
+  "endereco": "/shampoo-",
+  "hoje": null,
+  "proposto": null
+ }
+]
