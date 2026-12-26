@@ -109,7 +109,7 @@ export function TopicGuideView({ guide }: { guide: TopicGuide }) {
           </ul>
         </section>
 
-        <p className="mt-10 text-xs leading-5 text-[#8a7886]" data-testid="aviso-rotulo">
+        <p className="mt-10 text-xs leading-5 text-[#746471]" data-testid="aviso-rotulo">
           {HEALTH_NOTICE}
         </p>
 

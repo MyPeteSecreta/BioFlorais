@@ -135,7 +135,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </ul>
         </section>
 
-        <p className="mt-10 text-xs leading-5 text-[#8a7886]" data-testid="aviso-rotulo">
+        <p className="mt-10 text-xs leading-5 text-[#746471]" data-testid="aviso-rotulo">
           No rótulo: {guide.labelNotice}
           {vetNote}
         </p>
