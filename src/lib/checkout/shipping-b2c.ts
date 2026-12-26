@@ -128,6 +128,10 @@ export function computeB2CShipping(input: B2CShippingInput): B2CShipping {
  * desconto do Pix (como sempre foi) e antes das ofertas de combo (idem: o servidor sempre usou o subtotal bruto). Fora da campanha
  * é o preço do site. Sacola, checkout e servidor usam ESTA conta.
  */
-export function freeShippingBaseCents(grossSubtotalCents: number, promotionDiscountCents: number): number {
-  return Math.max(0, Math.round(grossSubtotalCents) - Math.max(0, Math.round(promotionDiscountCents)));
+export function freeShippingBaseCents(grossSubtotalCents: number, promotionDiscountCents: number, comboFreeShipping = false): number {
+  const base = Math.max(0, Math.round(grossSubtotalCents) - Math.max(0, Math.round(promotionDiscountCents)));
+
+  // Combos V4.2 (Luis, 25/12): frete econômico grátis PRÓPRIO do combo, mesmo abaixo de R$ 70 e depois do desconto e do Pix.
+  // Tirar ou trocar um item desfaz o combo no servidor (comboFreeShipping volta a false) e vale de novo a regra de R$ 70.
+  return comboFreeShipping ? Math.max(base, B2C_FREE_SHIPPING_THRESHOLD_CENTS) : base;
 }

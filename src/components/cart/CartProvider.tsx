@@ -225,12 +225,13 @@ function reconcileOffers(
   const offers =
     state.offers.filter(
       (offer) =>
+        // O mesmo produto pode entrar 2 vezes no combo (2 Flormed Pet, V4.2): conta cada vez. Faltou unidade = o combo sai.
         offer.productSlugs.every(
           (slug) =>
             (
               qtyMap.get(slug) ??
               0
-            ) >= offer.qty
+            ) >= offer.qty * offer.productSlugs.filter((other) => other === slug).length
         )
     );
 

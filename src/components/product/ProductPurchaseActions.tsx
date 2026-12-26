@@ -11,6 +11,7 @@ import { useState } from "react";
 import { useCampaign } from "@/components/campaign/useCampaign";
 import { useCart } from "@/components/cart/CartProvider";
 import ProductShippingEstimate from "@/components/product/ProductShippingEstimate";
+import ComboSuggestionsV42, { comboV42Numbers, type ComboV42Item, type ComboV42View } from "@/components/product/ComboSuggestionsV42";
 import WhatsAppHelp from "@/components/layout/WhatsAppHelp";
 import { productWhatsappMessage } from "@/lib/whatsapp";
 import { installmentsHint } from "@/lib/checkout/installments";
@@ -28,12 +29,17 @@ interface Props {
   howToUse?: string | null;
   /** false = sem o quadro "Leve N e ganhe frete grátis" (Flormed e florais). */
   showKit?: boolean;
+  /** Combos V4.2 da página ("Veja mais 3 sugestões"); null = a página não tem. */
+  combosV42?: { combos: ComboV42View[]; items: Record<string, ComboV42Item>; couponNote?: boolean } | null;
 }
 
 const brl = (cents: number) => `R$ ${(cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
 
-export default function ProductPurchaseActions({ product, priceCents = null, badges = [], howToUse = null, showKit = true }: Props) {
-  const { addProduct } = useCart();
+export default function ProductPurchaseActions({ product, priceCents = null, badges = [], howToUse = null, showKit = true, combosV42 = null }: Props) {
+  const { addProduct, addBundle } = useCart();
+  // Combo V4.2 escolhido (null = avulso) e as versões escolhidas em cada combo.
+  const [picked, setPicked] = useState<number | null>(null);
+  const [choices, setChoices] = useState<string[][]>(() => (combosV42?.combos ?? []).map((combo) => [...combo.slugs]));
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState<"single" | "kit" | null>(null);
 
@@ -41,7 +47,21 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
   const phase = useCampaign();
   const salePriceCents = priceCents ? campaignUnitPriceCents(priceCents, phase, product.productSlug) : null;
   const kit = showKit ? freeShippingKitDisplay(priceCents, salePriceCents) : null;
-  const pix = pixPrice(salePriceCents);
+  const chosenCombo = combosV42 && picked !== null ? combosV42.combos[picked] : null;
+  const comboSlugs = chosenCombo && picked !== null ? choices[picked] ?? chosenCombo.slugs : null;
+  const comboNumbers = chosenCombo && comboSlugs && combosV42 ? comboV42Numbers(comboSlugs, chosenCombo.percent, combosV42.items) : null;
+  // Preço do botão fixo e do celular: o do combo (x quantidade) quando há combo; senão o do frasco.
+  const shownUnitCents = comboNumbers ? comboNumbers.priceCents : salePriceCents;
+  const pix = pixPrice(comboNumbers ? comboNumbers.priceCents * quantity : salePriceCents);
+
+  function pickCombo(index: number | null) {
+    setPicked(index);
+    setQuantity(1);
+  }
+
+  function swapCombo(comboIndex: number, slot: number, slug: string) {
+    setChoices((current) => current.map((list, index) => (index === comboIndex ? list.map((item, i) => (i === slot ? slug : item)) : list)));
+  }
 
   function addMany(count: number) {
     addProduct(product, count);
@@ -52,13 +72,23 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
     window.setTimeout(() => setAdded(null), 1400);
   }
 
-  function handleAdd() {
+  function addComboOrProduct() {
+    if (chosenCombo && comboSlugs && combosV42) {
+      const products = comboSlugs.map((slug) => ({ productSlug: slug, name: combosV42.items[slug]?.label ?? slug, image: combosV42.items[slug]?.image ?? null }));
+      for (let i = 0; i < quantity; i += 1) addBundle({ code: chosenCombo.code, products });
+      return;
+    }
+
     addMany(quantity);
+  }
+
+  function handleAdd() {
+    addComboOrProduct();
     flash("single");
   }
 
   function handleBuyNow() {
-    addMany(quantity);
+    addComboOrProduct();
     window.location.href = "/checkout";
   }
 
@@ -71,14 +101,18 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
 
   return (
     <div className="mt-5 lg:mt-8">
+      {combosV42 && combosV42.combos.length > 0 ? (
+        <ComboSuggestionsV42 combos={combosV42.combos} items={combosV42.items} picked={picked} choices={choices} onPick={pickCombo} onSwap={swapCombo} couponNote={Boolean(combosV42.couponNote)} />
+      ) : null}
+
       <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" data-testid="frete-gratis-linha">
-        <span className="font-semibold text-[#8b6524]">Frete grátis a partir de R$ 70</span>
+        <span className="font-semibold text-[#8b6524]">{chosenCombo ? "Frete grátis no combo" : "Frete grátis a partir de R$ 70"}</span>
         <span className="text-[#6c5b69]">· na modalidade econômica</span>
       </div>
 
       {salePriceCents ? (
         <p className="-mt-1 mb-3 text-sm text-[#6c5b69]" data-testid="parcelamento-cartao">
-          {installmentsHint(salePriceCents * quantity)}
+          {installmentsHint((shownUnitCents ?? salePriceCents) * quantity)}
         </p>
       ) : null}
 
@@ -105,19 +139,25 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
             +
           </button>
         </div>
-        <p className="text-sm font-bold text-[#5d465b]">Quantidade</p>
+        <p className="text-sm font-bold text-[#5d465b]">{chosenCombo ? "Quantidade de combos" : "Quantidade"}</p>
+        {comboNumbers ? (
+          <p className="w-full text-sm font-extrabold text-[#55245f]" data-testid="combo-v42-total">
+            Total {brl(comboNumbers.priceCents * quantity)}
+            {pix ? <span className="ml-2 text-xs font-bold text-[#1f6b3a]">{brl(pix.priceCents)} no Pix</span> : null}
+          </p>
+        ) : null}
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <button type="button" onClick={handleAdd} className="rounded-full bg-[#63326d] px-6 py-4 text-sm font-extrabold text-white transition hover:bg-[#55245f]" data-testid="adicionar-sacola">
-          {added === "single" ? "Adicionado ✓" : "Adicionar à sacola"}
+          {added === "single" ? "Adicionado ✓" : chosenCombo ? "Adicionar combo" : "Adicionar à sacola"}
         </button>
         <button type="button" onClick={handleBuyNow} className="rounded-full border border-[#63326d] bg-white px-6 py-4 text-sm font-extrabold text-[#63326d] transition hover:bg-[#faf6f8]">
           Comprar agora
         </button>
       </div>
 
-      {kit && (
+      {kit && !chosenCombo && (
         <button
           type="button"
           onClick={handleKit}
@@ -145,7 +185,12 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
 
       <WhatsAppHelp message={productWhatsappMessage(product.name)} testId="whatsapp-produto" className="mt-4 w-full sm:w-auto" />
 
-      <ProductShippingEstimate productSlug={product.productSlug} unitPriceCents={salePriceCents} qty={quantity} />
+      <ProductShippingEstimate
+        productSlug={product.productSlug}
+        unitPriceCents={salePriceCents}
+        qty={quantity}
+        combo={chosenCombo && comboSlugs ? { code: chosenCombo.code, productSlugs: comboSlugs, qty: quantity } : null}
+      />
 
       {/* Celular: barra fixa com preço e o botão principal sempre à vista. */}
       <div
@@ -154,7 +199,12 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
       >
         <div className="mx-auto flex max-w-[560px] items-center gap-3">
           <div className="min-w-0 flex-1">
-            {priceCents && salePriceCents ? (
+            {comboNumbers ? (
+              <p className="text-lg font-extrabold leading-tight text-[#55245f]" data-testid="barra-preco-combo">
+                <s className="mr-1.5 text-xs font-bold text-[#8d7789]">{brl(comboNumbers.regularCents * quantity)}</s>
+                {brl(comboNumbers.priceCents * quantity)}
+              </p>
+            ) : priceCents && salePriceCents ? (
               <p className="text-lg font-extrabold leading-tight text-[#55245f]">
                 {phase && <s className="mr-1.5 text-xs font-bold text-[#8d7789]">{brl(priceCents)}</s>}
                 {brl(salePriceCents)}
@@ -163,7 +213,7 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
             {pix && <p className="truncate text-xs font-bold text-[#1f6b3a]">{brl(pix.priceCents)} no Pix</p>}
           </div>
           <button type="button" onClick={handleAdd} className="shrink-0 rounded-full bg-[#63326d] px-6 py-3.5 text-sm font-extrabold text-white active:scale-[0.98]" data-testid="adicionar-sacola-fixo">
-            {added === "single" ? "Adicionado ✓" : "Adicionar à sacola"}
+            {added === "single" ? "Adicionado ✓" : chosenCombo ? "Adicionar combo" : "Adicionar à sacola"}
           </button>
         </div>
       </div>

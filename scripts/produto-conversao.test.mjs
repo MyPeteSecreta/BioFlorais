@@ -117,9 +117,10 @@ test("frete grátis (R$ 70) pelo preço PRATICADO (Luis, 22/11): Esquenta e Blac
   const checkout = readFileSync(new URL("../src/app/checkout/page.tsx", import.meta.url), "utf8");
   const tela = readFileSync(new URL("../src/components/product/ProductPurchaseActions.tsx", import.meta.url), "utf8");
 
-  assert.ok(order.includes("subtotalCents: campaign && campaignOfferResult ? campaignOfferResult.grossSubtotalCents : subtotalCents,"));
-  assert.ok(cart.includes("freeShippingBaseOf(quote.grossSubtotalCents, quote.promotionDiscountCents ?? 0)"));
-  assert.ok(checkout.includes("freeShippingBaseOf(quote.grossSubtotalCents, quote.promotionDiscountCents ?? 0)"));
+  assert.ok(order.includes("subtotalCents: freeShippingBaseCents(campaign && campaignOfferResult ? campaignOfferResult.grossSubtotalCents : subtotalCents, 0, comboFreeShipping),"));
+  assert.ok(cart.includes("freeShippingBaseOf(quote.grossSubtotalCents, quote.promotionDiscountCents ?? 0, Boolean(quote.comboFreeShipping))"));
+  // cupom × combo (25/12): o checkout usa o lado vencedor (pricingQuote = quote quando a chave está desligada)
+  assert.ok(checkout.includes("freeShippingBaseOf(pricingQuote.grossSubtotalCents, pricingQuote.promotionDiscountCents ?? 0, Boolean(pricingQuote.comboFreeShipping))"));
   assert.ok(/subtotalCents: shippingBaseCents,\s+optionCostCents/.test(checkout) && checkout.includes("shippingBaseCents >= freeShippingThresholdCents"));
   assert.ok(tela.includes("freeShippingKitDisplay(priceCents, salePriceCents)") && !tela.includes("soma dos preços do site"));
   assert.ok(!/campaign??.percent|phase??.percent|ds*%s*(off|de desconto)/i.test(tela.replace(/10% de desconto/g, "")));

@@ -12,11 +12,12 @@ import { FEED_GTIN, buildFeedItem, renderGoogleFeedXml, renderMetaFeedCsv } from
 const checkDigitOk = (ean) => /^\d{13}$/.test(ean) && (10 - ([...ean.slice(0, 12)].reduce((sum, digit, index) => sum + Number(digit) * (index % 2 ? 3 : 1), 0) % 10)) % 10 === Number(ean[12]);
 const items = bioProducts.map((product) => buildFeedItem(product, "https://www.bioflorais.com.br", () => "/img.jpg")).filter(Boolean);
 
-test("GTIN: 126 slugs, todos EAN-13 com dígito verificador válido, sem repetir e só de produtos do catálogo", () => {
+test("GTIN: 137 slugs, todos EAN-13 com dígito verificador válido, sem repetir e só de produtos do catálogo", () => {
   const entries = Object.entries(GTIN_BY_SLUG);
   const slugs = new Set(bioProducts.map((product) => product.slug));
 
-  assert.equal(entries.length, 126);
+  // 126 + 11 Flormed Pet (EAN da caixa, V4.2 25/12)
+  assert.equal(entries.length, 137);
   assert.ok(entries.every(([, ean]) => checkDigitOk(ean)));
   assert.equal(new Set(entries.map(([, ean]) => ean)).size, entries.length, "nenhum EAN em dois produtos");
   assert.ok(entries.every(([slug]) => slugs.has(slug)), "todo slug existe no catálogo");

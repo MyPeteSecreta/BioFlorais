@@ -23,11 +23,13 @@ type Props = {
   /** Preço praticado de 1 unidade (com campanha), o mesmo que conta para o frete grátis de R$ 70. */
   unitPriceCents: number | null;
   qty: number;
+  /** Combo V4.2 escolhido na página (ainda não na sacola): a cotação do servidor diz o frete (grátis próprio do combo). */
+  combo?: { code: string; productSlugs: string[]; qty: number } | null;
 };
 
 type Result = { cep: string; list: ProductShippingOption[]; baseCents: number; withCart: boolean };
 
-export default function ProductShippingEstimate({ productSlug, unitPriceCents, qty }: Props) {
+export default function ProductShippingEstimate({ productSlug, unitPriceCents, qty, combo = null }: Props) {
   const { items: cartItems, offers } = useCart();
   const [cep, setCep] = useState("");
   const [busy, setBusy] = useState(false);
@@ -36,6 +38,7 @@ export default function ProductShippingEstimate({ productSlug, unitPriceCents, q
   const lastCep = useRef<string | null>(null);
   const requestId = useRef(0);
   const cartKey = JSON.stringify(cartItems.map((item) => [item.productSlug, item.qty]));
+  const comboKey = combo ? JSON.stringify([combo.code, combo.productSlugs, combo.qty]) : "";
 
   // CEP já digitado na sacola ou no checkout: vem preenchido.
   useEffect(() => {
@@ -70,19 +73,22 @@ export default function ProductShippingEstimate({ productSlug, unitPriceCents, q
       let baseCents = (unitPriceCents ?? 0) * qty;
       let withCart = false;
 
-      if (cartItems.some((item) => item.qty > 0)) {
-        const merged = mergeWithCart(cartItems, productSlug, qty);
+      if (combo || cartItems.some((item) => item.qty > 0)) {
+        const merged = combo
+          ? combo.productSlugs.reduce<Array<{ productSlug: string; qty: number }>>((list, slug) => mergeWithCart(list, slug, combo.qty), cartItems.filter((item) => item.qty > 0))
+          : mergeWithCart(cartItems, productSlug, qty);
+        const sentOffers = [...offers.map((offer) => ({ code: offer.code, productSlugs: offer.productSlugs, qty: offer.qty })), ...(combo ? [combo] : [])];
         const quoteResponse = await fetch("/api/cart/quote", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ items: merged, offers: offers.map((offer) => ({ code: offer.code, productSlugs: offer.productSlugs, qty: offer.qty })) }),
+          body: JSON.stringify({ items: merged, offers: sentOffers }),
         });
         const quote = await quoteResponse.json().catch(() => ({}));
 
         // Sem a conta da sacola, fica a do produto sozinho (nunca promete frete grátis que a sacola não dá).
         if (quoteResponse.ok && Number.isFinite(quote.grossSubtotalCents)) {
           items = merged;
-          baseCents = freeShippingBaseCents(quote.grossSubtotalCents, quote.promotionDiscountCents ?? 0);
+          baseCents = freeShippingBaseCents(quote.grossSubtotalCents, quote.promotionDiscountCents ?? 0, Boolean(quote.comboFreeShipping));
           withCart = true;
         }
       }
@@ -120,7 +126,7 @@ export default function ProductShippingEstimate({ productSlug, unitPriceCents, q
       setOptions(null);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [productSlug, qty, cartKey]);
+  }, [productSlug, qty, cartKey, comboKey]);
 
   const view = options ? productShippingView({ options: options.list, cep: options.cep, subtotalCents: options.baseCents }) : null;
   // Só a conta com 2 unidades (nunca 3), pelo valor real: no Flormed, 2 não chegam a R$ 70 e a frase não aparece.

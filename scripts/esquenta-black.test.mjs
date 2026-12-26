@@ -141,7 +141,7 @@ test("pedido (servidor) e checkout: a mesma função (decideCampaignCoupons); co
   assert.ok(/const partnerCommissionCents =\s*partnerCoupon &&/.test(order), "comissão continua quando há cupom da criadora");
   assert.ok(order.includes("campaign: campaignApplied && campaign ?"), "registro no pedido");
   // Luis, 22/11: o frete grátis (R$ 70) olha o preço PRATICADO (com a campanha), antes de cupons e Pix
-  assert.ok(order.includes("subtotalCents: campaign && campaignOfferResult ? campaignOfferResult.grossSubtotalCents : subtotalCents,"));
+  assert.ok(order.includes("subtotalCents: freeShippingBaseCents(campaign && campaignOfferResult ? campaignOfferResult.grossSubtotalCents : subtotalCents, 0, comboFreeShipping),"));
   // Pix sobre o valor com desconto
   assert.ok(order.includes("subtotalCents - offerDiscountCents - promotionDiscountCents - couponDiscountCents - partnerCouponDiscountCents"));
 
@@ -256,7 +256,8 @@ test("Omie: a Central calcula o desconto por subtotal + frete − total; o pedid
 
   // a rota grava exatamente esses campos (um insert só para Pix e cartão)
   const route = read("src/app/api/orders/create/route.ts");
-  assert.ok(route.includes("const offerResult =\n      calculateSelectedOffers(\n        offerLines(false),"), "subtotal pelo preço do site");
+  // cupom × combo (25/12): offerResult virou let (o cupom vencedor troca pela sacola sem combo; o subtotal bruto é o mesmo)
+  assert.ok(/(const|let) offerResult =\n      calculateSelectedOffers\(\n        offerLines\(false\),/.test(route), "subtotal pelo preço do site");
   assert.ok(/const subtotalCents =\s*offerResult\s*\.grossSubtotalCents;/.test(route));
   assert.ok(/const discountCents =\s*offerDiscountCents \+\s*promotionDiscountCents \+\s*couponDiscountCents \+\s*partnerCouponDiscountCents \+\s*creditCents \+\s*paymentMethodDiscountCents;/.test(route));
   // sem crédito: produtos − descontos − Pix + frete; com o crédito +25% da Academia (10/12) o total vem de splitStoreCredit

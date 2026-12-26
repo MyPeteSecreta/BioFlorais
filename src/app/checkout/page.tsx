@@ -13,6 +13,8 @@ import CheckoutBenefitsBar from "@/components/checkout/CheckoutBenefitsBar";
 import CartShippingSuggestions from "@/components/cart/CartShippingSuggestions";
 import CheckoutTopStrip from "@/components/checkout/CheckoutTopStrip";
 import { computeB2CShipping, freeShippingBaseCents as freeShippingBaseOf, ufFromCep } from "@/lib/checkout/shipping-b2c";
+import { findComboV42 } from "@/lib/commerce/combos-v42";
+import { COMBO_COUPON_FIXED_TEXT, comboVsCouponMessage, decideComboVsCoupon, scenarioTotals, type ComboVsCouponDecision } from "@/lib/commerce/combo-vs-coupon";
 import { trackCheckoutStep, trackEvent, type CheckoutStep } from "@/lib/analytics-events";
 import CartLoadingSkeleton from "@/components/cart/CartLoadingSkeleton";
 import CartReminderOptIn from "@/components/cart/CartReminderOptIn";
@@ -85,6 +87,9 @@ interface AppliedCoupon {
 interface Quote {
   items: QuoteItem[];
   grossSubtotalCents: number;
+  /** Combos V4.2: frete econômico grátis próprio e cupom que não soma. */
+  comboFreeShipping?: boolean;
+  comboNoCoupon?: boolean;
   offerDiscountCents: number;
   promotionDiscountCents: number;
   couponDiscountCents: number;
@@ -97,6 +102,8 @@ interface Quote {
   siteTotalCents?: number;
   campaign?: { key: string; percent: number; priceLabel: string } | null;
   offerBreakdown: OfferBreakdown[];
+  /** Cupom × combo (COM-011): a mesma sacola SEM os combos V4.2 (só vem com a chave ligada e combo na sacola). */
+  couponScenario?: Pick<Quote, "offerDiscountCents" | "totalCents" | "siteTotalCents" | "offerBreakdown" | "comboFreeShipping" | "comboNoCoupon"> | null;
 }
 
 /** Preço do site depois das ofertas, sem a campanha (só para perceber mudança na sacola e revalidar os cupons). */
@@ -1709,11 +1716,50 @@ export default function CheckoutPage() {
   }
 
   // Preço do site depois das ofertas: base do cupom da criadora (decideCampaignCoupons).
+  /*
+   * Cupom × combo (COM-011 a 013): a MESMA conta do servidor (combo-vs-coupon.ts). Recalcula sozinha quando muda CEP, entrega,
+   * pagamento, quantidade ou produto (tudo isso muda quote/selectedShipping/paymentMethod). Empate ou sem CEP: fica o combo.
+   */
+  const couponScenarioQuote: Quote | null = quote?.couponScenario ? { ...quote, ...quote.couponScenario } : null;
+  const couponInformed = Boolean(appliedCoupon || appliedPartnerCoupon);
+  const comparisonShipping = selectedShipping && shippingOptions.length > 0
+    ? { optionCostCents: selectedShipping.priceCents, cheapestCostCents: Math.min(...shippingOptions.map((option) => option.priceCents)), uf: ufFromCep(calculatedCep) ?? null }
+    : null;
+  const sideTotals = (q: Quote, withCoupons: boolean) =>
+    scenarioTotals({
+      grossSubtotalCents: q.grossSubtotalCents,
+      promotionDiscountCents: q.promotionDiscountCents ?? 0,
+      comboFreeShipping: Boolean(q.comboFreeShipping),
+      siteSubtotalCents: couponBaseOf(q),
+      siteOfferDiscountCents: 0,
+      campaignSubtotalCents: q.campaign ? q.totalCents : null,
+      campaignOfferDiscountCents: q.campaign ? 0 : null,
+      commercial: withCoupons ? appliedCoupon : null,
+      partnerDiscountPercent: withCoupons && appliedPartnerCoupon ? appliedPartnerCoupon.discountValue : null,
+      shipping: comparisonShipping,
+      paymentMethod,
+    });
+  const comboVsCoupon: ComboVsCouponDecision | null =
+    quote && couponScenarioQuote && couponInformed ? decideComboVsCoupon(sideTotals(quote, false), sideTotals(couponScenarioQuote, true)) : null;
+  const comboVsCouponText = comboVsCoupon && quote
+    ? comboVsCouponMessage(
+        comboVsCoupon,
+        (quote.offerBreakdown ?? []).map((offer) => findComboV42(String(offer.code ?? ""))?.percent).filter((p): p is number => typeof p === "number"),
+        Boolean(quote.comboFreeShipping)
+      )
+    : null;
+  // Daqui para baixo, a conta usa o lado vencedor.
+  const pricingQuote: Quote | null = comboVsCoupon?.winner === "coupon" && couponScenarioQuote ? couponScenarioQuote : quote;
+  // Só com a chave ligada (o servidor manda couponScenario): com ela desligada, a tela fica como antes.
+  const comboInCart = Boolean(quote?.comboNoCoupon && couponScenarioQuote);
+
   const merchandiseTotalCents =
-    quote ? couponBaseOf(quote) : 0;
+    pricingQuote ? couponBaseOf(pricingQuote) : 0;
 
   // Base do frete grátis e das faixas (Luis, 22/11): o preço PRATICADO, já com o Esquenta/Black; o servidor usa a mesma conta.
-  const shippingBaseCents = quote ? freeShippingBaseOf(quote.grossSubtotalCents, quote.promotionDiscountCents ?? 0) : 0;
+  const shippingBaseCents = pricingQuote ? freeShippingBaseOf(pricingQuote.grossSubtotalCents, pricingQuote.promotionDiscountCents ?? 0, Boolean(pricingQuote.comboFreeShipping)) : 0;
+  // Combos V4.2: cupom não soma (a mesma conta do servidor, que descarta o cupom).
+  const couponsBlockedByCombo = Boolean(pricingQuote?.comboNoCoupon);
 
   const freeShippingThresholdCents = B2C_FREE_SHIPPING_THRESHOLD_CENTS;
 
@@ -1788,23 +1834,23 @@ export default function CheckoutPage() {
 
   // Cupons x Esquenta/Black: a MESMA conta do servidor (decideCampaignCoupons). O comercial (GPT10, FLORESCE20) soma, sobre o
   // preço já com desconto; o da criadora também SOMA (item 23, 08/12), em cascata depois do comercial. Frete nunca entra.
-  const couponDecision = quote
+  const couponDecision = pricingQuote
     ? decideCampaignCoupons({
         siteSubtotalCents: merchandiseTotalCents,
         siteOfferDiscountCents: 0,
-        campaignSubtotalCents: quote.campaign ? quote.totalCents : null,
-        campaignOfferDiscountCents: quote.campaign ? 0 : null,
-        commercial: appliedCoupon,
-        partnerDiscountPercent: appliedPartnerCoupon ? appliedPartnerCoupon.discountValue : null,
+        campaignSubtotalCents: pricingQuote.campaign ? pricingQuote.totalCents : null,
+        campaignOfferDiscountCents: pricingQuote.campaign ? 0 : null,
+        commercial: couponsBlockedByCombo ? null : appliedCoupon,
+        partnerDiscountPercent: appliedPartnerCoupon && !couponsBlockedByCombo ? appliedPartnerCoupon.discountValue : null,
       })
     : null;
 
   const campaignWins = Boolean(couponDecision?.campaignApplied);
   const campaignSavingsCents = campaignWins ? couponDecision?.promotionDiscountCents ?? 0 : 0;
 
-  const couponDiscountCents = appliedCoupon ? couponDecision?.commercialCouponCents ?? 0 : 0;
+  const couponDiscountCents = appliedCoupon && !couponsBlockedByCombo ? couponDecision?.commercialCouponCents ?? 0 : 0;
 
-  const partnerCouponDiscountCents = appliedPartnerCoupon ? couponDecision?.partnerCouponCents ?? 0 : 0;
+  const partnerCouponDiscountCents = appliedPartnerCoupon && !couponsBlockedByCombo ? couponDecision?.partnerCouponCents ?? 0 : 0;
 
   const merchandiseAfterCouponsCents = couponDecision?.merchandiseCents ?? 0;
 
@@ -2814,6 +2860,29 @@ export default function CheckoutPage() {
                     </div>
                   ) : null}
 
+
+                  {comboInCart ? (
+                    <div className="mt-3 rounded-xl border border-[#26352c]/15 bg-white px-3 py-3 text-xs leading-5 text-[#26352c]/75" role="status" aria-live="polite" data-testid="cupom-x-combo">
+                      {comboVsCouponText ? (
+                        <>
+                          <p className="text-[13px] font-semibold text-[#26352c]">
+                            <span aria-hidden="true">{comboVsCoupon?.status === "needs-shipping" ? "ⓘ " : "✓ "}</span>
+                            {comboVsCouponText.title}
+                          </p>
+                          {comboVsCouponText.lines.map((line) =>
+                            line === COMBO_COUPON_FIXED_TEXT ? (
+                              <p key={line} className="mt-2 text-[11px] text-[#26352c]/55">{line}</p>
+                            ) : (
+                              <p key={line} className="mt-1">{line}</p>
+                            )
+                          )}
+                        </>
+                      ) : (
+                        <p className="text-[11px] text-[#26352c]/60">{COMBO_COUPON_FIXED_TEXT}</p>
+                      )}
+                    </div>
+                  ) : null}
+
                   <p className="mt-3 text-[11px] leading-5 text-[#26352c]/45">
                     Você pode usar 1 cupom comercial e 1 cupom de parceira/UGC no mesmo pedido. O cupom vale em cima das promoções do site.
                   </p>
@@ -3039,7 +3108,7 @@ export default function CheckoutPage() {
                 </strong>
               </div>
 
-              {quote?.offerBreakdown?.map(
+              {pricingQuote?.offerBreakdown?.map(
                 (offer, index) => (
                   <div
                     key={

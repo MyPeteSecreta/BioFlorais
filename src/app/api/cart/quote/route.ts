@@ -9,6 +9,7 @@ import {
 } from "@/lib/commerce/offers";
 import { activeCampaign, campaignUnitPriceCents } from "@/lib/campaign/esquenta-black";
 import { campaignSelectedOffers } from "@/lib/campaign/campaign-offers";
+import { cupomXComboOn, withoutComboV42 } from "@/lib/commerce/combo-vs-coupon";
 
 interface RequestItem {
   productSlug: string;
@@ -24,6 +25,33 @@ interface RequestOffer {
 interface QuoteRequest {
   items?: RequestItem[];
   offers?: RequestOffer[];
+}
+
+type ResolvedLine = { productSlug: string; name: string; category: string; qty: number; sitePriceCents: number; unitPriceCents: number };
+
+/** Lado do cupom: as mesmas contas da sacola, sem os combos V4.2. A tela compara com a MESMA função do pedido. */
+function couponScenarioOf(
+  items: ResolvedLine[],
+  offers: RequestOffer[],
+  campaign: ReturnType<typeof activeCampaign>,
+  grossSubtotalCents: number,
+  promotionDiscountCents: number
+) {
+  const plain = withoutComboV42(offers);
+  const lines = (site: boolean) =>
+    items.map((item) => ({ productSlug: item.productSlug, name: item.name, category: item.category, qty: item.qty, unitPriceCents: site ? item.sitePriceCents : item.unitPriceCents }));
+  const result = calculateSelectedOffers(lines(false), campaignSelectedOffers(plain, campaign));
+  const offerDiscountCents = money(result.offerDiscountCents);
+  const siteOfferDiscountCents = campaign ? money(calculateSelectedOffers(lines(true), plain).offerDiscountCents) : offerDiscountCents;
+
+  return {
+    offerDiscountCents,
+    totalCents: money(grossSubtotalCents - offerDiscountCents - promotionDiscountCents),
+    siteTotalCents: money(grossSubtotalCents - siteOfferDiscountCents),
+    offerBreakdown: result.breakdown,
+    comboFreeShipping: false,
+    comboNoCoupon: false,
+  };
 }
 
 function money(value: number) {
@@ -246,6 +274,11 @@ export async function POST(
         : null,
       offerBreakdown:
         offerResult.breakdown ?? [],
+      // Combos V4.2: frete econômico grátis próprio e cupom que não soma (a mesma conta do pedido).
+      comboFreeShipping: Boolean(offerResult.comboFreeShipping),
+      comboNoCoupon: Boolean(offerResult.comboNoCoupon),
+      // Cupom × combo (COM-011, chave cupomXComboOn): o lado do cupom = a mesma sacola SEM os combos V4.2 (kits de hoje ficam).
+      couponScenario: cupomXComboOn() && offerResult.comboNoCoupon ? couponScenarioOf(resolvedItems, requestedOffers, campaign, grossSubtotalCents, promotionDiscountCents) : null,
     });
   } catch (error) {
     console.error(

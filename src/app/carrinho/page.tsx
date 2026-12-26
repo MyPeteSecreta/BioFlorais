@@ -43,6 +43,8 @@ interface Quote {
   grossSubtotalCents: number;
   offerDiscountCents: number;
   promotionDiscountCents: number;
+  /** Combos V4.2: frete econômico grátis próprio do combo. */
+  comboFreeShipping?: boolean;
   couponDiscountCents: number;
   creditUsedCents: number;
   shippingOriginalCents: number;
@@ -201,7 +203,7 @@ export default function CartPage() {
 
   const freeShippingThresholdCents = B2C_FREE_SHIPPING_THRESHOLD_CENTS;
   // Base do frete grátis: o preço PRATICADO (com o Esquenta/Black), como o checkout e o servidor (Luis, 22/11).
-  const freeShippingBaseCents = quote ? freeShippingBaseOf(quote.grossSubtotalCents, quote.promotionDiscountCents ?? 0) : 0;
+  const freeShippingBaseCents = quote ? freeShippingBaseOf(quote.grossSubtotalCents, quote.promotionDiscountCents ?? 0, Boolean(quote.comboFreeShipping)) : 0;
   const freeShippingRemainingCents =
     Math.max(
       0,
