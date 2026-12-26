@@ -1681,6 +1681,8 @@ export default async function LinePage({
   const flormedPetProducts =
     slug === "pet"
       ? allLineProducts.filter((product) => product.slug.startsWith("pet-flormed-"))
+          // 26/12: fora de venda não aparece. O site não tem estoque por produto (catálogo fixo); sem preço ou sem foto = fora.
+          .filter((product) => typeof product.priceCents === "number" && product.priceCents > 0 && Boolean(product.image))
       : [];
 
   const isPriorityLine =
@@ -1946,21 +1948,39 @@ export default async function LinePage({
           aria-labelledby="flormed-pet-titulo"
           className="mx-auto max-w-[1440px] px-5 pt-6 lg:px-10"
         >
-          <div className="rounded-2xl border border-[#e7dbe6] bg-white/70 p-5 lg:p-6">
-            <h2 id="flormed-pet-titulo" className="font-serif text-2xl font-semibold text-[#422347]">
-              Flormed Pet
+          {/* 26/12 (Mestre): UMA faixa que desliza para o lado, com cartões pequenos (foto do cadastro, nome curto, preço do
+              catálogo e link); ~260 px no celular; no computador, uma linha só. Os 11 links continuam no HTML. */}
+          <div className="rounded-2xl border border-[#e7dbe6] bg-white/70 px-4 py-2.5 lg:px-6 lg:py-4" data-testid="faixa-flormed-pet">
+            <h2 id="flormed-pet-titulo" className="font-serif text-lg font-semibold leading-6 text-[#422347] lg:text-2xl">
+              Flormed Pet: seus florais de Bach em gotas, sem álcool
             </h2>
-            <p className="mt-1 max-w-[720px] text-[15px] leading-6 text-[#675866]">
-              Os florais da linha Pet também em bisnaga de 31 g, sem álcool. Veja o rótulo de cada versão.
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <p className="text-sm leading-5 text-[#675866]">Bisnaga de 31 g.</p>
+            <ul
+              className="-mx-4 mt-2 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-11 lg:overflow-visible lg:px-0"
+              aria-label="Produtos Flormed Pet"
+            >
               {flormedPetProducts.map((product) => (
-                <li key={product.slug}>
+                <li key={product.slug} className="w-[96px] shrink-0 snap-start lg:w-auto">
                   <Link
                     href={`/produto/${product.slug}`}
-                    className="inline-block rounded-full border border-[#d9c7d7] px-3 py-1.5 text-sm text-[#422347] hover:bg-[#f6eef5]"
+                    className="block rounded-xl border border-[#eadfe9] bg-white p-1.5 text-[#422347] hover:border-[#c9b3c6]"
                   >
-                    {product.name}
+                    {/* Capa da embalagem com o nome (a mesma dos cartões, 24/12); sem ela, a foto do cadastro. */}
+                    <Image
+                      src={explicitProductCards[product.slug] ?? product.image}
+                      alt={product.name}
+                      width={80}
+                      height={80}
+                      sizes="80px"
+                      loading="lazy"
+                      className="mx-auto h-[80px] w-[80px] rounded-lg object-contain"
+                    />
+                    <span className="mt-1 line-clamp-2 min-h-8 text-[12px] font-semibold leading-4">
+                      {product.name.replace(/^Flormed Pet\s+/, "").replace(" e Síndrome do Abandono", " e Abandono")}
+                    </span>
+                    <span className="block text-[12px] leading-4 text-[#63326d]">
+                      <CampaignPriceInline priceCents={product.priceCents} slug={product.slug} />
+                    </span>
                   </Link>
                 </li>
               ))}
