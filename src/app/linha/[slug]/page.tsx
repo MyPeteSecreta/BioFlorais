@@ -1675,6 +1675,12 @@ export default async function LinePage({
       })
     );
 
+  // FLORMED PET (25/12): bloco com link próprio perto do topo da linha Pet; os cards em gotas continuam na mesma ordem.
+  const flormedPetProducts =
+    slug === "pet"
+      ? allLineProducts.filter((product) => product.slug.startsWith("pet-flormed-"))
+      : [];
+
   const isPriorityLine =
     slug === "adulto" ||
     slug === "pet";
@@ -1922,6 +1928,35 @@ export default async function LinePage({
         </div>
       </section>
 
+
+      {flormedPetProducts.length > 0 ? (
+        <section
+          id="flormed-pet"
+          aria-labelledby="flormed-pet-titulo"
+          className="mx-auto max-w-[1440px] px-5 pt-6 lg:px-10"
+        >
+          <div className="rounded-2xl border border-[#e7dbe6] bg-white/70 p-5 lg:p-6">
+            <h2 id="flormed-pet-titulo" className="font-serif text-2xl font-semibold text-[#422347]">
+              Flormed Pet
+            </h2>
+            <p className="mt-1 max-w-[720px] text-[15px] leading-6 text-[#675866]">
+              Os florais da linha Pet também em bisnaga de 31 g, sem álcool. Veja o rótulo de cada versão.
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {flormedPetProducts.map((product) => (
+                <li key={product.slug}>
+                  <Link
+                    href={`/produto/${product.slug}`}
+                    className="inline-block rounded-full border border-[#d9c7d7] px-3 py-1.5 text-sm text-[#422347] hover:bg-[#f6eef5]"
+                  >
+                    {product.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       {/* PRODUTOS */}
       <section
