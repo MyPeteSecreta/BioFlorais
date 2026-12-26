@@ -28,7 +28,10 @@ test("kit para frete grátis: menor quantidade que chega a R$ 70; some quando um
 
 test("selos: sem álcool e flores brasileiras só nos florais em gotas das linhas que já usam a frase; nunca promessa de saúde", () => {
   const floral = trustBadges({ lineSlug: "adulto", category: "Floral em gotas" }).map((b) => b.label);
-  assert.deepEqual(floral, ["100% sem álcool", "Flores brasileiras", "Pagamento seguro", "Troca e devolução"]);
+  // BIO-2601 (26/12): o floral humano ganha "desde 1997" perto do preço; o pet fica como antes.
+  assert.deepEqual(floral, ["100% sem álcool", "Flores brasileiras", "Bio Florais desde 1997", "Pagamento seguro", "Troca e devolução"]);
+  const pet = trustBadges({ lineSlug: "pet", category: "Floral em gotas" }).map((b) => b.label);
+  assert.deepEqual(pet, ["100% sem álcool", "Flores brasileiras", "Pagamento seguro", "Troca e devolução"]);
 
   const cosmetic = trustBadges({ lineSlug: "cosmeticos", category: "Shampoo" }).map((b) => b.label);
   assert.ok(!cosmetic.includes("100% sem álcool") && cosmetic.includes("Bio Florais desde 1997"));

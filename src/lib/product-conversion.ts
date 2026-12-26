@@ -67,6 +67,8 @@ export function trustBadges(product: { lineSlug: string; category: string }): Tr
 
   if (ALCOHOL_FREE_LINES.has(product.lineSlug) && product.category === "Floral em gotas") {
     badges.push({ key: "sem-alcool", label: "100% sem álcool" }, { key: "flores", label: "Flores brasileiras" });
+    // Página humana (BIO-2601, melhoria 5, 26/12): "desde 1997" perto do preço também no floral humano em gotas.
+    if (product.lineSlug !== "pet") badges.push({ key: "desde-1997", label: "Bio Florais desde 1997" });
   } else {
     badges.push({ key: "desde-1997", label: "Bio Florais desde 1997" });
   }

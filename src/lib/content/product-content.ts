@@ -355,7 +355,7 @@ export const productEditorialContent:
   },
   "adulto-floral-em-gotas-sono": {
     about:
-      "Descrição Este composto foi cuidadosamente elaborado pensando nas noites em que preocupação, medo e insegurança dificultam o descanso, buscando dinamizar no mais íntimo do ser as energias de paz e serenidade emocional. Este composto não é um calmante e nem possui composição que atue diretamente na bioquímica do usuário. Floral não é medicamento. Se o sono mudar de forma persistente, procure um médico.",
+      "Descrição Para as noites em que preocupação, medo e insegurança atrapalham o descanso. Este composto floral foi elaborado para fazer parte do seu ritual da noite, buscando energias de paz e serenidade. Floral não é medicamento e não é calmante. Se o sono mudar de forma persistente, procure um médico.",
 
     howToUse:
       "Tomar 4 gotas três vezes ao dia. O uso pode ser sublingual ou diluído em água, se desejar atenuar o gosto.",

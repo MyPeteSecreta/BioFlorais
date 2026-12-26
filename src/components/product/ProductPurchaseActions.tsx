@@ -17,6 +17,7 @@ import { productWhatsappMessage } from "@/lib/whatsapp";
 import { installmentsHint } from "@/lib/checkout/installments";
 import { campaignUnitPriceCents } from "@/lib/campaign/esquenta-black";
 import { freeShippingKitDisplay, pixPrice, type TrustBadge } from "@/lib/product-conversion";
+import { twoFloralsShippingLine } from "@/lib/content/human-floral-extras";
 
 interface Props {
   product: {
@@ -106,7 +107,7 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
       ) : null}
 
       <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" data-testid="frete-gratis-linha">
-        <span className="font-semibold text-[#8b6524]">{chosenCombo ? "Frete grátis no combo" : "Frete grátis a partir de R$ 70"}</span>
+        <span className="font-semibold text-[#8b6524]">{chosenCombo ? "Frete grátis no combo" : (twoFloralsShippingLine(product.productSlug, priceCents) ?? "Frete grátis a partir de R$ 70")}</span>
         <span className="text-[#6c5b69]">· na modalidade econômica</span>
       </div>
 

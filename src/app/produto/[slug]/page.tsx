@@ -20,6 +20,7 @@ import { getProductEditorialContent } from "@/lib/content/product-content";
 import { productSalesSeo } from "@/lib/seo/sales-pages";
 import Link from "next/link";
 import { flormedPetCounterpart } from "@/lib/catalog/flormed-pet-pairs";
+import { humanFlormedCounterpart, momentLineFor } from "@/lib/content/human-floral-extras";
 import { siteGtinFor } from "@/lib/catalog/ean";
 import { notFound, redirect } from "next/navigation";
 
@@ -681,7 +682,9 @@ export default async function ProductPage({
     );
 
   // Floral Pet em gotas <-> Flormed Pet (24/12): a outra versão aparece no topo e primeiro nas sugestões.
-  const counterpartSlug = flormedPetCounterpart(product.slug);
+  // Página humana (BIO-2601, 26/12): floral adulto com Flormed do mesmo nome mostra "Também em Flormed" no mesmo lugar.
+  const counterpartSlug = flormedPetCounterpart(product.slug) ?? humanFlormedCounterpart(product.slug);
+  const useMoment = momentLineFor(product.slug);
   const counterpart = counterpartSlug ? getProduct(counterpartSlug) ?? null : null;
 
   const related =
@@ -911,6 +914,12 @@ export default async function ProductPage({
             <Link href={`/guia/${guideForProduct(product.slug)!.slug}`} className="mt-2 text-sm font-bold text-[#63326d] underline underline-offset-4" data-testid="link-guia">
               Como usar e perguntas frequentes
             </Link>
+          )}
+
+          {useMoment && (
+            <p className="mt-2 max-w-[620px] text-base font-semibold leading-7 text-[#63326d]" data-testid="momento-de-uso">
+              {useMoment}
+            </p>
           )}
 
           {counterpart && (
