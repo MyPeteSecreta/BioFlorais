@@ -60,7 +60,10 @@ test("Sensação de Ansiedade: dose, flores e aviso iguais ao cadastro; Dose Ún
   assert.ok(page.faq[0].answer.startsWith("4 gotas, três vezes ao dia"));
   for (const flower of ["Genái", "Nivus", "Alba"]) assert.ok(editorial.ingredients.includes(flower) && page.intro.includes(flower), flower);
   const all = JSON.stringify(page);
-  assert.ok(/não é medicamento/i.test(page.intro) && /não é ansiolítico/i.test(all));
+  // BIO-2603 (Luis 26/12): aviso fora do destaque (abertura), mas continua embaixo: pergunta frequente e quadro "Importante".
+  assert.ok(!/medicamento|não substitui|da doença/i.test(page.intro), "aviso voltou para a abertura");
+  assert.ok(/não é ansiolítico, não é medicamento e não substitui acompanhamento/i.test(all));
+  assert.match(editorial.importantNote, /NÃO É UM MEDICAMENTO/);
   assert.equal(bioProducts.find((product) => product.slug === "dose-unica-floral-dose-unica-ansiedade").content, "7 ml");
   assert.ok(/contém álcool/.test(all));
 });
