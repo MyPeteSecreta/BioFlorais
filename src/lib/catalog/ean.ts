@@ -120,12 +120,30 @@ export function eanFor(slug: string): string | null {
 }
 
 /**
+ * EAN dos 11 Flormed Pet: os mesmos já gravados no banco da Bio em 25/12/2026 e usados nos feeds da My Pet. Fica fora de PRODUCT_EAN, que
+ * precisa ser igual ao SQL de 22/11. Stress: o certo é o impresso na caixa (Luis, 04/12), nunca o 7898552630112, que é inválido.
+ */
+export const FLORMED_PET_EAN: Readonly<Record<string, string>> = {
+  "pet-flormed-agressividade": "7898552639105",
+  "pet-flormed-ansiedade": "7898552637064",
+  "pet-flormed-carencia-e-sindrome-do-abandono": "7898552639082",
+  "pet-flormed-coprofagia": "7898552637095",
+  "pet-flormed-filhotes": "7898552638030",
+  "pet-flormed-hiperatividade": "7898552637071",
+  "pet-flormed-lambedura": "7898552637057",
+  "pet-flormed-latido-excessivo": "7898552638047",
+  "pet-flormed-medo": "7898552639136",
+  "pet-flormed-rescue": "7898552639099",
+  "pet-flormed-stress": "7898552639112",
+};
+
+/**
  * EAN dos dados estruturados da página do produto (Product.gtin13), igual ao do feed do Google/Meta: primeiro a lista nova (acima),
  * depois a planilha antiga (gtin-data.ts), sempre com dígito verificador válido. Produto sem EAN confirmado fica SEM o campo (nunca
- * inventar: os 11 Flormed Pet e 33 das 36 Virtudes Divinas, por exemplo, seguem sem EAN até o Luis informar).
+ * inventar: 33 das 36 Virtudes Divinas, por exemplo, seguem sem EAN).
  */
 export function siteGtinFor(slug: string): string | null {
-  const fromList = eanFor(slug);
+  const fromList = eanFor(slug) ?? FLORMED_PET_EAN[slug];
   if (fromList) return fromList;
 
   const fromSheet = GTIN_BY_SLUG[slug];

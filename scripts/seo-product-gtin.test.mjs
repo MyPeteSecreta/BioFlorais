@@ -1,6 +1,6 @@
 /*
  * EAN nos dados estruturados da página do produto (Product.gtin13, 25/12/2026): mesmo código do feed do Google/Meta, dígito
- * verificador válido, e produto sem EAN confirmado fica SEM o campo (os 11 Flormed Pet não têm fonte confirmada).
+ * verificador válido, e produto sem EAN confirmado fica SEM o campo (33 das 36 Virtudes Divinas, por exemplo).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -18,10 +18,13 @@ test("o EAN da página é o mesmo do feed, sempre válido", () => {
   }
 });
 
-test("sem EAN confirmado, sem campo: os 11 Flormed Pet", () => {
-  const semFonte = bioProducts.filter((p) => p.slug.startsWith("pet-flormed-"));
-  assert.equal(semFonte.length, 11);
-  for (const product of semFonte) assert.equal(siteGtinFor(product.slug), null, product.slug);
+test("os 11 Flormed Pet têm EAN próprio, e quem não tem fonte fica sem o campo", () => {
+  const flormed = bioProducts.filter((p) => p.slug.startsWith("pet-flormed-"));
+  assert.equal(flormed.length, 11);
+  assert.equal(new Set(flormed.map((p) => siteGtinFor(p.slug))).size, 11);
+  for (const product of flormed) assert.ok(isValidGtin13(siteGtinFor(product.slug)), product.slug);
+  assert.equal(siteGtinFor("pet-flormed-stress"), "7898552639112");
+  assert.equal(siteGtinFor("virtudes-nao-cadastrada"), null);
   assert.equal(siteGtinFor("produto-que-nao-existe"), null);
 });
 
