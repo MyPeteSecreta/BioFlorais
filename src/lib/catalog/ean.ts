@@ -11,6 +11,8 @@
  * PROVISÓRIOS (o Luis troca quando achar o certo): Creme Corpo Hidratante e Creme Corpo S.O.S.
  * Aromatizador Spray = 240 ml e 300 g (não existe 50 g): o volume está em bio-products.ts e o peso no SQL (products.weight_grams).
  */
+import { GTIN_BY_SLUG } from "@/lib/feeds/gtin-data";
+
 export type ProductEan = { ean: string; ncm: string };
 
 export const PRODUCT_EAN: Readonly<Record<string, ProductEan>> = {
@@ -115,4 +117,18 @@ export function eanFor(slug: string): string | null {
   const entry = PRODUCT_EAN[slug];
 
   return entry && isValidGtin13(entry.ean) ? entry.ean : null;
+}
+
+/**
+ * EAN dos dados estruturados da página do produto (Product.gtin13), igual ao do feed do Google/Meta: primeiro a lista nova (acima),
+ * depois a planilha antiga (gtin-data.ts), sempre com dígito verificador válido. Produto sem EAN confirmado fica SEM o campo (nunca
+ * inventar: os 11 Flormed Pet e 33 das 36 Virtudes Divinas, por exemplo, seguem sem EAN até o Luis informar).
+ */
+export function siteGtinFor(slug: string): string | null {
+  const fromList = eanFor(slug);
+  if (fromList) return fromList;
+
+  const fromSheet = GTIN_BY_SLUG[slug];
+
+  return fromSheet && isValidGtin13(fromSheet) ? fromSheet : null;
 }

@@ -18,6 +18,7 @@ import { guideForProduct } from "@/lib/content/guides";
 import { getProductEditorialContent } from "@/lib/content/product-content";
 import Link from "next/link";
 import { flormedPetCounterpart } from "@/lib/catalog/flormed-pet-pairs";
+import { siteGtinFor } from "@/lib/catalog/ean";
 import { notFound, redirect } from "next/navigation";
 
 import {
@@ -710,6 +711,8 @@ export default async function ProductPage({
       editorial?.about
     ),
     sku: shown.slug,
+    // EAN do mesmo produto mostrado (igual ao feed); sem EAN confirmado, o campo não aparece.
+    ...(siteGtinFor(shown.slug) ? { gtin13: siteGtinFor(shown.slug) } : {}),
     url: `${siteUrl}${shownPath}`,
     brand: { "@type": "Brand", name: "Bio Florais" },
     ...(jsonLdImages.length > 0 ? { image: jsonLdImages } : {}),
