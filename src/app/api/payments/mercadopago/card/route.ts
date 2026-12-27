@@ -5,6 +5,8 @@ import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { finalizeMercadoPagoPaid } from "@/lib/payments/finalize-mercadopago-paid";
 import { CARD_TOO_MANY_ATTEMPTS_MESSAGE, cardAttemptIdempotencyKey, cardAttemptsExceeded, cardDeclineMessage, outcomeFromAdapterError, outcomeFromPayload } from "@/lib/payments/card-decline";
+import { getAppSqlRunner } from "@/lib/b2b/ownership";
+import { recordCardStep, serverCardErrorCode } from "@/lib/payments/card-steps";
 import { countRecentCardAttempts } from "@/lib/payments/card-attempt-limit";
 import { addresses, customers, orders, payments } from "@/lib/db/schema";
 import { buildMercadoPagoPayer, createMercadoPagoCardOrder, sanitizeDeviceSessionId, type CardPayerInput } from "@/lib/payments/mercadopago-card-order";
@@ -208,7 +210,11 @@ export async function POST(request: Request) {
       // e devolve uma mensagem clara (antes o cliente via o JSON do MP e nada ficava em payments).
       const declined = outcomeFromAdapterError(paymentError);
 
-      if (!declined) throw paymentError;
+      if (!declined) {
+        // Falha de rede ou nossa: antes não deixava rastro no pedido. Só a categoria, sem a mensagem do erro.
+        await recordCardStep(getAppSqlRunner(), { orderId: order.id, step: "server_error", code: serverCardErrorCode(paymentError) });
+        throw paymentError;
+      }
 
       console.error("[mercadopago/card] recusado", { orderId: order.id, ...declined });
 

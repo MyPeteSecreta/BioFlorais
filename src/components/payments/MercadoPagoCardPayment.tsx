@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CARD_FORM_TIMEOUT_MESSAGE, CARD_FORM_TIMEOUT_MS } from "@/lib/payments/checkout-timeouts";
+import { CARD_FORM_FAILED_MESSAGE, cardFormCause, isCriticalFormError, nonCriticalFormMessage, type CARD_SCREEN_STEPS } from "@/lib/payments/card-steps";
 import {
   CardPayment,
   initMercadoPago,
@@ -46,6 +47,16 @@ function deviceSessionId(): string | undefined {
   const value = (window as unknown as { MP_DEVICE_SESSION_ID?: unknown }).MP_DEVICE_SESSION_ID;
 
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+/** Anota o passo no pedido (só o nome do passo e um código da lista). Nunca atrapalha o pagamento. */
+function sendCardStep(orderId: string, step: (typeof CARD_SCREEN_STEPS)[number], code?: string) {
+  void fetch("/api/payments/mercadopago/card/step", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    keepalive: true,
+    body: JSON.stringify({ orderId, step, code, device: window.innerWidth < 768 ? "celular" : "computador" }),
+  }).catch(() => undefined);
 }
 
 function formatBRL(cents: number) {
@@ -120,6 +131,14 @@ export default function MercadoPagoCardPayment({
     return () => window.clearTimeout(timer);
   }, [publicKey, formReady]);
 
+  useEffect(() => {
+    if (publicKey) sendCardStep(orderId, "opened");
+  }, [publicKey, orderId]);
+
+  useEffect(() => {
+    if (formTimedOut) sendCardStep(orderId, "timeout");
+  }, [formTimedOut, orderId]);
+
   const amount = useMemo(
     () => amountCents / 100,
     [amountCents]
@@ -167,6 +186,99 @@ export default function MercadoPagoCardPayment({
       }),
     [amountCents, maxInstallments]
   );
+
+  // BIO_CARD_STABLE_BRICK_V1 (27/12, TEC-2701): o CardPayment do Mercado Pago DESMONTA e recria o formulário quando qualquer destas
+  // propriedades muda de referência. Escritas direto no JSX, mudavam a cada atualização da tela: tocar numa parcela, um aviso ou uma
+  // recusa apagavam o que a cliente já tinha digitado. Aqui são fixas; a versão atual da função é lida pela ref.
+  const initialization = useMemo(() => ({ amount, payer: { email: payerEmail } }), [amount, payerEmail]);
+  const customization = useMemo(() => ({ paymentMethods: { minInstallments: 1, maxInstallments } }), [maxInstallments]);
+
+  const submitCard = async (data: BrickData) => {
+    setError("");
+    setProcessing(true);
+
+    try {
+      if (!data.token || !data.payment_method_id || !data.installments) {
+        throw new Error("Não foi possível validar os dados do cartão.");
+      }
+
+      if (data.installments < 1 || data.installments > maxInstallments) {
+        throw new Error("Parcelamento inválido para o valor deste pedido.");
+      }
+
+      sendCardStep(orderId, "submitted");
+
+      const response = await fetch("/api/payments/mercadopago/card", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId,
+          cardToken: data.token,
+          paymentMethodId: data.payment_method_id,
+          installments: data.installments,
+          payerEmail: data.payer?.email || payerEmail,
+          idempotencyKey: crypto.randomUUID(),
+          deviceSessionId: deviceSessionId(),
+        }),
+      }).catch((networkError: unknown) => {
+        sendCardStep(orderId, "no_answer");
+        throw networkError;
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result?.error || "Não foi possível processar o cartão.");
+      }
+
+      onStatusChange?.(result?.payment?.status ?? "pending");
+
+      return result;
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Não foi possível processar o cartão.");
+      throw submitError;
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  const submitRef = useRef(submitCard);
+
+  useEffect(() => {
+    submitRef.current = submitCard;
+  });
+
+  const onSubmit = useCallback((formData: unknown) => submitRef.current(formData as BrickData), []);
+
+  const onReady = useCallback(() => {
+    setFormReady(true);
+    setFormTimedOut(false);
+    setError("");
+    sendCardStep(orderId, "ready");
+  }, [orderId]);
+
+  // Só o fato de ter começado a digitar: os primeiros números do cartão NÃO são lidos nem enviados.
+  const typingSent = useRef(false);
+  const onBinChange = useCallback(() => {
+    if (typingSent.current) return;
+    typingSent.current = true;
+    sendCardStep(orderId, "typing");
+  }, [orderId]);
+
+  const onError = useCallback((brickError: unknown) => {
+    const cause = cardFormCause(brickError);
+    const critical = isCriticalFormError(brickError);
+
+    console.error("[mercadopago/card-brick]", cause);
+    sendCardStep(orderId, "form_error", cause);
+
+    // Erro que não derruba o formulário (ex.: bandeira ainda não reconhecida) não pode dizer que ele "não carregou".
+    const message = critical ? CARD_FORM_FAILED_MESSAGE : nonCriticalFormMessage(cause);
+    if (message) {
+      setProcessing(false);
+      setError(message);
+    }
+  }, [orderId]);
 
   const installmentText =
     "Escolha abaixo a quantidade de parcelas.";
@@ -338,120 +450,12 @@ export default function MercadoPagoCardPayment({
 
         <div className="rounded-2xl border border-[#26352c]/10 bg-white p-3 sm:p-4">
           <CardPayment
-            initialization={{
-              amount,
-              payer: {
-                email: payerEmail,
-              },
-            }}
-            customization={{
-              paymentMethods: {
-                minInstallments: 1,
-                maxInstallments,
-              },
-            }}
-            onSubmit={async (formData) => {
-              setError("");
-              setProcessing(true);
-
-              try {
-                const data =
-                  formData as BrickData;
-
-                if (
-                  !data.token ||
-                  !data.payment_method_id ||
-                  !data.installments
-                ) {
-                  throw new Error(
-                    "Não foi possível validar os dados do cartão."
-                  );
-                }
-
-                if (
-                  data.installments < 1 || data.installments > maxInstallments
-                ) {
-                  throw new Error(
-                    "Parcelamento inválido para o valor deste pedido."
-                  );
-                }
-
-                const response =
-                  await fetch(
-                    "/api/payments/mercadopago/card",
-                    {
-                      method: "POST",
-                      headers: {
-                        "Content-Type":
-                          "application/json",
-                      },
-                      body: JSON.stringify({
-                        orderId,
-                        cardToken:
-                          data.token,
-                        paymentMethodId:
-                          data.payment_method_id,
-                        installments:
-                          data.installments,
-                        payerEmail:
-                          data.payer?.email ||
-                          payerEmail,
-                        idempotencyKey:
-                          crypto.randomUUID(),
-                        deviceSessionId:
-                          deviceSessionId(),
-                      }),
-                    }
-                  );
-
-                const result =
-                  await response.json();
-
-                if (!response.ok) {
-                  throw new Error(
-                    result?.error ||
-                      "Não foi possível processar o cartão."
-                  );
-                }
-
-                const status =
-                  result?.payment?.status ??
-                  "pending";
-
-                onStatusChange?.(
-                  status
-                );
-
-                return result;
-              } catch (submitError) {
-                const message =
-                  submitError instanceof Error
-                    ? submitError.message
-                    : "Não foi possível processar o cartão.";
-
-                setError(message);
-                throw submitError;
-              } finally {
-                setProcessing(false);
-              }
-            }}
-            onReady={() => {
-              setFormReady(true);
-              setFormTimedOut(false);
-              setError("");
-            }}
-            onError={(brickError) => {
-              console.error(
-                "[mercadopago/card-brick]",
-                brickError
-              );
-
-              setProcessing(false);
-
-              setError(
-                "Não foi possível carregar o formulário do cartão."
-              );
-            }}
+            initialization={initialization}
+            customization={customization}
+            onSubmit={onSubmit}
+            onReady={onReady}
+            onBinChange={onBinChange}
+            onError={onError}
           />
         </div>
 

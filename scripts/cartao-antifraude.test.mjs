@@ -82,5 +82,5 @@ test("rota e tela: pagador lido do pedido no servidor; nada do pagador em log ne
   const card = read("src/components/payments/MercadoPagoCardPayment.tsx");
   assert.ok(card.includes('export const MP_SECURITY_SCRIPT_URL = "https://www.mercadopago.com/v2/security.js";'));
   assert.ok(card.includes('script.setAttribute("view", "checkout");') && card.includes("loadMercadoPagoSecurityScript();"));
-  assert.ok(card.includes("deviceSessionId:\n                          deviceSessionId(),"));
+  assert.ok(card.includes("deviceSessionId: deviceSessionId(),"));
 });

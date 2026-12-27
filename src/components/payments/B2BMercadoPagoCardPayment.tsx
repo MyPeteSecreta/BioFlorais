@@ -6,10 +6,11 @@
  * Posta em /api/b2b/payments/mercadopago/card com o token da oferta.
  */
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CardPayment, initMercadoPago } from "@mercadopago/sdk-react";
 
 import { formatB2BCents } from "@/lib/b2b/format";
+import { CARD_FORM_FAILED_MESSAGE, cardFormCause, isCriticalFormError, nonCriticalFormMessage } from "@/lib/payments/card-steps";
 import {
   B2B_MIN_INSTALLMENT_CENTS,
   resolveB2BAllowedInstallments,
@@ -54,6 +55,75 @@ export default function B2BMercadoPagoCardPayment({
     [amountCents]
   );
 
+  // Propriedades fixas: se mudarem de referência, o CardPayment recria o formulário e apaga o que foi digitado (ver o cartão B2C).
+  const initialization = useMemo(() => ({ amount: amountCents / 100, payer: { email: payerEmail } }), [amountCents, payerEmail]);
+  const customization = useMemo(() => ({ paymentMethods: { minInstallments: 1, maxInstallments } }), [maxInstallments]);
+
+  const submitCard = async (formData: unknown) => {
+    setError("");
+    setProcessing(true);
+
+    try {
+      const data = formData as BrickData;
+
+      if (!data.token || !data.payment_method_id || !data.installments) {
+        throw new Error("Não foi possível validar os dados do cartão.");
+      }
+
+      if (data.installments < 1 || data.installments > maxInstallments) {
+        throw new Error("Parcelamento inválido para o valor deste pedido.");
+      }
+
+      const response = await fetch("/api/b2b/payments/mercadopago/card", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId,
+          b2bToken,
+          cardToken: data.token,
+          paymentMethodId: data.payment_method_id,
+          installments: data.installments,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result?.error || "Não foi possível processar o cartão.");
+      }
+
+      onStatusChange(result?.payment?.status ?? "pending");
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "Não foi possível processar o cartão."
+      );
+      throw submitError;
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  const submitRef = useRef(submitCard);
+
+  useEffect(() => {
+    submitRef.current = submitCard;
+  });
+
+  const onSubmit = useCallback((formData: unknown) => submitRef.current(formData), []);
+
+  const onError = useCallback((brickError: unknown) => {
+    const cause = cardFormCause(brickError);
+    const message = isCriticalFormError(brickError) ? CARD_FORM_FAILED_MESSAGE : nonCriticalFormMessage(cause);
+
+    console.error("[b2b/mercadopago/card-brick]", cause);
+    if (message) {
+      setProcessing(false);
+      setError(message);
+    }
+  }, []);
+
   if (!publicKey) {
     return (
       <div className="rounded-2xl border border-[#eadfd9] bg-white p-5 text-sm">
@@ -90,60 +160,10 @@ export default function B2BMercadoPagoCardPayment({
 
       <div className="mt-4">
         <CardPayment
-          initialization={{ amount: amountCents / 100, payer: { email: payerEmail } }}
-          customization={{
-            paymentMethods: { minInstallments: 1, maxInstallments },
-          }}
-          onSubmit={async (formData) => {
-            setError("");
-            setProcessing(true);
-
-            try {
-              const data = formData as BrickData;
-
-              if (!data.token || !data.payment_method_id || !data.installments) {
-                throw new Error("Não foi possível validar os dados do cartão.");
-              }
-
-              if (data.installments < 1 || data.installments > maxInstallments) {
-                throw new Error("Parcelamento inválido para o valor deste pedido.");
-              }
-
-              const response = await fetch("/api/b2b/payments/mercadopago/card", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  orderId,
-                  b2bToken,
-                  cardToken: data.token,
-                  paymentMethodId: data.payment_method_id,
-                  installments: data.installments,
-                }),
-              });
-
-              const result = await response.json();
-
-              if (!response.ok) {
-                throw new Error(result?.error || "Não foi possível processar o cartão.");
-              }
-
-              onStatusChange(result?.payment?.status ?? "pending");
-            } catch (submitError) {
-              setError(
-                submitError instanceof Error
-                  ? submitError.message
-                  : "Não foi possível processar o cartão."
-              );
-              throw submitError;
-            } finally {
-              setProcessing(false);
-            }
-          }}
-          onError={(brickError) => {
-            console.error("[b2b/mercadopago/card-brick]", brickError);
-            setProcessing(false);
-            setError("Não foi possível carregar o formulário do cartão.");
-          }}
+          initialization={initialization}
+          customization={customization}
+          onSubmit={onSubmit}
+          onError={onError}
         />
       </div>
     </section>
