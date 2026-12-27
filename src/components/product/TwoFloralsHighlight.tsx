@@ -12,6 +12,7 @@
 
 import { comboV42Numbers, type ComboV42Item, type ComboV42View } from "@/components/product/ComboSuggestionsV42";
 import { pixPrice } from "@/lib/product-conversion";
+import { useCart } from "@/components/cart/CartProvider";
 import FotoLeve from "@/components/ui/FotoLeve";
 
 const brl = (cents: number) => `R$ ${(cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -30,9 +31,13 @@ export default function TwoFloralsHighlight({ combo, items, slugs, added, onSwap
   const { regularCents, priceCents, savingCents } = comboV42Numbers(slugs, combo.percent, items);
   const pix = pixPrice(priceCents);
   const options = combo.swaps[1] ?? [];
+  // Celular com itens na sacola: o carrinho flutuante (GlobalCartButton, fixo à direita, ~88 px) encostava no bloco ao rolar.
+  // Mesma solução de "Veja mais sugestões": espaço à direita só no celular e só com o carrinho na tela; o carrinho continua visível.
+  const { itemCount } = useCart();
+  const cartButtonSpace = itemCount > 0 ? "py-3 pl-3 pr-[88px] sm:p-4" : "p-3 sm:p-4";
 
   return (
-    <section className="mb-4 rounded-2xl border-2 border-[#c39745] bg-[#fffaf1] p-3 sm:p-4" data-testid="dois-florais" aria-labelledby="dois-florais-titulo">
+    <section className={`mb-4 rounded-2xl border-2 border-[#c39745] bg-[#fffaf1] ${cartButtonSpace}`} data-testid="dois-florais" aria-labelledby="dois-florais-titulo">
       <div className="flex items-center gap-3">
         <span className="flex shrink-0 -space-x-3">
           {slugs.map((slug, i) =>

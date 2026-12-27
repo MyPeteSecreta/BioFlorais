@@ -104,7 +104,9 @@ test("sugestões: Ansiedade Adulto (Rescue, Serenidade), Flormed (4 combos, gota
   const f = comboV42SuggestionsFor(FM);
   assert.deepEqual(f.map((c) => c.code), ["BIO_V42_FLORMED_DUPLA", "BIO_V42_FLORMED_FLORAL", "BIO_V42_FLORMED_AMBIENTE", "BIO_V42_FLORMED_TRIO"]);
   assert.deepEqual(f[1].slugs, [FM, DROPS]);
-  assert.equal(comboV42SuggestionsFor("adulto-floral-em-gotas-sono"), null);
+  assert.equal(comboV42SuggestionsFor("adulto-floral-em-gotas-autoestima"), null);
+  // Sono (prioritário, COM-2608) tem só o "Dois florais", sem trio nem ambiente.
+  assert.deepEqual(comboV42SuggestionsFor("adulto-floral-em-gotas-sono").map((c) => c.code), ["BIO_V42_ADULTO_DUPLA"]);
   assert.equal(comboV42SuggestionsFor("pet-floral-em-gotas-ansiedade"), null);
 });
 

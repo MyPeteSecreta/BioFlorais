@@ -17,7 +17,7 @@ import { shortHowToUse, showsFreeShippingKit, trustBadges } from "@/lib/product-
 import ViewContentEvent from "@/components/measurement/ViewContentEvent";
 import { guideForProduct } from "@/lib/content/guides";
 import { getProductEditorialContent } from "@/lib/content/product-content";
-import { productSalesSeo } from "@/lib/seo/sales-pages";
+import { productSalesSeo, productSearchMeta } from "@/lib/seo/sales-pages";
 import Link from "next/link";
 import { flormedPetCounterpart } from "@/lib/catalog/flormed-pet-pairs";
 import { humanFlormedCounterpart, momentLineFor } from "@/lib/content/human-floral-extras";
@@ -467,7 +467,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const base = `${prefix} ${product.name}`;
   // Não repete a linha quando o nome já a contém (ex.: Virtudes Divinas Amor).
   // Páginas de venda com título e descrição de busca próprios (SEO Bio, 24/12): src/lib/seo/sales-pages.ts.
-  const sales = productSalesSeo(product.slug);
+  const sales = productSearchMeta(product.slug);
   const title = sales?.title ?? (base.toLowerCase().includes(product.line.toLowerCase()) ? `${base} | Bio Florais` : `${base} · ${product.line} | Bio Florais`);
   const description = sales?.description ?? productDescription(
     { name: product.name, content: product.content, line: product.line, category: product.category },

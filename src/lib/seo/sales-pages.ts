@@ -165,3 +165,45 @@ export const LINE_SALES_SEO: Record<string, LineSalesSeo> = {
 };
 
 export const lineSalesSeo = (slug: string): LineSalesSeo | null => LINE_SALES_SEO[slug] ?? null;
+
+/**
+ * Só título e descrição de busca (sem abertura nem perguntas novas) dos adultos prioritários (COM-2608, Mestre 26/12/2026).
+ * As descrições antigas não diziam gotas, sem álcool nem 31 ml. Situação do dia a dia, sem promessa e sem preço.
+ */
+export const PRODUCT_SEARCH_META: Readonly<Record<string, { title: string; description: string }>> = {
+  "adulto-floral-em-gotas-stress": {
+    title: "Floral Stress em gotas, sem álcool | Bio Florais",
+    description: "Casa, trabalho e mil coisas para resolver? Floral Stress Bio Florais: gotas sem álcool, 31 ml, para a sua pausa do dia. Veja as essências e como tomar.",
+  },
+  "adulto-floral-em-gotas-rescue": {
+    title: "Floral Rescue em gotas, sem álcool | Bio Florais",
+    description: "Dia de imprevisto e correria? Floral Rescue Bio Florais: gotas sem álcool, 31 ml, para levar na bolsa. Veja as essências e como tomar.",
+  },
+  "adulto-floral-em-gotas-sono": {
+    title: "Floral Sono em gotas, sem álcool | Bio Florais",
+    description: "Luz baixa, celular longe e o seu ritual da noite. Floral Sono Bio Florais: gotas sem álcool, 31 ml. Veja as essências e como tomar.",
+  },
+  "adulto-floral-em-gotas-medo": {
+    title: "Floral Medo em gotas, sem álcool | Bio Florais",
+    description: "Prova, viagem ou conversa difícil pela frente? Floral Medo Bio Florais: gotas sem álcool, 31 ml, para adultos. Veja as essências e como tomar.",
+  },
+  "adulto-floral-em-gotas-carencia-de-alegria": {
+    title: "Floral Carência de Alegria em gotas | Bio Florais",
+    description: "Dias sem graça e vontade de retomar o que você gosta? Floral Carência de Alegria Bio Florais: gotas sem álcool, 31 ml. Veja como tomar.",
+  },
+  "adulto-floral-em-gotas-tristeza-estado-depressivo": {
+    title: "Floral Tristeza em gotas, sem álcool | Bio Florais",
+    description: "Para acompanhar dias mais quietos e fases de mudança. Floral Tristeza Bio Florais: gotas sem álcool, 31 ml. Veja as essências e como tomar.",
+  },
+  "adulto-floral-em-gotas-reducao-de-peso": {
+    title: "Floral Redução de Peso em gotas | Bio Florais",
+    description: "Rotina nova e vontade de cuidar de você? Floral Redução de Peso Bio Florais: gotas sem álcool, 31 ml, para adultos. Veja como tomar.",
+  },
+  "adulto-floral-em-gotas-fase-da-menopausa": {
+    title: "Floral Fase da Menopausa em gotas | Bio Florais",
+    description: "Uma fase nova pede um tempo só seu. Floral Fase da Menopausa Bio Florais: gotas sem álcool, 31 ml. Veja as essências e como tomar.",
+  },
+};
+
+/** Título e descrição de busca próprios, ou null quando a página usa os do cadastro. */
+export const productSearchMeta = (slug: string): { title: string; description: string } | null => PRODUCT_SALES_SEO[slug] ?? PRODUCT_SEARCH_META[slug] ?? null;
