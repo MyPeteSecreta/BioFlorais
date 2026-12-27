@@ -28,6 +28,7 @@ import PixPayBox from "@/components/payments/PixPayBox";
 import { documentError } from "@/lib/checkout/document";
 import { B2C_FREE_SHIPPING_THRESHOLD_CENTS, B2C_PIX_DISCOUNT_PERCENT, B2C_SHIPPING_SUBSIDY_PERCENT, buildCheckoutBenefits, buildCheckoutTopStrip, pixDiscountCents } from "@/lib/checkout/benefits";
 import { clearGpt10, readGpt10, removeGpt10, shouldAutoApplyGpt10 } from "@/lib/campaign/gpt10";
+import { clearCreatorLink, markCreatorLinkRemoved, readCreatorLink, shouldAutoApplyCreatorLink } from "@/lib/partners/creator-link";
 import { isStoreCreditCode, splitStoreCredit } from "@/lib/checkout/store-credit-math";
 import { COMPLEMENT_HELP, ORDER_NOTE_MAX, validateComplement, validateOrderNote } from "@/lib/order-note";
 import {
@@ -1089,6 +1090,57 @@ export default function CheckoutPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checkoutDraftRestored, quote, appliedCoupon, items.length]);
 
+  // Link da criadora (?cupom=CODIGO, src/lib/partners/creator-link.ts): aplicado uma vez no campo de parceira, pela MESMA
+  // validação do botão Aplicar. Nunca sobrepõe cupom de parceira aplicado ou digitado, nem saldo da Academia.
+  // Inválido ou vencido: o código é esquecido em silêncio e a compra segue normal.
+  const creatorLinkTried = useRef(false);
+
+  useEffect(() => {
+    if (creatorLinkTried.current || items.length === 0 || !checkoutDraftRestored || !quote) return;
+
+    let state = null;
+
+    try {
+      state = readCreatorLink(window.localStorage);
+    } catch {
+      state = null;
+    }
+
+    if (
+      !shouldAutoApplyCreatorLink({
+        state,
+        cartHasItems: items.length > 0,
+        hasPartnerCoupon: Boolean(appliedPartnerCoupon),
+        partnerFieldTyped: partnerCouponCode.trim() !== "",
+        hasStoreCredit: Boolean(appliedStoreCredit),
+      }) ||
+      !state
+    ) {
+      return;
+    }
+
+    creatorLinkTried.current = true;
+    const code = state.code;
+
+    void (async () => {
+      try {
+        const validation = await validatePartnerCouponUi(code, partnerBaseOf(quote, appliedCoupon));
+
+        resetPendingCardAttempt();
+        // A cliente pode ter aplicado ou digitado outro cupom de parceira enquanto a validação rodava: o dela vale.
+        setAppliedPartnerCoupon((current) => current ?? validation);
+      } catch {
+        try {
+          clearCreatorLink(window.localStorage);
+        } catch {
+          // sem armazenamento
+        }
+      }
+    })();
+    // validatePartnerCouponUi/resetPendingCardAttempt são funções do próprio componente (estáveis para este uso).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkoutDraftRestored, quote, appliedPartnerCoupon, appliedStoreCredit, items.length]);
+
   // Meta InitiateCheckout: uma vez ao abrir o checkout com sacola calculada (só com o pixel carregado e o aceite de marketing).
   const initiateCheckoutSent = useRef(false);
 
@@ -1712,6 +1764,16 @@ export default function CheckoutPage() {
 
   function removePartnerCoupon() {
     resetPendingCardAttempt();
+
+    // Link da criadora: a cliente removeu, então não é aplicado de novo sozinho.
+    if (appliedPartnerCoupon) {
+      try {
+        markCreatorLinkRemoved(window.localStorage, appliedPartnerCoupon.code);
+      } catch {
+        // sem armazenamento
+      }
+    }
+
     setAppliedPartnerCoupon(null);
     setPartnerCouponError("");
   }

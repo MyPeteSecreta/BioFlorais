@@ -14,6 +14,7 @@ import { getSiteUrl } from "@/lib/seo/site-url";
 import { jsonLdString, organizationJsonLd, websiteJsonLd } from "@/lib/seo/structured-data";
 import OppRefCapture from "@/components/consent/OppRefCapture";
 import AttributionCapture from "@/components/consent/AttributionCapture";
+import CreatorLinkCatcher from "@/components/partners/CreatorLinkCatcher";
 import AnalyticsEvents from "@/components/analytics/AnalyticsEvents";
 import CookieBanner from "@/components/consent/CookieBanner";
 import GoogleTag from "@/components/measurement/GoogleTag";
@@ -65,6 +66,8 @@ export default function RootLayout({
         <OppRefCapture />
         {/* Origem da venda (utm_* e domínio do referrer, first-touch, 30 dias): dado de atribuição sem dado pessoal. */}
         <AttributionCapture />
+        {/* Link da criadora (?cupom=CODIGO): guarda o código para o checkout aplicar sozinho pela validação de sempre. */}
+        <CreatorLinkCatcher />
         {/* Eventos do Vercel Analytics (chegada, ver_produto, sacola, checkout) com origem e campanha; sem dado pessoal. */}
         <AnalyticsEvents />
         {/* Google tag (Consent Mode v2, padrão negado) e pixel da Meta (só com aceite de marketing). IDs em variáveis de ambiente; sem ID, nada carrega. */}
