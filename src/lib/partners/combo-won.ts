@@ -23,18 +23,12 @@ export function premiacaoComboOn(env: Record<string, string | undefined> = proce
 }
 
 /*
- * ------------------------------------------------------------------------------------------------------------------
- * CRIADORA QUANDO O CUPOM DA LOJA VENCE O DELA — CASO ISOLADO, O LUIS AINDA VAI CONFIRMAR ANTES DE LIGAR.
- * COM-2607 fala do combo; aqui segue a mesma regra da Secreta: a criadora ganha 20% dos produtos pagos.
- * Para desligar SÓ este caso, sem mexer no resto: BIO_CRIADORA_LOJA_VENCE_OFF=1 na Vercel (ou false na linha abaixo).
- * Desligado, o pedido continua guardando a criadora (storeCouponWon: true), mas nada vai à Academia.
- * ------------------------------------------------------------------------------------------------------------------
+ * Cupom da LOJA no lugar do da criadora: SEM comissão (Luis, 27/12/2026, COM-2703, definitiva). O pedido leva um cupom só, o
+ * que a cliente aplicou; se foi o da loja, o código da criadora nem chega ao servidor e nada vai à Academia.
+ * A comissão existe em dois casos: cupom da criadora aplicado (bloco `partner`) ou combo que vence esse cupom (este arquivo).
+ * A constante é a trava: um registro marcado como "a loja venceu" nunca vira aviso.
  */
-export const CRIADORA_GANHA_QUANDO_LOJA_VENCE = true;
-
-export function criadoraGanhaQuandoLojaVence(env: Record<string, string | undefined> = process.env): boolean {
-  return CRIADORA_GANHA_QUANDO_LOJA_VENCE && env["BIO_CRIADORA_LOJA_VENCE_OFF"] !== "1";
-}
+export const CRIADORA_GANHA_QUANDO_LOJA_VENCE = false;
 
 export const COMBO_WON_REASONS = ["COMBO_MENOR_VALOR", "EMPATE_VALE_COMBO", "SEM_CEP_VALE_COMBO", "CUPOM_RECUSADO"] as const;
 
@@ -104,7 +98,7 @@ export function comboWonOrderCreatedPayload(input: {
 }) {
   if (!premiacaoComboOn(input.env)) return null;
   if (input.partnerApplied) return null;
-  if (input.creator?.["storeCouponWon"] === true && !criadoraGanhaQuandoLojaVence(input.env)) return null;
+  if (input.creator?.["storeCouponWon"] === true && !CRIADORA_GANHA_QUANDO_LOJA_VENCE) return null;
 
   const block = creatorWhenComboWinsBlock(input.creator, input.commercial);
   if (!block) return null;

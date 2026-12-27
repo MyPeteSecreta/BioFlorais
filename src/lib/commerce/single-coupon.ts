@@ -1,12 +1,14 @@
 /**
- * CUPOM ÚNICO POR PEDIDO (B2C; Luis, 26/12/2026: REGISTRO COM-026, completa COM-011 a 014, COM-025 e COM-2607).
- *  - Só UM cupom promocional por pedido. Vale o MENOR valor final (produtos − Pix + frete) entre:
- *      a) a compra sem cupom, com os combos V4.2 e o frete econômico grátis deles;
- *      b) só o cupom da criadora;  c) só o cupom da loja — os dois SEM os combos V4.2 (os kits antigos continuam somando).
- *    Empate: fica o combo; entre os dois cupons, o da criadora. Com combo e sem CEP: fica o combo até o frete aparecer.
+ * CUPOM ÚNICO POR PEDIDO (B2C; Luis, 27/12/2026: REGISTRO COM-2703, com COM-011 a 014 e COM-2607).
+ *  - UM cupom por pedido, escolhido pela CLIENTE: vale o último que ela aplicou, com aviso da troca. O sistema nunca compara
+ *    um cupom com outro, não sugere e não troca em silêncio.
+ *  - Combo não é cupom: com combo V4.2 na sacola vale o MENOR valor final (produtos − Pix + frete) entre a compra com o combo
+ *    (e o frete econômico grátis dele) e a compra com o cupom aplicado, SEM os combos V4.2 (os kits antigos continuam somando).
+ *    Empate: fica o combo. Com combo e sem CEP: fica o combo até o frete aparecer.
+ *  - Dois códigos juntos (rascunho antigo ou página antiga): a tela pede para a cliente escolher e o servidor recusa.
  *  - A tela (checkout) e o servidor (orders/create) usam ESTA conta. A tela não lê variável: a cotação (/api/cart/quote) manda
  *    singleCoupon: true, então tela e servidor nunca discordam sobre a chave.
- *  - A criadora continua identificada quando o cupom dela não é o aplicado (combo-won.ts avisa a Academia).
+ *  - Comissão só com o cupom da criadora aplicado no pedido; se o combo vence esse cupom, combo-won.ts avisa a Academia.
  *  - UMA chave só liga tudo: comparação, premiação da criadora e limite de um cupom. B2B não usa este arquivo.
  */
 
@@ -25,7 +27,7 @@ import {
 import type { PartnerLookup } from "@/lib/partners/coupon-lookup";
 
 export const ONE_COUPON_TEXT = "Vale um cupom por pedido.";
-export const ONE_COUPON_HELP_TEXT = "Vale um cupom por pedido. Se houver mais de um, usamos o que deixa a sua compra com o menor valor.";
+export const ONE_COUPON_HELP_TEXT = "Vale um cupom por pedido. Se você aplicar outro, ele entra no lugar do anterior.";
 
 export type CouponSide = "none" | "partner" | "commercial";
 
@@ -33,57 +35,75 @@ export type SingleCouponDecision = {
   winner: CouponSide;
   combo: boolean;
   none: ScenarioTotals;
-  partner: ScenarioTotals | null;
-  commercial: ScenarioTotals | null;
-  /** O melhor lado com cupom (null = nenhum cupom válido). */
-  bestCoupon: "partner" | "commercial" | null;
-  /** Sem cupom × melhor cupom, no formato dos textos aprovados (COM-013). */
+  /** Qual cupom a cliente aplicou (null = nenhum válido, ou dois à espera da escolha dela). */
+  side: "partner" | "commercial" | null;
+  /** O total com esse cupom. */
+  coupon: ScenarioTotals | null;
+  /** Combo × cupom aplicado, no formato dos textos aprovados (COM-013). */
   versusCombo: ComboVsCouponDecision | null;
 };
 
-/** Valor para comparar os cupons entre si: sem CEP o frete é igual nos dois lados (mesma base), então basta a mercadoria. */
-const comparable = (side: ScenarioTotals) => side.totalCents ?? side.merchandiseCents - side.pixCents;
-
+/** Um cupom só: a única comparação é com o combo V4.2 da sacola. */
 export function decideSingleCoupon(input: {
   none: ScenarioTotals;
-  partner: ScenarioTotals | null;
-  commercial: ScenarioTotals | null;
+  applied: { side: "partner" | "commercial"; totals: ScenarioTotals } | null;
   /** Há combo V4.2 na sacola? */
   combo: boolean;
 }): SingleCouponDecision {
-  const { none, partner, commercial, combo } = input;
-  // Empate entre cupons: a criadora.
-  const bestCoupon =
-    partner && commercial ? (comparable(commercial) < comparable(partner) ? "commercial" : "partner") : partner ? "partner" : commercial ? "commercial" : null;
-  const best = bestCoupon === "partner" ? partner : bestCoupon === "commercial" ? commercial : null;
-  const versusCombo = combo && best ? decideComboVsCoupon(none, best) : null;
-  // Sem combo não há o que comparar com "sem cupom": o cupom nunca encarece.
-  const winner: CouponSide = !bestCoupon ? "none" : !versusCombo || versusCombo.winner === "coupon" ? bestCoupon : "none";
+  const { none, applied, combo } = input;
+  const versusCombo = combo && applied ? decideComboVsCoupon(none, applied.totals) : null;
+  // Sem combo não há o que comparar: vale o cupom que a cliente aplicou.
+  const winner: CouponSide = !applied ? "none" : !versusCombo || versusCombo.winner === "coupon" ? applied.side : "none";
 
-  return { winner, combo, none, partner, commercial, bestCoupon, versusCombo };
+  return { winner, combo, none, side: applied?.side ?? null, coupon: applied?.totals ?? null, versusCombo };
 }
 
 /** O total do lado que vale. */
 export const winnerTotals = (decision: SingleCouponDecision): ScenarioTotals =>
-  (decision.winner === "partner" ? decision.partner : decision.winner === "commercial" ? decision.commercial : null) ?? decision.none;
+  (decision.winner === "none" ? null : decision.coupon) ?? decision.none;
 
-/** Explicação da escolha. null = nada a explicar (um cupom só e sem combo). */
+/** Combo × cupom aplicado, explicado. null = nada a explicar (sem combo ou sem cupom). */
 export function singleCouponMessage(
   decision: SingleCouponDecision,
   codes: { partner: string | null; commercial: string | null },
   combo: { percents: number[]; freeShipping: boolean }
 ): { title: string; lines: string[] } | null {
-  const usedCode = decision.winner === "none" ? null : codes[decision.winner];
-  const both = decision.partner && decision.commercial && usedCode ? [`${ONE_COUPON_TEXT} Usamos o ${usedCode}, que deixa a sua compra com o menor valor.`] : [];
-  const creatorKept = decision.partner && codes.partner && decision.winner !== "partner" ? [`A indicação ${codes.partner} continua registrada no seu pedido.`] : [];
+  if (!decision.versusCombo) return null;
 
-  if (decision.versusCombo) {
-    const message = comboVsCouponMessage(decision.versusCombo, combo.percents, combo.freeShipping);
+  const creatorKept = decision.side === "partner" && codes.partner && decision.winner === "none" ? [`A indicação ${codes.partner} continua registrada no seu pedido.`] : [];
+  const message = comboVsCouponMessage(decision.versusCombo, combo.percents, combo.freeShipping);
 
-    return { title: message.title, lines: [...message.lines.filter((line) => line !== COMBO_COUPON_FIXED_TEXT), ...both, ...creatorKept, COMBO_COUPON_FIXED_TEXT] };
-  }
+  return { title: message.title, lines: [...message.lines.filter((line) => line !== COMBO_COUPON_FIXED_TEXT), ...creatorKept, COMBO_COUPON_FIXED_TEXT] };
+}
 
-  return both.length ? { title: "Aplicamos o melhor cupom para você!", lines: [...both, ...creatorKept] } : null;
+/** Aviso da troca. null = não havia outro cupom (ou é o mesmo código). */
+export function couponSwapMessage(previous: (string | null | undefined)[], next: string): string | null {
+  const out = previous.filter((code): code is string => Boolean(code) && code !== next);
+
+  return out.length ? `Trocamos o cupom ${out.join(" e o ")} pelo ${next}. ${ONE_COUPON_TEXT}` : null;
+}
+
+/** Dois cupons guardados de antes: a cliente escolhe, o sistema não. */
+export const chooseCouponMessage = (first: string, second: string) =>
+  `${ONE_COUPON_TEXT} Escolha qual você quer usar: ${first} ou ${second}.`;
+
+/** Dois códigos no mesmo pedido: o servidor não sabe qual foi o último e não escolhe. null = pode seguir. */
+export function refuseTwoCoupons(commercialCode: unknown, partnerCode: unknown) {
+  const filled = (code: unknown) => typeof code === "string" && code.trim() !== "";
+
+  return filled(commercialCode) && filled(partnerCode)
+    ? { code: "ONE_COUPON", error: `${ONE_COUPON_TEXT} Remova um dos dois cupons e toque de novo no botão para continuar.` }
+    : null;
+}
+
+/**
+ * Cupom que entra sozinho por link (GPT10 de /para/* ou o da criadora): só com a sacola sem NENHUM cupom aplicado, digitado
+ * ou saldo. Se os dois links foram abertos, vale o último. As datas são ISO; null = esse link não está à espera.
+ */
+export function linkCouponAllowed(input: { mine: string; other: string | null; applied: boolean; typed: boolean; storeCredit: boolean }): boolean {
+  if (input.applied || input.typed || input.storeCredit) return false;
+
+  return input.other === null || Date.parse(input.mine) >= Date.parse(input.other);
 }
 
 type QuoteSide = {
@@ -102,7 +122,10 @@ export type SingleCouponQuote = QuoteSide & {
   couponScenario?: QuoteSide | null;
 };
 
-/** A escolha na TELA, com a cotação do servidor. null = chave desligada ou nenhum cupom informado. */
+/**
+ * A conta na TELA, com a cotação do servidor. null = chave desligada ou nenhum cupom informado.
+ * Dois cupons (rascunho antigo): nenhum entra na conta até a cliente escolher (chooseCouponMessage).
+ */
 export function decideSingleCouponForScreen(input: {
   quote: SingleCouponQuote | null;
   commercial: CouponRule | null;
@@ -133,14 +156,18 @@ export function decideSingleCouponForScreen(input: {
   return decideSingleCoupon({
     combo: Boolean(quote.couponScenario),
     none: totals(quote, null, null),
-    partner: partnerPercent === null ? null : totals(plain, null, partnerPercent),
-    commercial: commercial ? totals(plain, commercial, null) : null,
+    applied:
+      commercial && partnerPercent !== null
+        ? null
+        : commercial
+          ? { side: "commercial", totals: totals(plain, commercial, null) }
+          : { side: "partner", totals: totals(plain, null, partnerPercent) },
   });
 }
 
 type CreatorIds = { code: string; partnerId: unknown; partnerCouponId: unknown };
 
-/** A escolha do pedido no servidor: cada cupom é validado sozinho (o da loja recusado não derruba o da criadora). */
+/** Combo × o cupom do pedido, no servidor. Dois códigos nunca chegam aqui (refuseTwoCoupons recusa antes). */
 export async function chooseSingleCouponForOrder<C extends { discountType: string; discountValue: number }, P extends CreatorIds & { discountPercent: number }>(input: {
   combo: boolean;
   typedPartnerCode: string | null;
@@ -161,13 +188,14 @@ export async function chooseSingleCouponForOrder<C extends { discountType: strin
   const decision = decideSingleCoupon({
     combo: input.combo,
     none: input.totals("none", null, null),
-    partner: lookup.partner ? input.totals("partner", null, lookup.partner.discountPercent) : null,
-    commercial: commercial ? input.totals("commercial", commercial, null) : null,
+    applied: lookup.partner
+      ? { side: "partner", totals: input.totals("partner", null, lookup.partner.discountPercent) }
+      : commercial
+        ? { side: "commercial", totals: input.totals("commercial", commercial, null) }
+        : null,
   });
-  const winner = winnerTotals(decision);
 
-  // O cupom da criadora não entrou: ela continua identificada, com o motivo aceito pela Academia. Quando a LOJA vence não há
-  // motivo próprio (motivo novo seria recusado): vai COMBO_MENOR_VALOR, e storeCouponWon separa o caso (combo-won.ts).
+  // O combo venceu o cupom da criadora: ela continua identificada, com o motivo aceito pela Academia (COM-2607).
   const record =
     decision.winner === "partner"
       ? null
@@ -175,7 +203,7 @@ export async function chooseSingleCouponForOrder<C extends { discountType: strin
           typedCode: input.typedPartnerCode,
           partner: lookup.partner,
           lookupFailed: lookup.lookupFailed,
-          decision: decision.partner ? decideComboVsCoupon(winner, decision.partner) : null,
+          decision: decision.side === "partner" ? decision.versusCombo : null,
           couponRefused: lookup.refused,
         });
 
@@ -188,11 +216,9 @@ export async function chooseSingleCouponForOrder<C extends { discountType: strin
       winner: decision.winner === "none" ? "combo" : "coupon",
       singleCoupon: decision.winner,
       comboTotalCents: decision.none.totalCents,
-      couponTotalCents: decision.bestCoupon ? decision[decision.bestCoupon]?.totalCents ?? null : null,
-      partnerTotalCents: decision.partner?.totalCents ?? null,
-      commercialTotalCents: decision.commercial?.totalCents ?? null,
+      couponTotalCents: decision.coupon?.totalCents ?? null,
       couponRefused: commercialRefused ?? lookup.refused,
-      creatorIdentified: record ? { ...record, storeCouponWon: decision.winner === "commercial" } : null,
+      creatorIdentified: record,
     },
   };
 }

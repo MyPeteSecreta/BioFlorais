@@ -3,7 +3,7 @@ import { scheduleOrderEmail } from "@/lib/order-emails-server";
 import { activeCampaign, campaignUnitPriceCents, decideCampaignCoupons, creatorCouponBaseCents } from "@/lib/campaign/esquenta-black";
 import { campaignSelectedOffers } from "@/lib/campaign/campaign-offers";
 import { scenarioTotals, withoutComboV42, type ScenarioInput } from "@/lib/commerce/combo-vs-coupon";
-import { chooseSingleCouponForOrder, refuseDifferentTotal, type SingleCouponChoice } from "@/lib/commerce/single-coupon";
+import { chooseSingleCouponForOrder, refuseDifferentTotal, refuseTwoCoupons, type SingleCouponChoice } from "@/lib/commerce/single-coupon";
 import { cupomUnicoOn } from "@/lib/commerce/single-coupon-switch";
 import type { OfferInputLine, OfferResult } from "@/lib/commerce/offers";
 import { pixDiscountCents } from "@/lib/checkout/benefits";
@@ -442,6 +442,12 @@ export async function POST(
       body.partnerCouponCode = null;
     }
 
+    // Cupom único (COM-2703, chave cupomUnicoOn): dois códigos juntos são recusados antes de consultar ou gravar qualquer coisa.
+    const singleCouponOn = cupomUnicoOn();
+    const twoCoupons = singleCouponOn ? refuseTwoCoupons(body.couponCode, body.partnerCouponCode) : null;
+
+    if (twoCoupons) return NextResponse.json(twoCoupons, { status: 409 });
+
     const customer =
       body.customer;
 
@@ -758,14 +764,13 @@ export async function POST(
     // Combos V4.2 (25/12): frete econômico grátis próprio e cupom que NÃO soma (prévia, até decisão do Luis).
     const comboV42Result = campaign ? campaignOfferResult : offerResult;
     let comboFreeShipping = Boolean(comboV42Result?.comboFreeShipping);
-    // Cupom único (COM-011 e COM-026, chave cupomUnicoOn): com cupom e combo, ou com dois cupons, o servidor compara os lados
-    // quando houver frete (abaixo). Um cupom só, sem combo, segue o caminho de sempre.
+    // Cupom único (COM-011 e COM-2703): com combo e o cupom da cliente, o servidor compara os dois quando houver frete (abaixo).
+    // Cupom sem combo segue o caminho de sempre.
     const informedCouponCode = body.couponCode ?? null;
     const informedPartnerCouponCode = body.partnerCouponCode ?? null;
-    const singleCouponOn = cupomUnicoOn();
     const hasComboV42 = Boolean(comboV42Result?.comboNoCoupon);
     const informedCoupons = [informedCouponCode, informedPartnerCouponCode].filter((code) => clean(code)).length;
-    const compareSingleCoupon = singleCouponOn && (hasComboV42 ? informedCoupons > 0 : informedCoupons > 1);
+    const compareSingleCoupon = singleCouponOn && hasComboV42 && informedCoupons > 0;
     let singleCouponChoice: SingleCouponChoice | null = null;
     let comboVsCoupon: Record<string, unknown> | null = null;
 
@@ -1040,7 +1045,7 @@ export async function POST(
 
       const winner = result.choice.decision.winner;
 
-      // Só o cupom vencedor segue; o da loja que perdeu não é gasto.
+      // O cupom só segue se vencer o combo; se perdeu, não é gasto.
       body.couponCode = winner === "commercial" ? informedCouponCode : null;
       body.partnerCouponCode = winner === "partner" ? informedPartnerCouponCode : null;
 

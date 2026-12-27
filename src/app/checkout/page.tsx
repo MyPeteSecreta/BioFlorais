@@ -16,7 +16,7 @@ import CheckoutTopStrip from "@/components/checkout/CheckoutTopStrip";
 import { computeB2CShipping, freeShippingBaseCents as freeShippingBaseOf, ufFromCep } from "@/lib/checkout/shipping-b2c";
 import { findComboV42 } from "@/lib/commerce/combos-v42";
 import { COMBO_COUPON_FIXED_TEXT } from "@/lib/commerce/combo-vs-coupon";
-import { decideSingleCouponForScreen, ONE_COUPON_HELP_TEXT, singleCouponMessage } from "@/lib/commerce/single-coupon";
+import { chooseCouponMessage, couponSwapMessage, decideSingleCouponForScreen, linkCouponAllowed, ONE_COUPON_HELP_TEXT, singleCouponMessage } from "@/lib/commerce/single-coupon";
 import { trackCheckoutStep, trackEvent, type CheckoutStep } from "@/lib/analytics-events";
 import CartLoadingSkeleton from "@/components/cart/CartLoadingSkeleton";
 import CartReminderOptIn from "@/components/cart/CartReminderOptIn";
@@ -308,6 +308,44 @@ export default function CheckoutPage() {
 
   // Cupom único: o servidor avisou um total diferente do da tela; tocar de novo confirma ESSE valor (só enquanto a tela não mudar).
   const [confirmedTotal, setConfirmedTotal] = useState<{ screenCents: number; serverCents: number } | null>(null);
+
+  // Cupom único (COM-2703): vale o último que a cliente aplicou, com este aviso da troca.
+  const [couponNotice, setCouponNotice] = useState("");
+  // O estado de agora, para as validações que terminam depois de a cliente já ter mexido nos cupons.
+  const couponsNow = useRef<{ commercial: string | null; partner: string | null; typed: boolean; storeCredit: boolean }>({
+    commercial: null, partner: null, typed: false, storeCredit: false,
+  });
+
+  useEffect(() => {
+    couponsNow.current = {
+      commercial: appliedCoupon?.code ?? null,
+      partner: appliedPartnerCoupon?.code ?? null,
+      typed: couponCode.trim() !== "" || partnerCouponCode.trim() !== "",
+      storeCredit: Boolean(appliedStoreCredit),
+    };
+  }, [appliedCoupon, appliedPartnerCoupon, couponCode, partnerCouponCode, appliedStoreCredit]);
+
+  /** Cupom único: o cupom de um link só entra sozinho com a sacola sem nenhum cupom (aplicado ou digitado) nem saldo. */
+  function linkCouponMayEnter(mine: "gpt10" | "creator"): boolean {
+    try {
+      const gpt10 = readGpt10(window.localStorage);
+      const creator = readCreatorLink(window.localStorage);
+      const gpt10At = gpt10 && shouldAutoApplyGpt10({ state: gpt10, hasCommercialCoupon: false, cartHasItems: true }) ? gpt10.at : null;
+      const creatorAt = creator && !creator.removed ? creator.at : null;
+      const own = mine === "gpt10" ? gpt10At : creatorAt;
+      const now = couponsNow.current;
+
+      return own !== null && linkCouponAllowed({
+        mine: own,
+        other: mine === "gpt10" ? creatorAt : gpt10At,
+        applied: Boolean(now.commercial || now.partner),
+        typed: now.typed,
+        storeCredit: now.storeCredit,
+      });
+    } catch {
+      return false;
+    }
+  }
 
   const [
     pendingOrderId,
@@ -1059,7 +1097,15 @@ export default function CheckoutPage() {
   const [documentFieldError, setDocumentFieldError] = useState("");
 
   useEffect(() => {
-    if (gpt10Tried.current || items.length === 0 || !checkoutDraftRestored || !quote || appliedCoupon) return;
+    if (gpt10Tried.current || items.length === 0 || !checkoutDraftRestored || !quote) return;
+
+    // Cupom único: já há um cupom (qualquer um); o do link não entra, nem quando ela remover o que escolheu.
+    if (quote.singleCoupon && (appliedCoupon || appliedPartnerCoupon)) {
+      gpt10Tried.current = true;
+      return;
+    }
+
+    if (appliedCoupon) return;
 
     let state = null;
 
@@ -1070,6 +1116,7 @@ export default function CheckoutPage() {
     }
 
     if (!shouldAutoApplyGpt10({ state, hasCommercialCoupon: false, cartHasItems: items.length > 0 })) return;
+    if (quote.singleCoupon && !linkCouponMayEnter("gpt10")) return;
 
     gpt10Tried.current = true;
 
@@ -1077,11 +1124,14 @@ export default function CheckoutPage() {
       try {
         const validation = await validateCommercialCoupon("GPT10", commercialBaseOf(quote));
 
+        // A cliente aplicou ou digitou um cupom enquanto a validação rodava: o dela vale.
+        if (quote.singleCoupon && !linkCouponMayEnter("gpt10")) return;
+
         resetPendingCardAttempt();
         setAppliedCoupon(validation);
 
         // Cupom de parceira/UGC já aplicado: recalcula sobre o valor depois do comercial (mesma regra de aplicar um cupom comercial).
-        if (appliedPartnerCoupon) {
+        if (appliedPartnerCoupon && !quote.singleCoupon) {
           const partnerBaseCents = partnerBaseOf(quote, validation);
 
           setAppliedPartnerCoupon(await validatePartnerCouponUi(appliedPartnerCoupon.code, partnerBaseCents));
@@ -1098,7 +1148,7 @@ export default function CheckoutPage() {
     })();
     // validateCommercialCoupon/resetPendingCardAttempt são funções do próprio componente (estáveis para este uso).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checkoutDraftRestored, quote, appliedCoupon, items.length]);
+  }, [checkoutDraftRestored, quote, appliedCoupon, appliedPartnerCoupon, items.length]);
 
   // Link da criadora (?cupom=CODIGO, src/lib/partners/creator-link.ts): aplicado uma vez no campo de parceira, pela MESMA
   // validação do botão Aplicar. Nunca sobrepõe cupom de parceira aplicado ou digitado, nem saldo da Academia.
@@ -1107,6 +1157,14 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     if (creatorLinkTried.current || items.length === 0 || !checkoutDraftRestored || !quote) return;
+
+    if (quote.singleCoupon) {
+      if (appliedCoupon || appliedPartnerCoupon) {
+        creatorLinkTried.current = true;
+        return;
+      }
+      if (!linkCouponMayEnter("creator")) return;
+    }
 
     let state = null;
 
@@ -1136,6 +1194,8 @@ export default function CheckoutPage() {
       try {
         const validation = await validatePartnerCouponUi(code, partnerBaseOf(quote, appliedCoupon));
 
+        if (quote.singleCoupon && !linkCouponMayEnter("creator")) return;
+
         resetPendingCardAttempt();
         // A cliente pode ter aplicado ou digitado outro cupom de parceira enquanto a validação rodava: o dela vale.
         setAppliedPartnerCoupon((current) => current ?? validation);
@@ -1149,7 +1209,7 @@ export default function CheckoutPage() {
     })();
     // validatePartnerCouponUi/resetPendingCardAttempt são funções do próprio componente (estáveis para este uso).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checkoutDraftRestored, quote, appliedPartnerCoupon, appliedStoreCredit, items.length]);
+  }, [checkoutDraftRestored, quote, appliedCoupon, appliedPartnerCoupon, appliedStoreCredit, items.length]);
 
   // Meta InitiateCheckout: uma vez ao abrir o checkout com sacola calculada (só com o pixel carregado e o aceite de marketing).
   const initiateCheckoutSent = useRef(false);
@@ -1195,7 +1255,9 @@ export default function CheckoutPage() {
       try {
         if (appliedCoupon) {
           commercial = await validateCommercialCoupon(appliedCoupon.code, commercialBaseOf(quote));
-          setAppliedCoupon(commercial);
+          const checked = commercial;
+          // A cliente pode ter trocado ou removido o cupom enquanto a conferência rodava: o que ela fez vale.
+          setAppliedCoupon((current) => (current?.code === appliedCoupon.code ? checked : current));
         }
       } catch (err) {
         if (appliedCoupon?.code === "GPT10") {
@@ -1207,18 +1269,26 @@ export default function CheckoutPage() {
         }
 
         commercial = null;
-        setAppliedCoupon(null);
-        setCouponError(err instanceof Error ? `${appliedCoupon?.code}: ${err.message}` : "O cupom não vale mais para este pedido.");
+        // Trocado ou removido pela cliente enquanto conferia: não há o que avisar.
+        if (couponsNow.current.commercial === appliedCoupon?.code) {
+          setAppliedCoupon(null);
+          setCouponNotice("");
+          setCouponError(err instanceof Error ? `${appliedCoupon?.code}: ${err.message}` : "O cupom não vale mais para este pedido.");
+        }
       }
 
       try {
         if (appliedPartnerCoupon) {
           const partnerBaseCents = partnerBaseOf(quote, commercial);
 
-          setAppliedPartnerCoupon(await validatePartnerCouponUi(appliedPartnerCoupon.code, partnerBaseCents));
+          const checked = await validatePartnerCouponUi(appliedPartnerCoupon.code, partnerBaseCents);
+          setAppliedPartnerCoupon((current) => (current?.code === appliedPartnerCoupon.code ? checked : current));
         }
       } catch (err) {
+        if (couponsNow.current.partner !== appliedPartnerCoupon?.code) return;
+
         setAppliedPartnerCoupon(null);
+        setCouponNotice("");
         setPartnerCouponError(err instanceof Error ? err.message : "O cupom da parceira não vale mais para este pedido.");
       }
     })();
@@ -1617,11 +1687,33 @@ export default function CheckoutPage() {
     setCardPayerEmail("");
     setOrderError("");
   }
+  // Cupom único: enquanto um cupom é validado, o outro campo espera (o último a ser aplicado fica claro). Chave desligada: como antes.
+  const couponBusy = Boolean(quote?.singleCoupon) && (loadingCoupon || loadingPartnerCoupon);
+
+  /** Cupom único: o cupom novo já foi aceito; tira o que estava, avisa a troca e não deixa o do link voltar sozinho. */
+  function replaceOtherCoupons(side: "commercial" | "partner", code: string) {
+    const { commercial, partner } = couponsNow.current;
+
+    try {
+      if (commercial === "GPT10" && code !== "GPT10") removeGpt10(window.localStorage);
+      if (partner && partner !== code) markCreatorLinkRemoved(window.localStorage, partner);
+    } catch {
+      // sem armazenamento
+    }
+
+    if (side === "commercial") setAppliedPartnerCoupon(null);
+    else setAppliedCoupon(null);
+
+    setCouponError("");
+    setPartnerCouponError("");
+    setCouponNotice(couponSwapMessage([commercial, partner], code) ?? "");
+  }
+
   async function handleApplyCommercialCoupon() {
     const code =
       couponCode.trim().toUpperCase();
 
-    if (!code || !quote) return;
+    if (!code || !quote || couponBusy) return;
 
     // C\u00f3digo de saldo da Academia (CRED\u2026): confere o valor e tira os cupons (saldo n\u00e3o junta com cupom; a promo\u00e7\u00e3o fica).
     if (isStoreCreditCode(code)) {
@@ -1644,6 +1736,7 @@ export default function CheckoutPage() {
         setAppliedCoupon(null);
         setAppliedPartnerCoupon(null);
         setPartnerCouponError("");
+        setCouponNotice("");
         setAppliedStoreCredit({ code, valueCents: data.valueCents });
         setCouponCode("");
       } catch (err) {
@@ -1660,7 +1753,7 @@ export default function CheckoutPage() {
       return;
     }
 
-    if (appliedCoupon) {
+    if (appliedCoupon && !quote.singleCoupon) {
       setCouponError(
         "J\u00e1 existe um cupom comercial aplicado."
       );
@@ -1680,7 +1773,9 @@ export default function CheckoutPage() {
       resetPendingCardAttempt();
       setAppliedCoupon(validation);
 
-      if (appliedPartnerCoupon) {
+      if (quote.singleCoupon) {
+        replaceOtherCoupons("commercial", validation.code);
+      } else if (appliedPartnerCoupon) {
         const partnerBaseCents =
           partnerBaseOf(quote, validation);
 
@@ -1711,7 +1806,7 @@ export default function CheckoutPage() {
     const code =
       partnerCouponCode.trim().toUpperCase();
 
-    if (!code || !quote) return;
+    if (!code || !quote || couponBusy) return;
 
     if (appliedStoreCredit || isStoreCreditCode(code)) {
       setPartnerCouponError(
@@ -1722,7 +1817,7 @@ export default function CheckoutPage() {
       return;
     }
 
-    if (appliedPartnerCoupon) {
+    if (appliedPartnerCoupon && !quote.singleCoupon) {
       setPartnerCouponError(
         "J\u00e1 existe um cupom UGC/parceira aplicado."
       );
@@ -1744,6 +1839,8 @@ export default function CheckoutPage() {
 
       resetPendingCardAttempt();
       setAppliedPartnerCoupon(validation);
+      if (quote.singleCoupon) replaceOtherCoupons("partner", validation.code);
+
       setPartnerCouponCode("");
     } catch (err) {
       setPartnerCouponError(
@@ -1770,6 +1867,7 @@ export default function CheckoutPage() {
 
     setAppliedCoupon(null);
     setCouponError("");
+    setCouponNotice("");
   }
 
   function removePartnerCoupon() {
@@ -1786,11 +1884,12 @@ export default function CheckoutPage() {
 
     setAppliedPartnerCoupon(null);
     setPartnerCouponError("");
+    setCouponNotice("");
   }
 
   // Preço do site depois das ofertas: base do cupom da criadora (decideCampaignCoupons).
   /*
-   * Cupom único (COM-011 a 013 e COM-026): a MESMA conta do servidor (single-coupon.ts). Recalcula sozinha quando muda CEP,
+   * Cupom único (COM-011 a 013 e COM-2703): a MESMA conta do servidor (single-coupon.ts). Recalcula sozinha quando muda CEP,
    * entrega, pagamento, quantidade ou produto (tudo isso muda quote/selectedShipping/paymentMethod). Empate ou sem CEP: o combo.
    */
   const couponScenarioQuote: Quote | null = quote?.couponScenario ? { ...quote, ...quote.couponScenario } : null;
@@ -1814,7 +1913,9 @@ export default function CheckoutPage() {
         }
       )
     : null;
-  const couponNotUsedText = singleCoupon?.winner === "none" ? "não usado: ficou o combo" : "não usado: vale um cupom por pedido";
+  // Rascunho antigo com dois cupons: nenhum entra na conta até a cliente escolher.
+  const couponChoiceText = quote?.singleCoupon && appliedCoupon && appliedPartnerCoupon ? chooseCouponMessage(appliedCoupon.code, appliedPartnerCoupon.code) : null;
+  const couponNotUsedText = couponChoiceText ? "escolha um dos dois" : "não usado: ficou o combo";
   // Daqui para baixo, a conta usa o lado vencedor.
   const pricingQuote: Quote | null = singleCoupon && singleCoupon.winner !== "none" && couponScenarioQuote ? couponScenarioQuote : quote;
   // Só com a chave ligada (o servidor manda couponScenario): com ela desligada, a tela fica como antes.
@@ -2106,6 +2207,11 @@ export default function CheckoutPage() {
                 return;
               }
 
+              if (couponChoiceText) {
+                setOrderError(couponChoiceText);
+                return;
+              }
+
               setCreatingOrder(true);
 
               try {
@@ -2265,6 +2371,7 @@ export default function CheckoutPage() {
 
                 // Cupom único: cupom recusado agora sai da sacola com o motivo; só o valor mudou, a cliente confirma o novo.
                 if (response.status === 409 && data?.code === "COUPON_REFUSED") {
+                  setCouponNotice("");
                   if (data.field === "partnerCoupon") {
                     setAppliedPartnerCoupon(null);
                     setPartnerCouponError(data.error);
@@ -2832,6 +2939,7 @@ export default function CheckoutPage() {
                       }
                       disabled={
                         loadingCoupon ||
+                        couponBusy ||
                         !couponCode.trim() ||
                         !quote
                       }
@@ -2915,6 +3023,7 @@ export default function CheckoutPage() {
                         }
                         disabled={
                           loadingPartnerCoupon ||
+                          couponBusy ||
                           !partnerCouponCode.trim() ||
                           !quote
                         }
@@ -2956,6 +3065,26 @@ export default function CheckoutPage() {
                     </div>
                   ) : null}
 
+
+                  {couponNotice ? (
+                    <p className="mt-3 rounded-xl border border-[#26352c]/15 bg-white px-3 py-3 text-xs leading-5 text-[#26352c]/75" role="status" aria-live="polite" data-testid="cupom-trocado">
+                      {couponNotice}
+                    </p>
+                  ) : null}
+
+                  {couponChoiceText && appliedCoupon && appliedPartnerCoupon ? (
+                    <div className="mt-3 rounded-xl border border-[#26352c]/15 bg-white px-3 py-3 text-xs leading-5 text-[#26352c]/75" role="alert" data-testid="cupom-escolha">
+                      <p>{couponChoiceText}</p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        <button type="button" onClick={removePartnerCoupon} className="rounded-full border border-[#26352c]/20 px-4 py-2 font-medium">
+                          Usar {appliedCoupon.code}
+                        </button>
+                        <button type="button" onClick={removeCommercialCoupon} className="rounded-full border border-[#26352c]/20 px-4 py-2 font-medium">
+                          Usar {appliedPartnerCoupon.code}
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
 
                   {comboInCart || singleCouponText ? (
                     <div className="mt-3 rounded-xl border border-[#26352c]/15 bg-white px-3 py-3 text-xs leading-5 text-[#26352c]/75" role="status" aria-live="polite" data-testid="cupom-x-combo">
