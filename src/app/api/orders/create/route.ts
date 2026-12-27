@@ -30,6 +30,7 @@ import { PARTNER_EVENT_PARKED_UNTIL } from "@/lib/partners/confirm-paid";
 import { comboWonOrderCreatedPayload } from "@/lib/partners/combo-won";
 
 import { validatePartnerCoupon } from "@/lib/partners/academia";
+import { lookupPartnerCoupon, partnerCodeHasValidLength, PartnerCouponInvalidError } from "@/lib/partners/coupon-lookup";
 import { storeCreditRequest, storeCreditRefusalMessage } from "@/lib/partners/store-credit-api";
 import { enqueueStoreCreditEvent } from "@/lib/partners/store-credit";
 import { isStoreCreditCode, normalizeStoreCreditCode, splitStoreCredit } from "@/lib/checkout/store-credit-math";
@@ -297,13 +298,15 @@ async function resolvePartnerCoupon(
   }
 
   const validated =
-    await validatePartnerCoupon(
-      code,
-      subtotalCents
-    );
+    partnerCodeHasValidLength(code)
+      ? await validatePartnerCoupon(
+          code,
+          subtotalCents
+        )
+      : null;
 
   if (!validated) {
-    throw new Error(
+    throw new PartnerCouponInvalidError(
       `Cupom UGC/parceira ${code} invalido ou indisponivel.`
     );
   }
@@ -415,14 +418,10 @@ async function decideComboVsCouponForOrder(input: {
   let creator: Record<string, unknown> | null = null;
 
   if (!couponWins && input.informedPartnerCouponCode) {
-    let partner: Awaited<ReturnType<typeof resolvePartnerCoupon>> = null;
-    let lookupFailed = false;
-
-    try {
-      partner = await resolvePartnerCoupon(input.informedPartnerCouponCode, baseOf(input.offerResult, input.campaignOfferResult));
-    } catch {
-      lookupFailed = true;
-    }
+    // Código inexistente ou vencido não é falha de consulta: não vira aviso à Academia (coupon-lookup.ts).
+    const { partner, lookupFailed } = await lookupPartnerCoupon(() =>
+      resolvePartnerCoupon(input.informedPartnerCouponCode, baseOf(input.offerResult, input.campaignOfferResult))
+    );
 
     creator = creatorRecordWhenComboWins({ typedCode: input.informedPartnerCouponCode, partner, lookupFailed, decision, couponRefused });
   }

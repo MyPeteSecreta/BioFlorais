@@ -77,6 +77,11 @@ export async function validatePartnerCoupon(
     });
 
   if (!data.valid) {
+    // "erro_interno" com 200 = o banco da Academia não respondeu: é falha de consulta, não cupom inválido.
+    if (data.reason === "erro_interno") {
+      throw new Error("A Academia não conseguiu conferir o cupom agora.");
+    }
+
     return null;
   }
 
