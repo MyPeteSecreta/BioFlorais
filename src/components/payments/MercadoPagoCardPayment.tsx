@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CARD_FORM_TIMEOUT_MESSAGE, CARD_FORM_TIMEOUT_MS } from "@/lib/payments/checkout-timeouts";
-import { CARD_FORM_FAILED_MESSAGE, cardFormCause, isCriticalFormError, nonCriticalFormMessage, type CARD_SCREEN_STEPS } from "@/lib/payments/card-steps";
+import { cardFailure } from "@/lib/checkout/etapas";
+import { marcarEtapa } from "@/lib/checkout/marcar-etapa";
+import { CARD_FORM_FAILED_MESSAGE, cardFormCause, isCriticalFormError, nonCriticalFormMessage } from "@/lib/payments/card-form-errors";
 import {
   CardPayment,
   initMercadoPago,
@@ -47,16 +49,6 @@ function deviceSessionId(): string | undefined {
   const value = (window as unknown as { MP_DEVICE_SESSION_ID?: unknown }).MP_DEVICE_SESSION_ID;
 
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
-}
-
-/** Anota o passo no pedido (só o nome do passo e um código da lista). Nunca atrapalha o pagamento. */
-function sendCardStep(orderId: string, step: (typeof CARD_SCREEN_STEPS)[number], code?: string) {
-  void fetch("/api/payments/mercadopago/card/step", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    keepalive: true,
-    body: JSON.stringify({ orderId, step, code, device: window.innerWidth < 768 ? "celular" : "computador" }),
-  }).catch(() => undefined);
 }
 
 function formatBRL(cents: number) {
@@ -132,11 +124,11 @@ export default function MercadoPagoCardPayment({
   }, [publicKey, formReady]);
 
   useEffect(() => {
-    if (publicKey) sendCardStep(orderId, "opened");
+    if (publicKey) marcarEtapa("cartao_aberto", undefined, orderId);
   }, [publicKey, orderId]);
 
   useEffect(() => {
-    if (formTimedOut) sendCardStep(orderId, "timeout");
+    if (formTimedOut) marcarEtapa("erro_tecnico", "formulario_nao_abriu", orderId);
   }, [formTimedOut, orderId]);
 
   const amount = useMemo(
@@ -153,39 +145,20 @@ export default function MercadoPagoCardPayment({
   );
 
 
-  // BIO_INSTALLMENT_SELECTOR_V2
-  // BIO_WIDE_CARD_PAYMENT_V1
-  const [selectedInstallments, setSelectedInstallments] =
-    useState(1);
+  // BIO_INSTALLMENTS_INFO_V3 (Luis, 27/12, TEC-2703): as parcelas ficam SÓ no formulário do cartão; aqui, texto informativo.
+  const installmentText =
+    maxInstallments > 1
+      ? `Em até ${maxInstallments}x. Você escolhe as parcelas no formulário abaixo.`
+      : "Pagamento em 1x.";
+  const nextInstallment = maxInstallments < B2C_MAX_INSTALLMENTS ? maxInstallments + 1 : null;
 
+  const formArea = useRef<HTMLDivElement | null>(null);
+  const errorBox = useRef<HTMLDivElement | null>(null);
+
+  // A recusa aparece acima do formulário e o botão de pagar fica no fim dele: sem rolar, a cliente não via o aviso.
   useEffect(() => {
-    if (selectedInstallments > maxInstallments) {
-      setSelectedInstallments(maxInstallments);
-    }
-  }, [maxInstallments, selectedInstallments]);
-
-  const installmentOptions = useMemo(
-    () =>
-      [1, 2, 3].map((installments) => {
-        const enabled =
-          installments <= maxInstallments;
-
-        return {
-          installments,
-          enabled,
-          installmentCents: Math.ceil(
-            amountCents / installments
-          ),
-          missingCents: Math.max(
-            0,
-            installments *
-              B2C_MIN_INSTALLMENT_CENTS -
-              amountCents
-          ),
-        };
-      }),
-    [amountCents, maxInstallments]
-  );
+    if (error) errorBox.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [error]);
 
   // BIO_CARD_STABLE_BRICK_V1 (27/12, TEC-2701): o CardPayment do Mercado Pago DESMONTA e recria o formulário quando qualquer destas
   // propriedades muda de referência. Escritas direto no JSX, mudavam a cada atualização da tela: tocar numa parcela, um aviso ou uma
@@ -206,7 +179,7 @@ export default function MercadoPagoCardPayment({
         throw new Error("Parcelamento inválido para o valor deste pedido.");
       }
 
-      sendCardStep(orderId, "submitted");
+      marcarEtapa("cartao_enviado", undefined, orderId);
 
       const response = await fetch("/api/payments/mercadopago/card", {
         method: "POST",
@@ -221,13 +194,15 @@ export default function MercadoPagoCardPayment({
           deviceSessionId: deviceSessionId(),
         }),
       }).catch((networkError: unknown) => {
-        sendCardStep(orderId, "no_answer");
+        marcarEtapa("erro_tecnico", "rede", orderId);
         throw networkError;
       });
 
       const result = await response.json();
 
       if (!response.ok) {
+        const failure = cardFailure(response.status, result);
+        marcarEtapa(failure.step, failure.code, orderId);
         throw new Error(result?.error || "Não foi possível processar o cartão.");
       }
 
@@ -254,15 +229,9 @@ export default function MercadoPagoCardPayment({
     setFormReady(true);
     setFormTimedOut(false);
     setError("");
-    sendCardStep(orderId, "ready");
-  }, [orderId]);
-
-  // Só o fato de ter começado a digitar: os primeiros números do cartão NÃO são lidos nem enviados.
-  const typingSent = useRef(false);
-  const onBinChange = useCallback(() => {
-    if (typingSent.current) return;
-    typingSent.current = true;
-    sendCardStep(orderId, "typing");
+    marcarEtapa("cartao_pronto", undefined, orderId);
+    // BIO_CARD_FIRST_FIELD_SCROLL_V1: os campos são quadros protegidos do Mercado Pago; ele não oferece como pôr o cursor neles. A tela vai até lá.
+    formArea.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [orderId]);
 
   const onError = useCallback((brickError: unknown) => {
@@ -270,7 +239,7 @@ export default function MercadoPagoCardPayment({
     const critical = isCriticalFormError(brickError);
 
     console.error("[mercadopago/card-brick]", cause);
-    sendCardStep(orderId, "form_error", cause);
+    marcarEtapa("erro_tecnico", cause, orderId);
 
     // Erro que não derruba o formulário (ex.: bandeira ainda não reconhecida) não pode dizer que ele "não carregou".
     const message = critical ? CARD_FORM_FAILED_MESSAGE : nonCriticalFormMessage(cause);
@@ -279,9 +248,6 @@ export default function MercadoPagoCardPayment({
       setError(message);
     }
   }, [orderId]);
-
-  const installmentText =
-    "Escolha abaixo a quantidade de parcelas.";
 
   if (!publicKey) {
     return (
@@ -322,71 +288,12 @@ export default function MercadoPagoCardPayment({
       </header>
 
       <div className="px-4 py-5 sm:px-6 sm:py-6">
-        <div className="mb-5">
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <p className="text-sm font-semibold text-[#26352c]">
-                Escolha o parcelamento
-              </p>
-              <p className="mt-1 text-xs text-[#26352c]/55">
-                Parcela mínima de R$ 50,00 • máximo de 3x
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            {installmentOptions.map((option) => {
-              const selected =
-                selectedInstallments === option.installments;
-
-              return (
-                <button
-                  key={option.installments}
-                  type="button"
-                  disabled={!option.enabled || processing}
-                  onClick={() => {
-                    if (!option.enabled) return;
-                    setError("");
-                    setSelectedInstallments(option.installments);
-                  }}
-                  aria-pressed={selected}
-                  className={[
-                    "min-w-0 rounded-xl border px-3 py-3 text-center transition",
-                    option.enabled
-                      ? "cursor-pointer"
-                      : "cursor-not-allowed bg-[#f7f4ed]/60 opacity-45",
-                    selected
-                      ? "border-[#8b7445] bg-[#faf8f3] shadow-sm"
-                      : "border-[#26352c]/10 bg-white",
-                  ].join(" ")}
-                >
-                  <span className="block text-base font-semibold text-[#26352c]">
-                    {option.installments}x
-                  </span>
-
-                  <span className="mt-1 block whitespace-nowrap text-xs text-[#26352c]/70">
-                    {formatBRL(option.installmentCents)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {installmentOptions
-            .filter((option) => !option.enabled)
-            .map((option) => (
-              <p
-                key={`unlock-${option.installments}`}
-                className="mt-2 text-xs leading-5 text-[#8b7445]"
-              >
-                Faltam{" "}
-                <strong>
-                  {formatBRL(option.missingCents)}
-                </strong>{" "}
-                no pedido para liberar {option.installments}x.
-              </p>
-            ))}
-        </div>
+        <p className="mb-5 text-xs leading-5 text-[#26352c]/60" data-testid="parcelas-info">
+          Parcela mínima de {formatBRL(B2C_MIN_INSTALLMENT_CENTS)}, máximo de {B2C_MAX_INSTALLMENTS}x.
+          {nextInstallment
+            ? ` Faltam ${formatBRL(nextInstallment * B2C_MIN_INSTALLMENT_CENTS - amountCents)} no pedido para liberar ${nextInstallment}x.`
+            : null}
+        </p>
         <div className="mb-5 flex gap-3 rounded-2xl border border-[#8b7445]/15 bg-[#faf8f3] p-4">
           <div
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#8b7445] shadow-sm"
@@ -425,6 +332,7 @@ export default function MercadoPagoCardPayment({
 
         {error ? (
           <div
+            ref={errorBox}
             role="alert"
             className="mb-5 rounded-2xl border border-red-900/10 bg-red-50 p-4 text-sm text-red-900"
           >
@@ -448,13 +356,12 @@ export default function MercadoPagoCardPayment({
           </div>
         ) : null}
 
-        <div className="rounded-2xl border border-[#26352c]/10 bg-white p-3 sm:p-4">
+        <div ref={formArea} data-testid="formulario-cartao" className="scroll-mt-4 rounded-2xl border border-[#26352c]/10 bg-white p-3 sm:p-4">
           <CardPayment
             initialization={initialization}
             customization={customization}
             onSubmit={onSubmit}
             onReady={onReady}
-            onBinChange={onBinChange}
             onError={onError}
           />
         </div>

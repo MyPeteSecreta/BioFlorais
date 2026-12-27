@@ -11,6 +11,7 @@ import {
 } from "@/lib/db/schema";
 import { confirmPartnerPaid } from "@/lib/partners/confirm-paid";
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
+import { checkoutEtapasOn, recordPaidStep } from "@/lib/checkout/etapas";
 import { sendMetaCapiPurchase } from "@/lib/meta-capi";
 import { sendAdsServerPurchase } from "@/lib/ads-capi";
 import { getSiteUrl } from "@/lib/seo/site-url";
@@ -253,6 +254,9 @@ export async function finalizeMercadoPagoPaid(
 
   // ChatGPT Ads pelo servidor (pega o Pix pago depois): só pedido com o código do anúncio; sem OPENAI_CONVERSIONS_API_KEY não envia.
   await sendAdsServerPurchase(getAppSqlRunner(), input.orderId, { siteUrl: getSiteUrl(), paidAt });
+
+  // Medida das etapas da compra: "pago", uma vez por pedido (desligada por padrão; nunca lança).
+  if (checkoutEtapasOn()) await recordPaidStep(getAppSqlRunner(), input.orderId);
 
   // E-mail "pagamento confirmado" (uma vez; nunca atrapalha a finalização).
   scheduleOrderEmail(input.orderId);

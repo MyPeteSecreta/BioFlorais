@@ -286,7 +286,7 @@ export async function loadTrackingView(run: SqlRunner, orderId: string, now = ne
 
   const eventRows = await run(
     `SELECT event, carrier, tracking_code, tracking_url, note, to_char(created_at, 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS created_at
-       FROM order_events WHERE order_id = $1 AND event NOT LIKE 'card\\_step\\_%' ORDER BY created_at`,
+       FROM order_events WHERE order_id = $1 ORDER BY created_at`,
     [orderId]
   ).catch(() => []);
 

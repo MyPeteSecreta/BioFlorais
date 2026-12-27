@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CardPayment, initMercadoPago } from "@mercadopago/sdk-react";
 
 import { formatB2BCents } from "@/lib/b2b/format";
-import { CARD_FORM_FAILED_MESSAGE, cardFormCause, isCriticalFormError, nonCriticalFormMessage } from "@/lib/payments/card-steps";
+import { CARD_FORM_FAILED_MESSAGE, cardFormCause, isCriticalFormError, nonCriticalFormMessage } from "@/lib/payments/card-form-errors";
 import {
   B2B_MIN_INSTALLMENT_CENTS,
   resolveB2BAllowedInstallments,

@@ -15,7 +15,7 @@ import { useEffect, useRef, useState } from "react";
 import { QR_OPTIONS } from "@/lib/b2b/qr-options";
 import { PIX_COPIED_MESSAGE, PIX_COPY_HELP, PIX_QR_HELP, pixQrPayload } from "@/lib/payments/pix-code";
 
-export default function PixPayBox({ code, fallbackImageUrl = null, testId = "pix-box" }: { code: string; fallbackImageUrl?: string | null; testId?: string }) {
+export default function PixPayBox({ code, fallbackImageUrl = null, testId = "pix-box", onCopied }: { code: string; fallbackImageUrl?: string | null; testId?: string; onCopied?: () => void }) {
   const payload = pixQrPayload(code);
   const [qr, setQr] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -44,6 +44,7 @@ export default function PixPayBox({ code, fallbackImageUrl = null, testId = "pix
     try {
       await navigator.clipboard.writeText(payload);
       setCopied(true);
+      onCopied?.();
       window.setTimeout(() => setCopied(false), 6000);
     } catch {
       // Plano B (iPhone/navegadores que bloqueiam): seleciona o texto para o cliente copiar com o dedo.

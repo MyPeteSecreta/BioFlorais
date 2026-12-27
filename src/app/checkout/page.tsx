@@ -25,6 +25,7 @@ import { useGoogleEventOnce } from "@/components/measurement/useGoogleEventOnce"
 import { googleBeginCheckoutEvent, metaInitiateCheckoutEvent } from "@/lib/measurement";
 import { trackMetaWithServer } from "@/lib/measurement-client";
 import { creatorCouponBaseCents, decideCampaignCoupons } from "@/lib/campaign/esquenta-black";
+import { marcarEtapa } from "@/lib/checkout/marcar-etapa";
 import PixPayBox from "@/components/payments/PixPayBox";
 import { documentError } from "@/lib/checkout/document";
 import { B2C_FREE_SHIPPING_THRESHOLD_CENTS, B2C_PIX_DISCOUNT_PERCENT, B2C_SHIPPING_SUBSIDY_PERCENT, buildCheckoutBenefits, buildCheckoutTopStrip, pixDiscountCents } from "@/lib/checkout/benefits";
@@ -767,6 +768,7 @@ export default function CheckoutPage() {
           return;
         }
 
+        marcarEtapa("pix_gerado", undefined, pendingOrderId ?? undefined);
         setPixPayment({
           paymentId:
             data.paymentId,
@@ -791,6 +793,7 @@ export default function CheckoutPage() {
           return;
         }
 
+        marcarEtapa("erro_tecnico", isTimeoutError(error) || error instanceof TypeError ? "rede" : "pix_falhou", pendingOrderId ?? undefined);
         setPixError(
           isTimeoutError(error)
             ? PIX_TIMEOUT_MESSAGE
@@ -1309,6 +1312,44 @@ export default function CheckoutPage() {
     void trackCheckoutStep(step);
   }, []);
 
+  // Etapas da compra (TEC-2702): nomes e regras em lib/checkout/etapas.ts. Só o NOME da etapa sai daqui, nunca o que foi digitado.
+  const markFormSteps = useCallback(() => {
+    const form = document.getElementById("bio-checkout-form") as HTMLFormElement | null;
+    if (!form) return;
+
+    const filled = (names: string[]) =>
+      names.every((name) => {
+        const field = form.elements.namedItem(name) as HTMLInputElement | null;
+        return Boolean(field?.value.trim()) && Boolean(field?.validity.valid);
+      });
+
+    if (filled(["name", "email", "phone", "document"]) && !documentError((form.elements.namedItem("document") as HTMLInputElement).value)) marcarEtapa("dados_ok");
+    if (selectedShipping && filled(["postalCode", "street", "number", "neighborhood", "city", "state"])) marcarEtapa("entrega_ok");
+  }, [selectedShipping]);
+
+  useEffect(() => {
+    if (checkoutDraftRestored) markFormSteps();
+  }, [checkoutDraftRestored, markFormSteps]);
+
+  const payButtonOnPage = hydrated && items.length > 0 && !pendingOrderId;
+
+  useEffect(() => {
+    if (!payButtonOnPage || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      marcarEtapa("botao_visivel");
+      observer.disconnect();
+    }, { threshold: 0.9 });
+
+    document.querySelectorAll("[data-botao-pagar]").forEach((button) => observer.observe(button));
+
+    return () => observer.disconnect();
+  }, [payButtonOnPage]);
+
+  // Trava do toque duplo: vale na hora, antes de a tela redesenhar o botão apagado.
+  const creatingOrderNow = useRef(false);
+
   // checkout_visto: uma vez, quando o checkout aparece COM itens (depois de ler a sacola).
   const checkoutSeenSent = useRef(false);
 
@@ -1317,6 +1358,7 @@ export default function CheckoutPage() {
 
     checkoutSeenSent.current = true;
     void trackEvent("checkout_visto");
+    marcarEtapa("checkout_aberto");
   }, [hydrated, items.length]);
   const markStepForField = useCallback(
     (name: string) => {
@@ -1953,13 +1995,13 @@ export default function CheckoutPage() {
       )
     );
 
-  // Faixa de benefícios (genérica, calculada da configuração real; o B2C da Bio não tem desconto por forma de pagamento).
+  // Faixa de benefícios (genérica, calculada da configuração real). "Pix com desconto" só com o Pix escolhido (27/12, TEC-2702).
   const checkoutBenefits = buildCheckoutBenefits({
     kind: "b2c",
     subtotalCents: shippingBaseCents,
     freeShippingThresholdCents,
     shippingSubsidyPercent: B2C_SHIPPING_SUBSIDY_PERCENT,
-    paymentDiscountPercent: { pix: B2C_PIX_DISCOUNT_PERCENT / 100 },
+    paymentDiscountPercent: { pix: paymentMethod === "pix" ? B2C_PIX_DISCOUNT_PERCENT / 100 : 0 },
   });
 
   const checkoutTopStrip = buildCheckoutTopStrip({
@@ -2122,6 +2164,7 @@ export default function CheckoutPage() {
             onInput={(event) => {
               // autofill do navegador dispara input sem foco: também conta como mexer na etapa
               markStepForField((event.target as unknown as HTMLInputElement).name);
+              markFormSteps();
               window.setTimeout(saveCheckoutDraft, 0);
             }}
             onChange={() => {
@@ -2134,9 +2177,13 @@ export default function CheckoutPage() {
               const form =
                 event.currentTarget;
 
+              if (creatingOrderNow.current || pendingOrderId) return;
+
               if (!form.reportValidity()) {
                 return;
               }
+
+              markFormSteps();
 
               setOrderError("");
 
@@ -2212,6 +2259,7 @@ export default function CheckoutPage() {
                 return;
               }
 
+              creatingOrderNow.current = true;
               setCreatingOrder(true);
 
               try {
@@ -2383,6 +2431,8 @@ export default function CheckoutPage() {
                   setConfirmedTotal({ screenCents: checkoutTotalCents, serverCents: data.totalCents });
                 }
 
+                if (!data || response.status >= 500) marcarEtapa("erro_tecnico", "pedido_falhou");
+
                 if (!response.ok || !data) {
                   throw new Error(
                     data?.error ??
@@ -2424,6 +2474,7 @@ export default function CheckoutPage() {
                   })
                 );
 
+                marcarEtapa("pedido_criado", undefined, String(data.order.id));
                 setPendingOrderId(data.order.id);
                 setPendingOrderStatus(
                   data.order.status ?? (paymentMethod === "card" ? "checkout_pending" : "pending")
@@ -2440,10 +2491,12 @@ export default function CheckoutPage() {
               }
               catch (err) {
 
+                if (isTimeoutError(err) || err instanceof TypeError) marcarEtapa("erro_tecnico", "rede");
                 setOrderError(requestErrorMessage(err, ORDER_NO_ANSWER_MESSAGE));
 
               }
               finally {
+                creatingOrderNow.current = false;
                 setCreatingOrder(false);
               }
             }}
@@ -3602,7 +3655,7 @@ export default function CheckoutPage() {
 
                         {pixPayment ? (
                           <div className="space-y-4">
-                            <PixPayBox code={pixPayment.qrCode} fallbackImageUrl={pixPayment.qrImageUrl} />
+                            <PixPayBox code={pixPayment.qrCode} fallbackImageUrl={pixPayment.qrImageUrl} onCopied={() => marcarEtapa("pix_copiado", undefined, pendingOrderId)} />
 
                             {pixPayment.expiresAt ? (
                               <p className="text-center text-xs text-[#26352c]/45">
@@ -3624,7 +3677,11 @@ export default function CheckoutPage() {
               type="submit"
               form="bio-checkout-form"
               disabled={submitDisabled}
-              onClick={() => markStep("pagamento")}
+              data-botao-pagar
+              onClick={() => {
+                markStep("pagamento");
+                marcarEtapa("forma_escolhida", paymentMethod === "card" ? "cartao" : "pix");
+              }}
               className="mt-3 w-full rounded-full bg-[#26352c] px-6 py-3.5 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {submitLabel}
@@ -3672,7 +3729,11 @@ export default function CheckoutPage() {
               type="submit"
               form="bio-checkout-form"
               disabled={submitDisabled}
-              onClick={() => markStep("pagamento")}
+              data-botao-pagar
+              onClick={() => {
+                markStep("pagamento");
+                marcarEtapa("forma_escolhida", paymentMethod === "card" ? "cartao" : "pix");
+              }}
               className="shrink-0 rounded-full bg-[#26352c] px-6 py-3.5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
               data-testid="continuar-fixo"
             >
@@ -3703,7 +3764,7 @@ export default function CheckoutPage() {
               </h2>
 
               <p className="mt-2 max-w-2xl text-sm leading-6 text-[#26352c]/60">
-                Escolha o parcelamento e preencha os dados do cartão em ambiente seguro.
+                Preencha os dados do cartão e escolha as parcelas em ambiente seguro.
               </p>
             </div>
 

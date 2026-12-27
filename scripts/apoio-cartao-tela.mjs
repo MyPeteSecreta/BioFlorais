@@ -5,7 +5,9 @@
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 
-import * as steps from "../src/lib/payments/card-steps.ts";
+import * as etapas from "../src/lib/checkout/etapas.ts";
+import * as marcar from "../src/lib/checkout/marcar-etapa.ts";
+import * as formErrors from "../src/lib/payments/card-form-errors.ts";
 import * as timeouts from "../src/lib/payments/checkout-timeouts.ts";
 
 const require = createRequire(import.meta.url);
@@ -31,12 +33,15 @@ class Node {
   removeEventListener() {}
   fire(name) { this[`on${name}`]?.({}); for (const fn of this.handlers?.[name] ?? []) fn({}); }
   contains() { return false; }
+  scrollIntoView() { this.ownerDocument.scrolls.push(this.attributes["data-testid"] ?? this.attributes.role ?? this.nodeName); }
   find(test) { for (const n of this.childNodes) { const hit = test(n) ? n : n.find(test); if (hit) return hit; } return null; }
 }
 
 /** Monta o componente e devolve o que o teste precisa: contagens, chamadas de rede, texto da tela e um clique. */
 export async function openCardScreen({ file, source, props, fetchImpl }) {
   const doc = new Node(9, "#document", null);
+  doc.scrolls = [];
+  const session = new Map();
   doc.createElement = (n) => new Node(1, n.toUpperCase(), doc);
   doc.createElementNS = (_ns, n) => doc.createElement(n);
   doc.createTextNode = (t) => Object.assign(new Node(3, "#text", doc), { data: t });
@@ -54,7 +59,7 @@ export async function openCardScreen({ file, source, props, fetchImpl }) {
   Object.assign(win, {
     window: win, document: doc, HTMLIFrameElement: class {}, HTMLElement: Node, Node, innerWidth: 375, IS_REACT_ACT_ENVIRONMENT: true,
     addEventListener() {}, removeEventListener() {},
-    fetch: async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return url.endsWith("/step") ? new Response(null, { status: 204 }) : fetchImpl(url, init); },
+    fetch: async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return url.endsWith("/etapa") ? new Response(null, { status: 204 }) : fetchImpl(url, init); },
     MercadoPago: class {
       bricks() {
         return { create: async (_name, _id, settings) => {
@@ -67,6 +72,7 @@ export async function openCardScreen({ file, source, props, fetchImpl }) {
     },
   });
   doc.defaultView = win;
+  win.sessionStorage = { getItem: (key) => session.get(key) ?? null, setItem: (key, value) => void session.set(key, value) };
   process.env.NEXT_PUBLIC_MERCADOPAGO_PUBLIC_KEY = "chave-de-teste";
 
   const ts = require("typescript");
@@ -75,7 +81,7 @@ export async function openCardScreen({ file, source, props, fetchImpl }) {
   const text = source ?? readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
   const js = ts.transpileModule(text, { compilerOptions: { module: "CommonJS", target: "ES2022", jsx: "react-jsx" } }).outputText;
   const known = {
-    "@/lib/payments/card-steps": steps, "@/lib/payments/checkout-timeouts": timeouts,
+    "@/lib/payments/card-form-errors": formErrors, "@/lib/checkout/etapas": etapas, "@/lib/checkout/marcar-etapa": marcar, "@/lib/payments/checkout-timeouts": timeouts,
     "@/lib/b2b/format": { formatB2BCents: String }, "@/lib/b2b/pricing": { B2B_MIN_INSTALLMENT_CENTS: 50000, resolveB2BAllowedInstallments: () => 1 },
   };
   const mod = { exports: {} };
@@ -89,11 +95,11 @@ export async function openCardScreen({ file, source, props, fetchImpl }) {
   await settle();
   await settle();
 
-  const propsOf = (n) => n[Object.keys(n).find((k) => k.startsWith("__reactProps$"))] ?? {};
   return {
     brick, calls, settle, act,
     text: () => box.textContent,
-    clickInstallment: (n) => act(async () => propsOf(box.find((x) => x.nodeName === "BUTTON" && x.textContent.startsWith(`${n}x`))).onClick()),
+    scrolls: doc.scrolls,
+    hasButton: () => Boolean(box.find((x) => x.nodeName === "BUTTON")),
     close: () => act(async () => root.unmount()),
   };
 }
