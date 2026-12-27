@@ -13,6 +13,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import { buildCartSuggestions, shippingGap } from "@/lib/cart-suggestions";
 import { B2C_FREE_SHIPPING_THRESHOLD_CENTS } from "@/lib/checkout/benefits";
 import { useCartImages } from "@/lib/cart-images";
+import FotoLeve from "@/components/ui/FotoLeve";
 
 const brl = (cents: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(cents / 100);
 
@@ -59,8 +60,7 @@ export default function CartShippingSuggestions({ baseCents, variant = "full" }:
         {suggestions.map((suggestion) => (
           <li key={suggestion.slug} className="flex min-w-0 items-center gap-3 rounded-2xl bg-white p-2.5" data-testid="sugestao-item">
             {!compact && (
-              // eslint-disable-next-line @next/next/no-img-element
-              images[suggestion.slug] ? <img src={images[suggestion.slug] as string} alt="" className="h-14 w-14 shrink-0 rounded-xl object-contain" /> : <span className="h-14 w-14 shrink-0 rounded-xl bg-[#f8f5ee]" aria-hidden="true" />
+              images[suggestion.slug] ? <FotoLeve size={56} src={images[suggestion.slug] as string} alt="" className="h-14 w-14 shrink-0 rounded-xl object-contain" /> : <span className="h-14 w-14 shrink-0 rounded-xl bg-[#f8f5ee]" aria-hidden="true" />
             )}
             <div className="min-w-0 flex-1">
               <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#26352c]/45">{suggestion.kind}</p>

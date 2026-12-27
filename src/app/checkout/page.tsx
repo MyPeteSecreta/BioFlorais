@@ -1,6 +1,7 @@
 "use client";
 
 import TrackOrderCard from "@/components/TrackOrderCard";
+import FotoLeve from "@/components/ui/FotoLeve";
 import AdsPurchaseTag from "@/components/consent/AdsPurchaseTag";
 import { hasMarketingConsent } from "@/lib/consent";
 import { cartItemDisplay } from "@/lib/cart-display";
@@ -3048,7 +3049,7 @@ export default function CheckoutPage() {
                     <span className="flex min-w-0 items-center gap-3 text-[#26352c]/70">
                       {display.image ? (
                         <span className="flex h-14 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#f2eee5]">
-                          <img src={display.image} alt="" className="h-full w-full object-contain p-1" />
+                          <FotoLeve src={display.image} alt="" size={56} className="h-full w-full object-contain p-1" />
                         </span>
                       ) : null}
                       <span className="min-w-0">

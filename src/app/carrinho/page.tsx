@@ -21,6 +21,7 @@ import {
 } from "@/components/cart/CartProvider";
 import { cartItemDisplay } from "@/lib/cart-display";
 import { useCartImages } from "@/lib/cart-images";
+import FotoLeve from "@/components/ui/FotoLeve";
 
 interface QuoteItem {
   productSlug: string;
@@ -289,11 +290,10 @@ export default function CartPage() {
                       <div className="flex gap-4 md:gap-6">
                         {display.image ? (
                           <div className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#f2eee5] md:h-28 md:w-24">
-                            <img
-                              src={
-                                display.image
-                              }
+                            <FotoLeve
+                              src={display.image}
                               alt=""
+                              size={112}
                               className="h-full w-full object-contain p-2"
                             />
                           </div>

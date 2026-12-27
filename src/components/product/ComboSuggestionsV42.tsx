@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { COMBO_COUPON_FIXED_TEXT } from "@/lib/commerce/combo-vs-coupon";
 
 import { useCart } from "@/components/cart/CartProvider";
+import FotoLeve from "@/components/ui/FotoLeve";
 import { COMBOS_V42_PRESENTATIONS, COMBOS_V42_TESTE_ABC_ON, comboV42PriceCents, type ComboV42Presentation } from "@/lib/commerce/combos-v42";
 
 export type ComboV42Item = { slug: string; label: string; image: string | null; priceCents: number };
@@ -111,8 +112,7 @@ export default function ComboSuggestionsV42({ combos, items, picked, choices, on
           <span className="flex shrink-0 -space-x-2">
             {slugs.map((slug, i) =>
               items[slug]?.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={`${slug}-${i}`} src={items[slug].image!} alt="" className="h-10 w-10 rounded-full border-2 border-white bg-[#f6efe6] object-cover sm:h-11 sm:w-11" loading="lazy" />
+                <FotoLeve key={`${slug}-${i}`} src={items[slug].image!} alt="" size={44} className="h-10 w-10 rounded-full border-2 border-white bg-[#f6efe6] object-cover sm:h-11 sm:w-11" loading="lazy" />
               ) : (
                 <span key={`${slug}-${i}`} className="h-10 w-10 rounded-full border-2 border-white bg-[#f6efe6] sm:h-11 sm:w-11" />
               )

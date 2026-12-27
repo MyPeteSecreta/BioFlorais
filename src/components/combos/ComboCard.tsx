@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { useCart } from "@/components/cart/CartProvider";
+import FotoLeve from "@/components/ui/FotoLeve";
 import { formatBRL } from "@/lib/format-brl";
 
 export type ComboCardVersion = {
@@ -49,8 +50,7 @@ export default function ComboCard({
         {version.products.map((product) => (
           <div key={product.slug} className="flex h-40 flex-1 items-center justify-center rounded-2xl bg-[#fbf5f1] p-2">
             {product.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={product.image} alt={`${product.name} ${product.content}`} loading="lazy" className="max-h-full max-w-full object-contain" />
+              <FotoLeve size={144} src={product.image} alt={`${product.name} ${product.content}`} loading="lazy" className="max-h-full max-w-full object-contain" />
             ) : (
               <span className="text-center text-xs text-[#9c8c98]">{product.name}</span>
             )}

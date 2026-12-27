@@ -12,6 +12,7 @@
 
 import { comboV42Numbers, type ComboV42Item, type ComboV42View } from "@/components/product/ComboSuggestionsV42";
 import { pixPrice } from "@/lib/product-conversion";
+import FotoLeve from "@/components/ui/FotoLeve";
 
 const brl = (cents: number) => `R$ ${(cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
@@ -36,8 +37,7 @@ export default function TwoFloralsHighlight({ combo, items, slugs, added, onSwap
         <span className="flex shrink-0 -space-x-3">
           {slugs.map((slug, i) =>
             items[slug]?.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={`${slug}-${i}`} src={items[slug].image!} alt={items[slug].label} className="h-14 w-14 rounded-full border-2 border-white bg-[#f6efe6] object-cover sm:h-16 sm:w-16" />
+              <FotoLeve key={`${slug}-${i}`} src={items[slug].image!} alt={items[slug].label} size={64} className="h-14 w-14 rounded-full border-2 border-white bg-[#f6efe6] object-cover sm:h-16 sm:w-16" />
             ) : (
               <span key={`${slug}-${i}`} className="h-14 w-14 rounded-full border-2 border-white bg-[#f6efe6] sm:h-16 sm:w-16" />
             )
