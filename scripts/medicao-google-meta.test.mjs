@@ -30,7 +30,7 @@ import { bioProducts } from "../src/lib/catalog/bio-products.ts";
 import { META_CONTENT_IDS } from "../src/lib/feeds/meta-content-ids.ts";
 import { isMetaPixelPath, isMetaSensitiveProductSlug, metaAllowedProductSlugs, metaContentId, productSlugFromPath } from "../src/lib/meta-privacy.ts";
 import { isPixelPath } from "../src/lib/ads-tag.ts";
-import { FEED_AD_EXCLUDED_SLUGS } from "../src/lib/feeds/products.ts";
+import { FEED_AD_EXCLUDED_SLUGS, feedProductPath } from "../src/lib/feeds/products.ts";
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
@@ -155,7 +155,7 @@ test("feeds: itens do catálogo, sem Rescue e sem Depressão, sem promessa de sa
     assert.match(item.price, /^\d+\.\d{2} BRL$/);
     assert.equal(item.brand, "Bio Florais");
     assert.equal(item.availability, "in stock");
-    assert.ok(item.link.endsWith(`/produto/${Object.keys(FEED_SHORT_IDS).find((slug) => FEED_SHORT_IDS[slug] === item.id) ?? item.id}`), item.link);
+    assert.ok(item.link.endsWith(feedProductPath(Object.keys(FEED_SHORT_IDS).find((slug) => FEED_SHORT_IDS[slug] === item.id) ?? item.id)), item.link);
     assert.ok(item.title.length > 8 && item.title.length <= 150, item.title);
     assert.ok(!/\b(trata|tratamento|cura|curar|elimina|acaba com|alivia|combate|previne|melhora|rem[eé]dio|medicamento)\b/i.test(item.description), `promessa de saúde: ${item.description}`);
 

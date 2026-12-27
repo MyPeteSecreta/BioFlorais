@@ -144,6 +144,17 @@ export function feedDescription(product: Pick<BioProduct, "name" | "category" | 
 
 export const feedPrice = (priceCents: number) => `${(priceCents / 100).toFixed(2)} BRL`;
 
+/**
+ * Endereço final do produto no feed (GER-2618 item 9, 26/12): o Perfume Spray Pet 500 ml tem página própria só como desvio
+ * temporário (307) para a página do perfume já no tamanho 500 ml (src/app/produto/[slug]/page.tsx). O feed aponta direto
+ * para esse endereço final, sem o desvio. Os demais seguem /produto/<slug>.
+ */
+export function feedProductPath(slug: string): string {
+  if (slug.startsWith("cosmeticos-pet-perfume-spray-") && slug.endsWith("-500ml")) return `/produto/${slug.slice(0, -6)}?tamanho=500ml`;
+
+  return `/produto/${slug}`;
+}
+
 /** Monta o item; devolve null se o produto não pode ir ao feed (regras acima ou sem imagem limpa). */
 export function buildFeedItem(product: BioProduct, siteUrl: string, imageFor: (product: BioProduct) => string | null, nowMs: number = Date.now()): FeedItem | null {
   if (!isFeedEligible(product)) return null;
@@ -159,7 +170,7 @@ export function buildFeedItem(product: BioProduct, siteUrl: string, imageFor: (p
     metaId: META_CONTENT_IDS[product.slug] ?? feedItemId(product.slug),
     title: feedTitle(product),
     description: feedDescription(product),
-    link: `${base}/produto/${product.slug}`,
+    link: `${base}${feedProductPath(product.slug)}`,
     imageLink: `${base}${encodeURI(image)}`,
     price: feedPrice(product.priceCents as number),
     availability: "in stock",

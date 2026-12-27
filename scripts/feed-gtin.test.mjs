@@ -7,10 +7,12 @@ import assert from "node:assert/strict";
 
 import { bioProducts } from "../src/lib/catalog/bio-products.ts";
 import { GTIN_BY_SLUG } from "../src/lib/feeds/gtin-data.ts";
-import { FEED_GTIN, buildFeedItem, renderGoogleFeedXml, renderMetaFeedCsv } from "../src/lib/feeds/products.ts";
+import { FEED_GTIN, buildFeedItem, feedProductPath, renderGoogleFeedXml, renderMetaFeedCsv } from "../src/lib/feeds/products.ts";
 
 const checkDigitOk = (ean) => /^\d{13}$/.test(ean) && (10 - ([...ean.slice(0, 12)].reduce((sum, digit, index) => sum + Number(digit) * (index % 2 ? 3 : 1), 0) % 10)) % 10 === Number(ean[12]);
 const items = bioProducts.map((product) => buildFeedItem(product, "https://www.bioflorais.com.br", () => "/img.jpg")).filter(Boolean);
+// slug de cada item pelo link (o Perfume Pet 500 ml aponta para o endereço final, ver feedProductPath)
+const slugOfLink = new Map(bioProducts.map((product) => [`https://www.bioflorais.com.br${feedProductPath(product.slug)}`, product.slug]));
 
 test("GTIN: 137 slugs, todos EAN-13 com dígito verificador válido, sem repetir e só de produtos do catálogo", () => {
   const entries = Object.entries(GTIN_BY_SLUG);
@@ -44,7 +46,7 @@ test("feed do Google: g:gtin + identifier_exists=yes em quem tem GTIN; identifie
   assert.ok(withGtin.length > 80, `muitos itens do feed têm GTIN (${withGtin.length} de ${items.length})`);
   assert.ok(without.length > 0);
   // o GTIN é por slug (o id do feed pode ser a versão curta do slug)
-  assert.ok(withGtin.every((item) => FEED_GTIN[item.link.split("/produto/")[1]] === item.gtin)); // 22/11: planilha antiga + EAN novos (src/lib/catalog/ean.ts)
+  assert.ok(withGtin.every((item) => FEED_GTIN[slugOfLink.get(item.link)] === item.gtin)); // 22/11: planilha antiga + EAN novos (src/lib/catalog/ean.ts)
 
   const xml = renderGoogleFeedXml(items, "https://www.bioflorais.com.br");
   assert.equal((xml.match(/<g:gtin>/g) ?? []).length, withGtin.length);
