@@ -8,19 +8,19 @@
  *  - A tela usa ESTA MESMA conta (checkout) e o pedido refaz no servidor (orders/create).
  *  - Criadora UGC: continua identificada quando o combo vence (sem desconto do cupom). A comissão desse caso NÃO está escrita:
  *    nada é calculado nem enviado à Academia; o pedido marca "comissão pendente de regra" para a Mestre.
- *  - Chave DESLIGADA: com false, vale o de antes (combo descarta o cupom). Prévia local: BIO_CUPOM_X_COMBO_PREVIA=1.
+ *  - Chave DESLIGADA: vale o de antes (combo descarta o cupom). Liga só pela chave única BIO_CUPOM_UNICO_ON (27/12), junto com
+ *    a premiação da criadora e o limite de um cupom por pedido (single-coupon.ts).
  */
 
 import { COMBOS_V42_ON, findComboV42 } from "@/lib/commerce/combos-v42";
+import { cupomUnicoOn } from "@/lib/commerce/single-coupon-switch";
 import { decideCampaignCoupons, type CouponRule } from "@/lib/campaign/esquenta-black";
 import { computeB2CShipping, freeShippingBaseCents } from "@/lib/checkout/shipping-b2c";
 import { pixDiscountCents } from "@/lib/checkout/benefits";
 
-/** Liga a comparação cupom × combo. DESLIGADA até o Luis mandar ligar. */
-export const CUPOM_X_COMBO_ON = false;
-
+/** Comparação cupom × combo: só com a chave única do cupom único. */
 export function cupomXComboOn(env: Record<string, string | undefined> = process.env): boolean {
-  return COMBOS_V42_ON && (CUPOM_X_COMBO_ON || env.BIO_CUPOM_X_COMBO_PREVIA === "1" || env.NEXT_PUBLIC_BIO_CUPOM_X_COMBO_PREVIA === "1");
+  return COMBOS_V42_ON && cupomUnicoOn(env);
 }
 
 /** Texto fixo aprovado (complemento V4.3, item 1): nos combos, no campo de cupom e no resultado. */

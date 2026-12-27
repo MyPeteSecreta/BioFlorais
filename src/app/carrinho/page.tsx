@@ -7,6 +7,8 @@ import WhatsAppHelp from "@/components/layout/WhatsAppHelp";
 import { CART_WHATSAPP_MESSAGE } from "@/lib/whatsapp";
 import { installmentsHint } from "@/lib/checkout/installments";
 import { freeShippingBaseCents as freeShippingBaseOf } from "@/lib/checkout/shipping-b2c";
+import { COMBO_COUPON_FIXED_TEXT } from "@/lib/commerce/combo-vs-coupon";
+import { ONE_COUPON_HELP_TEXT } from "@/lib/commerce/single-coupon";
 import Gpt10CartNote from "@/components/campaign/Gpt10CartNote";
 import CartLoadingSkeleton from "@/components/cart/CartLoadingSkeleton";
 import CartShippingEstimate, { type ShippingEstimate } from "@/components/cart/CartShippingEstimate";
@@ -46,6 +48,9 @@ interface Quote {
   promotionDiscountCents: number;
   /** Combos V4.2: frete econômico grátis próprio do combo. */
   comboFreeShipping?: boolean;
+  comboNoCoupon?: boolean;
+  /** Cupom único (COM-026): só vem com a chave ligada no servidor. */
+  singleCoupon?: boolean;
   couponDiscountCents: number;
   creditUsedCents: number;
   shippingOriginalCents: number;
@@ -529,6 +534,13 @@ export default function CartPage() {
                   ? "Cupons e o desconto do Pix aparecem no checkout. O CEP já vai preenchido."
                   : "Frete, cupons e demais benefícios serão calculados antes do pagamento."}
               </p>
+
+              {quote?.singleCoupon ? (
+                <div className="mt-3 rounded-xl border border-[#26352c]/15 bg-white px-3 py-3 text-xs leading-5 text-[#26352c]/75" data-testid="cupom-unico-sacola">
+                  <p>Tem cupom? Informe na próxima etapa. {ONE_COUPON_HELP_TEXT}</p>
+                  {quote.comboNoCoupon ? <p className="mt-2">{COMBO_COUPON_FIXED_TEXT}</p> : null}
+                </div>
+              ) : null}
 
               <Gpt10CartNote />
 

@@ -4,12 +4,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  BIO_PREMIACAO_COMBO_ON, premiacaoComboOn, creatorWhenComboWinsBlock, comboWonOrderCreatedPayload, comboWonFromOrderCreated, paidProductsCentsOf,
+  premiacaoComboOn, creatorWhenComboWinsBlock, comboWonOrderCreatedPayload, comboWonFromOrderCreated, paidProductsCentsOf,
 } from "@/lib/partners/combo-won";
 import { creatorRecordWhenComboWins } from "@/lib/commerce/combo-vs-coupon";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const ON = { BIO_PREMIACAO_COMBO_ON: "1" };
+const ON = { BIO_CUPOM_UNICO_ON: "1" };
 // O exemplo da Academia: produtos R$ 120,00, combo R$ 20,00, frete R$ 15,00 -> base R$ 100,00.
 const commercial = { subtotalCents: 12000, promotionDiscountCents: 2000, commercialCouponDiscountCents: 0, shippingCents: 1500 };
 const decision = { status: "decided", winner: "combo", differenceCents: 913 };
@@ -18,8 +18,8 @@ const creator = creatorRecordWhenComboWins({ typedCode: " anaflôr ", partner, l
 const payload = (extra = {}) => comboWonOrderCreatedPayload({ orderId: "o1", creator, partnerApplied: false, commercial, orderCreatedAt: "2026-12-26T12:00:00Z", env: ON, ...extra });
 
 test("chave DESLIGADA por padrão: nada sai", () => {
-  assert.equal(BIO_PREMIACAO_COMBO_ON, false);
   assert.equal(premiacaoComboOn({}), false);
+  assert.equal(premiacaoComboOn({ BIO_PREMIACAO_COMBO_ON: "1" }), false, "a chave antiga sozinha não liga mais nada");
   assert.equal(payload({ env: {} }), null);
 });
 
@@ -80,7 +80,6 @@ test("pago, cancelamento e devolução: o pedido do combo vencedor segue o camin
 });
 
 test("comparação combo × cupom continua DESLIGADA", async () => {
-  const { CUPOM_X_COMBO_ON, cupomXComboOn } = await import("@/lib/commerce/combo-vs-coupon");
-  assert.equal(CUPOM_X_COMBO_ON, false);
+  const { cupomXComboOn } = await import("@/lib/commerce/combo-vs-coupon");
   assert.equal(cupomXComboOn({}), false);
 });

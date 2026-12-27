@@ -64,7 +64,8 @@ test("servidor: criadora validada no preço promocional; comissão e evento da A
 test("checkout: mesma base do servidor, 1 cupom comercial + 1 da criadora, sem aviso de 'vale o maior'", () => {
   const checkout = read("src/app/checkout/page.tsx");
 
-  assert.ok(checkout.includes("creatorCouponBaseCents(commercialBaseOf(quote), commercial ?? null)"));
+  // 27/12: com o cupom único ligado, o comercial não entra na base da criadora; desligado, a cascata de sempre.
+  assert.ok(checkout.includes("creatorCouponBaseCents(commercialBaseOf(quote), quote.singleCoupon ? null : commercial ?? null)"));
   assert.ok(checkout.includes('"J\\u00e1 existe um cupom comercial aplicado."'), "1 cupom comercial por compra");
   assert.ok(checkout.includes('"J\\u00e1 existe um cupom UGC/parceira aplicado."'), "no máximo 1 da criadora");
   assert.ok(checkout.includes("O cupom vale em cima das promoções do site."));

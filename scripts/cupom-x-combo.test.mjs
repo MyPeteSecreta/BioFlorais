@@ -7,7 +7,6 @@ import { calculateSelectedOffers } from "@/lib/commerce/offers";
 import {
   COMBO_COUPON_FIXED_TEXT,
   COMBO_COUPON_NEEDS_CEP_TEXT,
-  CUPOM_X_COMBO_ON,
   comboVsCouponMessage,
   cupomXComboOn,
   decideComboVsCoupon,
@@ -127,10 +126,9 @@ test("item removido desfaz o combo: sem comparação, o cupom de hoje vale norma
 });
 
 test("cupom inválido ou esgotado não derruba o pedido: o combo fica (servidor)", () => {
-  const route = readFileSync("src/app/api/orders/create/route.ts", "utf8");
-
-  assert.match(route, /couponRefused = error instanceof Error/);
-  assert.match(route, /const couponWins = decision\?\.status === "decided" && decision\.winner === "coupon"/);
+  // 27/12: a regra foi para single-coupon.ts; a rota real é exercitada em cupom-unico-2712.test.mjs.
+  assert.match(readFileSync("src/lib/commerce/single-coupon.ts", "utf8"), /commercialRefused = error instanceof Error/);
+  assert.match(readFileSync("src/app/api/orders/create/route.ts", "utf8"), /await chooseSingleCouponForOrder\(\{/);
 });
 
 test("cupom de criadora: entra na conta; quando o combo vence ela continua identificada, comissão pendente de regra", () => {
@@ -141,8 +139,8 @@ test("cupom de criadora: entra na conta; quando o combo vence ela continua ident
 
   const route = readFileSync("src/app/api/orders/create/route.ts", "utf8");
 
-  assert.match(route, /creatorIdentified: creator/);
-  assert.match(route, /creatorRecordWhenComboWins\(\{ typedCode: input\.informedPartnerCouponCode/);
+  assert.match(route, /typedPartnerCode: input\.informedPartnerCouponCode/);
+  assert.match(readFileSync("src/lib/commerce/single-coupon.ts", "utf8"), /creatorRecordWhenComboWins\(\{\s+typedCode: input\.typedPartnerCode/);
   assert.doesNotMatch(route, /commissionPaid: true/);
 });
 
@@ -163,10 +161,10 @@ test("kits que já existem ficam no lado do cupom; só os combos V4.2 saem", () 
   assert.deepEqual(withoutComboV42(offers), [{ code: "BIO_SHAMPOO_CONDICIONADOR_10" }]);
 });
 
-test("chave DESLIGADA; prévia local só com BIO_CUPOM_X_COMBO_PREVIA=1", () => {
-  assert.equal(CUPOM_X_COMBO_ON, false);
+test("chave DESLIGADA; liga só pela chave única (27/12): a antiga sozinha não liga mais nada", () => {
   assert.equal(cupomXComboOn({}), false);
-  assert.equal(cupomXComboOn({ BIO_CUPOM_X_COMBO_PREVIA: "1" }), true);
+  assert.equal(cupomXComboOn({ BIO_CUPOM_X_COMBO_PREVIA: "1", NEXT_PUBLIC_BIO_CUPOM_X_COMBO_PREVIA: "1" }), false);
+  assert.equal(cupomXComboOn({ BIO_CUPOM_UNICO_ON: "1" }), true);
 });
 
 test("textos: frase fixa exata nos combos (com a chave), no campo de cupom e no resultado; sem depender só de cor", () => {
@@ -202,7 +200,7 @@ test("B2B intacto: nada do B2B usa a comparação cupom × combo", () => {
   }
 
   assert.ok(files.length > 0);
-  for (const file of files) assert.doesNotMatch(readFileSync(file, "utf8"), /combo-vs-coupon|cupomXCombo/, file);
+  for (const file of files) assert.doesNotMatch(readFileSync(file, "utf8"), /combo-vs-coupon|cupomXCombo|single-coupon|cupomUnico/, file);
 });
 
 // 26/12 (item 4 do pedido da Mestre): código digitado e motivo ficam no pedido para a Academia; comissão não é paga.

@@ -10,6 +10,7 @@ import {
 import { activeCampaign, campaignUnitPriceCents } from "@/lib/campaign/esquenta-black";
 import { campaignSelectedOffers } from "@/lib/campaign/campaign-offers";
 import { cupomXComboOn, withoutComboV42 } from "@/lib/commerce/combo-vs-coupon";
+import { cupomUnicoOn } from "@/lib/commerce/single-coupon-switch";
 
 interface RequestItem {
   productSlug: string;
@@ -279,6 +280,8 @@ export async function POST(
       comboNoCoupon: Boolean(offerResult.comboNoCoupon),
       // Cupom × combo (COM-011, chave cupomXComboOn): o lado do cupom = a mesma sacola SEM os combos V4.2 (kits de hoje ficam).
       couponScenario: cupomXComboOn() && offerResult.comboNoCoupon ? couponScenarioOf(resolvedItems, requestedOffers, campaign, grossSubtotalCents, promotionDiscountCents) : null,
+      // Cupom único (COM-026): a tela segue esta marca, não uma variável dela. Só vem com a chave ligada.
+      ...(cupomUnicoOn() ? { singleCoupon: true } : {}),
     });
   } catch (error) {
     console.error(

@@ -2,7 +2,9 @@ import { recoveryCouponOwnerError } from "@/lib/recovery-offer";
 import { scheduleOrderEmail } from "@/lib/order-emails-server";
 import { activeCampaign, campaignUnitPriceCents, decideCampaignCoupons, creatorCouponBaseCents } from "@/lib/campaign/esquenta-black";
 import { campaignSelectedOffers } from "@/lib/campaign/campaign-offers";
-import { creatorRecordWhenComboWins, cupomXComboOn, decideComboVsCoupon, scenarioTotals, withoutComboV42, type ScenarioInput } from "@/lib/commerce/combo-vs-coupon";
+import { scenarioTotals, withoutComboV42, type ScenarioInput } from "@/lib/commerce/combo-vs-coupon";
+import { chooseSingleCouponForOrder, refuseDifferentTotal, type SingleCouponChoice } from "@/lib/commerce/single-coupon";
+import { cupomUnicoOn } from "@/lib/commerce/single-coupon-switch";
 import type { OfferInputLine, OfferResult } from "@/lib/commerce/offers";
 import { pixDiscountCents } from "@/lib/checkout/benefits";
 import { isValidCnpj, isValidCpf } from "@/lib/checkout/document";
@@ -102,6 +104,9 @@ type RequestBody = {
 
   /* Crédito +25% da Academia (código CRED…, 10/12): não junta com cupom; a promoção continua. */
   storeCreditCode?: string | null;
+
+  /* Cupom único: o total que a cliente viu. Só serve para recusar diferença; o valor cobrado é sempre o do servidor. */
+  expectedTotalCents?: number | null;
 
   /* Observações do cliente (até 500 caracteres): gravadas no pedido e enviadas ao Omie. */
   orderNote?: string | null;
@@ -348,17 +353,19 @@ async function resolvePartnerCoupon(
 }
 
 /**
- * Cupom × combo (COM-011 a 014): os dois lados com o seu frete, o Pix e os outros itens; vale o menor valor final.
- * Cupom inválido ou esgotado: o combo fica (o cupom não derruba o pedido). Criadora UGC: identificada quando o combo vence,
- * SEM desconto e SEM comissão calculada (regra não escrita: pendente para a Mestre; nada vai à Academia).
+ * Cupom único (COM-011 a 014 e COM-026): sem cupom (com os combos) × só a criadora × só a loja, cada lado com o seu frete, o Pix
+ * e os outros itens; vale o menor valor final (single-coupon.ts). Cupom inválido ou esgotado não derruba o pedido nem o outro
+ * cupom. Criadora UGC: identificada quando o cupom dela não entra; o aviso à Academia sai por combo-won.ts.
  */
-async function decideComboVsCouponForOrder(input: {
+async function decideSingleCouponForOrder(input: {
   selectedOffers: SelectedOfferInput[];
   offerLines: (withCampaign: boolean) => OfferInputLine[];
   campaign: ReturnType<typeof activeCampaign>;
   subtotalCents: number;
   offerResult: OfferResult;
   campaignOfferResult: OfferResult | null;
+  combo: boolean;
+  comboFreeShipping: boolean;
   email: string;
   informedCouponCode: string | null;
   informedPartnerCouponCode: string | null;
@@ -391,53 +398,24 @@ async function decideComboVsCouponForOrder(input: {
       paymentMethod: input.paymentMethod,
     });
 
-  const comboSide = side(input.offerResult, input.campaignOfferResult, true, null, null);
-  const baseOf = (result: OfferResult, campaignResult: OfferResult | null) =>
-    campaign && campaignResult
-      ? Math.max(0, campaignResult.grossSubtotalCents - campaignResult.offerDiscountCents)
-      : Math.max(0, subtotalCents - result.offerDiscountCents);
+  const couponBaseCents =
+    campaign && plainCampaignResult
+      ? Math.max(0, plainCampaignResult.grossSubtotalCents - plainCampaignResult.offerDiscountCents)
+      : Math.max(0, subtotalCents - plainResult.offerDiscountCents);
 
-  let couponSide: ReturnType<typeof scenarioTotals> | null = null;
-  let couponRefused: string | null = null;
-
-  try {
-    const plainBase = baseOf(plainResult, plainCampaignResult);
-    const commercial = await resolveCoupon(input.informedCouponCode, plainBase, input.email);
-    const partner = await resolvePartnerCoupon(input.informedPartnerCouponCode, creatorCouponBaseCents(plainBase, commercial));
-
-    couponSide = side(plainResult, plainCampaignResult, false, commercial, partner ? partner.discountPercent : null);
-  } catch (error) {
-    couponRefused = error instanceof Error ? error.message : "cupom recusado";
-  }
-
-  const decision = couponSide ? decideComboVsCoupon(comboSide, couponSide) : null;
-  const couponWins = decision?.status === "decided" && decision.winner === "coupon";
-
-  // Combo venceu e havia cupom de criadora: ela continua identificada no pedido (sem desconto). Guarda o código DIGITADO
-  // e o motivo para a Academia, mesmo se o código não for achado; comissão pendente de decisão do Luis (não é paga aqui).
-  let creator: Record<string, unknown> | null = null;
-
-  if (!couponWins && input.informedPartnerCouponCode) {
+  const choice: SingleCouponChoice = await chooseSingleCouponForOrder({
+    combo: input.combo,
+    typedPartnerCode: input.informedPartnerCouponCode,
+    resolveCommercial: () => resolveCoupon(input.informedCouponCode, couponBaseCents, input.email),
     // Código inexistente ou vencido não é falha de consulta: não vira aviso à Academia (coupon-lookup.ts).
-    const { partner, lookupFailed } = await lookupPartnerCoupon(() =>
-      resolvePartnerCoupon(input.informedPartnerCouponCode, baseOf(input.offerResult, input.campaignOfferResult))
-    );
+    lookupPartner: () => lookupPartnerCoupon(() => resolvePartnerCoupon(input.informedPartnerCouponCode, creatorCouponBaseCents(couponBaseCents, null))),
+    totals: (kind, commercial, partnerPercent) =>
+      kind === "none"
+        ? side(input.offerResult, input.campaignOfferResult, input.comboFreeShipping, null, null)
+        : side(plainResult, plainCampaignResult, false, commercial, partnerPercent),
+  });
 
-    creator = creatorRecordWhenComboWins({ typedCode: input.informedPartnerCouponCode, partner, lookupFailed, decision, couponRefused });
-  }
-
-  return {
-    couponWins,
-    plainResult,
-    plainCampaignResult,
-    record: {
-      winner: couponWins ? "coupon" : "combo",
-      comboTotalCents: comboSide.totalCents,
-      couponTotalCents: couponSide?.totalCents ?? null,
-      couponRefused,
-      creatorIdentified: creator,
-    },
-  };
+  return { choice, plainResult, plainCampaignResult };
 }
 
 export async function POST(
@@ -780,11 +758,15 @@ export async function POST(
     // Combos V4.2 (25/12): frete econômico grátis próprio e cupom que NÃO soma (prévia, até decisão do Luis).
     const comboV42Result = campaign ? campaignOfferResult : offerResult;
     let comboFreeShipping = Boolean(comboV42Result?.comboFreeShipping);
-    // Cupom × combo (COM-011, chave cupomXComboOn): com cupom informado, o servidor compara os dois lados quando houver frete (abaixo).
+    // Cupom único (COM-011 e COM-026, chave cupomUnicoOn): com cupom e combo, ou com dois cupons, o servidor compara os lados
+    // quando houver frete (abaixo). Um cupom só, sem combo, segue o caminho de sempre.
     const informedCouponCode = body.couponCode ?? null;
     const informedPartnerCouponCode = body.partnerCouponCode ?? null;
-    const compareComboVsCoupon =
-      cupomXComboOn() && Boolean(comboV42Result?.comboNoCoupon) && Boolean(clean(informedCouponCode) || clean(informedPartnerCouponCode));
+    const singleCouponOn = cupomUnicoOn();
+    const hasComboV42 = Boolean(comboV42Result?.comboNoCoupon);
+    const informedCoupons = [informedCouponCode, informedPartnerCouponCode].filter((code) => clean(code)).length;
+    const compareSingleCoupon = singleCouponOn && (hasComboV42 ? informedCoupons > 0 : informedCoupons > 1);
+    let singleCouponChoice: SingleCouponChoice | null = null;
     let comboVsCoupon: Record<string, unknown> | null = null;
 
     if (comboV42Result?.comboNoCoupon) {
@@ -1044,24 +1026,30 @@ export async function POST(
      * dos cupons e do Pix, mas AGORA ao preço PRATICADO
      * (com o desconto do Esquenta/Black; Luis, 22/11).
      */
-    if (compareComboVsCoupon) {
-      const result = await decideComboVsCouponForOrder({
+    if (compareSingleCoupon) {
+      const result = await decideSingleCouponForOrder({
         selectedOffers, offerLines, campaign, subtotalCents, offerResult, campaignOfferResult, email,
+        combo: hasComboV42, comboFreeShipping,
         informedCouponCode, informedPartnerCouponCode,
         shipping: { optionCostCents: shippingCostCents, cheapestCostCents: cheapestShippingCents, uf: ufFromCep(cep) ?? state },
         paymentMethod: String((body as { paymentMethod?: unknown }).paymentMethod ?? ""),
       });
 
-      comboVsCoupon = result.record;
+      singleCouponChoice = result.choice;
+      comboVsCoupon = result.choice.record;
 
-      if (result.couponWins) {
-        // O cupom vence: a sacola segue SEM os combos V4.2 (frete pela regra geral) e com os cupons informados.
+      const winner = result.choice.decision.winner;
+
+      // Só o cupom vencedor segue; o da loja que perdeu não é gasto.
+      body.couponCode = winner === "commercial" ? informedCouponCode : null;
+      body.partnerCouponCode = winner === "partner" ? informedPartnerCouponCode : null;
+
+      if (winner !== "none") {
+        // O cupom vence: a sacola segue SEM os combos V4.2 (frete pela regra geral).
         offerResult = result.plainResult;
         campaignOfferResult = result.plainCampaignResult;
         comboFreeShipping = false;
         offerDiscountCents = result.plainResult.offerDiscountCents;
-        body.couponCode = informedCouponCode;
-        body.partnerCouponCode = informedPartnerCouponCode;
       }
     }
 
@@ -1212,6 +1200,13 @@ export async function POST(
       paymentMethodDiscountCents = split.paymentMethodDiscountCents;
       totalCents = split.totalCents;
       storeCreditCoversAll = split.coversAll;
+    }
+
+    // Cupom único: valor diferente do que a cliente viu não vira pedido (nada foi gravado ainda; o código de saldo não foi segurado).
+    if (singleCouponOn && (informedCoupons > 0 || hasComboV42 || storeCreditCode)) {
+      const refused = refuseDifferentTotal({ totalCents, expectedTotalCents: body.expectedTotalCents, choice: singleCouponChoice });
+
+      if (refused) return NextResponse.json(refused, { status: 409 });
     }
 
     // Pedido pago só com o crédito e sem desconto Pix: não há forma de pagamento (a coluna só aceita pix/card/boleto).

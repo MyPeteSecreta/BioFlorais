@@ -11,14 +11,29 @@
  * Um pedido, uma premiação: com cupom aplicado vale o caminho normal (`partner`) e este bloco nunca é montado.
  * Só manda quando a Bio achou a criadora (ou a consulta falhou e a Academia procura pelo código): código inexistente não vira
  * aviso (a Academia recusaria e o aviso ficaria preso na fila).
- * A comparação combo × cupom (cupomXComboOn) continua DESLIGADA; sem ela não há registro e nada sai.
+ * 27/12: liga junto com o cupom único (BIO_CUPOM_UNICO_ON, single-coupon-switch.ts), nunca separada: comparar sem premiar
+ * deixava a criadora sem ganhar.
  */
 
-export const BIO_PREMIACAO_COMBO_ON = false;
+import { cupomUnicoOn } from "@/lib/commerce/single-coupon-switch";
 
-/** Liga com a variável BIO_PREMIACAO_COMBO_ON=1 na Vercel (só DEPOIS de ligar a ACADEMIA_COMISSAO_COMBO_ON=1 na Academia). */
+/** Liga com a chave única BIO_CUPOM_UNICO_ON=1 (só DEPOIS de ligar a ACADEMIA_COMISSAO_COMBO_ON=1 na Academia). */
 export function premiacaoComboOn(env: Record<string, string | undefined> = process.env): boolean {
-  return BIO_PREMIACAO_COMBO_ON || env["BIO_PREMIACAO_COMBO_ON"] === "1";
+  return cupomUnicoOn(env);
+}
+
+/*
+ * ------------------------------------------------------------------------------------------------------------------
+ * CRIADORA QUANDO O CUPOM DA LOJA VENCE O DELA — CASO ISOLADO, O LUIS AINDA VAI CONFIRMAR ANTES DE LIGAR.
+ * COM-2607 fala do combo; aqui segue a mesma regra da Secreta: a criadora ganha 20% dos produtos pagos.
+ * Para desligar SÓ este caso, sem mexer no resto: BIO_CRIADORA_LOJA_VENCE_OFF=1 na Vercel (ou false na linha abaixo).
+ * Desligado, o pedido continua guardando a criadora (storeCouponWon: true), mas nada vai à Academia.
+ * ------------------------------------------------------------------------------------------------------------------
+ */
+export const CRIADORA_GANHA_QUANDO_LOJA_VENCE = true;
+
+export function criadoraGanhaQuandoLojaVence(env: Record<string, string | undefined> = process.env): boolean {
+  return CRIADORA_GANHA_QUANDO_LOJA_VENCE && env["BIO_CRIADORA_LOJA_VENCE_OFF"] !== "1";
 }
 
 export const COMBO_WON_REASONS = ["COMBO_MENOR_VALOR", "EMPATE_VALE_COMBO", "SEM_CEP_VALE_COMBO", "CUPOM_RECUSADO"] as const;
@@ -89,6 +104,7 @@ export function comboWonOrderCreatedPayload(input: {
 }) {
   if (!premiacaoComboOn(input.env)) return null;
   if (input.partnerApplied) return null;
+  if (input.creator?.["storeCouponWon"] === true && !criadoraGanhaQuandoLojaVence(input.env)) return null;
 
   const block = creatorWhenComboWinsBlock(input.creator, input.commercial);
   if (!block) return null;

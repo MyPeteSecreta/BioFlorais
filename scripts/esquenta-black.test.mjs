@@ -148,7 +148,7 @@ test("pedido (servidor) e checkout: a mesma função (decideCampaignCoupons); co
   const checkout = read("src/app/checkout/page.tsx");
   assert.ok(checkout.includes("decideCampaignCoupons({") && !checkout.includes("couponBeatsCampaign"));
   assert.ok(checkout.includes("const couponBaseOf = (quote: Quote) => quote.siteTotalCents ?? quote.totalCents;"));
-  assert.ok(checkout.includes("const commercialBaseOf = (quote: Quote) => quote.totalCents;"));
+  assert.ok(checkout.includes("const commercialBaseOf = (quote: Quote) => (quote.singleCoupon && quote.couponScenario ? quote.couponScenario.totalCents : quote.totalCents);"));
   assert.equal((checkout.match(/validateCommercialCoupon\([^)]*commercialBaseOf\(quote\)/g) ?? []).length, 3, "GPT10, revalidação e aplicar: base com a campanha");
   assert.ok(!/validateCommercialCoupon\([^)]*couponBaseOf\(quote\)/.test(checkout));
   assert.ok(!checkout.includes("Cupom da parceira registrado") && !checkout.includes("partnerCouponOverridden"), "sem aviso de 'vale o maior' (item 23)");
