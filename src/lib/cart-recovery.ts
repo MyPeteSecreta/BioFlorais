@@ -8,7 +8,10 @@
  *  - 2 h depois da última mudança na sacola: lembrete SEM desconto. Em 2 dias (janela 48–72 h): UM e-mail com cupom pessoal VOLTA-XXXXXX
  *    (o mesmo controle do pedido não pago: 1 uso, 1 por e-mail, 48 h, preso ao e-mail), só se a oferta de desconto estiver ligada no
  *    admin, com o mesmo %. Oferta no máximo 1 vez a cada 30 dias por e-mail (nem a do pedido nem a da sacola).
- *  - Nunca: quem fez pedido depois de mexer na sacola (vira "convertido"), sacola vazia, e-mail inválido.
+ *  - Nunca: quem PAGOU um pedido depois de mexer na sacola (vira "convertido"), sacola vazia, e-mail inválido, lojista.
+ *  - Pedido NÃO pago (30/12, TEC-3022): a sacola NÃO vira convertida (só com pedido paid/approved; pago depois converte na rodada
+ *    seguinte). Se o pedido está pendente (Pix ou cartão), já recebeu o lembrete de pedido não pago ou foi estornado, a sacola não
+ *    manda nada: o lembrete do pedido assume (só UM e-mail). Pedido cancelado/vencido sem lembrete de pedido: a sacola segue.
  *  - Todo e-mail tem o link "Não quero mais receber" (/sacola/sair/<link assinado>), que apaga a sacola.
  *  - Retenção: a tarefa apaga sozinha a sacola 30 dias depois da última mudança.
  *  - Liga/desliga no admin (/admin/recuperacao), em b2b_settings (`b2c_cart_recovery`). Vem DESLIGADO; desligado, o checkout nem mostra
@@ -225,15 +228,42 @@ const PAID_B2C_ORDER_EXISTS = (emailRef: string) =>
            WHERE lower(pc.email) = lower(${emailRef}) AND po.status IN ('paid', 'approved')
              AND po.b2b_offer_id IS NULL AND po.b2b_client_id IS NULL)`;
 
-/** Marca como convertida a sacola de quem fez pedido B2C depois de mexer nela (30 min de folga). */
+/*
+ * Pedido da sacola (30/12, TEC-3022): pedido B2C do mesmo e-mail criado depois da última mudança na sacola (30 min de folga). Um
+ * pedido mais antigo que a mudança não conta: mexer na sacola zera converted_at (saveCartForRecovery). Na Bio pago = paid/approved
+ * (como PAID_B2C_ORDER_EXISTS) e estorno = status refunded.
+ */
+const cartOrderSql = (o: string, cartAlias: string) =>
+  `FROM orders ${o} JOIN customers ${o}c ON ${o}c.id = ${o}.customer_id
+    WHERE lower(${o}c.email) = lower(${cartAlias}.email) AND ${o}.b2b_offer_id IS NULL AND ${o}.b2b_client_id IS NULL
+      AND ${o}.created_at >= ${cartAlias}.updated_at - interval '30 minutes'`;
+
+/** A coluna do lembrete de pedido não pago (SQL 55b) existe? Sem ela a sacola roda igual. */
+async function orderReminderColumnReady(run: SqlRunner): Promise<boolean> {
+  try {
+    const [row] = await run(`SELECT 1 AS ok FROM information_schema.columns WHERE table_name = 'orders' AND column_name = 'payment_reminder_sent_at'`, []);
+    return Boolean(row);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * A sacola fica calada (só UM e-mail): pedido do período pendente (Pix/cartão: o lembrete de pedido assume), que já recebeu o lembrete
+ * de pedido ou foi estornado; e lojista (e-mail com pedido B2B).
+ */
+const QUIET_CART = (cartAlias: string, reminderColumn: boolean) =>
+  `(EXISTS (SELECT 1 ${cartOrderSql("qo", cartAlias)}
+            AND (qo.status IN ('pending', 'checkout_pending', 'refunded', 'charged_back', 'chargeback')${reminderColumn ? " OR qo.payment_reminder_sent_at IS NOT NULL" : ""}))
+    OR EXISTS (SELECT 1 FROM orders lo JOIN customers lc ON lc.id = lo.customer_id
+                WHERE lower(lc.email) = lower(${cartAlias}.email) AND (lo.b2b_offer_id IS NOT NULL OR lo.b2b_client_id IS NOT NULL)))`;
+
+/** Marca como convertida só a sacola de quem PAGOU um pedido B2C do período (pendente não converte; pago depois, na próxima rodada). */
 async function markConverted(run: SqlRunner, now: Date) {
   await run(
     `UPDATE cart_recoveries cr SET converted_at = $1::timestamp
       WHERE cr.converted_at IS NULL
-        AND EXISTS (
-          SELECT 1 FROM orders o JOIN customers c ON c.id = o.customer_id
-           WHERE lower(c.email) = lower(cr.email) AND o.b2b_offer_id IS NULL AND o.b2b_client_id IS NULL
-             AND o.created_at >= cr.updated_at - interval '30 minutes')`,
+        AND EXISTS (SELECT 1 ${cartOrderSql("o", "cr")} AND o.status IN ('paid', 'approved'))`,
     [ts(now)]
   );
 }
@@ -268,6 +298,7 @@ export async function runCartRecovery(
   if (!summary.enabled) return summary;
 
   await markConverted(run, now);
+  const reminderColumn = await orderReminderColumnReady(run);
 
   const links = (id: string) => {
     const token = signTrackingToken(id);
@@ -280,6 +311,7 @@ export async function runCartRecovery(
     `SELECT id, email, first_name, items_json FROM cart_recoveries
       WHERE converted_at IS NULL AND reminder_sent_at IS NULL
         AND NOT ${PAID_B2C_ORDER_EXISTS("cart_recoveries.email")}
+        AND NOT ${QUIET_CART("cart_recoveries", reminderColumn)}
         AND updated_at < $1::timestamp AND updated_at > $2::timestamp
       ORDER BY updated_at LIMIT $3`,
     [ts(new Date(now.getTime() - CART_REMINDER_MIN_AGE_MS)), ts(new Date(now.getTime() - CART_OFFER_MIN_AGE_MS)), CART_BATCH]
@@ -308,6 +340,7 @@ export async function runCartRecovery(
     `SELECT cr.id, cr.email, cr.first_name, cr.items_json FROM cart_recoveries cr
       WHERE cr.converted_at IS NULL AND cr.reminder_sent_at IS NOT NULL
         AND NOT ${PAID_B2C_ORDER_EXISTS("cr.email")}
+        AND NOT ${QUIET_CART("cr", reminderColumn)}
         AND (cr.offer_sent_at IS NULL OR cr.offer_sent_at < $3::timestamp)
         AND cr.updated_at < $1::timestamp AND cr.updated_at > $2::timestamp
         AND NOT EXISTS (
@@ -385,12 +418,15 @@ export async function loadCartRecoveryReport(run: SqlRunner, now = new Date()): 
   if (!(await cartTableReady(run))) return null;
 
   const since = ts(new Date(now.getTime() - 30 * DAY_MS));
+  // 30/12 (TEC-3022): "convertida" só conta com pedido PAGO do período (na leitura). Sacolas marcadas antes da correção com pedido não
+  // pago voltam a contar como ativas no painel, sem apagar nem mudar o histórico do banco.
   const [row] = await run(
-    `SELECT count(*) FILTER (WHERE converted_at IS NULL)::int AS active,
+    `SELECT count(*) FILTER (WHERE NOT paid)::int AS active,
             count(*) FILTER (WHERE reminder_sent_at > $1::timestamp)::int AS reminders30,
             count(*) FILTER (WHERE offer_sent_at > $1::timestamp)::int AS offers30,
-            count(*) FILTER (WHERE converted_at > $1::timestamp)::int AS converted30
-       FROM cart_recoveries`,
+            count(*) FILTER (WHERE paid AND converted_at > $1::timestamp)::int AS converted30
+       FROM (SELECT cr.*, (cr.converted_at IS NOT NULL AND EXISTS (SELECT 1 ${cartOrderSql("o", "cr")} AND o.status IN ('paid', 'approved'))) AS paid
+               FROM cart_recoveries cr) t`,
     [since]
   );
   const [used] = await run(

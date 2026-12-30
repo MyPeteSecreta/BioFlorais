@@ -103,7 +103,7 @@ test("ligado: lembrete 2 h depois (sem desconto, uma vez); oferta em 2 dias só 
   assert.equal((await lib.runCartRecovery(run, deps(later))).offers, 0, "uma oferta só");
 });
 
-test("quem fez pedido depois de mexer na sacola sai; quem recebeu a oferta do pedido não pago em 30 dias não recebe outra", async () => {
+test("quem fez pedido (pendente) depois de mexer na sacola não recebe da sacola e NÃO vira convertida (30/12); quem recebeu a oferta do pedido não pago em 30 dias não recebe outra", async () => {
   const { run, sent, deps, save } = await makeDb();
   await lib.saveCartRecoveryEnabled(run, true);
   await offerLib.saveRecoverySettings(run, { enabled: true, percent: 10 });
@@ -116,7 +116,7 @@ test("quem fez pedido depois de mexer na sacola sai; quem recebeu a oferta do pe
   assert.equal(result.reminders, 0);
   assert.equal(sent.length, 0);
   const [row] = await run(`SELECT converted_at FROM cart_recoveries WHERE email = 'comprou@example.com'`);
-  assert.ok(row.converted_at, "convertida");
+  assert.equal(row.converted_at, null, "pendente não converte (30/12, TEC-3022)");
 
   // oferta do pedido não pago há 10 dias para o mesmo e-mail
   await save("joana@example.com", 50);
@@ -177,7 +177,7 @@ test("relatório e fiação: checkout com caixa DESMARCADA e só com o recurso l
   assert.ok(/CREATE TABLE IF NOT EXISTS cart_recoveries/.test(sql) && !/\b(UPDATE|DELETE|DROP)\b/.test(sql.replace(/--.*$/gm, "")), "só aditivo");
 });
 
-test("22/12: quem já tem pedido B2C pago (paid/approved) não recebe lembrete nem cupom; pendente ou só B2B pago recebe", async () => {
+test("22/12: quem já tem pedido B2C pago (paid/approved) não recebe lembrete nem cupom; pendente antigo recebe; lojista (pedido B2B) não recebe (30/12)", async () => {
   const { run, sent, deps, save } = await makeDb();
   await lib.saveCartRecoveryEnabled(run, true);
   const customer = async (email, status, b2b = false) => {
@@ -192,8 +192,8 @@ test("22/12: quem já tem pedido B2C pago (paid/approved) não recebe lembrete n
   for (const email of ["pago@example.com", "aprovado@example.com", "pendente@example.com", "b2b@example.com", "nova@example.com"]) await save(email, 3);
 
   const result = await lib.runCartRecovery(run, deps());
-  assert.deepEqual(sent.map((m) => m.to).sort(), ["b2b@example.com", "nova@example.com", "pendente@example.com"]);
-  assert.equal(result.reminders, 3);
+  assert.deepEqual(sent.map((m) => m.to).sort(), ["nova@example.com", "pendente@example.com"]);
+  assert.equal(result.reminders, 2);
 
   // Cupom (2 dias): quem já tem pedido pago também não recebe; quem não tem, recebe.
   await offerLib.saveRecoverySettings(run, { enabled: true, percent: 10 });
@@ -215,4 +215,56 @@ test("22/12: sem o SQL 55b a sacola roda mesmo assim (vem antes da conferência 
   assert.ok(cartAt > 0 && columnAt > cartAt, "sacola antes da coluna 55b");
   assert.ok(cron.slice(cartAt, cartAt + 300).includes(".catch("), "erro na sacola não derruba o resto");
   assert.ok(!/if \(!column\) return NextResponse\.json\(\{ error/.test(cron), "sem 55b não devolve erro 503 antes da sacola");
+});
+
+test("30/12 (TEC-3022): convertida só com pedido PAGO; Pix pendente recebe só o lembrete do pedido; painel conta certo", async () => {
+  const { run, sent, deps, save } = await makeDb();
+  await run(`ALTER TABLE orders ADD COLUMN payment_reminder_sent_at timestamp`);
+  await lib.saveCartRecoveryEnabled(run, true);
+  const at = (h) => ago(h).toISOString().replace("Z", "");
+  // [nome, status, b2b?, lembrete de pedido enviado?, pedido antes da sacola?, convertida?, e-mail da sacola?]
+  const cases = [
+    ["pago", "paid", false, false, false, true, false],
+    ["aprovado", "approved", false, false, false, true, false],
+    ["pixpendente", "pending", false, false, false, false, false],
+    ["pixvencidocomlembrete", "cancelled", false, true, false, false, false],
+    ["pixvencidosemlembrete", "expired", false, false, false, false, true],
+    ["cartaorecusado", "checkout_pending", false, false, false, false, false],
+    ["estornado", "refunded", false, false, false, false, false],
+    ["outracoisa", "paid", false, false, true, false, false],
+    ["lojista", "paid", true, false, false, false, false],
+  ];
+  const ids = {};
+  for (const [name, status, b2b, reminded, before] of cases) {
+    await save(`${name}@example.com`, 3);
+    const [c] = await run(`INSERT INTO customers (name, email) VALUES ('C', $1) RETURNING id`, [`${name}@example.com`]);
+    const [o] = await run(
+      `INSERT INTO orders (customer_id, status, total_cents, created_at, b2b_client_id, payment_reminder_sent_at) VALUES ($1, $2, 5000, $3::timestamp, $4::uuid, $5::timestamp) RETURNING id`,
+      [c.id, status, at(before ? 24 * 20 : 2.5), b2b ? "00000000-0000-0000-0000-000000000009" : null, reminded ? at(0.5) : null]
+    );
+    ids[name] = o.id;
+  }
+  await lib.runCartRecovery(run, deps());
+  for (const [name, , , , , converted, gets] of cases) {
+    const [row] = await run(`SELECT converted_at FROM cart_recoveries WHERE email = $1`, [`${name}@example.com`]);
+    assert.equal(Boolean(row.converted_at), converted, `${name}: convertida`);
+    assert.equal(sent.some((m) => m.to === `${name}@example.com`), gets, `${name}: e-mail da sacola`);
+  }
+
+  // Pago depois: converte na rodada seguinte.
+  await run(`UPDATE orders SET status = 'paid' WHERE id = $1`, [ids.pixpendente]);
+  await lib.runCartRecovery(run, deps());
+  assert.ok((await run(`SELECT converted_at FROM cart_recoveries WHERE email = 'pixpendente@example.com'`))[0].converted_at);
+
+  // Painel: marcação antiga com pedido não pago volta a contar como ativa, sem mudar o banco.
+  await run(`UPDATE cart_recoveries SET converted_at = $1::timestamp WHERE email = 'cartaorecusado@example.com'`, [at(1)]);
+  const report = await lib.loadCartRecoveryReport(run, NOW);
+  assert.equal(report.converted30, 3, "pago + aprovado + pago depois");
+  assert.equal(report.active, cases.length - 3);
+
+  // Sem a coluna do SQL 55b a sacola roda igual.
+  const other = await makeDb();
+  await lib.saveCartRecoveryEnabled(other.run, true);
+  await other.save("semcoluna@example.com", 3);
+  assert.equal((await lib.runCartRecovery(other.run, other.deps())).reminders, 1);
 });
