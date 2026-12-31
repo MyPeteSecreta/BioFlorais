@@ -13,8 +13,10 @@ export const SAMPLES_PATH = "/api/public/partners/samples";
 export type SamplePass = { ok: true; passId: string; partnerId: string; salesRuleOk: boolean } | { ok: false; reason: string };
 
 export type SampleOutboxPayload =
-  | { action: "pago"; passId: string; externalOrderId: string; paidCents: number; paidAt: string; items: Array<{ name: string; quantity: number }> }
-  | { action: "cancelado"; externalOrderId: string };
+  // productKey e unitPaidCents só com a chave ACADEMIA_ITENS_POR_PRODUTO (order-items.ts); sem ela, o formato de 11/12.
+  | { action: "pago"; passId: string; externalOrderId: string; paidCents: number; paidAt: string; items: Array<{ name: string; quantity: number; productKey?: string; unitPaidCents?: number }> }
+  // Sem items = o pedido inteiro voltou. Com items (só com a chave) = devolução parcial, com occurrenceId próprio.
+  | { action: "cancelado"; externalOrderId: string; occurrenceId?: string; items?: Array<{ productKey: string; quantity: number }> };
 
 async function samplesRequest(payload: Record<string, unknown>): Promise<{ status: number; data: Record<string, unknown> }> {
   const baseUrl = process.env.ACADEMIA_PARTNER_API_URL?.trim().replace(/\/+$/, "");
