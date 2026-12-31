@@ -284,7 +284,7 @@ export default function SampleStore({ sections, lines, maxDiscount, bought = [],
     <div className="mt-4 pb-28" data-testid="sample-shop">
       <p className="text-[#746471]">Preço especial de criadora, com até {maxDiscount}% de desconto. O preço de cada item está ao lado dele.</p>
       <p className="mt-3 rounded-2xl bg-[#f6eef7] p-4 text-sm text-[#422347]">
-        Na sua <strong>primeira venda</strong> com o seu cupom, o valor dos produtos volta para você somado ao seu <strong>prêmio</strong>. O <strong>frete</strong> é calculado pelo seu CEP e <strong>não volta</strong>. Cupom e crédito não valem nesta compra.
+        À medida que seus clientes compram os produtos divulgados com o seu cupom, você recebe de volta o valor pago pela amostra de cada produto vendido, junto com a sua premiação. O <strong>frete</strong> é calculado pelo seu CEP e <strong>não volta</strong>. Cupom e crédito não valem nesta compra.
       </p>
 
       <p className="mt-3 text-sm text-[#746471]" data-testid="sample-one-per-version">Só 1 unidade de cada versão. Versões diferentes do mesmo produto podem.</p>

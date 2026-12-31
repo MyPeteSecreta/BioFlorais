@@ -334,3 +334,10 @@ test("ACA-3055: tela para o + no 1, marca a versão já comprada e avisa a regra
   assert.ok(store.includes('data-testid="sample-bought"') && store.includes("Só 1 unidade de cada versão."));
   assert.ok(readFileSync("src/app/amostras-criadora/page.tsx", "utf8").includes("bought: [...state.bought]"));
 });
+
+test("ACA-3054: texto do reembolso por produto (frase do Luis) no lugar de 'primeira venda devolve tudo'", () => {
+  const store = readFileSync("src/components/samples/SampleStore.tsx", "utf8");
+  assert.ok(store.includes("À medida que seus clientes compram os produtos divulgados com o seu cupom, você recebe de volta o valor pago pela amostra de cada produto vendido, junto com a sua premiação."));
+  assert.equal(/primeira venda/i.test(store), false);
+  assert.ok(store.includes("<strong>não volta</strong>"), "o frete continua não voltando");
+});
