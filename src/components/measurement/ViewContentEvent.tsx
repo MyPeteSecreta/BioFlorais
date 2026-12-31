@@ -12,9 +12,16 @@ import { useGoogleEventOnce } from "@/components/measurement/useGoogleEventOnce"
 import { CONSENT_EVENT } from "@/lib/consent";
 import { googleViewItemEvent, metaViewContentEvent } from "@/lib/measurement";
 import { trackMetaWithServer } from "@/lib/measurement-client";
+import { funnelStep } from "@/lib/funnel-client";
 
 export default function ViewContentEvent({ slug, name, priceCents }: { slug: string; name: string; priceCents: number | null }) {
   useGoogleEventOnce(slug, googleViewItemEvent({ slug, name, unitCents: priceCents }));
+
+  // Contagem interna anônima: um "produto visto" por produto aberto (página B2C /produto), só com a chave CONTAGEM_FUNIL.
+  // O servidor grava só o código neutro do produto, nunca o nome.
+  useEffect(() => {
+    funnelStep("produto", { product: slug });
+  }, [slug]);
 
   useEffect(() => {
     let sent = false;

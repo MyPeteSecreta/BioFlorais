@@ -24,6 +24,7 @@ import PurchaseMeasurement from "@/components/measurement/PurchaseMeasurement";
 import { useGoogleEventOnce } from "@/components/measurement/useGoogleEventOnce";
 import { googleBeginCheckoutEvent, metaInitiateCheckoutEvent } from "@/lib/measurement";
 import { trackMetaWithServer } from "@/lib/measurement-client";
+import { funnelStep } from "@/lib/funnel-client";
 import { creatorCouponBaseCents, decideCampaignCoupons } from "@/lib/campaign/esquenta-black";
 import { marcarEtapa } from "@/lib/checkout/marcar-etapa";
 import PixPayBox from "@/components/payments/PixPayBox";
@@ -1237,6 +1238,15 @@ export default function CheckoutPage() {
         })
       : null
   );
+
+  // Contagem interna anônima: um "checkout aberto" por visita, com o valor calculado pelo servidor; só com a chave CONTAGEM_FUNIL.
+  const funnelCheckoutSent = useRef(false);
+
+  useEffect(() => {
+    if (funnelCheckoutSent.current || !beginCheckoutReady || !quote) return;
+    funnelCheckoutSent.current = true;
+    funnelStep("checkout", { valueCents: quote.totalCents });
+  }, [beginCheckoutReady, quote]);
 
   // Cupons aplicados (do rascunho ou de antes de mudar a sacola) valem sobre o valor ATUAL dos produtos: quando o total muda,
   // o servidor recalcula o desconto. Se o cupom não vale mais, sai da sacola com aviso.
