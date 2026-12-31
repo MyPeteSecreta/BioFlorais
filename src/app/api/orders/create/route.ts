@@ -24,6 +24,7 @@ import { OPPREF_COOKIE, readOppRefCookie } from "@/lib/ads-tag";
 import { attachOppref } from "@/lib/ads-tag-server";
 import { ATTRIBUTION_COOKIE, attachAttribution, attributionFromRequest } from "@/lib/attribution-server";
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
+import { contraAbusoOn, isSelfPurchase } from "@/lib/partners/contra-abuso";
 import { captureMetaCapi } from "@/lib/meta-capi";
 import { validateComplement, validateOrderNote } from "@/lib/order-note";
 import { attachOrderNote } from "@/lib/order-note-server";
@@ -1525,12 +1526,22 @@ const orderRows =
       const partnerEventId =
         `bio-florais:${order.id}:order_created`;
 
+      // ACA-3063 (só com ACADEMIA_CONTRA_ABUSO=1): a dona do cupom comprando com ele = compra própria (desconto fica, prêmio não).
+      // Decidido AQUI, no pedido criado; o "paid" só copia este valor (confirm-paid.ts). Erro de leitura: sem o campo (como hoje).
+      const selfPurchase = contraAbusoOn()
+        ? await isSelfPurchase(getAppSqlRunner(), partnerCoupon.partnerId, { cpf, email, phone }).catch((error) => {
+            console.error("[contra-abuso] compra própria não conferida", order.id, error instanceof Error ? error.message : error);
+            return null;
+          })
+        : null;
+
       const partnerOrderCreatedPayload = {
         schemaVersion: 1 as const,
         eventId: partnerEventId,
         eventType: "order_created" as const,
         brand: "bio-florais" as const,
         externalOrderId: order.id,
+        ...(selfPurchase === null ? {} : { selfPurchase }),
 
         partner: {
           partnerCouponId:

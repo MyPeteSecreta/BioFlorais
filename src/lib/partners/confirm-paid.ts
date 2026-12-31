@@ -13,6 +13,7 @@ import { enqueueStoreCredit } from "@/lib/partners/store-credit";
 import { itemsByProductOn, ORDER_ITEM_ROWS_SQL, paidProductLines, type ReturnedLine } from "@/lib/partners/order-items";
 
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
+import { contraAbusoOn } from "@/lib/partners/contra-abuso";
 import { enqueueSampleCancelled, enqueueSamplePaid, enqueueSamplePartialReturn } from "@/lib/samples/order-events";
 import { comboWonFromOrderCreated } from "@/lib/partners/combo-won";
 
@@ -229,6 +230,19 @@ export async function confirmPartnerPaid(
   // ACADEMIA_ITENS_POR_PRODUTO; sem ela o "paid" sai igual ao de antes. Decidido ao gravar: o reenvio manda o mesmo corpo.
   const items = itemsByProductOn() ? paidProductLines(await getAppSqlRunner()(ORDER_ITEM_ROWS_SQL, [orderId])) : null;
 
+  // ACA-3063 (só com a chave): COPIA o selfPurchase do "order_created" deste pedido (enviado ou não). Nunca recalcula aqui:
+  // um true que nasce só no pago a Academia recusa (422) e a venda trava. Pedido criado sem o campo: pago sem o campo.
+  let selfPurchase: boolean | null = null;
+  if (contraAbusoOn()) {
+    const [created] = await db
+      .select({ payload: partnerEventOutbox.payload })
+      .from(partnerEventOutbox)
+      .where(eq(partnerEventOutbox.eventId, `${BRAND}:${orderId}:order_created`))
+      .limit(1);
+    const value = (created?.payload as Record<string, unknown> | undefined)?.selfPurchase;
+    if (typeof value === "boolean") selfPurchase = value;
+  }
+
   const payload = {
     schemaVersion: 1,
     eventId,
@@ -250,6 +264,7 @@ export async function confirmPartnerPaid(
         payment.paidAt,
     },
     ...(items ? { items } : {}),
+    ...(selfPurchase === null ? {} : { selfPurchase }),
   };
 
   await db

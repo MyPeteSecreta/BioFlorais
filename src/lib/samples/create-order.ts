@@ -8,6 +8,7 @@ import { randomUUID } from "node:crypto";
 
 import { neon } from "@neondatabase/serverless";
 
+import { contraAbusoOn, emailKey, phoneKey, SAMPLE_PERSON_FROM, samePersonSql } from "@/lib/partners/contra-abuso";
 import { SAMPLE_ORIGIN } from "@/lib/samples/state";
 
 export type TxRunner = (queries: Array<[text: string, params: unknown[]]>) => Promise<Array<Array<Record<string, unknown>>>>;
@@ -30,6 +31,8 @@ export type SampleOrderInput = {
   shipping: { serviceName: string; priceCents: number };
   paymentMethod: "pix" | "card";
   installments: number;
+  /** Resposta da Academia (contrato contra abuso, parte 2). Só gravado com ACADEMIA_CONTRA_ABUSO=1 e o SQL 64b. */
+  twoValidProfiles?: boolean;
 };
 
 /** Id do pedido, ou null quando outro pedido da mesma criadora/CPF entrou antes (refazer a cotação). */
@@ -44,13 +47,26 @@ export async function createSampleOrder(tx: TxRunner, input: SampleOrderInput): 
     installments: input.installments,
   });
   // Sempre na mesma ordem, para dois pedidos cruzados não travarem um ao outro.
-  const locks = [`amostra:cpf:${buyer.cpf}`, `amostra:parceira:${input.partnerId}`].sort();
+  // Com a chave (ACA-3064): mesmo e-mail ou celular também divide o limite, então também trava (e conta) por eles.
+  const extra = contraAbusoOn();
+  const email = extra ? emailKey(buyer.email) : null;
+  const phone = extra ? phoneKey(buyer.phone) : null;
+  const locks = [
+    `amostra:cpf:${buyer.cpf}`,
+    `amostra:parceira:${input.partnerId}`,
+    ...(email ? [`amostra:email:${email}`] : []),
+    ...(phone ? [`amostra:fone:${phone}`] : []),
+  ].sort();
+  // O MESMO número que loadSampleState leu (state.ts): sem a chave, a conta de antes; com ela, também por e-mail e celular.
+  const gate = extra
+    ? `SELECT count(*) FROM ${SAMPLE_PERSON_FROM} WHERE s.partner_id = $1 OR ${samePersonSql({ cpf: 2, email: 23, phone: 24 })}`
+    : "SELECT count(*) FROM creator_sample_orders WHERE partner_id = $1 OR cpf = $2";
 
   const results = await tx([
     ...locks.map((key): [string, unknown[]] => ["SELECT pg_advisory_xact_lock(hashtext($1))", [key]]),
     [
       `WITH gate AS (
-         SELECT 1 WHERE (SELECT count(*) FROM creator_sample_orders WHERE partner_id = $1 OR cpf = $2) = $3::int
+         SELECT 1 WHERE (${gate}) = $3::int
        ), c AS (
          INSERT INTO customers (person_type, name, email, phone, cpf) SELECT 'pf', $4, $5, $6, $2 FROM gate RETURNING id
        ), a AS (
@@ -67,7 +83,8 @@ export async function createSampleOrder(tx: TxRunner, input: SampleOrderInput): 
          SELECT o.id, l.product_id, l.qty, l.price, l.qty, 0, l.qty, l.name
            FROM o, jsonb_to_recordset($21::jsonb) AS l(product_id uuid, qty int, price int, name text) RETURNING 1
        ), s AS (
-         INSERT INTO creator_sample_orders (order_id, pass_id, partner_id, cpf) SELECT id, $22, $1, $2 FROM o RETURNING 1
+         INSERT INTO creator_sample_orders (order_id, pass_id, partner_id, cpf${extra ? ", two_valid_profiles" : ""})
+         SELECT id, $22, $1, $2${extra ? ", $25::boolean" : ""} FROM o RETURNING 1
        )
        SELECT id FROM o`,
       [
@@ -76,6 +93,7 @@ export async function createSampleOrder(tx: TxRunner, input: SampleOrderInput): 
         orderId, shipping.serviceName, input.subtotalCents, shipping.priceCents, input.paymentMethod, adjustments, SAMPLE_ORIGIN,
         JSON.stringify(input.lines.map((line) => ({ product_id: line.productId, qty: line.qty, price: line.unitPriceCents, name: line.name }))),
         input.passId,
+        ...(extra ? [email, phone, input.twoValidProfiles === true] : []),
       ],
     ],
   ]);

@@ -147,6 +147,7 @@ export default function SampleStore({ sections, lines, maxDiscount, bought = [],
   const [method, setMethod] = useState<"pix" | "card">("pix");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [order, setOrder] = useState<PendingSampleOrder | null>(pending);
   const boughtSet = useMemo(() => new Set(bought), [bought]);
 
@@ -182,12 +183,15 @@ export default function SampleStore({ sections, lines, maxDiscount, bought = [],
     if (!option) return;
     setBusy(true);
     setError("");
+    setNotice("");
     const { name, cpf, email, phone, ...address } = form;
     const { ok, data } = await post("/api/amostras-criadora/orders", {
       items, buyer: { name, cpf, email, phone }, address, shipping: { serviceName: option.serviceName },
       totalCents: option.totalCents, paymentMethod: method, installments: 1,
     });
     if (ok && data?.order) setOrder(data.order as PendingSampleOrder);
+    // Contra abuso (só com a chave): endereço em conferência pela equipe. Não é erro; nada foi cobrado.
+    else if (ok && data?.pending) setNotice(String(data.message ?? ""));
     else {
       setError(data?.error ?? "Não foi possível criar o pedido agora.");
       resetQuote();
@@ -276,6 +280,7 @@ export default function SampleStore({ sections, lines, maxDiscount, bought = [],
           </section>
         )}
         <Alert>{error}</Alert>
+        {notice ? <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900" data-testid="sample-review-notice">{notice}</p> : null}
       </div>
     );
   }

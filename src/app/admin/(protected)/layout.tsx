@@ -102,6 +102,13 @@ export default async function ProtectedAdminLayout({
               Recuperação
             </Link>
 
+            <Link
+              href="/admin/amostras-conferencia"
+              className="rounded-full border border-[#eadfd9] bg-white px-5 py-2.5 text-sm font-extrabold text-[#342737]"
+            >
+              Amostras: conferência
+            </Link>
+
             {centralOmieUrl ? (
               <a
                 href={
