@@ -23,7 +23,31 @@ export const SAMPLE_ORIGIN = "amostra_criadora";
 export type SampleState = ShowcaseState & {
   /** Pedidos de amostra já gravados desta criadora ou CPF quando a cota foi lida (a gravação do pedido exige o mesmo número). */
   seenOrders: number;
+  /** Versões (id do produto) já compradas por esta criadora ou CPF dentro do prazo: só 1 unidade de cada versão (ACA-3055). */
+  bought: Set<string>;
 };
+
+/** Só 1 unidade de cada versão por prazo (Luis, ACA-3055). Versões diferentes podem; os limites por grupo continuam. */
+export const ONE_PER_VERSION = "Só 1 unidade de cada versão. Tire a unidade a mais para continuar.";
+export const VERSION_ALREADY_BOUGHT = "Você já comprou a amostra desta versão neste período. Escolha outra versão.";
+
+/** Só a criadora passa aqui (o mostruário do vendedor não): 1 unidade por versão e nunca a mesma versão de novo no prazo. */
+export function checkOnePerVersion(items: unknown, bought: ReadonlySet<string>): string | null {
+  if (!Array.isArray(items)) return null;
+  const merged = new Map<string, number>();
+  for (const raw of items) {
+    const item = raw as { productId?: unknown; qty?: unknown };
+    const productId = String(item?.productId ?? "");
+    const qty = Number(item?.qty);
+    if (!productId || !Number.isFinite(qty)) continue; // formato inválido: recusado pela conta do mostruário logo depois
+    merged.set(productId, (merged.get(productId) ?? 0) + qty);
+  }
+  for (const [productId, qty] of merged) {
+    if (qty > 1) return ONE_PER_VERSION;
+    if (qty > 0 && bought.has(productId)) return VERSION_ALREADY_BOUGHT;
+  }
+  return null;
+}
 
 /** Monta com TODOS os grupos e só depois tira os fechados: produto de grupo fechado nunca cai em outro grupo. */
 export function buildSampleCatalog(config: ShowcaseConfig, candidates: readonly ShowcaseCandidate[], salesRuleOk: boolean) {
@@ -93,5 +117,7 @@ export async function loadSampleState(
       buildShowcaseLineQuotas(catalog, byCpf, config.windowDays, config.lineCaps, now)
     ),
     seenOrders: Number(seen.n),
+    // Mesmo prazo e mesmas regras da cota: pendente no prazo de pagar, paga ou devolvida seguram; cancelada libera.
+    bought: new Set(rows.map((row) => String(row.product_id ?? "")).filter(Boolean)),
   };
 }
