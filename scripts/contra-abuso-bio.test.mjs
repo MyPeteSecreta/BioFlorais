@@ -106,8 +106,10 @@ test("SQL 64b: aditivo, repetível, conferência antes/depois e volta só renome
 });
 
 test("SQL 64b: banco errado (sem Virtudes Divinas ou sem 63b) recusa e não aplica nada", async () => {
-  const other = await makeDb({ with64b: false, lineSlug: "the-cat-colty" });
+  const other = await makeDb({ with64b: false }); // banco com o 63b, mas sem a linha Virtudes Divinas (como outra loja)
+  await other.db.exec("UPDATE products SET line_slug = 'the-cat-colty'");
   await assert.rejects(other.db.exec(sql64b), /nao parece ser o banco da Bio/);
+  await other.db.exec("ROLLBACK"); // a transação do 64b ficou abortada: nada entrou
   assert.equal((await other.run(`SELECT to_regclass('public.creator_sample_reviews') AS t`))[0].t, null);
   const no63b = await makeDb({ with63b: false });
   await assert.rejects(no63b.db.exec(sql64b), /nao parece ser o banco da Bio/);
