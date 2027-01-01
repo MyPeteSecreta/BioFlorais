@@ -2,15 +2,11 @@ import { getProduct } from "@/lib/catalog/bio-products";
 import { cupomXComboOn } from "@/lib/commerce/combo-vs-coupon";
 import { getProductGallery } from "@/lib/catalog/product-images.server";
 import { comboV42SuggestionsFor } from "@/lib/commerce/combos-v42";
+import { comboV42Label } from "@/lib/commerce/combo-label";
+
+export { comboV42Label };
 import type { ComboV42Item, ComboV42View } from "@/components/product/ComboSuggestionsV42";
 
-/** Nome curto de cada item no combo (sem promessa; só o nome do produto). */
-export function comboV42Label(slug: string, name: string): string {
-  if (slug.startsWith("home-care-aromatizador-spray-")) return `Aromatizador ${name}`;
-  if (slug.startsWith("pet-floral-em-gotas-")) return `Floral Pet ${name}`;
-
-  return name;
-}
 
 /** As sugestões da página com nome, foto e preço do catálogo (null = página sem combos V4.2). */
 export function comboV42ViewFor(slug: string): { combos: ComboV42View[]; items: Record<string, ComboV42Item>; couponNote?: boolean } | null {

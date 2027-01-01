@@ -72,6 +72,8 @@ interface CartContextValue {
     combo: AddComboInput
   ) => void;
   addBundle: (bundle: AddBundleInput) => void;
+  /** Aviso da sacola (#120, só combo MAIOR): põe os produtos que faltam, tira 1 unidade do combo antigo (se houver) e marca o combo maior. */
+  applyComboUpsell: (upsell: { code: string; productSlugs: string[]; add: AddProductInput[]; replacesOfferId: string | null }) => void;
   setQuantity: (
     productSlug: string,
     qty: number
@@ -428,6 +430,23 @@ export function CartProvider({
     });
   }, []);
 
+  // Combo maior (aviso da sacola, #120): sempre acrescenta produto; o servidor refaz a conta e o frete.
+  const applyComboUpsell = useCallback((upsell: { code: string; productSlugs: string[]; add: AddProductInput[]; replacesOfferId: string | null }) => {
+    void trackEvent("sacola");
+    setState((current) => {
+      const items = upsell.add.reduce<CartItem[]>((list, product) => addOne(list, product), current.items);
+      const id = [upsell.code, ...upsell.productSlugs].join(":");
+      const kept = current.offers
+        .map((offer) => (offer.id === upsell.replacesOfferId ? { ...offer, qty: offer.qty - 1 } : offer))
+        .filter((offer) => offer.qty > 0);
+      const offers = kept.some((offer) => offer.id === id)
+        ? kept.map((offer) => (offer.id === id ? { ...offer, qty: offer.qty + 1 } : offer))
+        : [...kept, { id, code: upsell.code, productSlugs: [...upsell.productSlugs], qty: 1 }];
+
+      return reconcileOffers({ items, offers });
+    });
+  }, []);
+
   const setQuantity =
     useCallback(
       (
@@ -521,6 +540,7 @@ export function CartProvider({
         addProduct,
         addCombo,
         addBundle,
+        applyComboUpsell,
         setQuantity,
         removeProduct,
         clearCart,
@@ -532,6 +552,7 @@ export function CartProvider({
         addProduct,
         addCombo,
         addBundle,
+        applyComboUpsell,
         setQuantity,
         removeProduct,
         clearCart,

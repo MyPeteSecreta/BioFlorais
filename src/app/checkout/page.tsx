@@ -15,6 +15,9 @@ import CartShippingSuggestions from "@/components/cart/CartShippingSuggestions";
 import CheckoutTopStrip from "@/components/checkout/CheckoutTopStrip";
 import { computeB2CShipping, freeShippingBaseCents as freeShippingBaseOf, ufFromCep } from "@/lib/checkout/shipping-b2c";
 import { findComboV42 } from "@/lib/commerce/combos-v42";
+import { biggerComboFor } from "@/lib/commerce/combo-upsell";
+import { getProduct } from "@/lib/catalog/bio-products";
+import { comboV42Label } from "@/lib/commerce/combo-label";
 import { COMBO_COUPON_FIXED_TEXT } from "@/lib/commerce/combo-vs-coupon";
 import { chooseCouponMessage, couponSwapMessage, decideSingleCouponForScreen, linkCouponAllowed, ONE_COUPON_HELP_TEXT, singleCouponMessage } from "@/lib/commerce/single-coupon";
 import { trackCheckoutStep, trackEvent, type CheckoutStep } from "@/lib/analytics-events";
@@ -182,6 +185,7 @@ export default function CheckoutPage() {
     offers,
     clearCart,
     hydrated,
+    applyComboUpsell,
   } = useCart();
   const cartImages = useCartImages(items.map((item) => item.productSlug));
   const reminderItems = useMemo(() => items.map((item) => ({ productSlug: item.productSlug, qty: item.qty })), [items]);
@@ -1960,6 +1964,12 @@ export default function CheckoutPage() {
   const couponNotUsedText = couponChoiceText ? "escolha um dos dois" : "não usado: ficou o combo";
   // Daqui para baixo, a conta usa o lado vencedor.
   const pricingQuote: Quote | null = singleCoupon && singleCoupon.winner !== "none" && couponScenarioQuote ? couponScenarioQuote : quote;
+  // Aviso da sacola (#120, Luis 01/01): SÓ combo MAIOR, que acrescenta produto e aumenta o total; nunca a troca por menos.
+  // Com cupom (digitado ou aplicado) ou campanha, não aparece. Preços: os da sacola (servidor) e a mesma conta do servidor.
+  const comboUpsell = hydrated && quote && !appliedCoupon && !appliedPartnerCoupon && !couponCode.trim() && !partnerCouponCode.trim() && !(quote.promotionDiscountCents > 0)
+    ? biggerComboFor(quote.items, offers)
+    : null;
+  const upsellName = (slug: string) => comboV42Label(slug, getProduct(slug)?.name ?? slug);
   // Só com a chave ligada (o servidor manda couponScenario): com ela desligada, a tela fica como antes.
   const comboInCart = Boolean(quote?.comboNoCoupon && couponScenarioQuote);
 
@@ -3351,6 +3361,30 @@ export default function CheckoutPage() {
                 }
               )}
             </div>
+
+            {comboUpsell ? (
+              <div className="mt-4 rounded-2xl border-2 border-[#c39745] bg-[#fffaf1] p-3 text-sm leading-5 text-[#26352c]" data-testid="sacola-combo-maior">
+                <p className="font-extrabold">Complete o combo {comboUpsell.title}</p>
+                <p className="mt-1 text-[#26352c]/75">
+                  Leve também {comboUpsell.addSlugs.map(upsellName).join(" e ")}: fica o combo {comboUpsell.productSlugs.map(upsellName).join(" + ")}, com frete econômico grátis. Sua sacola passa de {formatMoney(comboUpsell.currentTotalCents)} para {formatMoney(comboUpsell.newTotalCents)}.
+                </p>
+                <button
+                  type="button"
+                  onClick={() =>
+                    applyComboUpsell({
+                      code: comboUpsell.code,
+                      productSlugs: comboUpsell.productSlugs,
+                      add: comboUpsell.addSlugs.map((slug) => ({ productSlug: slug, name: upsellName(slug), image: getProduct(slug)?.image || null })),
+                      replacesOfferId: comboUpsell.replacesOfferId,
+                    })
+                  }
+                  className="mt-2 min-h-[44px] w-full rounded-full bg-[#a0742b] px-5 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#8b6524]"
+                  data-testid="sacola-combo-maior-botao"
+                >
+                  Adicionar e levar o combo
+                </button>
+              </div>
+            ) : null}
 
             {couponDiscountCents > 0 ? (
               <div className="mb-3 flex justify-between gap-5 text-sm text-[#46644f]">
