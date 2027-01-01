@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
+/* A loja é só clara (Luis, 01/01, #92): no iPhone em modo escuro o fundo ficava preto e os textos claros sumiam.
+   color-scheme: light também mantém claros os campos, seletores e barras do navegador. */
 :root {
+  color-scheme: light;
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -10,13 +13,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
