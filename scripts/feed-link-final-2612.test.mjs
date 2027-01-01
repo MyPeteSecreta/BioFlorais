@@ -15,7 +15,7 @@ const items = bioProducts.map((product) => [product, buildFeedItem(product, BASE
 test("feed: Perfume Pet 500 ml com o endereço final (?tamanho=500ml), preço do 500 ml; nenhum link do feed passa pelo desvio", () => {
   const perfume500 = items.filter(([product]) => /^cosmeticos-pet-perfume-spray-.*-500ml$/.test(product.slug));
 
-  assert.equal(perfume500.length, 3, "agressividade, ansiedade e filhotes (rescue e tristeza seguem fora pela regra de nome)");
+  assert.equal(perfume500.length, 5, "agressividade, ansiedade, filhotes, S.O.S. e tristeza (nomes liberados em 01/01/2027)");
   for (const [product, item] of perfume500) {
     assert.equal(item.link, `${BASE}/produto/${product.slug.slice(0, -6)}?tamanho=500ml`);
     assert.equal(item.price, `${(product.priceCents / 100).toFixed(2)} BRL`);

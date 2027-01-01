@@ -19,6 +19,9 @@ export const FEED_SHORT_IDS: Readonly<Record<string, string>> = {
   "cosmeticos-pet-higiene-oral-spray-para-halito-menta": "cosmeticos-pet-spray-para-halito-menta",
   // 24/12: aromatizadores entram no feed; este é o único deles com mais de 50 caracteres
   "home-care-aromatizador-spray-reequilibrio-do-ambiente": "home-care-aromatizador-reequilibrio-do-ambiente",
+  // 01/01/2027 (#120): nomes com "Depress" liberados nos feeds; os dois com mais de 50 caracteres ganham id curto fixo
+  "cosmeticos-pet-perfume-spray-tristeza-e-depressao-500ml": "cosmeticos-pet-perfume-tristeza-e-depressao-500ml",
+  "cosmeticos-pet-floral-de-ambiente-tristeza-e-depressao": "cosmeticos-pet-ambiente-tristeza-e-depressao",
 };
 
 export const feedItemId = (slug: string) => FEED_SHORT_IDS[slug] ?? slug;

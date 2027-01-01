@@ -2,7 +2,7 @@
  * Feeds de produtos para o Google Merchant Center (/feeds/google.xml) e o catálogo da Meta (/feeds/meta.csv).
  * Regras: título e descrição SEM promessa de saúde (a descrição é montada só com tipo, nome, linha e volume; nunca com
  * texto de benefício), imagem limpa (sem frase de benefício), preço em BRL, marca Bio Florais, GTIN só se existir,
- * nada de "Rescue" (o produto e a foto trazem a palavra: fica de fora até haver o rótulo S.O.S.) e nada de "Depressão".
+ * "Rescue" e "Depress" LIBERADOS (Luis, 01/01/2027, #120: "vamos pôr no ar, ou deixar no ar se estiver"); nome, foto e rótulo iguais.
  * Funções puras (a leitura de arquivos de imagem entra por `imageFor`), testáveis sem servidor.
  */
 
@@ -26,8 +26,11 @@ export const FEED_PARTIAL_LINES: Readonly<Record<string, readonly string[]>> = {
   "home-care": ["Aromatizador Spray"],
 };
 
-/** Nomes que nunca vão para os feeds: "Rescue" (usar S.O.S.; o rótulo da foto ainda traz RESCUE) e "Depressão" (termo de saúde). */
-export const FEED_EXCLUDED_NAME_PATTERNS: readonly RegExp[] = [/rescue/i, /depress/i];
+/**
+ * Nomes que nunca vão para os feeds. Vazia desde 01/01/2027 (Luis, #120): os 27 produtos com "Rescue" e "Depress" entram no Google
+ * e na Meta. Antes: [/rescue/i, /depress/i]. Para voltar atrás, repor essa lista. A etiqueta de anúncios (ad-exclusions.ts) não muda.
+ */
+export const FEED_EXCLUDED_NAME_PATTERNS: readonly RegExp[] = [];
 
 /** Categorias de arte de marketing (com frases): fora. */
 export const FEED_EXCLUDED_CATEGORIES: readonly string[] = ["Snack Floral"];

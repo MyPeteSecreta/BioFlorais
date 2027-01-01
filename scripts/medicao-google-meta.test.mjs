@@ -142,14 +142,15 @@ test("fiação: Google tag define o padrão negado ANTES de carregar; pixel da M
   assert.ok(read("src/components/measurement/PurchaseMeasurement.tsx").includes("purchaseSentKey("), "um evento por pedido e por serviço");
 });
 
-test("feeds: itens do catálogo, sem Rescue e sem Depressão, sem promessa de saúde, imagem limpa existente, preço em BRL, marca e links", () => {
+test("feeds: itens do catálogo (Rescue e Depressão liberados em 01/01/2027), sem promessa de saúde, imagem limpa existente, preço em BRL, marca e links", () => {
   const items = loadFeedItems();
   assert.ok(items.length >= 150, `itens: ${items.length}`);
   assert.equal(new Set(items.map((item) => item.id)).size, items.length, "ids únicos");
   assert.equal(items.filter((item) => /flormed/.test(item.id + JSON.stringify(item))).length >= 6, true, "os 6 Flormed (15/11) vão ao feed com a foto da bisnaga");
 
   const everything = JSON.stringify(items);
-  assert.ok(!/rescue/i.test(everything) && !/depress/i.test(everything), "nada de Rescue nem Depressão");
+  // Luis, 01/01/2027 (#120): Rescue e Depressão entram nos feeds, com nome, foto e rótulo iguais aos do site.
+  assert.ok(/rescue/i.test(everything) && /depress/i.test(everything), "Rescue e Depressão no feed");
 
   for (const item of items) {
     assert.match(item.price, /^\d+\.\d{2} BRL$/);
@@ -177,6 +178,7 @@ test("feeds: itens do catálogo, sem Rescue e sem Depressão, sem promessa de sa
     assert.ok(item.gtin && /^789\d{10}$/.test(item.gtin), `${item.id} sem EAN`);
   }
   assert.ok(items.some((item) => item.id === "adulto-floral-em-gotas-sono") && items.some((item) => item.id.startsWith("pet-floral")));
+  // Adulto Rescue e Tristeza seguem fora só por falta da foto limpa do feed (public/feeds/adulto), não pelo nome.
   assert.ok(!items.some((item) => item.id === "adulto-floral-em-gotas-rescue" || item.id === "adulto-floral-em-gotas-tristeza-estado-depressivo"));
 });
 
@@ -201,8 +203,8 @@ test("feeds: XML do Google e CSV da Meta bem formados, com escape e as colunas n
   assert.ok(renderMetaFeedCsv([odd]).includes('""aspas""'));
   assert.ok(renderGoogleFeedXml([odd], "https://x.com").includes("&quot;aspas&quot;"));
 
-  assert.equal(isFeedEligible({ ...bioProducts[0], name: "Rescue S.O.S." }), false);
-  assert.equal(isFeedEligible({ ...bioProducts[0], name: "Tristeza e Depressão" }), false);
+  assert.equal(isFeedEligible({ ...bioProducts[0], name: "Rescue S.O.S." }), true, "liberado em 01/01/2027");
+  assert.equal(isFeedEligible({ ...bioProducts[0], name: "Tristeza e Depressão" }), true, "liberado em 01/01/2027");
   assert.ok(feedDescription({ name: "Sono", category: "Floral em gotas", lineSlug: "adulto", content: "31 ml" }).includes("sem álcool"));
 });
 
@@ -268,7 +270,7 @@ test("feeds: id com até 50 caracteres (limite do Google); só os 11 longos muda
 
   assert.ok(ids.every((id) => id.length <= FEED_ID_MAX_LENGTH), ids.filter((id) => id.length > FEED_ID_MAX_LENGTH).join(", "));
   assert.equal(new Set(ids).size, ids.length, "ids únicos");
-  assert.equal(Object.keys(FEED_SHORT_IDS).length, 11);
+  assert.equal(Object.keys(FEED_SHORT_IDS).length, 13, "11 + 2 com Depress (01/01/2027)");
 
   // quem já passava fica igual; o id curto não pode colidir com outro slug
   const slugs = new Set(bioProducts.map((product) => product.slug));
