@@ -6,15 +6,19 @@
 
 import { randomUUID } from "node:crypto";
 
+import { contraAbusoOn } from "@/lib/partners/contra-abuso";
 import { signStoreCreditRequest, STORE_CREDIT_BRAND, StoreCreditHttpError } from "@/lib/partners/store-credit-api";
 
 export const SAMPLES_PATH = "/api/public/partners/samples";
 
-export type SamplePass = { ok: true; passId: string; partnerId: string; salesRuleOk: boolean } | { ok: false; reason: string };
+// twoValidProfiles (contrato contra abuso, parte 2): só lido com ACADEMIA_CONTRA_ABUSO=1. Campo ausente = "não".
+export type SamplePass = { ok: true; passId: string; partnerId: string; salesRuleOk: boolean; twoValidProfiles?: boolean } | { ok: false; reason: string };
 
 export type SampleOutboxPayload =
-  | { action: "pago"; passId: string; externalOrderId: string; paidCents: number; paidAt: string; items: Array<{ name: string; quantity: number }> }
-  | { action: "cancelado"; externalOrderId: string };
+  // productKey e unitPaidCents só com a chave ACADEMIA_ITENS_POR_PRODUTO (order-items.ts); sem ela, o formato de 11/12.
+  | { action: "pago"; passId: string; externalOrderId: string; paidCents: number; paidAt: string; items: Array<{ name: string; quantity: number; productKey?: string; unitPaidCents?: number }> }
+  // Sem items = o pedido inteiro voltou. Com items (só com a chave) = devolução parcial, com occurrenceId próprio.
+  | { action: "cancelado"; externalOrderId: string; occurrenceId?: string; items?: Array<{ productKey: string; quantity: number }> };
 
 async function samplesRequest(payload: Record<string, unknown>): Promise<{ status: number; data: Record<string, unknown> }> {
   const baseUrl = process.env.ACADEMIA_PARTNER_API_URL?.trim().replace(/\/+$/, "");
@@ -50,7 +54,13 @@ async function passRequest(payload: Record<string, unknown>): Promise<SamplePass
   if (data.ok !== true) return { ok: false, reason: String(data.reason ?? "passe_invalido") };
   if (!data.passId || !data.partnerId) throw new StoreCreditHttpError("Resposta da Academia sem passId/partnerId.", status);
 
-  return { ok: true, passId: String(data.passId), partnerId: String(data.partnerId), salesRuleOk: data.salesRuleOk === true };
+  return {
+    ok: true,
+    passId: String(data.passId),
+    partnerId: String(data.partnerId),
+    salesRuleOk: data.salesRuleOk === true,
+    ...(contraAbusoOn() ? { twoValidProfiles: data.twoValidProfiles === true } : {}),
+  };
 }
 
 export const useSamplePass = (code: string) => passRequest({ action: "usar", code });

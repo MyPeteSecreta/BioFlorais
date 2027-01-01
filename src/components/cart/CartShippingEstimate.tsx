@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 
 import { computeB2CShipping, ufFromCep } from "@/lib/checkout/shipping-b2c";
 import { formatCep, onlyCepDigits as onlyDigits, readCepFromCheckoutDraft, saveCepToCheckoutDraft } from "@/lib/checkout-draft-cep";
+import { funnelStep } from "@/lib/funnel-client";
 
 export type ShippingEstimate = { cep: string; customerCents: number; free: boolean; etaDays: number | null };
 
@@ -89,6 +90,7 @@ export default function CartShippingEstimate({
 
       const best = options.reduce((min, option) => (option.priceCents < min.priceCents ? option : min));
       setCheapest({ cep: digits, costCents: best.priceCents, etaDays: Number.isFinite(best.etaDays) ? Number(best.etaDays) : null });
+      funnelStep("frete"); // contagem interna anônima (só com a chave; o CEP nunca é enviado)
 
       try {
         saveCepToCheckoutDraft(window.sessionStorage, digits);

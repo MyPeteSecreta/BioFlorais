@@ -8,7 +8,9 @@ import { isB2BInstallmentCountValid } from "@/lib/b2b/pricing";
 import { b2bProductLabel } from "@/lib/b2b/product-label";
 import { SHOWCASE_PENDING_HOLD_MINUTES } from "@/lib/b2b/showcase";
 import { isValidCpf } from "@/lib/checkout/document";
+import { contraAbusoOn } from "@/lib/partners/contra-abuso";
 import { checkSamplePass, sampleRefusalMessage, useSamplePass } from "@/lib/partners/samples-api";
+import { checkAddressReview, REVIEW_MESSAGE } from "@/lib/samples/address-review";
 import { createSampleOrder, type TxRunner } from "@/lib/samples/create-order";
 import { computeSampleQuote } from "@/lib/samples/quote";
 import { createSampleSession, readSampleSession } from "@/lib/samples/session";
@@ -102,7 +104,8 @@ export async function orderSamples(
   if (!pass.ok) return fail(sampleRefusalMessage(pass.reason), 403);
   if (pass.partnerId !== session.partnerId) return fail(EXPIRED, 403);
 
-  const state = await loadSampleState(run, { partnerId: pass.partnerId, salesRuleOk: pass.salesRuleOk, cpf: buyer.cpf });
+  // E-mail e celular só contam com ACADEMIA_CONTRA_ABUSO=1 (state.ts ignora sem a chave).
+  const state = await loadSampleState(run, { partnerId: pass.partnerId, salesRuleOk: pass.salesRuleOk, cpf: buyer.cpf, email: buyer.email, phone: buyer.phone });
   if (!state) return fail(CLOSED, 403);
 
   const result = await computeSampleQuote(run, state, { items: body.items, cep: address.cep, state: address.state }, deps.quote);
@@ -116,6 +119,13 @@ export async function orderSamples(
 
   const installments = paymentMethod === "pix" ? 1 : Number(body.installments ?? 1);
   if (!isB2BInstallmentCountValid(option.totalCents, installments)) return fail("Número de parcelas inválido para este valor.");
+
+  // ACA-3064 (só com a chave): mesmo endereço de outra criadora com CPF diferente. Nunca recusa: fica para a equipe (202).
+  const twoValidProfiles = pass.twoValidProfiles === true;
+  if (contraAbusoOn()) {
+    const review = await checkAddressReview(run, { partnerId: pass.partnerId, cpf: buyer.cpf, cep: address.cep, number: address.number, twoValidProfiles });
+    if (review === "pendente") return { status: 202, body: { pending: true, message: REVIEW_MESSAGE } };
+  }
 
   const orderId = await createSampleOrder(tx, {
     passId: pass.passId,
@@ -131,6 +141,7 @@ export async function orderSamples(
     shipping: { serviceName: option.serviceName, priceCents: option.priceCents },
     paymentMethod,
     installments,
+    twoValidProfiles,
   });
   if (!orderId) return fail("Outro pedido seu acabou de entrar. Atualize a página e confira o que ainda pode pedir.", 409);
 
