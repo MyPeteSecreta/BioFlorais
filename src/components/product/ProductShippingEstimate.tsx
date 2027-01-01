@@ -15,6 +15,7 @@ import { B2C_FREE_SHIPPING_THRESHOLD_CENTS } from "@/lib/checkout/benefits";
 import { freeShippingBaseCents } from "@/lib/checkout/shipping-b2c";
 import { mergeWithCart, productShippingView, showTakeTwoFree, type ProductShippingOption } from "@/lib/checkout/product-shipping-view";
 import { formatCep, onlyCepDigits, readCepFromCheckoutDraft, saveCepToCheckoutDraft } from "@/lib/checkout-draft-cep";
+import { funnelStep } from "@/lib/funnel-client";
 
 const brl = (cents: number) => `R$ ${(cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
 
@@ -105,6 +106,7 @@ export default function ProductShippingEstimate({ productSlug, unitPriceCents, q
 
       lastCep.current = digits;
       setOptions({ cep: digits, list: data.options as ProductShippingOption[], baseCents, withCart });
+      funnelStep("frete"); // contagem interna anônima (só com a chave; o CEP nunca é enviado)
 
       try {
         saveCepToCheckoutDraft(window.sessionStorage, digits);

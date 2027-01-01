@@ -5,7 +5,7 @@
 
 import type { SqlRunner } from "@/lib/b2b/ownership";
 import { validateShowcaseCart } from "@/lib/b2b/showcase";
-import type { SampleState } from "@/lib/samples/state";
+import { checkOnePerVersion, type SampleState } from "@/lib/samples/state";
 import { verifyCepMatchesState } from "@/lib/shipping/cep-lookup";
 import { melhorEnvioProvider } from "@/lib/shipping/melhorenvio";
 
@@ -18,6 +18,9 @@ export async function computeSampleQuote(
   deps: Deps = { verifyCep: verifyCepMatchesState, calculate: (cep, items) => melhorEnvioProvider.calculate(cep, items) }
 ) {
   const fail = (error: string, status = 400) => ({ ok: false as const, error, status });
+  // Regra só da criadora (ACA-3055), antes da conta do mostruário, que segue igual para o vendedor.
+  const oneEach = checkOnePerVersion(input.items, state.bought);
+  if (oneEach) return fail(oneEach, 409);
   const cart = validateShowcaseCart(input.items, state.catalog, state.quotas, state.lineQuotas);
   if (!cart.ok) return fail(cart.error.replaceAll("do mostruário", "de amostras").replace("para mostruário", "como amostra"), cart.status);
 

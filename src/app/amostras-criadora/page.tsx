@@ -29,7 +29,7 @@ function Notice({ children }: { children: React.ReactNode }) {
 async function load(partnerId: string, salesRuleOk: boolean) {
   const run = getAppSqlRunner();
   const state = await loadSampleState(run, { partnerId, salesRuleOk });
-  return state && { ...buildShowcaseView(state), maxDiscount: Math.round(100 - state.config.percent), pending: await loadPendingSampleOrder(run, partnerId) };
+  return state && { ...buildShowcaseView(state), maxDiscount: Math.round(100 - state.config.percent), bought: [...state.bought], pending: await loadPendingSampleOrder(run, partnerId) };
 }
 
 export default async function SamplesPage({ searchParams }: { searchParams: Promise<{ passe?: string | string[] }> }) {
@@ -52,7 +52,7 @@ export default async function SamplesPage({ searchParams }: { searchParams: Prom
       view === "erro" ? (
         <Notice>Não foi possível abrir as amostras agora. Tente de novo em alguns minutos.</Notice>
       ) : view ? (
-        <SampleStore sections={view.sections} lines={view.lines} maxDiscount={view.maxDiscount} pending={view.pending} />
+        <SampleStore sections={view.sections} lines={view.lines} maxDiscount={view.maxDiscount} bought={view.bought} pending={view.pending} />
       ) : (
         <Notice>A compra de amostras está fechada no momento.</Notice>
       );

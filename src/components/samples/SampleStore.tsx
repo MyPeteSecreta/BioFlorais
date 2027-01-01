@@ -131,10 +131,12 @@ function Payment({ order }: { order: PendingSampleOrder }) {
   );
 }
 
-export default function SampleStore({ sections, lines, maxDiscount, pending }: {
+export default function SampleStore({ sections, lines, maxDiscount, bought = [], pending }: {
   sections: StoreSection[];
   lines: StoreLine[];
   maxDiscount: number;
+  /** Versões (id do produto) já compradas no prazo: só 1 unidade de cada versão (ACA-3055). */
+  bought?: string[];
   pending: PendingSampleOrder | null;
 }) {
   const [qty, setQty] = useState<Record<string, number>>({});
@@ -145,7 +147,9 @@ export default function SampleStore({ sections, lines, maxDiscount, pending }: {
   const [method, setMethod] = useState<"pix" | "card">("pix");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [order, setOrder] = useState<PendingSampleOrder | null>(pending);
+  const boughtSet = useMemo(() => new Set(bought), [bought]);
 
   const products = useMemo(() => new Map(sections.flatMap((section) => section.products.map((product) => [product.id, { ...product, section: section.key }] as const))), [sections]);
   const items = Object.entries(qty).filter(([, count]) => count > 0).map(([productId, count]) => ({ productId, qty: count }));
@@ -179,12 +183,15 @@ export default function SampleStore({ sections, lines, maxDiscount, pending }: {
     if (!option) return;
     setBusy(true);
     setError("");
+    setNotice("");
     const { name, cpf, email, phone, ...address } = form;
     const { ok, data } = await post("/api/amostras-criadora/orders", {
       items, buyer: { name, cpf, email, phone }, address, shipping: { serviceName: option.serviceName },
       totalCents: option.totalCents, paymentMethod: method, installments: 1,
     });
     if (ok && data?.order) setOrder(data.order as PendingSampleOrder);
+    // Contra abuso (só com a chave): endereço em conferência pela equipe. Não é erro; nada foi cobrado.
+    else if (ok && data?.pending) setNotice(String(data.message ?? ""));
     else {
       setError(data?.error ?? "Não foi possível criar o pedido agora.");
       resetQuote();
@@ -273,6 +280,7 @@ export default function SampleStore({ sections, lines, maxDiscount, pending }: {
           </section>
         )}
         <Alert>{error}</Alert>
+        {notice ? <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900" data-testid="sample-review-notice">{notice}</p> : null}
       </div>
     );
   }
@@ -281,8 +289,10 @@ export default function SampleStore({ sections, lines, maxDiscount, pending }: {
     <div className="mt-4 pb-28" data-testid="sample-shop">
       <p className="text-[#746471]">Preço especial de criadora, com até {maxDiscount}% de desconto. O preço de cada item está ao lado dele.</p>
       <p className="mt-3 rounded-2xl bg-[#f6eef7] p-4 text-sm text-[#422347]">
-        Na sua <strong>primeira venda</strong> com o seu cupom, o valor dos produtos volta para você somado ao seu <strong>prêmio</strong>. O <strong>frete</strong> é calculado pelo seu CEP e <strong>não volta</strong>. Cupom e crédito não valem nesta compra.
+        À medida que seus clientes compram os produtos divulgados com o seu cupom, você recebe de volta o valor pago pela amostra de cada produto vendido, junto com a sua premiação. O <strong>frete</strong> é calculado pelo seu CEP e <strong>não volta</strong>. Cupom e crédito não valem nesta compra.
       </p>
+
+      <p className="mt-3 text-sm text-[#746471]" data-testid="sample-one-per-version">Só 1 unidade de cada versão. Versões diferentes do mesmo produto podem.</p>
 
       <div className="mt-5 space-y-4">
         {sections.map((section) => (
@@ -295,6 +305,7 @@ export default function SampleStore({ sections, lines, maxDiscount, pending }: {
             <ul className="mt-2 divide-y divide-[#f0e8e3]">
               {section.products.map((product) => {
                 const chosen = qty[product.id] ?? 0;
+                const already = boughtSet.has(product.id);
                 const change = (delta: number) => {
                   resetQuote();
                   setQty({ ...qty, [product.id]: chosen + delta });
@@ -303,6 +314,7 @@ export default function SampleStore({ sections, lines, maxDiscount, pending }: {
                   <li key={product.id} className="flex items-center gap-3 py-3">
                     <div className="min-w-0 flex-1">
                       <p className="break-words text-sm font-bold text-[#342737]">{product.label}</p>
+                      {already && <p className="text-xs font-bold text-[#746471]" data-testid="sample-bought">Você já comprou esta versão neste período.</p>}
                       <p className="text-sm text-[#746471]">
                         {product.volume && `${product.volume} · `}
                         {!section.fixedPrice && <s className="mr-1 text-xs">{formatB2BCents(product.b2cPriceCents)}</s>}
@@ -311,7 +323,7 @@ export default function SampleStore({ sections, lines, maxDiscount, pending }: {
                     </div>
                     <button type="button" aria-label={`Diminuir ${product.label}`} disabled={!chosen} onClick={() => change(-1)} className="h-11 w-11 shrink-0 rounded-full border border-[#d9c7dc] text-lg font-extrabold disabled:opacity-40">−</button>
                     <span className="w-5 text-center font-extrabold" aria-live="polite">{chosen}</span>
-                    <button type="button" aria-label={`Aumentar ${product.label}`} disabled={left(section, product) < 1} onClick={() => change(1)} className="h-11 w-11 shrink-0 rounded-full bg-[#55245f] text-lg font-extrabold text-white disabled:opacity-40">+</button>
+                    <button type="button" aria-label={`Aumentar ${product.label}`} disabled={chosen >= 1 || already || left(section, product) < 1} onClick={() => change(1)} className="h-11 w-11 shrink-0 rounded-full bg-[#55245f] text-lg font-extrabold text-white disabled:opacity-40">+</button>
                   </li>
                 );
               })}

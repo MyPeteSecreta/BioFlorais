@@ -19,6 +19,8 @@ import AnalyticsEvents from "@/components/analytics/AnalyticsEvents";
 import CookieBanner from "@/components/consent/CookieBanner";
 import GoogleTag from "@/components/measurement/GoogleTag";
 import MetaPixel from "@/components/measurement/MetaPixel";
+import FunnelCounter from "@/components/measurement/FunnelCounter";
+import { funnelCountingOn } from "@/lib/funnel-count";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -73,6 +75,8 @@ export default function RootLayout({
         {/* Google tag (Consent Mode v2, padrão negado) e pixel da Meta (só com aceite de marketing). IDs em variáveis de ambiente; sem ID, nada carrega. */}
         <GoogleTag />
         <MetaPixel />
+        {/* Contagem interna anônima do funil (TEC-3032): só com a chave CONTAGEM_FUNIL=1; sem ela nada é enviado. */}
+        <FunnelCounter enabled={funnelCountingOn()} />
       </body>
     </html>
   );

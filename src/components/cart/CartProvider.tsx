@@ -4,6 +4,7 @@ import { trackEvent } from "@/lib/analytics-events";
 import { googleAddToCartEvent, metaAddToCartEvent } from "@/lib/measurement";
 import { trackGoogleFunnel, trackMetaWithServer } from "@/lib/measurement-client";
 import { announceCartAdded } from "@/components/cart/cart-added";
+import { funnelStep } from "@/lib/funnel-client";
 import {
   createContext,
   useCallback,
@@ -310,6 +311,8 @@ export function CartProvider({
         // Um clique em "adicionar" = UM evento "sacola", mesmo levando várias unidades (mede a decisão, não a quantidade).
         // Sugestão do carrinho conta como "sugestao_adicionada" (o funil ver_produto → sacola fica só com a página de produto).
         void trackEvent(source === "sugestao" ? "sugestao_adicionada" : "sacola");
+        // Contagem interna anônima (só com a chave; a sacola do lojista é outra). A sacola da Bio não guarda preço.
+        funnelStep("sacola", { product: product.productSlug });
         {
           // Meta AddToCart (só com o pixel carregado e o aceite de marketing; produto sensível não envia nada)
           const event = metaAddToCartEvent(product.productSlug);
@@ -340,6 +343,7 @@ export function CartProvider({
           AddComboInput
       ) => {
         void trackEvent("sacola");
+        funnelStep("sacola"); // contagem interna anônima (combo: sem produto)
         trackGoogleFunnel(
           googleAddToCartEvent([combo.shampoo, combo.conditioner].map((item) => ({ slug: item.productSlug, name: item.name })))
         );
@@ -416,6 +420,7 @@ export function CartProvider({
   // Combo de preço fechado: põe os produtos na sacola e guarda o combo escolhido (o preço é conferido no servidor).
   const addBundle = useCallback((bundle: AddBundleInput) => {
     void trackEvent("sacola");
+    funnelStep("sacola"); // contagem interna anônima (combo: sem produto)
     trackGoogleFunnel(googleAddToCartEvent(bundle.products.map((item) => ({ slug: item.productSlug, name: item.name }))));
     announceCartAdded({ name: bundle.products.length > 1 ? `Combo com ${bundle.products.length} produtos` : (bundle.products[0]?.name ?? "Combo"), qty: 1 });
     setState((current) => {

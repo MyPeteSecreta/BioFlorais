@@ -10,9 +10,11 @@ import {
 } from "@/lib/partners/outbox";
 import { partnerRefundBaseCents, partnerRefundOccurrenceId } from "@/lib/partners/refund-base";
 import { enqueueStoreCredit } from "@/lib/partners/store-credit";
+import { itemsByProductOn, ORDER_ITEM_ROWS_SQL, paidProductLines, type ReturnedLine } from "@/lib/partners/order-items";
 
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
-import { enqueueSampleCancelled, enqueueSamplePaid } from "@/lib/samples/order-events";
+import { contraAbusoOn } from "@/lib/partners/contra-abuso";
+import { enqueueSampleCancelled, enqueueSamplePaid, enqueueSamplePartialReturn } from "@/lib/samples/order-events";
 import { comboWonFromOrderCreated } from "@/lib/partners/combo-won";
 
 const BRAND = "bio-florais";
@@ -93,10 +95,23 @@ export async function enqueuePartnerCancelled(orderId: string, occurredAt = new 
  */
 export async function enqueuePartnerRefunded(
   orderId: string,
-  refund: { occurrenceId: string; occurredAt?: string; partial?: boolean; amountCents?: number }
+  refund: {
+    occurrenceId: string;
+    occurredAt?: string;
+    partial?: boolean;
+    amountCents?: number;
+    /** Parcial: produtos que voltaram. Só vão à Academia com a chave ACADEMIA_ITENS_POR_PRODUTO (ACA-3054). */
+    items?: ReturnedLine[];
+  }
 ) {
-  // Amostra de criadora: só devolução TOTAL avisa a Academia, e a cota não volta.
+  const returned = refund.partial && itemsByProductOn() && refund.items?.length ? refund.items : null;
+
+  // Amostra de criadora: devolução TOTAL avisa a Academia (a cota não volta). PARCIAL só avisa com os produtos que voltaram.
   if (!refund.partial && (await enqueueSampleCancelled(getAppSqlRunner(), orderId, false))) await dispatchPartnerOutbox(10).catch(() => null);
+  else if (returned) {
+    const occurrence = partnerRefundOccurrenceId(refund.occurrenceId);
+    if (occurrence && (await enqueueSamplePartialReturn(getAppSqlRunner(), orderId, occurrence, returned))) await dispatchPartnerOutbox(10).catch(() => null);
+  }
 
   try {
     const occurrenceId = partnerRefundOccurrenceId(refund.occurrenceId);
@@ -131,7 +146,10 @@ export async function enqueuePartnerRefunded(
       occurredAt: refund.occurredAt ?? new Date().toISOString(),
       occurrenceId,
       ...(refund.partial
-        ? refund.amountCents !== undefined ? { amountCents: refund.amountCents } : {}
+        ? {
+            ...(refund.amountCents !== undefined ? { amountCents: refund.amountCents } : {}),
+            ...(returned ? { items: returned.map(({ productKey, quantity }) => ({ productKey, quantity })) } : {}),
+          }
         : { amountCents: refund.amountCents ?? order.totalCents, commissionBaseReversalCents: partnerRefundBaseCents(order) }),
     };
 
@@ -208,6 +226,23 @@ export async function confirmPartnerPaid(
   const eventId =
     `${BRAND}:${orderId}:paid`;
 
+  // Contrato ACA-3054: produtos pagos (productKey = SKU do cadastro, quantidade paga), sempre na mesma ordem. Só com a chave
+  // ACADEMIA_ITENS_POR_PRODUTO; sem ela o "paid" sai igual ao de antes. Decidido ao gravar: o reenvio manda o mesmo corpo.
+  const items = itemsByProductOn() ? paidProductLines(await getAppSqlRunner()(ORDER_ITEM_ROWS_SQL, [orderId])) : null;
+
+  // ACA-3063 (só com a chave): COPIA o selfPurchase do "order_created" deste pedido (enviado ou não). Nunca recalcula aqui:
+  // um true que nasce só no pago a Academia recusa (422) e a venda trava. Pedido criado sem o campo: pago sem o campo.
+  let selfPurchase: boolean | null = null;
+  if (contraAbusoOn()) {
+    const [created] = await db
+      .select({ payload: partnerEventOutbox.payload })
+      .from(partnerEventOutbox)
+      .where(eq(partnerEventOutbox.eventId, `${BRAND}:${orderId}:order_created`))
+      .limit(1);
+    const value = (created?.payload as Record<string, unknown> | undefined)?.selfPurchase;
+    if (typeof value === "boolean") selfPurchase = value;
+  }
+
   const payload = {
     schemaVersion: 1,
     eventId,
@@ -228,6 +263,8 @@ export async function confirmPartnerPaid(
       paidAt:
         payment.paidAt,
     },
+    ...(items ? { items } : {}),
+    ...(selfPurchase === null ? {} : { selfPurchase }),
   };
 
   await db

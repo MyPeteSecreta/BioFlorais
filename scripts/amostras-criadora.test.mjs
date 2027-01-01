@@ -78,8 +78,9 @@ test("cotação: frete real do Melhor Envio, todas as opções, e limite respeit
   const { db, run } = await makeDb();
   await open(db, 1);
   const state = await loadSampleState(run, who);
-  const ok = await computeSampleQuote(run, state, { items: [{ productId: P1, qty: 2, priceCents: 1 }], cep: "01001-000", state: "SP" }, freight);
-  assert.equal(ok.quote.subtotalCents, 2 * showcasePriceCents(4990, 15));
+  // ACA-3055: 1 unidade por versão (antes o teste pedia 2 do mesmo produto).
+  const ok = await computeSampleQuote(run, state, { items: [{ productId: P1, qty: 1, priceCents: 1 }], cep: "01001-000", state: "SP" }, freight);
+  assert.equal(ok.quote.subtotalCents, showcasePriceCents(4990, 15));
   assert.deepEqual(ok.quote.options.map((option) => option.priceCents), [2387, 4111]);
   assert.equal((await computeSampleQuote(run, state, { items: [{ productId: P1, qty: 3 }], cep: "01001000", state: "SP" }, freight)).status, 409);
   assert.equal((await computeSampleQuote(run, state, { items: [{ productId: P2, qty: 1 }], cep: "01001000", state: "SP" }, freight)).status, 400);
@@ -275,4 +276,68 @@ test("admin: Salvar criadoras mostra o aviso ao lado do botão (Luis, 16/12: \"n
   assert.ok(form.includes("Sem resposta do servidor"));
   const save = tab.slice(tab.indexOf("async function saveCreator"), tab.indexOf("async function remove"));
   assert.ok(save.includes("return { ok, text }") && save.includes("status === 401"));
+});
+
+const { validateShowcaseCart } = await import("../src/lib/b2b/showcase.ts");
+const { ONE_PER_VERSION, VERSION_ALREADY_BOUGHT } = await import("../src/lib/samples/state.ts");
+
+test("ACA-3055: só 1 unidade de cada versão; versões diferentes podem; o mostruário do vendedor não muda", async () => {
+  const { db, run } = await makeDb();
+  await open(db, 1); // P1 em "Florais" (limite 2)
+  await open(db, 2); // P2 em "Tudo da linha" (limite 5)
+  const state = await loadSampleState(run, who);
+  const quote = (items, s = state) => computeSampleQuote(run, s, { items, cep: "01001000", state: "SP" }, freight);
+
+  const both = await quote([{ productId: P1, qty: 1 }, { productId: P2, qty: 1 }]);
+  assert.equal(both.ok, true, `versões diferentes podem: ${both.error}`);
+  for (const items of [[{ productId: P1, qty: 2 }], [{ productId: P1, qty: 1 }, { productId: P1, qty: 1 }]]) {
+    const refused = await quote(items);
+    assert.deepEqual([refused.status, refused.error], [409, ONE_PER_VERSION]);
+  }
+  // A conta compartilhada com o vendedor continua aceitando 2 da mesma versão dentro do limite do grupo.
+  assert.equal(validateShowcaseCart([{ productId: P1, qty: 2 }], state.catalog, state.quotas, state.lineQuotas).ok, true);
+  assert.equal(readFileSync("src/lib/b2b/showcase.ts", "utf8").includes("qty > 99"), true, "limite 1 a 99 do vendedor intocado");
+});
+
+test("ACA-3055: a mesma versão não entra de novo no prazo (criadora ou CPF), na cotação e no pedido; cancelada libera", async () => {
+  const { db, run } = await makeDb();
+  await open(db, 1);
+  await open(db, 2);
+  const deps = { check: async () => pass, quote: freight };
+  const quoteOf = (items, cookie = cookieOf(), cpf = CPF) => quoteSamples(run, cookie, { items, cpf, cep: "20000000", state: "RJ" }, freight);
+  const first = await quoteOf([{ productId: P1, qty: 1 }]);
+  const totalCents = first.body.quote.options[0].totalCents;
+  assert.equal((await orderSamples(run, routeTx(db), cookieOf(), orderBody({ totalCents }), deps)).status, 200);
+
+  const again = await quoteOf([{ productId: P1, qty: 1 }]);
+  assert.deepEqual([again.status, again.body.error], [409, VERSION_ALREADY_BOUGHT]);
+  assert.equal((await quoteOf([{ productId: P2, qty: 1 }])).status, 200, "outra versão pode");
+  assert.equal((await quoteOf([{ productId: P1, qty: 1 }], cookieOf("outra"))).status, 409, "mesmo CPF com outra criadora");
+  assert.equal((await quoteOf([{ productId: P1, qty: 1 }], cookieOf("outra"), "11144477735")).status, 200, "outra criadora e outro CPF");
+  const order = await orderSamples(run, routeTx(db), cookieOf(), orderBody({ totalCents }), deps);
+  assert.deepEqual([order.status, order.body.error], [409, VERSION_ALREADY_BOUGHT], "o pedido também recusa");
+
+  // Pago segura; devolvido segura; cancelado libera; pendente vencido libera.
+  await run("UPDATE orders SET status = 'paid'");
+  assert.equal((await quoteOf([{ productId: P1, qty: 1 }])).status, 409);
+  await run("UPDATE orders SET status = 'pending'");
+  await run("UPDATE creator_sample_orders SET created_at = now() - interval '61 minutes'");
+  assert.equal((await quoteOf([{ productId: P1, qty: 1 }])).status, 200, "pendente fora do prazo de pagar libera");
+  await run("UPDATE creator_sample_orders SET created_at = now(), cancelled_at = now()");
+  assert.equal((await quoteOf([{ productId: P1, qty: 1 }])).status, 200, "cancelada libera");
+  assert.equal((await run("SELECT count(*)::int AS n FROM orders"))[0].n, 1);
+});
+
+test("ACA-3055: tela para o + no 1, marca a versão já comprada e avisa a regra", () => {
+  const store = readFileSync("src/components/samples/SampleStore.tsx", "utf8");
+  assert.ok(store.includes("disabled={chosen >= 1 || already || left(section, product) < 1}"));
+  assert.ok(store.includes('data-testid="sample-bought"') && store.includes("Só 1 unidade de cada versão."));
+  assert.ok(readFileSync("src/app/amostras-criadora/page.tsx", "utf8").includes("bought: [...state.bought]"));
+});
+
+test("ACA-3054: texto do reembolso por produto (frase do Luis) no lugar de 'primeira venda devolve tudo'", () => {
+  const store = readFileSync("src/components/samples/SampleStore.tsx", "utf8");
+  assert.ok(store.includes("À medida que seus clientes compram os produtos divulgados com o seu cupom, você recebe de volta o valor pago pela amostra de cada produto vendido, junto com a sua premiação."));
+  assert.equal(/primeira venda/i.test(store), false);
+  assert.ok(store.includes("<strong>não volta</strong>"), "o frete continua não voltando");
 });
