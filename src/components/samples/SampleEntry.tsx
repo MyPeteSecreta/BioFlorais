@@ -31,7 +31,7 @@ export default function SampleEntry({ code, hasSession }: { code: string; hasSes
   return (
     <section className="mt-6 rounded-[24px] border border-[#eadfd9] bg-white p-5" data-testid="sample-entry">
       <p className="text-[#746471]">Seu acesso veio da Academia Angel Blanc. Toque no botão para ver as amostras e os preços.</p>
-      <p className="mt-2 text-sm text-[#746471]">O link funciona uma vez só, e o acesso vale por 24 horas neste aparelho.</p>
+      <p className="mt-2 text-sm text-[#746471]">Este acesso é só seu e vale por 24 horas. Depois, é só entrar de novo pela Academia.</p>
       <button
         type="button"
         disabled={busy}

@@ -10,6 +10,8 @@ import SampleEntry from "@/components/samples/SampleEntry";
 import SampleStore from "@/components/samples/SampleStore";
 import { getAppSqlRunner } from "@/lib/b2b/ownership";
 import { buildShowcaseView } from "@/lib/b2b/showcase-state";
+import { getProduct } from "@/lib/catalog/bio-products";
+import { getProductMainImage } from "@/lib/catalog/product-images.server";
 import { loadPendingSampleOrder } from "@/lib/samples/checkout";
 import { readSampleSession, SAMPLE_COOKIE } from "@/lib/samples/session";
 import { loadSampleState } from "@/lib/samples/state";
@@ -26,10 +28,20 @@ function Notice({ children }: { children: React.ReactNode }) {
   return <p className="mt-6 rounded-[24px] border border-dashed border-[#d9c7dc] bg-white p-6 text-center text-[#746471]">{children}</p>;
 }
 
+/** Foto de cada item: a MESMA da sacola e do checkout (/api/catalog/images): só caminho real em public/products/. */
+function sampleProductImage(slug: string): string | null {
+  const product = getProduct(slug);
+  const image = product ? getProductMainImage(product) : null;
+  return image && image.startsWith("/products/") ? image : null;
+}
+
 async function load(partnerId: string, salesRuleOk: boolean) {
   const run = getAppSqlRunner();
   const state = await loadSampleState(run, { partnerId, salesRuleOk });
-  return state && { ...buildShowcaseView(state), maxDiscount: Math.round(100 - state.config.percent), bought: [...state.bought], pending: await loadPendingSampleOrder(run, partnerId) };
+  if (!state) return null;
+  const view = buildShowcaseView(state);
+  const sections = view.sections.map((section) => ({ ...section, products: section.products.map((product) => ({ ...product, image: sampleProductImage(product.slug) })) }));
+  return { ...view, sections, maxDiscount: Math.round(100 - state.config.percent), bought: [...state.bought], pending: await loadPendingSampleOrder(run, partnerId) };
 }
 
 export default async function SamplesPage({ searchParams }: { searchParams: Promise<{ passe?: string | string[] }> }) {

@@ -5,6 +5,7 @@
  * A tela só apresenta: preço, limite, frete e total são refeitos no servidor.
  */
 
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { StoreLine, StoreProduct, StoreSection } from "@/components/b2b/ShowcaseStore";
@@ -32,6 +33,26 @@ const FIELDS: Array<{ key: keyof Form; label: string; span: string; auto: string
   { key: "state", label: "UF", span: "col-span-2 sm:col-span-1", auto: "address-level1", max: 2 },
 ];
 const REQUOTE: ReadonlyArray<keyof Form> = ["cep", "state", "cpf"];
+
+// Amostras de outras marcas: cada marca é um pedido separado, escolhido na Academia (nova aba; este pedido continua aqui).
+const OTHER_BRANDS_URL = "https://academia.angelblanc.com/suas-amostras";
+
+function OtherBrands() {
+  return (
+    <p className="rounded-2xl border border-[#eadfd9] bg-white p-3 text-sm text-[#422347]" data-testid="sample-other-brands">
+      <a href={OTHER_BRANDS_URL} target="_blank" rel="noopener noreferrer" className="font-extrabold text-[#55245f] underline">Quer amostras das outras marcas?</a>{" "}
+      Cada marca é um pedido separado. Termine este primeiro e depois escolha outra na Academia.
+    </p>
+  );
+}
+
+// Miniatura leve: o Next entrega a foto já reduzida para o tamanho do quadrado e só carrega quando aparece na tela.
+function Thumb({ src, size }: { src: string | null | undefined; size: 56 | 64 }) {
+  const box = size === 56 ? "h-14 w-14" : "h-16 w-16";
+  return src ? (
+    <Image src={src} alt="" width={size} height={size} sizes={`${size}px`} loading="lazy" className={`${box} shrink-0 rounded-xl bg-[#f6eef7] object-contain`} />
+  ) : <span className={`${box} shrink-0 rounded-xl bg-[#f6eef7]`} aria-hidden />;
+}
 
 const card = "rounded-[24px] border border-[#eadfd9] bg-white p-4 sm:p-5";
 const primary = "w-full rounded-full bg-[#55245f] py-3.5 font-extrabold text-white disabled:opacity-50";
@@ -80,7 +101,14 @@ function Payment({ order }: { order: PendingSampleOrder }) {
     return () => window.clearInterval(timer);
   }, [order, pix, done]);
 
-  if (done) return <p role="status" className="mt-6 rounded-2xl bg-emerald-50 p-4 font-bold text-emerald-900">{done}</p>;
+  if (done) {
+    return (
+      <div className="mt-6 space-y-3">
+        <p role="status" className="rounded-2xl bg-emerald-50 p-4 font-bold text-emerald-900">{done}</p>
+        <OtherBrands />
+      </div>
+    );
+  }
 
   if (expired) {
     return (
@@ -298,6 +326,7 @@ export default function SampleStore({ sections, lines, maxDiscount, bought = [],
               </div>
             </div>
           )}
+          <div className="mt-3"><OtherBrands /></div>
         </section>
 
         <form className={card} onSubmit={(event) => { event.preventDefault(); setRequoted(false); void calculate(); }}>
@@ -399,10 +428,7 @@ export default function SampleStore({ sections, lines, maxDiscount, bought = [],
                 onClick={() => setOpen((current) => { const next = new Set(current); if (next.has(section.key)) next.delete(section.key); else next.add(section.key); return next; })}
                 className="flex w-full items-center gap-3 p-3 text-left sm:p-4"
               >
-                {photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={photo} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-xl bg-[#f6eef7] object-contain" />
-                ) : <span className="h-14 w-14 shrink-0 rounded-xl bg-[#f6eef7]" aria-hidden />}
+                <Thumb src={photo} size={56} />
                 <span className="min-w-0 flex-1">
                   <span className="block break-words font-extrabold text-[#422347]">{section.title}</span>
                   <span className="mt-0.5 block text-xs text-[#746471]" data-testid="sample-line-balance">
@@ -431,6 +457,7 @@ export default function SampleStore({ sections, lines, maxDiscount, bought = [],
                       };
                       return (
                         <li key={product.id} className="flex items-center gap-3 py-3">
+                          <Thumb src={product.image} size={64} />
                           <div className="min-w-0 flex-1">
                             <p className="break-words text-sm font-bold text-[#342737]">{product.label}</p>
                             {already && <p className="text-xs font-bold text-[#746471]" data-testid="sample-bought">Você já comprou esta versão neste período.</p>}
