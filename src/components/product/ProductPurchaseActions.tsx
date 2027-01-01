@@ -13,7 +13,8 @@ import { useCart } from "@/components/cart/CartProvider";
 import ProductShippingEstimate from "@/components/product/ProductShippingEstimate";
 import ComboSuggestionsV42, { comboV42Numbers, type ComboV42Item, type ComboV42View } from "@/components/product/ComboSuggestionsV42";
 import TwoFloralsHighlight from "@/components/product/TwoFloralsHighlight";
-import { COMBO_V42_DOIS_FLORAIS } from "@/lib/commerce/combos-v42";
+import FlormedPairHighlight from "@/components/product/FlormedPairHighlight";
+import { COMBO_V42_DOIS_FLORAIS, COMBO_V42_FLORMED_FLORAL, FLORMED_PET_V42, PET_DROPS_V42 } from "@/lib/commerce/combos-v42";
 import WhatsAppHelp from "@/components/layout/WhatsAppHelp";
 import { productWhatsappMessage } from "@/lib/whatsapp";
 import { installmentsHint } from "@/lib/checkout/installments";
@@ -44,7 +45,7 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
   const [picked, setPicked] = useState<number | null>(null);
   const [choices, setChoices] = useState<string[][]>(() => (combosV42?.combos ?? []).map((combo) => [...combo.slugs]));
   const [quantity, setQuantity] = useState(1);
-  const [added, setAdded] = useState<"single" | "kit" | "dois" | null>(null);
+  const [added, setAdded] = useState<"single" | "kit" | "dois" | "par" | null>(null);
 
   // Esquenta/Black: preço com desconto na tela; o frete grátis (R$ 70) e a quantidade do combo seguem o preço PRATICADO (Luis, 22/11).
   const phase = useCampaign();
@@ -60,7 +61,12 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
   // "Dois florais" em destaque (BIO-2602): fica fora da lista "Veja mais sugestões"; a lista usa os índices dos outros combos.
   const allCombos = combosV42?.combos ?? [];
   const duoIndex = allCombos.findIndex((combo) => combo.code === COMBO_V42_DOIS_FLORAIS);
-  const restIndexes = allCombos.map((_, index) => index).filter((index) => index !== duoIndex);
+  // "Flormed Pet + Floral Pet" (#120): na página do floral pet em gotas fica aberto, depois dos botões do avulso (fora da lista).
+  const isPetDrops = PET_DROPS_V42.includes(product.productSlug);
+  const pairIndex = isPetDrops ? allCombos.findIndex((combo) => combo.code === COMBO_V42_FLORMED_FLORAL) : -1;
+  const restIndexes = allCombos.map((_, index) => index).filter((index) => index !== duoIndex && index !== pairIndex);
+  // Página do Flormed Pet (#120): os combos já abertos, sem tocar em "Ver".
+  const startOpen = FLORMED_PET_V42.includes(product.productSlug);
 
   function pickCombo(index: number | null) {
     setPicked(index);
@@ -75,7 +81,7 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
     addProduct(product, count);
   }
 
-  function flash(kind: "single" | "kit" | "dois") {
+  function flash(kind: "single" | "kit" | "dois" | "par") {
     setAdded(kind);
     window.setTimeout(() => setAdded(null), 1400);
   }
@@ -110,6 +116,15 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
     flash("dois");
   }
 
+  function handleFlormedPair() {
+    if (!combosV42 || pairIndex < 0) return;
+
+    const pair = combosV42.combos[pairIndex];
+    const products = pair.slugs.map((slug) => ({ productSlug: slug, name: combosV42.items[slug]?.label ?? slug, image: combosV42.items[slug]?.image ?? null }));
+    addBundle({ code: pair.code, products });
+    flash("par");
+  }
+
   function handleKit() {
     if (!kit) return;
 
@@ -139,6 +154,7 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
           onPick={(index) => pickCombo(index === null ? null : restIndexes[index])}
           onSwap={(index, slot, slug) => swapCombo(restIndexes[index], slot, slug)}
           couponNote={Boolean(combosV42.couponNote)}
+          startOpen={startOpen}
         />
       ) : null}
 
@@ -193,6 +209,16 @@ export default function ProductPurchaseActions({ product, priceCents = null, bad
           Comprar agora
         </button>
       </div>
+
+      {combosV42 && pairIndex >= 0 ? (
+        <FlormedPairHighlight
+          combo={combosV42.combos[pairIndex]}
+          items={combosV42.items}
+          slugs={combosV42.combos[pairIndex].slugs}
+          added={added === "par"}
+          onTake={handleFlormedPair}
+        />
+      ) : null}
 
       {kit && !chosenCombo && (
         <button

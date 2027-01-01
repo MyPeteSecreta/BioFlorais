@@ -107,7 +107,8 @@ test("sugestões: Ansiedade Adulto (Rescue, Serenidade), Flormed (4 combos, gota
   assert.equal(comboV42SuggestionsFor("adulto-floral-em-gotas-autoestima"), null);
   // Sono (prioritário, COM-2608) tem só o "Dois florais", sem trio nem ambiente.
   assert.deepEqual(comboV42SuggestionsFor("adulto-floral-em-gotas-sono").map((c) => c.code), ["BIO_V42_ADULTO_DUPLA"]);
-  assert.equal(comboV42SuggestionsFor("pet-floral-em-gotas-ansiedade"), null);
+  // Floral pet em gotas (#120, 01/01/2027): só o combo com o seu Flormed par, Flormed na posição 0.
+  assert.deepEqual(comboV42SuggestionsFor(DROPS).map((c) => [c.code, c.slugs]), [["BIO_V42_FLORMED_FLORAL", [FM, DROPS]]]);
 });
 
 test("servidor: pedido descarta o cupom com combo e usa o frete grátis próprio; checkout e sacola usam a mesma base", () => {

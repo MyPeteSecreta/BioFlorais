@@ -89,6 +89,12 @@ export const COMBOS_V42: readonly Definition[] = [
 /** "Dois florais" (BIO-2602, 26/12): na página fica em destaque, fora de "Veja mais sugestões". */
 export const COMBO_V42_DOIS_FLORAIS: ComboV42Code = "BIO_V42_ADULTO_DUPLA";
 
+/**
+ * "Flormed Pet + Floral Pet" (#120, Mestre 01/01/2027): na página de cada floral pet em gotas com Flormed par, o combo que já
+ * existe fica aberto, logo depois dos botões de compra do avulso. Sem Flormed par com preço no catálogo, nada aparece.
+ */
+export const COMBO_V42_FLORMED_FLORAL: ComboV42Code = "BIO_V42_FLORMED_FLORAL";
+
 export const findComboV42 = (code: string) => COMBOS_V42.find((combo) => combo.code === code) ?? null;
 
 /** Preço do combo: soma dos preços efetivos menos o %, arredondado ao centavo (99,084 -> 99,08; 60,536 -> 60,54). */
@@ -159,6 +165,11 @@ export function comboV42SuggestionsFor(slug: string): ComboV42Suggestion[] | nul
       pick("BIO_V42_FLORMED_TRIO", [slug, slug, firstAroma], [[slug], FLORMED_PET_V42, AROMAS_V42]),
     ];
   }
+
+  // Floral pet em gotas: só o combo com o seu Flormed par (posição 0 = Flormed, posição 1 = o floral da página; ordem do cadastro).
+  const flormedPair = FLORMED_PET_BY_DROPS[slug];
+
+  if (flormedPair) return [pick(COMBO_V42_FLORMED_FLORAL, [flormedPair, slug], [[flormedPair], [slug]])];
 
   return null;
 }

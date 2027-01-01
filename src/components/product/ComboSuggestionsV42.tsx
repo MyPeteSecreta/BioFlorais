@@ -68,15 +68,17 @@ type Props = {
   picked: number | null;
   /** Mostra a frase de combos e cupons não cumulativos (chave cupom × combo). */
   couponNote?: boolean;
+  /** true = a lista já vem aberta (página do Flormed Pet, #120 01/01/2027); false = fechada até tocar em "Ver". */
+  startOpen?: boolean;
   /** Produtos escolhidos em cada combo (depois de trocar versões). */
   choices: string[][];
   onPick: (index: number | null) => void;
   onSwap: (comboIndex: number, slotIndex: number, slug: string) => void;
 };
 
-export default function ComboSuggestionsV42({ combos, items, picked, choices, onPick, onSwap, couponNote = false }: Props) {
+export default function ComboSuggestionsV42({ combos, items, picked, choices, onPick, onSwap, couponNote = false, startOpen = false }: Props) {
   const presentation = usePresentation();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startOpen);
   // Celular: com itens na sacola, o botão flutuante do carrinho (GlobalCartButton, fixo à direita, ~88 px de largura) passa por cima da
   // ponta direita dos cartões ao rolar e cobria o "+ frete grátis". Só aqui, só no celular e só com o botão na tela: espaço à direita.
   const { itemCount } = useCart();
