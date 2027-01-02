@@ -38,10 +38,12 @@ function sampleProductImage(slug: string): string | null {
 async function load(partnerId: string, salesRuleOk: boolean) {
   const run = getAppSqlRunner();
   const state = await loadSampleState(run, { partnerId, salesRuleOk });
-  if (!state) return null;
+  // Fechado só para ela (regra da venda do mês anterior) ou fechado para todas: o aviso é outro.
+  if (!state) return !salesRuleOk && (await loadSampleState(run, { partnerId, salesRuleOk: true })) ? ("sem_venda" as const) : null;
+  const salesRule = [...state.catalog.values()].some((entry) => entry.group.creator?.requiresSale === true);
   const view = buildShowcaseView(state);
   const sections = view.sections.map((section) => ({ ...section, products: section.products.map((product) => ({ ...product, image: sampleProductImage(product.slug) })) }));
-  return { ...view, sections, maxDiscount: Math.round(100 - state.config.percent), bought: [...state.bought], pending: await loadPendingSampleOrder(run, partnerId) };
+  return { ...view, sections, maxDiscount: Math.round(100 - state.config.percent), bought: [...state.bought], salesRule, pending: await loadPendingSampleOrder(run, partnerId) };
 }
 
 export default async function SamplesPage({ searchParams }: { searchParams: Promise<{ passe?: string | string[] }> }) {
@@ -63,8 +65,10 @@ export default async function SamplesPage({ searchParams }: { searchParams: Prom
     content =
       view === "erro" ? (
         <Notice>Não foi possível abrir as amostras agora. Tente de novo em alguns minutos.</Notice>
+      ) : view === "sem_venda" ? (
+        <Notice>Neste mês, a compra de amostras é para quem vendeu com o próprio cupom no mês passado. Venda neste mês e volte no mês que vem.</Notice>
       ) : view ? (
-        <SampleStore sections={view.sections} lines={view.lines} maxDiscount={view.maxDiscount} bought={view.bought} pending={view.pending} />
+        <SampleStore sections={view.sections} lines={view.lines} maxDiscount={view.maxDiscount} bought={view.bought} salesRule={view.salesRule} pending={view.pending} />
       ) : (
         <Notice>A compra de amostras está fechada no momento.</Notice>
       );

@@ -161,12 +161,13 @@ function Payment({ order }: { order: PendingSampleOrder }) {
   );
 }
 
-export default function SampleStore({ sections, lines, maxDiscount, bought = [], pending }: {
+export default function SampleStore({ sections, lines, maxDiscount, bought = [], salesRule, pending }: {
   sections: StoreSection[];
   lines: StoreLine[];
   maxDiscount: number;
   /** Versões (id do produto) já compradas no prazo: só 1 unidade de cada versão (ACA-3055). */
   bought?: string[];
+  salesRule: boolean;
   pending: PendingSampleOrder | null;
 }) {
   const [qty, setQty] = useState<Record<string, number>>({});
@@ -409,6 +410,8 @@ export default function SampleStore({ sections, lines, maxDiscount, bought = [],
       <p className="mt-3 rounded-2xl bg-[#f6eef7] p-4 text-sm text-[#422347]">
         À medida que seus clientes compram os produtos divulgados com o seu cupom, você recebe de volta o valor pago pela amostra de cada produto vendido, junto com a sua premiação. O <strong>frete</strong> é calculado pelo seu CEP e <strong>não volta</strong>. Cupom e crédito não valem nesta compra.
       </p>
+
+      {salesRule && <p className="mt-3 text-sm text-[#746471]" data-testid="sample-rule">No mês da sua primeira compra, é só escolher. Nos meses seguintes, a compra abre para quem vendeu com o próprio cupom no mês anterior.</p>}
 
       <p className="mt-3 text-sm text-[#746471]" data-testid="sample-one-per-version">Só 1 unidade de cada versão. Versões diferentes do mesmo produto podem.</p>
 
