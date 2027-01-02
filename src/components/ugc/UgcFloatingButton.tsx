@@ -483,7 +483,7 @@ function UgcInvite() {
                       text-[#34203b]
                     "
                   >
-                    10% de desconto com seu cupom
+                    Desconto para quem comprar com o seu cupom, conforme a campanha vigente
                   </p>
 
                   <p
@@ -494,7 +494,7 @@ function UgcInvite() {
                       text-[#796a78]
                     "
                   >
-                    Condição vigente. Pode ser combinada com promoções da loja.
+                    Condição vigente. Não soma com os combos de frete grátis.
                   </p>
                 </div>
 

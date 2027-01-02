@@ -90,6 +90,7 @@ test("telas: cartão no carrinho entre itens e total, versão compacta no checko
 test("convite de criadoras: sem prazo (30/09), mantendo a condição", () => {
   const ugc = read("src/components/ugc/UgcFloatingButton.tsx");
 
-  assert.ok(ugc.includes("Condição vigente. Pode ser combinada com promoções da loja."));
+  assert.ok(ugc.includes("Condição vigente. Não soma com os combos de frete grátis."));
+  assert.ok(!ugc.includes("Pode ser combinada") && !ugc.includes("10% de desconto"), "sem 10% fixo e sem dizer que soma (02/01)");
   assert.ok(!ugc.includes("30/09"));
 });

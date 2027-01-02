@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 
 import InfoPage from "@/components/layout/InfoPage";
+import { cupomUnicoOn } from "@/lib/commerce/single-coupon-switch";
+
+/**
+ * Combos com frete grátis (item 4, Mestre 02/01/2027). Só com a chave do cupom único (BIO_CUPOM_UNICO_ON=1), hoje desligada.
+ * O que o código faz: os combos V4.2 (offers.ts, freeShipping) dão frete econômico grátis mesmo abaixo de R$ 70
+ * (shipping-b2c.ts, freeShippingBaseCents); com a chave, combo e cupom não somam e vale o menor valor final
+ * (combo-vs-coupon.ts): se o cupom vencer, o combo sai e o frete volta à regra geral (orders/create).
+ */
+const COMBO_FRETE_GRATIS_TEXT =
+  "Os combos de florais, Flormed Pet e aromatizadores sugeridos na página do produto têm frete grátis na modalidade mais econômica, mesmo abaixo de R$ 70,00. Combos e cupons não se somam: se o cupom der um valor final menor, ele é aplicado e o frete segue a regra acima.";
 
 export const metadata: Metadata = {
   title: "Frete e Entrega | Bio Florais",
@@ -26,6 +36,7 @@ export default function Page() {
           paragraphs: [
             "Compras a partir de R$ 70,00 em produtos têm frete grátis na modalidade mais econômica indicada no checkout (condição sujeita à região e à promoção vigente).",
             "Abaixo de R$ 70,00 o frete tem desconto de 35% e nunca passa de R$ 9,90 (ou de R$ 15,90 em alguns estados, conforme o CEP de entrega). Modalidades mais rápidas são opcionais e têm o próprio valor, calculado no checkout.",
+            ...(cupomUnicoOn() ? [COMBO_FRETE_GRATIS_TEXT] : []),
           ],
         },
         {
